@@ -2455,7 +2455,7 @@ const SG=(()=>{const W={idx:null,set:null,tiles:new Map(),meshes:new Map(),last:
  const cleanJa=s=>{s=String(s).replace(/\s*[\(（][^\)）]*[\)）]\s*/g,' ').trim();const m=s.match(/^(.{2,}?)\s+\S{1,10}店$/);if(m)s=m[1];return s.slice(0,16)};
  /* ---- 지금 화면에 세워진 실제 건물(PLATEAU) 찾기 ---- */
  function ptIndex(){const PT=window.__PT;if(!PT||!PT.live)return null;let sig='';for(const[id,T]of PT.live)if(T.mesh&&T.b)sig+=id+',';if(sig===W.ptSig&&W.ptIdx)return W.ptIdx;W.ptSig=sig;
-  const grid=new Map(),cov=[];for(const[id,T]of PT.live){if(!T.mesh||!T.b)continue;cov.push(T.e.bb);T.b.forEach((b,i)=>{const h=b[6];if(!h||h.length<6)return;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let k=0;k<h.length;k+=2){x0=Math.min(x0,h[k]);x1=Math.max(x1,h[k]);z0=Math.min(z0,h[k+1]);z1=Math.max(z1,h[k+1])}
+  const grid=new Map(),cov=[];for(const[id,T]of PT.live){if(!T.mesh||!T.b)continue;cov.push(T.e.bb);T.b.forEach((b,i)=>{const h=b[6];if(!h||h.length<6||b.arc)return;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let k=0;k<h.length;k+=2){x0=Math.min(x0,h[k]);x1=Math.max(x1,h[k]);z0=Math.min(z0,h[k+1]);z1=Math.max(z1,h[k+1])}
    const rec={key:'p'+id+'_'+i,h,bb:[x0,x1,z0,z1],ht:b[5]||8,cx:b[2],cz:b[3]};for(let gx=Math.floor(x0/20);gx<=Math.floor(x1/20);gx++)for(let gz=Math.floor(z0/20);gz<=Math.floor(z1/20);gz++){const k=gx+','+gz;let L=grid.get(k);if(!L)grid.set(k,L=[]);L.push(rec)}})}
   W.ptIdx={grid,cov};return W.ptIdx}
  const pipF=(h,x,z)=>{let c=false;const n=h.length/2;for(let i=0,j=n-1;i<n;j=i++){const xi=h[i*2],zi=h[i*2+1],xj=h[j*2],zj=h[j*2+1];if(((zi>z)!==(zj>z))&&(x<(xj-xi)*(z-zi)/(zj-zi)+xi))c=!c}return c};
@@ -2573,6 +2573,9 @@ const SG=(()=>{const W={idx:null,set:null,tiles:new Map(),meshes:new Map(),last:
   crab:{t:'카니도라쿠 도톤보리 본점 · かに道楽',rows:['1층 입구 위에 다리가 움직이는 큰 게 간판(사진으로 확인)','도톤보리 거리 북쪽, 에비스바시에서 동쪽으로 약 20m'],src:'Wikimedia Commons 사진(CC) · OpenStreetMap'},
   walk:{t:'톤보리 리버워크 · とんぼりリバーウォーク',rows:['운하 양쪽 물가를 따라 걷는 산책로(OpenStreetMap 보행로 선)','에비스바시 난간 바깥쪽 경사로로 물가에 내려가요(오사카시 자료)','강 유람선 \'톤보리 리버크루즈\' 타는 곳이 돈키호테 앞(다자에몬바시 근처)에 있어요'],src:'OpenStreetMap · 공개 사진'},
   glico:{t:'글리코 사인 · グリコサイン',rows:['운하를 향한 대형 LED 전광판(그림은 상표라 여기선 빛나는 판으로만 표시)','사진은 <b>에비스바시 위</b>에서 찍는 게 가장 좋다는 오사카시 감수 안내'],src:'GLTJP(오사카시 감수) · OpenStreetMap'},
+  shinsai:{t:'신사이바시스지 상점가 · 心斎橋筋商店街',rows:['나가호리도리 남쪽 ~ 소에몬초도리, 남북 약 580m · 가게 약 180곳 · 지붕(아케이드)이 있어 비 와도 쇼핑 가능','주말 하루 약 12만 명(평일 약 6만 명) → 저녁엔 붐빔','드럭스토어·캡슐토이·면세점이 많고 카페는 적은 편 → 쉬는 곳: 다이마루 「심재교 푸드홀」, 파르코 「네온 식당가」(포장해서 앉아 먹는 자리)'],src:'오사카관광국 osaka-info.jp · GLTJP · 마프루(2025-01) · 지붕: PLATEAU'},
+  ebisusuji:{t:'에비스바시스지 상점가 · 戎橋筋商店街',rows:['도톤보리에서 난바역 쪽으로 이어지는 지붕 덮인 상점가','지붕 모양·높이는 PLATEAU 자료 그대로'],src:'OpenStreetMap · 앱 추천 자료'},
+  arcade:{t:'지붕 덮인 상점가(아케이드)',rows:['비 와도 걸을 수 있는 지붕 있는 길','지붕 모양·높이: 국토교통성 PLATEAU 자료 그대로'],src:'PLATEAU · OpenStreetMap'},
   ebisu:{t:'에비스바시 · 戎橋',rows:['2007년 11월에 새로 놓은 다리, 가운데 둥근 광장 · 폭 약 11m','북쪽 끝 = 신사이바시스지 상점가, 남쪽 끝 = 에비스바시스지 상점가','다리 남서쪽에 화장실 있음(오사카시 감수 안내)','글리코 사인 사진 찍는 곳'],src:'오사카시 「中央区の橋」 · GLTJP(오사카시 감수)'}};
  function faceOf(I,x,z,dir){const B=bldOf(I,x,z);if(!B)return null;const E=edgesOf(I,B);let best=null,bs=-1e9;for(const e of E){const al=e.nx*dir[0]+e.nz*dir[1];const sc=al*3+Math.min(e.u1-e.u0,30)*.05-Math.hypot((e.mx-x),(e.mz-z))*.02;if(al>.5&&sc>bs){bs=sc;best=e}}return best?{e:best,B}:null}
  const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:.1},o||{}));
@@ -2646,6 +2649,17 @@ const SG=(()=>{const W={idx:null,set:null,tiles:new Map(),meshes:new Map(),last:
   /* 긴 구간은 지형을 무시하니 4m 간격으로 다시 나눔 */const P2=[],UV2=[],I2=[];for(let i=0;i<L.length-1;i++){const[a0,a1]=L[i],[b0,b1]=L[i+1];const seg=Math.hypot(b0-a0,b1-a1);const n=Math.max(1,Math.ceil(seg/4));const tx2=(b0-a0)/seg,tz2=(b1-a1)/seg;const nx=-tz2,nz=tx2;const accA=L.slice(0,i+1).reduce((s,p,k)=>k?s+Math.hypot(p[0]-L[k-1][0],p[1]-L[k-1][1]):0,0);
    for(let k=0;k<=n;k++){const t=k/n;const px=a0+(b0-a0)*t,pz=a1+(b1-a1)*t;P2.push(px+nx*W,GFX.surfY(px+nx*W,pz+nz*W)+.63,pz+nz*W,px-nx*W,GFX.surfY(px-nx*W,pz-nz*W)+.63,pz-nz*W);const v=(accA+seg*t)/2.0;UV2.push(0,v,W,v);if(k>0){const b=P2.length/3-4;I2.push(b,b+2,b+1,b+1,b+2,b+3)}}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P2,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(UV2,2));g.setIndex(I2);g.computeVertexNormals();const m=new THREE.Mesh(g,mat);m.receiveShadow=true;m.material.side=THREE.DoubleSide;return m}
+ function arcade(L,H,name){/* 지붕 덮인 상점가(아케이드): 거리 중심선(OSM) 따라, 폭은 양쪽 건물 벽까지 실제로 재서, 높이는 근사 */const I=ptIndex();const grp=new THREE.Group();
+  const glass=new THREE.MeshStandardMaterial({color:0xdfe8ee,roughness:.15,metalness:.1,transparent:true,opacity:.38,side:THREE.DoubleSide,depthWrite:false});const steel=M(0xe9ebec,{roughness:.45,metalness:.5});
+  /* 4m 간격으로 점을 다시 찍고, 각 점에서 양옆 건물 벽까지 거리 재기 */const P=[];for(let i=0;i<L.length-1;i++){const[a0,a1]=L[i],[b0,b1]=L[i+1];const seg=Math.hypot(b0-a0,b1-a1);const n=Math.max(1,Math.ceil(seg/4));for(let k=0;k<(i===L.length-2?n+1:n);k++){const t=k/n;P.push([a0+(b0-a0)*t,a1+(b1-a1)*t,(b0-a0)/seg,(b1-a1)/seg])}}
+  const W=P.map(([x,z,tx,tz])=>{const nx=-tz,nz=tx;let l=7,r=7;for(let d=1;d<=7;d+=.5){if(solidAt(I,x+nx*d,z+nz*d)){r=d;break}}for(let d=1;d<=7;d+=.5){if(solidAt(I,x-nx*d,z-nz*d)){l=d;break}}return[Math.max(2.2,l-.2),Math.max(2.2,r-.2)]});
+  /* 지붕 유리 띠 */const V=[],IX=[];P.forEach(([x,z,tx,tz],i)=>{const nx=-tz,nz=tx;const[l,r]=W[i];const y=GFX.surfY(x,z)+H;V.push(x-nx*l,y,z-nz*l,x+nx*r,y,z+nz*r,x,y+1.4,z);if(i>0){const b=i*3,a=b-3;IX.push(a,b,a+2,b,b+2,a+2,a+2,b+2,a+1,b+2,b+1,a+1)}});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(V,3));g.setIndex(IX);g.computeVertexNormals();const roof=new THREE.Mesh(g,glass);roof.renderOrder=4;grp.add(roof);
+  /* 가로 철골(아치) 4m마다, 양쪽 기둥 8m마다 */const bar=new THREE.BoxGeometry(1,.16,.16);const col=new THREE.CylinderGeometry(.11,.11,1,8);col.translate(0,.5,0);const ib=new THREE.InstancedMesh(bar,steel,P.length*2);const ic=new THREE.InstancedMesh(col,steel,P.length*2);const o=new THREE.Object3D();let nb=0,nc=0;
+  P.forEach(([x,z,tx,tz],i)=>{const nx=-tz,nz=tx;const[l,r]=W[i];const gy=GFX.surfY(x,z);const y=gy+H;const ax=x-nx*l,az=z-nz*l,bx=x+nx*r,bz=z+nz*r;const top=[x,y+1.4,z];
+   for(const[px,pz]of[[ax,az],[bx,bz]]){const dx=top[0]-px,dy=top[1]-y,dz=top[2]-pz;const len=Math.hypot(dx,dy,dz);o.position.set((px+top[0])/2,(y+top[1])/2,(pz+top[2])/2);o.scale.set(len,1,1);o.rotation.set(0,0,0);o.lookAt(top[0],top[1],top[2]);o.rotateY(Math.PI/2);o.updateMatrix();ib.setMatrixAt(nb++,o.matrix)}
+   if(i%2===0)for(const[px,pz]of[[ax,az],[bx,bz]]){o.position.set(px,gy,pz);o.rotation.set(0,0,0);o.scale.set(1,H,1);o.updateMatrix();ic.setMatrixAt(nc++,o.matrix)}});
+  ib.count=nb;ic.count=nc;ib.instanceMatrix.needsUpdate=true;ic.instanceMatrix.needsUpdate=true;grp.add(ib);grp.add(ic);grp.userData.lm=name;return grp}
  function buildFX(){const I=ptIndex();const sig=W.ptSig;if(FXG.sig===sig&&FXG.grp)return;FXG.sig=sig;if(FXG.grp){scene.remove(FXG.grp);FXG.grp.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
   const root=new THREE.Group();root.name='facts';const made=[];for(const L of LM){const f=faceOf(I,L.x,L.z,L.dir);if(!f){made.push(L.k+':벽없음');continue}try{const o=L.k==='ferris'?ferris(f):L.k==='crab'?crab(f):glico(f);root.add(o);made.push(L.k)}catch(err){made.push(L.k+':'+err.message)}}
   try{const lp=lamps(I);root.add(lp);made.push('lamps'+lp.userData.n)}catch(err){made.push('lamps:'+err.message)}
@@ -2654,6 +2668,27 @@ const SG=(()=>{const W={idx:null,set:null,tiles:new Map(),meshes:new Map(),last:
   try{root.add(paving());made.push('pave')}catch(err){made.push('pave:'+err.message)}
   root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(root);FXG.grp=root;W.fxMade=made;kick()}
  setInterval(()=>{try{let x,z,alt;[x,z,alt]=centerXZ();const near=Math.hypot(x-200,z-120)<900;if(near&&W.idx&&!(window.__PT&&window.__PT.busy>0)){buildFX()}if(FXG.grp)FXG.grp.visible=near}catch(e){}},1500);
+
+ /* ===== PLATEAU에 '건물'로 들어 있는 상점가 지붕(아케이드)을 찾아 진짜 지붕으로 바꾸기 =====
+   신사이바시스지처럼 거리 전체가 높이 12m짜리 통 건물로 막혀 있었음 → 보행자 길(OSM)이 30m 이상 지나가고 폭이 좁은 낮은 건물 = 아케이드
+   → 통 건물은 숨기고(걷기 막지 않음) 유리 지붕 + 철골 격자 + 양옆 기둥으로 그림(지붕 모양·높이는 PLATEAU 그대로) */
+ const ARCI={shinsai:[121,-100],ebisusuji:[120,250]};
+ const arcTex=(()=>{const cv=document.createElement('canvas');cv.width=cv.height=128;const x=cv.getContext('2d');x.fillStyle='rgba(222,232,240,0.30)';x.fillRect(0,0,128,128);x.fillStyle='rgba(190,196,200,1)';x.fillRect(0,0,128,7);x.fillRect(0,0,5,128);x.fillRect(0,62,128,3);const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t})();
+ const arcM=new THREE.MeshStandardMaterial({map:arcTex,transparent:true,depthWrite:false,side:THREE.DoubleSide,roughness:.2,metalness:.2});const arcSteel=M(0xe3e6e8,{roughness:.45,metalness:.5});
+ const polyA=h=>{let a=0;const n=h.length/2;for(let i=0,j=n-1;i<n;j=i++)a+=(h[j*2]+h[i*2])*(h[j*2+1]-h[i*2+1]);return Math.abs(a/2)};
+ window.__PTTILE=T=>{const bb=T.e.bb;const roads=[];for(const A of loaded){if(!A.roads||A.maxx<bb[0]||A.minx>bb[1]||A.maxz<bb[2]||A.minz>bb[3])continue;for(const r of A.roads){if(r[0]!==8)continue;const n=r[1];const p=[];for(let i=0;i<n;i++)p.push([A.cx+r[2+i*2]/2,A.cz+r[3+i*2]/2]);roads.push(p)}}
+  if(!roads.length)return;const arcs=[];
+  T.b.forEach(b=>{const h=b[6];if(!h||h.length<8)return;const ht=b[5];if(!(ht>=5&&ht<=16))return;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let k=0;k<h.length;k+=2){x0=Math.min(x0,h[k]);x1=Math.max(x1,h[k]);z0=Math.min(z0,h[k+1]);z1=Math.max(z1,h[k+1])}
+   let inL=0;for(const p of roads)for(let k=0;k<p.length-1;k++){const[a0,a1]=p[k],[b0,b1]=p[k+1];if(Math.max(a0,b0)<x0||Math.min(a0,b0)>x1||Math.max(a1,b1)<z0||Math.min(a1,b1)>z1)continue;const seg=Math.hypot(b0-a0,b1-a1);const n=Math.max(1,Math.ceil(seg/2));for(let s=0;s<n;s++){const x=a0+(b0-a0)*(s+.5)/n,z=a1+(b1-a1)*(s+.5)/n;if(pipF(h,x,z))inL+=seg/n}}
+   if(inL>=30&&polyA(h)/inL<20){b.arc=true;arcs.push(b)}});
+  if(!arcs.length)return;const pos=T.mesh.geometry.attributes.position;for(const b of arcs)for(let v=b[0];v<b[0]+b[1];v++)pos.setY(v,-999);pos.needsUpdate=true;
+  const grp=new THREE.Group();const col=new THREE.CylinderGeometry(.12,.12,1,8);col.translate(0,.5,0);const cols=[];
+  for(const b of arcs){const h=b[6];const n=h.length/2;const g=groundY(b[2],b[3]);const y=g+b[5];const shp=[];for(let i=0;i<n;i++)shp.push(new THREE.Vector2(h[i*2],h[i*2+1]));let tri=[];try{tri=THREE.ShapeUtils.triangulateShape(shp,[])}catch(e){}
+   const V=[],UV=[],IX=[];for(let i=0;i<n;i++){V.push(h[i*2],y,h[i*2+1]);UV.push(h[i*2]/4,h[i*2+1]/4)}for(const t of tri)IX.push(t[0],t[1],t[2]);const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(V,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));geo.setIndex(IX);geo.computeVertexNormals();
+   const roof=new THREE.Mesh(geo,arcM);roof.renderOrder=4;for(const k in ARCI)if(pipF(h,ARCI[k][0],ARCI[k][1]))roof.userData.lm=k;if(!roof.userData.lm)roof.userData.lm='arcade';grp.add(roof);
+   /* 긴 변을 따라 6m마다 기둥 */for(let i=0;i<n;i++){const j=(i+1)%n;const ax=h[i*2],az=h[i*2+1],bx=h[j*2],bz=h[j*2+1];const L=Math.hypot(bx-ax,bz-az);if(L<10)continue;for(let s=3;s<L-2;s+=6){const px=ax+(bx-ax)*s/L,pz=az+(bz-az)*s/L;cols.push([px,groundY(px,pz),pz,y])}}}
+  const ic=new THREE.InstancedMesh(col,arcSteel,Math.max(1,cols.length));const o=new THREE.Object3D();cols.forEach(([x,g,z,y],i)=>{o.position.set(x,g,z);o.scale.set(1,y-g,1);o.updateMatrix();ic.setMatrixAt(i,o.matrix)});ic.count=cols.length;ic.instanceMatrix.needsUpdate=true;grp.add(ic);
+  scene.add(grp);T.arcG=grp;W.arcN=(W.arcN||0)+arcs.length;kick()};
  W.fx=FXG;W.buildFX=buildFX;W.scn=()=>scene;W.dbgFace=(x,z)=>{const I=ptIndex();const B=bldOf(I,x,z);if(!B)return 'no bld';const E=edgesOf(I,B);return B.key+' ht '+B.ht.toFixed(1)+' poly '+B.poly.length+' edges '+E.map(e=>[e.nx.toFixed(2),e.nz.toFixed(2),(e.u1-e.u0).toFixed(1),e.mx.toFixed(0),e.mz.toFixed(0)].join('/')).join(' ')};
  W.look=look;W.KOC=KOC;W.cleanJa=cleanJa;W.build=build;
  window.__SG=W;window.__CAMR=()=>cam;return W})();
@@ -4130,12 +4165,12 @@ const PT=(()=>{const R={idx:null,live:new Map(),busy:0,last:0,pend:new Map(),on:
    let mats=[untex,untex];if(H.tex){try{T.tex=await texOf(e.id);mats=[untex,facadeMat(T.tex)]}catch(_){}}
    if(!R.live.has(e.id)){geo.dispose();if(T.tex)T.tex.dispose();return}
    const m=new THREE.Mesh(geo,mats);m.castShadow=true;m.receiveShadow=true;m.renderOrder=0;scene.add(m);T.mesh=m;T.hide=H.hide||{};T.b=H.b;
-   try{GFX.hideCityCells(H.cells||[]);GFX.setCov(H.cells||[])}catch(_){}applyHide(T);R.n++;kick()}
+   try{GFX.hideCityCells(H.cells||[]);GFX.setCov(H.cells||[])}catch(_){}applyHide(T);try{window.__PTTILE&&window.__PTTILE(T)}catch(_){}R.n++;kick()}
   catch(err){R.fail++;T.dead=true}finally{R.busy--}}
- function drop(id){const T=R.live.get(id);if(!T)return;R.live.delete(id);if(T.mesh){scene.remove(T.mesh);T.mesh.geometry.dispose();const ms=T.mesh.material;for(const m of ms)if(m!==untex)m.dispose()}if(T.tex)T.tex.dispose();for(const u of T.undo)u();T.undo=[];kick()}
+ function drop(id){const T=R.live.get(id);if(!T)return;R.live.delete(id);if(T.arcG){scene.remove(T.arcG);T.arcG.traverse(o=>{if(o.geometry)o.geometry.dispose()});T.arcG=null}if(T.mesh){scene.remove(T.mesh);T.mesh.geometry.dispose();const ms=T.mesh.material;for(const m of ms)if(m!==untex)m.dispose()}if(T.tex)T.tex.dispose();for(const u of T.undo)u();T.undo=[];kick()}
  const pip=(h,x,z)=>{let c=false;const n=h.length/2;for(let i=0,j=n-1;i<n;j=i++){const xi=h[i*2],zi=h[i*2+1],xj=h[j*2],zj=h[j*2+1];if(((zi>z)!==(zj>z))&&(x<(xj-xi)*(z-zi)/(zj-zi)+xi))c=!c}return c};
  R.inside=(x,z,pad)=>{pad=pad||0;for(const T of R.live.values()){if(!T.b||!T.mesh)continue;const bb=T.e.bb;if(x<bb[0]-5||x>bb[1]+5||z<bb[2]-5||z>bb[3]+5)continue;if(!T.grid){T.grid=new Map();T.b.forEach((b,i)=>{const h=b[6];if(!h||h.length<6)return;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let k=0;k<h.length;k+=2){x0=Math.min(x0,h[k]);x1=Math.max(x1,h[k]);z0=Math.min(z0,h[k+1]);z1=Math.max(z1,h[k+1])}b.bx=[x0,x1,z0,z1];for(let gx=Math.floor(x0/25);gx<=Math.floor(x1/25);gx++)for(let gz=Math.floor(z0/25);gz<=Math.floor(z1/25);gz++){const k=gx+','+gz;let L=T.grid.get(k);if(!L)T.grid.set(k,L=[]);L.push(i)}})}
-   const L=T.grid.get(Math.floor(x/25)+','+Math.floor(z/25));if(!L)continue;for(const i of L){const b=T.b[i];const q=b.bx;if(x<q[0]-pad||x>q[1]+pad||z<q[2]-pad||z>q[3]+pad)continue;if(pip(b[6],x,z))return b;if(pad){for(const[ox,oz]of[[pad,0],[-pad,0],[0,pad],[0,-pad]])if(pip(b[6],x+ox,z+oz))return b}}}return null};
+   const L=T.grid.get(Math.floor(x/25)+','+Math.floor(z/25));if(!L)continue;for(const i of L){const b=T.b[i];if(b.arc)continue;const q=b.bx;if(x<q[0]-pad||x>q[1]+pad||z<q[2]-pad||z>q[3]+pad)continue;if(pip(b[6],x,z))return b;if(pad){for(const[ox,oz]of[[pad,0],[-pad,0],[0,pad],[0,-pad]])if(pip(b[6],x+ox,z+oz))return b}}}return null};
  const dist=(e,x,z)=>Math.hypot(Math.max(e.bb[0]-x,0,x-e.bb[1]),Math.max(e.bb[2]-z,0,z-e.bb[3]));
  R.tick=now=>{if(!R.idx||!R.on||now-R.last<400)return;R.last=now;let x,z,D;
   if(window.__FPON&&window.__FPX){x=__FPX.x;z=__FPX.z;D=MOBI?380:560}else{const camD=cam.position.distanceTo(ctl.target);if(camD>2600){D=-1}else{D=MOBI?520:900};x=ctl.target.x;z=ctl.target.z}
