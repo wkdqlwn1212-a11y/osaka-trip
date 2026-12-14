@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>오사카 가족여행 실사판</title>
+<script>window.CESIUM_BASE_URL='https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/';</script>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css">
+<style>
+:root{--ink:#0f1720;--card:rgba(14,20,26,.93);--line:rgba(255,255,255,.14);--acc:#ffd23f}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b1015;color:#fff;font:500 14px/1.45 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+#cz{position:absolute;inset:0}
+.cesium-viewer-bottom{bottom:calc(6px + env(safe-area-inset-bottom))!important}
+#top{position:absolute;left:0;right:0;top:0;padding:calc(8px + env(safe-area-inset-top)) 8px 6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;z-index:5;pointer-events:none}
+#top>*{pointer-events:auto}
+.btn{border:1px solid var(--line);background:var(--card);color:#fff;border-radius:10px;padding:7px 10px;font:700 13px/1 inherit;cursor:pointer;white-space:nowrap}
+.btn.on{background:#fff;color:var(--ink)}
+.day{display:flex;gap:4px;overflow-x:auto;max-width:100%;scrollbar-width:none}.day::-webkit-scrollbar{display:none}
+#hud{position:absolute;left:50%;transform:translateX(-50%);top:calc(56px + env(safe-area-inset-top));z-index:5;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;max-width:92vw;text-align:center;pointer-events:none}
+#hud:empty{display:none}
+#labs{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.lb{position:absolute;left:0;top:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 9px;max-width:min(66vw,310px);box-shadow:0 2px 10px rgba(0,0,0,.35);pointer-events:auto;cursor:pointer;will-change:transform}
+.lb .n{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lb .j{color:#aeb9c0;font-weight:500;font-size:12px}
+.lb .s{font-size:11.5px;color:#c9d2d7}.lb ol{list-style:none;margin:4px 0 0;padding:4px 0 0;border-top:1px solid var(--line)}
+.lb li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;line-height:1.5}.lb li i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.lb li em{font-style:normal;font-weight:800;color:var(--acc);display:inline-block;min-width:36px}.lb li small{color:#aeb9c0}
+.lb.st{background:#fff;color:var(--ink);border-color:#fff}.lb.st .s{color:#4b5560}.lb.st .n{font-size:13.5px}
+.lb.rc{border-color:var(--acc)}
+.lb .stem{position:absolute;left:0;top:0;height:2px;background:rgba(255,255,255,.92);transform-origin:0 50%;box-shadow:0 0 2px rgba(0,0,0,.7)}
+.lb .stem:after{content:"";position:absolute;right:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(14,20,26,.85)}
+#sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;background:#fff;color:var(--ink);border-radius:16px 16px 0 0;max-height:62vh;overflow:auto;padding:12px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(0,0,0,.3);transform:translateY(105%);transition:transform .2s}
+#sheet.open{transform:none}#sheet h3{margin:0 0 4px;font-size:17px}#sheet .x{float:right}
+#sheet .bd{display:inline-block;font:700 11px/1.6 system-ui;padding:0 6px;border-radius:5px;margin-left:4px;vertical-align:1px}
+.bd.ok{background:#e3f5e8;color:#16723a}.bd.md{background:#fff3df;color:#9a5a00}.bd.os{background:#e8f0fb;color:#24569b}.bd.no{background:#eceff1;color:#5f6b73}
+#sheet ol{padding-left:0;list-style:none;margin:8px 0}#sheet li{padding:6px 0;border-top:1px solid #eef0f2}#sheet li b{display:inline-block;min-width:44px}
+#sheet a{color:#1867c0;font-weight:700}#sheet .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#sheet .stp{cursor:pointer}#sheet .stp:hover{background:#f6f7f8}
+#joy{position:absolute;left:18px;bottom:calc(70px + env(safe-area-inset-bottom));width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.4);z-index:5;display:none;touch-action:none}
+#joy i{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#fff;opacity:.9}
+body.fp #joy{display:block}
+#gate[hidden],[hidden]{display:none!important}
+#gate{position:absolute;inset:0;z-index:20;background:#0b1015;display:flex;align-items:center;justify-content:center;padding:20px}
+#gate .box{max-width:440px;background:#141c24;border:1px solid var(--line);border-radius:14px;padding:18px}
+#gate input{width:100%;padding:10px;border-radius:8px;border:1px solid #3a4652;background:#0b1015;color:#fff;font:13px monospace;margin:8px 0}
+#gate ol{padding-left:18px;color:#c9d2d7}#gate a{color:#8cc4ff}
+#msg{position:absolute;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:8;background:#b3261e;color:#fff;border-radius:10px;padding:8px 12px;max-width:90vw;display:none}
+</style>
+</head>
+<body>
+<div id="cz"></div>
+<div id="labs"></div>
+<div id="top">
+ <div class="day" id="days"></div>
+ <button class="btn" id="fpB" type="button">🚶 1인칭</button>
+ <button class="btn" id="stB" type="button">📋 일정</button>
+ <button class="btn" id="fastB" type="button" hidden>2× 빠르게</button>
+ <button class="btn" id="setB" type="button">⚙︎</button>
+</div>
+<div id="hud"></div>
+<div id="joy"><i></i></div>
+<div id="sheet"></div>
+<div id="msg"></div>
+<div id="gate" hidden><div class="box">
+ <h2 style="margin:0 0 6px">실사 3D 켜기</h2>
+ <p style="color:#c9d2d7;margin:0 0 8px">구글 실사 3D 거리를 불러오려면 <b>Cesium ion 무료 토큰</b>이 한 번 필요해요. 토큰은 이 기기 브라우저에만 저장돼요.</p>
+ <ol><li><a href="https://ion.cesium.com/signup" target="_blank" rel="noopener">ion.cesium.com</a>에서 무료 가입</li><li>Access Tokens → Default Token 복사</li><li>아래에 붙여넣기</li></ol>
+ <input id="tok" placeholder="eyJhbGciOi… (토큰 붙여넣기)" autocomplete="off" spellcheck="false">
+ <button class="btn on" id="tokB" type="button" style="width:100%">저장하고 열기</button>
+ <p style="color:#8c99a3;font-size:12px;margin:8px 0 0">개인·비상업 무료 플랜 기준 한 달 1,000번까지 무료예요. 화면 아래 Google 로고·출처는 약관상 항상 보여요.</p>
+</div></div>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MOB=matchMedia('(pointer:coarse)').matches||innerWidth<700;
+const msg=(t,ms)=>{const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(msg.t);msg.t=setTimeout(()=>m.style.display='none',ms||6000)};
+let TOK='';try{TOK=localStorage.getItem('osk-ion')||''}catch(e){}
+const qs=new URLSearchParams(location.search);if(qs.get('ion')){TOK=qs.get('ion');try{localStorage.setItem('osk-ion',TOK)}catch(e){}history.replaceState(null,'',location.pathname)}
+$('#tokB').onclick=()=>{const v=$('#tok').value.trim();if(v.length<20){$('#tok').focus();return}try{localStorage.setItem('osk-ion',v)}catch(e){}location.reload()};
+$('#setB').onclick=()=>{$('#tok').value='';$('#gate').hidden=false};
+if(!TOK){$('#gate').hidden=false}
+if(typeof Cesium==='undefined'){msg('3D 엔진(CesiumJS)을 못 불러왔어요. 인터넷 연결을 확인하세요.',60000);return}
+Cesium.Ion.defaultAccessToken=TOK||'none';
+const viewer=new Cesium.Viewer('cz',{globe:false,timeline:false,animation:false,baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,fullscreenButton:false,infoBox:false,selectionIndicator:false,requestRenderMode:false,msaaSamples:MOB?1:4});
+const scene=viewer.scene,cam=viewer.camera;scene.skyAtmosphere.show=true;scene.fog.enabled=true;
+viewer.resolutionScale=Math.min(devicePixelRatio||1,MOB?1.5:2)/(devicePixelRatio||1);
+let tileset=null;
+if(TOK)(async()=>{try{tileset=await Cesium.createGooglePhotorealistic3DTileset({onlyUsingWithGoogleGeocoder:true},{maximumScreenSpaceError:MOB?20:12,cacheBytes:(MOB?256:768)*1048576});scene.primitives.add(tileset);tileset.tileFailed.addEventListener(()=>{});}
+ catch(e){msg('실사 3D를 못 불러왔어요: 토큰이 맞는지, 무료 사용량(월 1,000회)이 남았는지 확인해 주세요. ⚙︎ 버튼으로 토큰을 다시 넣을 수 있어요.',20000);console.error(e)}})();
+/* ---------- 데이터 ---------- */
+let D=null;const KO={sv:{o:['공식 안내','ok'],m:['기사·발표','md'],osm:['지도(OSM)','os'],'':['우리 조사','ok']}};
+const deg=Cesium.Math.toRadians;
+const C3=(lat,lon,h)=>Cesium.Cartesian3.fromDegrees(lon,lat,h||0);
+const mPer=lat=>[111320*Math.cos(lat*Math.PI/180),110950];
+const dist=(a,b)=>{const[kx,kz]=mPer(a[0]);return Math.hypot((a[1]-b[1])*kx,(a[0]-b[0])*kz)};
+const fl=r=>r.f0==null?'1F?':r.f0===r.f1?(r.f0>0?r.f0+'F':'B'+(-r.f0)):(r.f0>0?`${r.f1}–${r.f0}F`:`B${-r.f0}–B${-r.f1}`);
+const cut=(s,n)=>{s=String(s||'');return [...s].length>n?[...s].slice(0,n-1).join('')+'…':s};
+const gmap=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+let curDay=1,routeEnts=[];
+fetch('trip3.json').then(r=>r.json()).then(j=>{D=j;for(const b of D.B)b.k='b';for(const r of D.recs)r.k='r';buildDays();showDay(1);
+ if(!sessionStorage.getItem('osk-pos'))fpAt([34.66875,135.50128],-90,false);}).catch(e=>{msg('여행 데이터(trip3.json)를 못 불러왔어요.',20000)});
+/* ---------- 날짜·동선(땅에 붙는 선) ---------- */
+function buildDays(){const el=$('#days');el.innerHTML=D.days.map((d,i)=>`<button class="btn" data-d="${i}" type="button" style="border-color:${d.c}">${esc(d.t.split(' ')[0])}</button>`).join('');el.onclick=e=>{const b=e.target.closest('[data-d]');if(b){showDay(+b.dataset.d);openSteps()}}}
+function showDay(i){curDay=i;document.querySelectorAll('#days .btn').forEach(b=>b.classList.toggle('on',+b.dataset.d===i));for(const e of routeEnts)viewer.entities.remove(e);routeEnts=[];const d=D.days[i];if(!d)return;const col=Cesium.Color.fromCssColorString(d.c);
+ for(const s of d.steps)for(const id of s.legs){const L=D.legs[id];if(!L||L.p.length<2)continue;const walk=L.m==='walk';const pos=Cesium.Cartesian3.fromDegreesArray(L.p.flatMap(q=>[q[1],q[0]]));
+  try{routeEnts.push(viewer.entities.add({polyline:{positions:pos,clampToGround:true,classificationType:Cesium.ClassificationType.CESIUM_3D_TILE,width:walk?7:3,material:walk?col.withAlpha(.92):col.withAlpha(.45)}}))}catch(e){}}}
+function openSteps(){const d=D.days[curDay];const sh=$('#sheet');sh.innerHTML=`<button class="btn x" type="button" style="background:#eef0f2;color:#14201f">닫기</button><h3 style="color:${d.c}">${esc(d.t)} ${esc(d.name)}</h3><p style="margin:0;color:#4b5560">${esc(d.sub||'')}</p><ol>${d.steps.map((s,k)=>`<li class="stp" data-k="${k}"><b>${esc(s.t||'')}</b>${esc(s.ti)}<br><small style="color:#5f6b73">${esc(s.d||'')}${s.exit?' · '+esc(s.exit):''}</small></li>`).join('')}</ol><p style="color:#5f6b73;font-size:12px">줄은 실제 땅(구글 실사 지형)에 붙여서 그렸어요. 굵은 줄은 걷는 길, 옅은 줄은 전철·버스예요.</p>`;
+ sh.classList.add('open');sh.querySelector('.x').onclick=()=>sh.classList.remove('open');sh.onclick=e=>{const li=e.target.closest('.stp');if(!li)return;const s=d.steps[+li.dataset.k];const p=s.at&&D.S[s.at];if(p){sh.classList.remove('open');FP.on?fpAt(p,FP.hd,true):fly(p)}else msg('이 단계는 위치 정보가 없어요',3000)}}
+$('#stB').onclick=()=>{if(!D)return;$('#sheet').classList.contains('open')?$('#sheet').classList.remove('open'):openSteps()};
+function fly(ll,r){cam.flyToBoundingSphere(new Cesium.BoundingSphere(C3(ll[0],ll[1],20),40),{offset:new Cesium.HeadingPitchRange(cam.heading,deg(-28),r||380),duration:1.6})}
+/* ---------- 1인칭 ---------- */
+const FP={on:false,lat:0,lon:0,h:0,hd:0,pt:0,gh:null,vx:0,vz:0,keys:new Set(),joy:{x:0,y:0,id:null},fast:false};
+function groundAt(lat,lon){try{if(!scene.sampleHeightSupported)return null;const h=scene.sampleHeight(Cesium.Cartographic.fromDegrees(lon,lat));return h==null?null:h}catch(e){return null}}
+function fpAt(ll,hdDeg,on){FP.lat=ll[0];FP.lon=ll[1];FP.hd=deg(hdDeg??0);FP.pt=deg(2);FP.gh=null;if(on!==false)setFP(true);else{cam.setView({destination:C3(ll[0]-.0022,ll[1]-.0018,320),orientation:{heading:deg(35),pitch:deg(-32),roll:0}})}}
+function setFP(v){FP.on=v;document.body.classList.toggle('fp',v);$('#fpB').classList.toggle('on',v);$('#fpB').textContent=v?'✕ 1인칭 끝':'🚶 1인칭';$('#fastB').hidden=!v;const c=scene.screenSpaceCameraController;c.enableInputs=!v;
+ if(v){if(!FP.lat){const cg=Cesium.Cartographic.fromCartesian(cam.positionWC);FP.lat=Cesium.Math.toDegrees(cg.latitude);FP.lon=Cesium.Math.toDegrees(cg.longitude);FP.hd=cam.heading;FP.pt=0}FP.gh=null;hud('끌어서 둘러보기 · 왼쪽 원(또는 WASD)으로 걷기 · 글상자를 누르면 자세히')}else hud('')}
+$('#fpB').onclick=()=>{if(FP.on){setFP(false);const p=C3(FP.lat,FP.lon,(FP.gh||0)+1.7);cam.setView({destination:p,orientation:{heading:FP.hd,pitch:deg(-10),roll:0}});cam.moveBackward(140);cam.moveUp(80)}else{const cg=Cesium.Cartographic.fromCartesian(cam.positionWC);const tgt=pickCenter();if(tgt){FP.lat=tgt[0];FP.lon=tgt[1]}else{FP.lat=Cesium.Math.toDegrees(cg.latitude);FP.lon=Cesium.Math.toDegrees(cg.longitude)}FP.hd=cam.heading;FP.pt=deg(2);setFP(true)}};
+$('#fastB').onclick=()=>{FP.fast=!FP.fast;$('#fastB').classList.toggle('on',FP.fast)};
+function pickCenter(){try{const c=scene.pickPosition(new Cesium.Cartesian2(scene.canvas.clientWidth/2,scene.canvas.clientHeight*.62));if(!c)return null;const g=Cesium.Cartographic.fromCartesian(c);return[Cesium.Math.toDegrees(g.latitude),Cesium.Math.toDegrees(g.longitude)]}catch(e){return null}}
+const hud=t=>{$('#hud').textContent=t||''};
+addEventListener('keydown',e=>{if(FP.on&&!e.target.closest('input'))FP.keys.add(e.key.toLowerCase())});addEventListener('keyup',e=>FP.keys.delete(e.key.toLowerCase()));
+{const cv=viewer.canvas;let drag=null;cv.addEventListener('pointerdown',e=>{if(!FP.on)return;drag={x:e.clientX,y:e.clientY,id:e.pointerId,t:performance.now(),m:0};cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(!FP.on||!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;FP.hd+=dx*.0045;FP.pt=Math.max(deg(-60),Math.min(deg(60),FP.pt-dy*.0045))});
+ cv.addEventListener('pointerup',e=>{if(!FP.on||!drag)return;const tap=drag.m<8&&performance.now()-drag.t<350;drag=null;if(tap){/* 톡: 그 지점으로 순간이동 */try{const c=scene.pickPosition(new Cesium.Cartesian2(e.offsetX,e.offsetY));if(c){const g=Cesium.Cartographic.fromCartesian(c);const ll=[Cesium.Math.toDegrees(g.latitude),Cesium.Math.toDegrees(g.longitude)];if(dist(ll,[FP.lat,FP.lon])<400&&(FP.gh==null||Math.abs(g.height-FP.gh)<6)){FP.lat=ll[0];FP.lon=ll[1];FP.gh=null}}}catch(_){}}})}
+{const j=$('#joy'),k=j.firstElementChild;const R=45;const set=(e)=>{const r=j.getBoundingClientRect();let x=e.clientX-r.left-60,y=e.clientY-r.top-60;const L=Math.hypot(x,y);if(L>R){x*=R/L;y*=R/L}FP.joy.x=x/R;FP.joy.y=y/R;k.style.transform=`translate(${x}px,${y}px)`};
+ j.addEventListener('pointerdown',e=>{FP.joy.id=e.pointerId;j.setPointerCapture(e.pointerId);set(e);e.stopPropagation()});j.addEventListener('pointermove',e=>{if(e.pointerId===FP.joy.id)set(e)});
+ const end=e=>{if(e.pointerId!==FP.joy.id)return;FP.joy.id=null;FP.joy.x=FP.joy.y=0;k.style.transform=''};j.addEventListener('pointerup',end);j.addEventListener('pointercancel',end)}
+let lastT=performance.now();
+scene.preRender.addEventListener(()=>{const now=performance.now();const dt=Math.min(.1,(now-lastT)/1000);lastT=now;if(!FP.on)return;
+ let f=0,s=0;const K=FP.keys;if(K.has('w')||K.has('arrowup'))f+=1;if(K.has('s')||K.has('arrowdown'))f-=1;if(K.has('d'))s+=1;if(K.has('a'))s-=1;if(K.has('arrowleft'))FP.hd-=dt*1.6;if(K.has('arrowright'))FP.hd+=dt*1.6;f+=-FP.joy.y;s+=FP.joy.x;
+ const sp=(FP.fast?4.2:1.6)*dt;if(f||s){const[kx,kz]=mPer(FP.lat);const e=Math.sin(FP.hd)*f+Math.cos(FP.hd)*s,n=Math.cos(FP.hd)*f-Math.sin(FP.hd)*s;const nlat=FP.lat+n*sp/kz,nlon=FP.lon+e*sp/kx;const g=groundAt(nlat,nlon);
+  if(g!=null&&FP.gh!=null&&g-FP.gh>2.2){/* 벽: 지나가지 않음 */}else{FP.lat=nlat;FP.lon=nlon}}
+ const g=groundAt(FP.lat,FP.lon);if(g!=null)FP.gh=FP.gh==null?g:FP.gh+(g-FP.gh)*Math.min(1,dt*6);
+ cam.setView({destination:C3(FP.lat,FP.lon,(FP.gh??0)+1.7),orientation:{heading:FP.hd,pitch:FP.pt,roll:0}})});
+/* ---------- 선명한 HTML 안내판(층별 안내 · 일정 장소) ---------- */
+const LAB=$('#labs');const live=new Map();const gH=new Map();let pend=false;
+function want(){if(!D)return[];const cg=Cesium.Cartographic.fromCartesian(cam.positionWC);const me=[Cesium.Math.toDegrees(cg.latitude),Cesium.Math.toDegrees(cg.longitude)];const alt=cg.height;
+ const dir=cam.directionWC;const enu=Cesium.Transforms.eastNorthUpToFixedFrame(cam.positionWC);const inv=Cesium.Matrix4.inverse(enu,new Cesium.Matrix4());const dl=Cesium.Matrix4.multiplyByPointAsVector(inv,dir,new Cesium.Cartesian3());const hx=dl.x,hy=dl.y,hl=Math.hypot(hx,hy)||1;
+ const R=FP.on?95:Math.max(250,Math.min(1600,(alt-(FP.gh||0))*2.4));const out=[];const[kx,kz]=mPer(me[0]);
+ const add=(o,sc)=>{const dx=(o.ll[1]-me[1])*kx,dy=(o.ll[0]-me[0])*kz;const d=Math.hypot(dx,dy);if(d>R)return;const ah=(dx*hx+dy*hy)/(d*hl||1);if(FP.on&&d>12&&ah<.45)return;out.push([o,d+sc])};
+ for(const r of D.recs)if(r.ll)add(r,FP.on?-20:-400);for(const b of D.B)add(b,(b.gd?-30:0)-(b.rows.length>2?10:0));
+ const d=D.days[curDay];if(d&&!FP.on)d.steps.forEach((s,k)=>{const p=s.at&&D.S[s.at];if(p)add({k:'s',ll:p,s,i:k,id:'s'+curDay+'_'+k},-900)});
+ out.sort((a,b)=>a[1]-b[1]);return out.slice(0,FP.on?(MOB?4:6):(MOB?7:11)).map(a=>a[0])}
+function html(o){if(o.k==='s'){const s=o.s;return `<div class="n">${o.i+1}. ${esc(s.t||'')} ${esc(cut(s.ti,22))}</div>${s.d?`<div class="s">${esc(cut(s.d,40))}</div>`:''}`}
+ if(o.k==='r')return `<div class="n">⭐ ${esc(cut(o.ko,18))} <span class="j">${esc(cut(o.ja,14))}</span></div><div class="s">${esc(cut(o.why||o.d,58))}</div>${o.oh?`<div class="s">🕘 ${esc(cut(o.oh,40))}</div>`:''}`;
+ const li=o.rows.slice(0,4).map(r=>`<li><i style="background:${r.c}"></i><em>${fl(r)}</em>${r.ic}<b>${esc(cut(r.t,16))}</b>${r.j?` <small>${esc(cut(r.j,12))}</small>`:''}</li>`).join('');
+ return `<div class="n">${esc(cut(o.t,18))}${o.ja?` <span class="j">${esc(cut(o.ja,14))}</span>`:''}</div><div class="s">${esc(o.sub||'')}${o.gd?' · 공식 층 안내':''}</div>${li?`<ol>${li}${o.rows.length>4?`<li style="color:#9fb0ba">외 ${o.rows.length-4}개 층 · 누르면 전체</li>`:''}</ol>`:''}`}
+function keyOf(o){return o.k==='s'?o.id:o.k+':'+o.ll[0]+','+o.ll[1]}
+function sampleMissing(L){if(pend)return;const miss=L.filter(o=>!gH.has(keyOf(o)));if(!miss.length||!tileset)return;pend=true;const cs=miss.map(o=>Cesium.Cartographic.fromDegrees(o.ll[1],o.ll[0]));
+ scene.sampleHeightMostDetailed(cs).then(r=>{r.forEach((c,i)=>{if(c&&c.height!=null&&isFinite(c.height))gH.set(keyOf(miss[i]),c.height)})}).catch(()=>{}).finally(()=>{pend=false})}
+let lastW=0,cur=[];const V2=new Cesium.Cartesian2();
+scene.postRender.addEventListener(()=>{if(!D)return;const now=performance.now();if(now-lastW>350){lastW=now;cur=want();sampleMissing(cur);const keep=new Set();
+  for(const o of cur){const k=keyOf(o);keep.add(k);let t=live.get(k);if(!t){const el=document.createElement('div');el.className='lb'+(o.k==='s'?' st':o.k==='r'?' rc':'');el.innerHTML=html(o)+'<i class="stem"></i>';el.onclick=()=>detail(o);LAB.appendChild(el);t={o,el,stem:el.querySelector('.stem')};live.set(k,t)}}
+  for(const[k,t]of live)if(!keep.has(k)){t.el.remove();live.delete(k)}}
+ const W=LAB.clientWidth,H=LAB.clientHeight;const placed=[];const occ=now-(FP.oc||0)>300;if(occ)FP.oc=now;
+ for(const t of live.values()){const o=t.o;const g=gH.get(keyOf(o));const base=g!=null?g:(FP.gh!=null?FP.gh:null);if(base==null){t.el.style.display='none';continue}
+  const ah=base+(o.k==='b'?Math.min(Math.max(4,(o.h||10)*.45),9):3);const P=C3(o.ll[0],o.ll[1],ah);const sp=Cesium.SceneTransforms.worldToWindowCoordinates(scene,P,V2);
+  const vd=Cesium.Cartesian3.subtract(P,cam.positionWC,new Cesium.Cartesian3());if(!sp||Cesium.Cartesian3.dot(vd,cam.directionWC)<=0||sp.x<-40||sp.x>W+40||sp.y<-40||sp.y>H+40){t.el.style.display='none';continue}
+  if(occ&&FP.on){try{const pp=scene.pickPosition(sp);t.oc=pp&&Cesium.Cartesian3.distance(pp,cam.positionWC)<Cesium.Cartesian3.magnitude(vd)-10}catch(_){t.oc=false}}if(t.oc){t.el.style.display='none';continue}
+  t.el.style.display='';const w=t.el.offsetWidth||170,h=t.el.offsetHeight||40;let x=Math.max(4,Math.min(W-w-4,sp.x-w/2)),y=Math.max(54,Math.min(sp.y-h-24,H-h-90));
+  for(let k=0;k<6;k++){let hit=null;for(const p of placed)if(x<p[0]+p[2]+4&&x+w+4>p[0]&&y<p[1]+p[3]+4&&y+h+4>p[1]){hit=p;break}if(!hit)break;y=hit[1]-h-6;if(y<54)y=hit[1]+hit[3]+6}
+  if(t.px!=null&&Math.abs(t.px-x)<12&&Math.abs(t.py-y)<12){x=t.px;y=t.py}t.px=x;t.py=y;placed.push([x,y,w,h]);t.el.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;
+  const dx=sp.x-x-w/2,dy=sp.y-y-h,len=Math.hypot(dx,dy);t.stem.style.width=len+'px';t.stem.style.transform=`translate(${w/2}px,${h}px) rotate(${Math.atan2(dy,dx)}rad)`}});
+/* ---------- 자세히 보기: 무엇을 파는지·층·출처·지도 링크 ---------- */
+function detail(o){const sh=$('#sheet');let h='';
+ if(o.k==='s'){const s=o.s;h=`<h3>${o.i+1}. ${esc(s.t||'')} ${esc(s.ti)}</h3><p>${esc(s.d||'')}</p>${s.exit?`<p>🚪 ${esc(s.exit)}</p>`:''}${(s.tags||[]).length?`<p>${s.tags.map(esc).join(' · ')}</p>`:''}`}
+ else if(o.k==='r'){h=`<h3>⭐ ${esc(o.ko)} <small style="color:#6b7280">${esc(o.ja||'')}</small></h3>${o.why?`<p><b>왜 가요?</b> ${esc(o.why)}</p>`:''}${o.d?`<p>${esc(o.d)}</p>`:''}${o.st?`<p>🚃 ${esc(o.st)}</p>`:''}${o.oh?`<p>🕘 ${esc(o.oh)}</p>`:''}${o.p?`<p>💴 ${esc(o.p)}</p>`:''}${o.rv?`<p>👥 ${esc(o.rv)}</p>`:''}${o.tip?`<p>💡 ${esc(o.tip)}</p>`:''}${o.dur?`<p>⏱ ${esc(o.dur)}</p>`:''}<div class="row"><a href="${gmap(o.ja||o.ko)}" target="_blank" rel="noopener">구글지도에서 보기</a>${(o.src||[]).slice(0,2).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">공식/출처</a>`).join('')}</div>`}
+ else{const B=KO.sv;h=`<h3>${esc(o.t)} <small style="color:#6b7280">${esc(o.ja||'')}</small></h3><p style="color:#4b5560;margin:0">${esc(o.sub||'')}</p><ol>${o.rows.map(r=>`<li><b>${fl(r)}</b>${r.ic} ${esc(r.t)}${r.j?` <small style="color:#6b7280">${esc(r.j)}</small>`:''}${r.w&&!r.t.includes(r.w)?`<br><small>무엇: ${esc(r.w)}</small>`:''}${r.n>1?` <small>외 ${r.n-1}곳</small>`:''}<span class="bd ${(B[r.sv]||B[''])[1]}">${(B[r.sv]||B[''])[0]}</span></li>`).join('')}</ol><p style="font-size:12px;color:#5f6b73">층 표시가 없는 가게는 1층으로 추정했어요(1F?). 여기 없는 층은 확인된 정보가 없는 층이에요.</p><div class="row"><a href="${gmap(o.ja||o.t)}" target="_blank" rel="noopener">구글지도에서 보기</a></div>`}
+ sh.innerHTML=`<button class="btn x" type="button" style="background:#eef0f2;color:#14201f">닫기</button>`+h;sh.classList.add('open');sh.querySelector('.x').onclick=()=>sh.classList.remove('open')}
+window.__R={viewer,FP,D:()=>D,fpAt,setFP};
+})();
+</script>
+</body>
+</html>
