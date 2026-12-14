@@ -252,7 +252,7 @@ function drawH(g,x,y,w,h,ko,ja,col,kind){g.save();g.beginPath();g.rect(x,y,w,h);
  else{if(kind===0){g.lineWidth=h*.04;g.strokeStyle='rgba(255,255,255,.9)';g.strokeText(main,x+w/2,y+(two?h*.38:h/2))}g.fillStyle=txtCol;g.fillText(main,x+w/2,y+(two?h*.38:h/2))}
  if(two){fitFont(g,ja,w-pad*2,h*.24,700,FJ);g.fillStyle=kind===0?'#333':'#f2f2f2';g.fillText(ja,x+w/2,y+h*.79)}
  g.restore()}
-function drawV(g,x,y,w,h,ko,ja,col,kind){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();
+function drawV(g,x,y,w,h,ko,ja,col,kind){if(kind===2&&(col==='#ffffff'||col==='#ffd23f'))kind=1;g.save();g.beginPath();g.rect(x,y,w,h);g.clip();
  const bg=kind===0?'#bdb5a3':kind===2?col:'#07080c';g.fillStyle=bg;g.fillRect(x,y,w,h);
  if(kind===1){g.strokeStyle=col;g.lineWidth=Math.max(2,w*.06);g.shadowColor=col;g.shadowBlur=w*.15;g.strokeRect(x+w*.08,y+w*.08,w-w*.16,h-w*.16);g.shadowBlur=0}else{g.fillStyle=kind===0?col:'rgba(255,255,255,.85)';g.fillRect(x,y,w,w*.08);g.fillRect(x,y+h-w*.08,w,w*.08)}
  const main=ko||ja;const two=ja&&ko&&ja!==ko;const fc=kind===0?(col==='#ffffff'||col==='#ffd23f'?'#c01830':col):kind===2?'#fff':col;
@@ -275,7 +275,7 @@ function finalizeSigns(T){const L=T.signs;if(!L.length)return;let A=0;for(const 
  const sc=Math.min(1,Math.sqrt(PAGES*AS*AS*.8/A));T.sigScale=sc;
  for(const o of L){o.aw=Math.max(6,Math.min(AS/2,Math.round(o.pw*sc)));o.ah=Math.max(6,Math.min(AS/2,Math.round(o.ph*sc)))}
  L.sort((a,b)=>b.ah-a.ah||b.aw-a.aw);for(const o of L){const a=T.atlas.alloc(o.aw,o.ah);if(!a)continue;placeSign(T,o,a)}}
-function placeSign(T,o,a){(o.vert?drawV:drawH)(a.P.g,a.x,a.y,a.w,a.h,o.ko,o.ja,o.col,o.kind);
+function placeSign(T,o,a){(o.vert?drawV:drawH)(a.P.g,a.x,a.y,a.w,a.h,o.ko,o.ja,o.col,o.kind);(T.sigL=T.sigL||[]).push(o);
  const u0=a.x/AS,u1=(a.x+a.w)/AS,v1=1-a.y/AS,v0=1-(a.y+a.h)/AS;const du=[4/AS,1-4/AS,4/AS,1-4/AS,4/AS,1-4/AS,4/AS,1-4/AS];const du2=[20/AS,1-4/AS,20/AS,1-4/AS,20/AS,1-4/AS,20/AS,1-4/AS];
  const[fx,fz]=o.f;const rx=fz,rz=-fx;const[cx,cy,cz]=o.c;const W=o.W/2,H=o.H/2,D=(o.dep||.25)/2;const G=a.P.G;const id=a.P.recs.length;a.P.recs.push(o.rec);
  const md=(o.mode||0)+((hs(o.ko+o.ja)%97)/97)*.99;const AA=[[0,0,md],[1,0,md],[1,1,md],[0,1,md]];const P=(s,t,d)=>[cx+rx*s*W+fx*d,cy+t*H,cz+rz*s*W+fz*d];
@@ -505,6 +505,18 @@ function wantTiles(){const t=IDX.tile;const out=[];const ix=Math.floor(F.x/t),iz
 async function pump(){if(loading)return;const want=wantTiles();for(const k of[...TILES.keys()])if(!want.includes(k)){const t=IDX.tile;const[,i,j]=k.split('_').map(Number);const cx=Math.max(i*t,Math.min(F.x,(i+1)*t)),cz=Math.max(j*t,Math.min(F.z,(j+1)*t));if(Math.hypot(cx-F.x,cz-F.z)>TL+220||!k.startsWith(REGION))unloadTile(k)}
  const next=want.find(k=>!HAVE.has(k));if(next)await loadTile(next)}
 
+/* ---------- 가까운 간판은 선명하게 다시 그리기 ---------- */
+const HI=new Map();const HI_N=MOB?14:28,HI_R=MOB?28:38,HI_DPM=MOB?110:160;let hiT=0;
+function hiTick(now){if(now-hiT<400)return;hiT=now;const cx=cam.position.x,cz=cam.position.z;const L=[];
+ for(const T of TILES.values())for(const o of T.sigL||[]){const d=Math.hypot(o.c[0]-cx,o.c[2]-cz);if(d<HI_R)L.push([d,o])}
+ L.sort((a,b)=>a[0]-b[0]);const want=new Set(L.slice(0,HI_N).map(x=>x[1]));
+ for(const[o,m]of HI)if(!want.has(o)){S.remove(m);m.traverse(q=>{if(q.material){q.material.map&&q.material.map.dispose();q.material.dispose()}if(q.geometry)q.geometry.dispose()});HI.delete(o)}
+ let made=0;for(const o of want){if(HI.has(o))continue;if(made++>=3)break;const k=Math.min(1,1024/Math.max(o.W,o.H)/HI_DPM);const w=Math.max(16,Math.round(o.W*HI_DPM*k)),h=Math.max(16,Math.round(o.H*HI_DPM*k));
+  const c=cv(w,h,(g)=>(o.vert?drawV:drawH)(g,0,0,w,h,o.ko,o.ja,o.col,o.kind));const t=tx(c,true,false);const mat=new THREE.MeshBasicMaterial({map:t,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});mat.color.setScalar(U.uSignK.value);
+  const G=new THREE.Group();const D=(o.dep||.25)/2+.008;const th=Math.atan2(o.f[0],o.f[1]);const pl=new THREE.PlaneGeometry(o.W,o.H);
+  const a=new THREE.Mesh(pl,mat);a.position.set(o.c[0]+o.f[0]*D,o.c[1],o.c[2]+o.f[1]*D);a.rotation.y=th;G.add(a);
+  if(o.both){const b=new THREE.Mesh(pl,mat);b.position.set(o.c[0]-o.f[0]*D,o.c[1],o.c[2]-o.f[1]*D);b.rotation.y=th+Math.PI;G.add(b)}
+  G.layers.set(1);G.traverse(q=>q.layers.set(1));S.add(G);HI.set(o,G)}}
 /* ---------- 지나가는 사람 ---------- */
 const WALK=[];const NPC_MAX=MOB?140:320;const G_NPC=(()=>{const t=new THREE.BoxGeometry(.44,.62,.25);t.translate(0,1.23,0);const a1=new THREE.BoxGeometry(.12,.6,.14);a1.translate(-.29,1.17,0);const a2=a1.clone();a2.translate(.58,0,0);const n=new THREE.BoxGeometry(.09,.1,.1);n.translate(0,1.56,0);return mergeGeometries([t,a1,a2,n])})();const G_NPCL=(()=>{const l1=new THREE.BoxGeometry(.16,.9,.18);l1.translate(-.1,.45,0);const l2=l1.clone();l2.translate(.2,0,0);return mergeGeometries([l1,l2])})();const NPCI=new THREE.InstancedMesh(G_NPC,new THREE.MeshStandardMaterial({roughness:.8}),NPC_MAX);NPCI.layers.set(1);NPCI.frustumCulled=false;NPCI.count=0;S.add(NPCI);
 const NPCL=new THREE.InstancedMesh(G_NPCL,new THREE.MeshStandardMaterial({color:0x22242a,roughness:.8}),NPC_MAX);NPCL.layers.set(1);NPCL.frustumCulled=false;NPCL.count=0;S.add(NPCL);
@@ -592,7 +604,7 @@ function openYaw(){let best=0,bl=-1;for(let k=0;k<24;k++){const y=k/24*6.283;con
 
 /* ---------- 장소 고르기 ---------- */
 const RN={osaka:'오사카',kyoto:'교토',nara:'나라',kobe:'고베',kix:'간사이공항'};
-async function teleport(r,x,z,yaw){if(r!==REGION){for(const k of[...TILES.keys()])unloadTile(k);HAVE.clear();REGION=r}setSkyline();F.x=x;F.z=z;if(yaw!=null)F.yaw=yaw;$('load').style.display='flex';lp('그 동네 불러오는 중…');
+async function teleport(r,x,z,yaw){for(const[o,m]of HI){S.remove(m)}HI.clear();if(r!==REGION){for(const k of[...TILES.keys()])unloadTile(k);HAVE.clear();REGION=r}setSkyline();F.x=x;F.z=z;if(yaw!=null)F.yaw=yaw;$('load').style.display='flex';lp('그 동네 불러오는 중…');
  let n=0;while(!TILES.has(tkey(F.x,F.z))&&n<400){await pump();await new Promise(r=>setTimeout(r,30));n++}freeSpot();if(yaw==null)F.yaw=openYaw();famReset();lmDirty=true;$('load').style.display='none'}
 
 /* ---------- 시작 ---------- */
@@ -617,7 +629,7 @@ R.setAnimationLoop(()=>{const now=performance.now(),dt=Math.min(.1,(now-last)/10
  else{cam.position.set(F.x,(window.__camY||1.65)+bob,F.z);cam.rotation.set(F.pitch,F.yaw,0,'YXZ')}cam.updateMatrixWorld();SKY.position.copy(cam.position);
  if(now-tPump>250){tPump=now;pump()}if(now-tWhere>700){tWhere=now;where()}
  if(lmDirty||Math.hypot(F.x-lmCx,F.z-lmCz)>250)paintLM(Math.round(F.x/50)*50,Math.round(F.z/50)*50);
- for(const T of TILES.values())for(const a of T.anims)a(now/1000);stepWalkers(dt);stepFamily(dt);autoQ(dt);{const rr=TL+90;SKYLINE.scale.set(rr,95,rr);SKYLINE.position.set(cam.position.x,40,cam.position.z);FARG.scale.setScalar(rr+60);FARG.position.x=cam.position.x;FARG.position.z=cam.position.z}
+ for(const T of TILES.values())for(const a of T.anims)a(now/1000);stepWalkers(dt);stepFamily(dt);autoQ(dt);hiTick(now);{const rr=TL+90;SKYLINE.scale.set(rr,95,rr);SKYLINE.position.set(cam.position.x,40,cam.position.z);FARG.scale.setScalar(rr+60);FARG.position.x=cam.position.x;FARG.position.z=cam.position.z}
  const refl=[],wat=[];for(const T of TILES.values()){refl.push(...T.refl);if(T.water)wat.push(T.water)}
  if(!window.__noRefl&&QL[qLv].rs){doRefl(refG,U.uRefM,refl.concat(wat));if(wat.length)doRefl(refW,U.uRefMW,refl.concat(wat))}
  comp.render()});
