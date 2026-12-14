@@ -55,6 +55,7 @@ body.fp #joy{display:block}
  <button class="btn" id="fpB" type="button">🚶 1인칭</button>
  <button class="btn" id="stB" type="button">📋 일정</button>
  <button class="btn" id="fastB" type="button" hidden>2× 빠르게</button>
+ <button class="btn" id="eyeB" type="button" hidden>🚁 드론 높이</button>
  <button class="btn" id="setB" type="button">⚙︎</button>
 </div>
 <div id="hud"></div>
@@ -87,7 +88,7 @@ const viewer=new Cesium.Viewer('cz',{globe:false,timeline:false,animation:false,
 const scene=viewer.scene,cam=viewer.camera;scene.skyAtmosphere.show=true;scene.fog.enabled=true;
 viewer.resolutionScale=Math.min(devicePixelRatio||1,MOB?1.5:2)/(devicePixelRatio||1);
 let tileset=null;
-if(TOK)(async()=>{try{tileset=await Cesium.createGooglePhotorealistic3DTileset({onlyUsingWithGoogleGeocoder:true},{maximumScreenSpaceError:MOB?20:12,cacheBytes:(MOB?256:768)*1048576});scene.primitives.add(tileset);tileset.tileFailed.addEventListener(()=>{});const off=tileset.initialTilesLoaded.addEventListener(()=>{if(!FP.on)hud('');off()});}
+if(TOK)(async()=>{try{tileset=await Cesium.createGooglePhotorealistic3DTileset({onlyUsingWithGoogleGeocoder:true},{maximumScreenSpaceError:MOB?8:5,dynamicScreenSpaceError:false,cacheBytes:(MOB?512:1024)*1048576,maximumCacheOverflowBytes:(MOB?256:512)*1048576});scene.primitives.add(tileset);tileset.tileFailed.addEventListener(()=>{});const off=tileset.initialTilesLoaded.addEventListener(()=>{if(!FP.on)hud('');off()});}
  catch(e){const t=String(e&&(e.message||e.statusCode||e)||'');const why=/401|unauthor|invalid/i.test(t)?'토큰이 틀렸거나 만료됐어요':/404|not found/i.test(t)?'내 계정 My Assets에 Google Photorealistic 3D Tiles가 없어요(Asset Depot에서 추가)':/403|forbidden|allowed/i.test(t)?'토큰의 Allowed URLs 설정이 이 주소를 막고 있어요':'토큰·사용량·인터넷 연결을 확인해 주세요';msg(`실사 3D를 못 불러왔어요: ${why}. (자세한 내용: ${t.slice(0,120)}) ⚙︎ 버튼으로 토큰을 다시 넣을 수 있어요.`,60000);console.error(e)}})();
 if(TOK)hud('실사 3D 불러오는 중… (처음엔 10~20초 걸릴 수 있어요)');
 /* ---------- 데이터 ---------- */
@@ -104,20 +105,25 @@ fetch('trip3.json').then(r=>r.json()).then(j=>{D=j;for(const b of D.B)b.k='b';fo
  if(!sessionStorage.getItem('osk-pos'))fpAt([34.66875,135.50128],-90,false);}).catch(e=>{msg('여행 데이터(trip3.json)를 못 불러왔어요.',20000)});
 /* ---------- 날짜·동선(땅에 붙는 선) ---------- */
 function buildDays(){const el=$('#days');el.innerHTML=D.days.map((d,i)=>`<button class="btn" data-d="${i}" type="button" style="border-color:${d.c}">${esc(d.t.split(' ')[0])}</button>`).join('');el.onclick=e=>{const b=e.target.closest('[data-d]');if(b){showDay(+b.dataset.d);openSteps()}}}
-function showDay(i){curDay=i;document.querySelectorAll('#days .btn').forEach(b=>b.classList.toggle('on',+b.dataset.d===i));for(const e of routeEnts)viewer.entities.remove(e);routeEnts=[];const d=D.days[i];if(!d)return;const col=Cesium.Color.fromCssColorString(d.c);
+function showDay(i){curDay=i;document.querySelectorAll('#days .btn').forEach(b=>b.classList.toggle('on',+b.dataset.d===i));for(const e of routeEnts)viewer.entities.remove(e);routeEnts=[];const my=++showDay.gen;const d=D.days[i];if(!d)return;const col=Cesium.Color.fromCssColorString(d.c);
  for(const s of d.steps)for(const id of s.legs){const L=D.legs[id];if(!L||L.p.length<2)continue;const walk=L.m==='walk';const pos=Cesium.Cartesian3.fromDegreesArray(L.p.flatMap(q=>[q[1],q[0]]));
-  try{routeEnts.push(viewer.entities.add({polyline:{positions:pos,clampToGround:true,classificationType:Cesium.ClassificationType.CESIUM_3D_TILE,width:walk?7:3,material:walk?col.withAlpha(.92):col.withAlpha(.45)}}))}catch(e){}}}
+  if(!walk)continue;const pts=[];for(let k=0;k<L.p.length-1;k++){const a=L.p[k],b=L.p[k+1];const n=Math.max(1,Math.ceil(dist(a,b)/8));for(let t=(pts.length?1:0);t<=n;t++)pts.push([a[0]+(b[0]-a[0])*t/n,a[1]+(b[1]-a[1])*t/n])}
+  const go=()=>{if(my!==showDay.gen)return;if(!tileset){setTimeout(go,1500);return}const cs=pts.map(q=>Cesium.Cartographic.fromDegrees(q[1],q[0]));
+   scene.sampleHeightMostDetailed(cs).then(r=>{if(my!==showDay.gen)return;let last=null;const P=[];for(const c of r){let h=c&&isFinite(c.height)?c.height:last;if(h==null)continue;if(last!=null&&h-last>3)h=last+.5;last=h;P.push(Cesium.Cartesian3.fromRadians(c.longitude,c.latitude,h+1.2))}
+    if(P.length>1)routeEnts.push(viewer.entities.add({polyline:{positions:P,width:7,arcType:Cesium.ArcType.NONE,material:new Cesium.PolylineOutlineMaterialProperty({color:col.withAlpha(.95),outlineColor:Cesium.Color.WHITE,outlineWidth:2})}}))}).catch(()=>{})};go()}}
+showDay.gen=0;
 function openSteps(){const d=D.days[curDay];const sh=$('#sheet');sh.innerHTML=`<button class="btn x" type="button" style="background:#eef0f2;color:#14201f">닫기</button><h3 style="color:${d.c}">${esc(d.t)} ${esc(d.name)}</h3><p style="margin:0;color:#4b5560">${esc(d.sub||'')}</p><ol>${d.steps.map((s,k)=>`<li class="stp" data-k="${k}"><b>${esc(s.t||'')}</b>${esc(s.ti)}<br><small style="color:#5f6b73">${esc(s.d||'')}${s.exit?' · '+esc(s.exit):''}</small></li>`).join('')}</ol><p style="color:#5f6b73;font-size:12px">줄은 실제 땅(구글 실사 지형)에 붙여서 그렸어요. 굵은 줄은 걷는 길, 옅은 줄은 전철·버스예요.</p>`;
  sh.classList.add('open');sh.querySelector('.x').onclick=()=>sh.classList.remove('open');sh.onclick=e=>{const li=e.target.closest('.stp');if(!li)return;const s=d.steps[+li.dataset.k];const p=s.at&&D.S[s.at];if(p){sh.classList.remove('open');FP.on?fpAt(p,FP.hd,true):fly(p)}else msg('이 단계는 위치 정보가 없어요',3000)}}
 $('#stB').onclick=()=>{if(!D)return;$('#sheet').classList.contains('open')?$('#sheet').classList.remove('open'):openSteps()};
 function fly(ll,r){cam.flyToBoundingSphere(new Cesium.BoundingSphere(C3(ll[0],ll[1],20),40),{offset:new Cesium.HeadingPitchRange(cam.heading,deg(-28),r||380),duration:1.6})}
 /* ---------- 1인칭 ---------- */
-const FP={on:false,lat:0,lon:0,h:0,hd:0,pt:0,gh:null,vx:0,vz:0,keys:new Set(),joy:{x:0,y:0,id:null},fast:false};
+const FP={eye:12,on:false,lat:0,lon:0,h:0,hd:0,pt:0,gh:null,vx:0,vz:0,keys:new Set(),joy:{x:0,y:0,id:null},fast:false};
 function groundAt(lat,lon){try{if(!scene.sampleHeightSupported)return null;const h=scene.sampleHeight(Cesium.Cartographic.fromDegrees(lon,lat));return h==null?null:h}catch(e){return null}}
 function fpAt(ll,hdDeg,on){FP.lat=ll[0];FP.lon=ll[1];FP.hd=deg(hdDeg??0);FP.pt=deg(2);FP.gh=null;if(on!==false)setFP(true);else{cam.setView({destination:C3(ll[0]-.0022,ll[1]-.0018,320),orientation:{heading:deg(35),pitch:deg(-32),roll:0}})}}
-function setFP(v){FP.on=v;document.body.classList.toggle('fp',v);$('#fpB').classList.toggle('on',v);$('#fpB').textContent=v?'✕ 1인칭 끝':'🚶 1인칭';$('#fastB').hidden=!v;const c=scene.screenSpaceCameraController;c.enableInputs=!v;
- if(v){if(!FP.lat){const cg=Cesium.Cartographic.fromCartesian(cam.positionWC);FP.lat=Cesium.Math.toDegrees(cg.latitude);FP.lon=Cesium.Math.toDegrees(cg.longitude);FP.hd=cam.heading;FP.pt=0}FP.gh=null;hud('끌어서 둘러보기 · 왼쪽 원(또는 WASD)으로 걷기 · 글상자를 누르면 자세히')}else hud('')}
+function setFP(v){FP.on=v;document.body.classList.toggle('fp',v);$('#fpB').classList.toggle('on',v);$('#fpB').textContent=v?'✕ 1인칭 끝':'🚶 1인칭';$('#fastB').hidden=!v;$('#eyeB').hidden=!v;const c=scene.screenSpaceCameraController;c.enableInputs=!v;
+ if(v){FP.pt=deg(-12);if(!FP.lat){const cg=Cesium.Cartographic.fromCartesian(cam.positionWC);FP.lat=Cesium.Math.toDegrees(cg.latitude);FP.lon=Cesium.Math.toDegrees(cg.longitude);FP.hd=cam.heading;FP.pt=0}FP.gh=null;hud('끌어서 둘러보기 · 왼쪽 원(또는 WASD)으로 걷기 · 글상자를 누르면 자세히')}else hud('')}
 $('#fpB').onclick=()=>{if(FP.on){setFP(false);const p=C3(FP.lat,FP.lon,(FP.gh||0)+1.7);cam.setView({destination:p,orientation:{heading:FP.hd,pitch:deg(-10),roll:0}});cam.moveBackward(140);cam.moveUp(80)}else{const cg=Cesium.Cartographic.fromCartesian(cam.positionWC);const tgt=pickCenter();if(tgt){FP.lat=tgt[0];FP.lon=tgt[1]}else{FP.lat=Cesium.Math.toDegrees(cg.latitude);FP.lon=Cesium.Math.toDegrees(cg.longitude)}FP.hd=cam.heading;FP.pt=deg(2);setFP(true)}};
+$('#eyeB').onclick=()=>{FP.eye=FP.eye>5?1.7:12;$('#eyeB').textContent=FP.eye>5?'🚁 드론 높이':'🚶 눈높이';hud(FP.eye>5?'드론 높이(12m): 실사가 가장 또렷해요':'눈높이(1.7m): 구글 실사는 가까이서 보면 뭉개질 수 있어요')};
 $('#fastB').onclick=()=>{FP.fast=!FP.fast;$('#fastB').classList.toggle('on',FP.fast)};
 function pickCenter(){try{const c=scene.pickPosition(new Cesium.Cartesian2(scene.canvas.clientWidth/2,scene.canvas.clientHeight*.62));if(!c)return null;const g=Cesium.Cartographic.fromCartesian(c);return[Cesium.Math.toDegrees(g.latitude),Cesium.Math.toDegrees(g.longitude)]}catch(e){return null}}
 
@@ -134,14 +140,15 @@ scene.preRender.addEventListener(()=>{const now=performance.now();const dt=Math.
  const sp=(FP.fast?4.2:1.6)*dt;if(f||s){const[kx,kz]=mPer(FP.lat);const e=Math.sin(FP.hd)*f+Math.cos(FP.hd)*s,n=Math.cos(FP.hd)*f-Math.sin(FP.hd)*s;const nlat=FP.lat+n*sp/kz,nlon=FP.lon+e*sp/kx;const g=groundAt(nlat,nlon);
   if(g!=null&&FP.gh!=null&&g-FP.gh>2.2){/* 벽: 지나가지 않음 */}else{FP.lat=nlat;FP.lon=nlon}}
  const g=groundAt(FP.lat,FP.lon);if(g!=null)FP.gh=FP.gh==null?g:FP.gh+(g-FP.gh)*Math.min(1,dt*6);
- cam.setView({destination:C3(FP.lat,FP.lon,(FP.gh??0)+1.7),orientation:{heading:FP.hd,pitch:FP.pt,roll:0}})});
+ cam.setView({destination:C3(FP.lat,FP.lon,(FP.gh??0)+FP.eye),orientation:{heading:FP.hd,pitch:FP.pt,roll:0}})});
 /* ---------- 선명한 HTML 안내판(층별 안내 · 일정 장소) ---------- */
 const LAB=$('#labs');const live=new Map();const gH=new Map();let pend=false;
 function want(){if(!D)return[];const cg=Cesium.Cartographic.fromCartesian(cam.positionWC);const me=[Cesium.Math.toDegrees(cg.latitude),Cesium.Math.toDegrees(cg.longitude)];const alt=cg.height;
  const dir=cam.directionWC;const enu=Cesium.Transforms.eastNorthUpToFixedFrame(cam.positionWC);const inv=Cesium.Matrix4.inverse(enu,new Cesium.Matrix4());const dl=Cesium.Matrix4.multiplyByPointAsVector(inv,dir,new Cesium.Cartesian3());const hx=dl.x,hy=dl.y,hl=Math.hypot(hx,hy)||1;
  const R=FP.on?95:Math.max(250,Math.min(1600,(alt-(FP.gh||0))*2.4));const out=[];const[kx,kz]=mPer(me[0]);
  const add=(o,sc)=>{const dx=(o.ll[1]-me[1])*kx,dy=(o.ll[0]-me[0])*kz;const d=Math.hypot(dx,dy);if(d>R)return;const ah=(dx*hx+dy*hy)/(d*hl||1);if(FP.on&&d>12&&ah<.45)return;out.push([o,d+sc])};
- for(const r of D.recs)if(r.ll)add(r,FP.on?-20:-400);for(const b of D.B)add(b,(b.gd?-30:0)-(b.rows.length>2?10:0));
+ for(const r of D.recs)if(r.ll)add(r,FP.on?-40:-600);
+ for(const b of D.B){if(b.bad==null){const w=b.rows.map(r=>r.w+' '+r.t).join(' ');b.bad=/병원|의원|치과|클리닉|진료|사무소|사무실|주차|학교|은행|교회|어린이집|유치원|부동산|미용실|이발|세탁|요양|보험|법률|회계/.test(w);b.fm=Math.max(0,...b.rows.map(r=>r.f||0))}if(b.bad)continue;if(!FP.on&&!(b.gd||b.fm>=3))continue;if(FP.on&&!(b.gd||b.fm>=1))continue;add(b,(b.gd?-(FP.on?25:300):0)-b.fm*(FP.on?8:60))}
  const d=D.days[curDay];if(d&&!FP.on)d.steps.forEach((s,k)=>{const p=s.at&&D.S[s.at];if(p)add({k:'s',ll:p,s,i:k,id:'s'+curDay+'_'+k},-900)});
  out.sort((a,b)=>a[1]-b[1]);return out.slice(0,FP.on?(MOB?4:6):(MOB?7:11)).map(a=>a[0])}
 function html(o){if(o.k==='s'){const s=o.s;return `<div class="n">${o.i+1}. ${esc(s.t||'')} ${esc(cut(s.ti,22))}</div>${s.d?`<div class="s">${esc(cut(s.d,40))}</div>`:''}`}
@@ -156,8 +163,8 @@ scene.postRender.addEventListener(()=>{if(!D)return;const now=performance.now();
   for(const o of cur){const k=keyOf(o);keep.add(k);let t=live.get(k);if(!t){const el=document.createElement('div');el.className='lb'+(o.k==='s'?' st':o.k==='r'?' rc':'');el.innerHTML=html(o)+'<i class="stem"></i>';el.onclick=()=>detail(o);LAB.appendChild(el);t={o,el,stem:el.querySelector('.stem')};live.set(k,t)}}
   for(const[k,t]of live)if(!keep.has(k)){t.el.remove();live.delete(k)}}
  const W=LAB.clientWidth,H=LAB.clientHeight;const placed=[];const occ=now-(FP.oc||0)>300;if(occ)FP.oc=now;
- for(const t of live.values()){const o=t.o;const g=gH.get(keyOf(o));const base=g!=null?g:(FP.gh!=null?FP.gh:null);if(base==null){t.el.style.display='none';continue}
-  const ah=base+(o.k==='b'?Math.min(Math.max(4,(o.h||10)*.45),9):3);const P=C3(o.ll[0],o.ll[1],ah);const sp=Cesium.SceneTransforms.worldToWindowCoordinates(scene,P,V2);
+ for(const t of live.values()){const o=t.o;let g=gH.get(keyOf(o));if(g==null&&!FP.on){try{const h=scene.sampleHeight(Cesium.Cartographic.fromDegrees(o.ll[1],o.ll[0]));if(h!=null&&isFinite(h)){g=h;gH.set(keyOf(o),h)}}catch(_){}}
+  let ah;if(FP.on&&FP.gh!=null)ah=FP.gh+(o.k==='b'?Math.min(Math.max(4,(o.h||10)*.4),8):3);else if(g!=null)ah=g+(o.k==='s'?4:6);else{t.el.style.display='none';continue}const P=C3(o.ll[0],o.ll[1],ah);const sp=Cesium.SceneTransforms.worldToWindowCoordinates(scene,P,V2);
   const vd=Cesium.Cartesian3.subtract(P,cam.positionWC,new Cesium.Cartesian3());if(!sp||Cesium.Cartesian3.dot(vd,cam.directionWC)<=0||sp.x<-40||sp.x>W+40||sp.y<-40||sp.y>H+40){t.el.style.display='none';continue}
   if(occ&&FP.on){try{const pp=scene.pickPosition(sp);t.oc=pp&&Cesium.Cartesian3.distance(pp,cam.positionWC)<Cesium.Cartesian3.magnitude(vd)-10}catch(_){t.oc=false}}if(t.oc){t.el.style.display='none';continue}
   t.el.style.display='';const w=t.el.offsetWidth||170,h=t.el.offsetHeight||40;let x=Math.max(4,Math.min(W-w-4,sp.x-w/2)),y=Math.max(54,Math.min(sp.y-h-24,H-h-90));
