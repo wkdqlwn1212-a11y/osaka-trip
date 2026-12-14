@@ -1657,7 +1657,7 @@ G.buildArea=(A,d,key)=>{const{cx,cz}=A;const SY=G.surfY;const NB=d.b.length;A.ra
  {const P2=[],C2=[],CN=[],PW=[];
   for(const g of d.g){const kind=g[0],n=g[1],pts=[];for(let i=0;i<n;i++)pts.push(new THREE.Vector2(cx+g[2+i*2]/2,cz+g[3+i*2]/2));let tri;try{tri=THREE.ShapeUtils.triangulateShape(pts,[])}catch(e){continue}
    const off=kind===1?.35:kind===3?.12:kind===4?.16:.24;
-   if(kind===1){let ys=0;for(const p of pts)ys+=SY(p.x,p.y)/n;for(const t of tri){const a=pts[t[0]],b2=pts[t[1]],c2=pts[t[2]];const cr=(b2.x-a.x)*(c2.y-a.y)-(b2.y-a.y)*(c2.x-a.x);const o=cr>0?[0,2,1]:[0,1,2];for(const j of o){const p=pts[t[j]];PW.push(p.x,Math.max(SY(p.x,p.y),ys-1.5)+off,p.y)}}continue}
+   if(kind===1){let ys=0;for(const p of pts)ys+=SY(p.x,p.y)/n;for(const t of tri){const a=pts[t[0]],b2=pts[t[1]],c2=pts[t[2]];const cr=(b2.x-a.x)*(c2.y-a.y)-(b2.y-a.y)*(c2.x-a.x);const o=cr>0?[0,2,1]:[0,1,2];for(const j of o){const p=pts[t[j]];let tr=-1e9;try{tr=terrY(p.x,p.y)+.25}catch(e){}/* v20: 넓은 지형면보다 낮으면 물이 가려져 회색 바닥처럼 보였음 → 지형면 위로 */PW.push(p.x,Math.max(SY(p.x,p.y),ys-1.5,tr)+off,p.y)}}continue}
    const cD=G.linA(kind===3?[.72,.72,.70]:kind===4?[.62,.62,.62]:[.46,.55,.36]),cN=G.linA(kind===3?[.10,.12,.16]:kind===4?[.13,.14,.17]:[.08,.13,.1]);
    for(const t of tri){const a=pts[t[0]],b2=pts[t[1]],c2=pts[t[2]];const cr=(b2.x-a.x)*(c2.y-a.y)-(b2.y-a.y)*(c2.x-a.x);const o=cr>0?[0,2,1]:[0,1,2];for(const j of o){const p=pts[t[j]];P2.push(p.x,SY(p.x,p.y)+off,p.y);C2.push(...cD);CN.push(...cN)}}}
   if(P2.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P2,3));const ca=new THREE.Float32BufferAttribute(C2,3);g.setAttribute('color',ca);
@@ -2603,7 +2603,7 @@ const SG=(()=>{const W={idx:null,set:null,tiles:new Map(),meshes:new Map(),last:
   try{const lp=lamps(I);root.add(lp);made.push('lamps'+lp.userData.n)}catch(err){made.push('lamps:'+err.message)}
   root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(root);FXG.grp=root;W.fxMade=made;kick()}
  setInterval(()=>{try{let x,z,alt;[x,z,alt]=centerXZ();const near=Math.hypot(x-200,z-120)<900;if(near&&W.idx&&!(window.__PT&&window.__PT.busy>0)){buildFX()}if(FXG.grp)FXG.grp.visible=near}catch(e){}},1500);
- W.fx=FXG;W.buildFX=buildFX;W.dbgFace=(x,z)=>{const I=ptIndex();const B=bldOf(I,x,z);if(!B)return 'no bld';const E=edgesOf(I,B);return B.key+' ht '+B.ht.toFixed(1)+' poly '+B.poly.length+' edges '+E.map(e=>[e.nx.toFixed(2),e.nz.toFixed(2),(e.u1-e.u0).toFixed(1),e.mx.toFixed(0),e.mz.toFixed(0)].join('/')).join(' ')};
+ W.fx=FXG;W.buildFX=buildFX;W.scn=()=>scene;W.dbgFace=(x,z)=>{const I=ptIndex();const B=bldOf(I,x,z);if(!B)return 'no bld';const E=edgesOf(I,B);return B.key+' ht '+B.ht.toFixed(1)+' poly '+B.poly.length+' edges '+E.map(e=>[e.nx.toFixed(2),e.nz.toFixed(2),(e.u1-e.u0).toFixed(1),e.mx.toFixed(0),e.mz.toFixed(0)].join('/')).join(' ')};
  W.look=look;W.KOC=KOC;W.cleanJa=cleanJa;W.build=build;
  window.__SG=W;window.__CAMR=()=>cam;return W})();
 
