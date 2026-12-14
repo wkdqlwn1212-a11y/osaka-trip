@@ -7,5 +7,5 @@
  try{let r=Q.get('r')||'osaka',x=Q.get('x'),z=Q.get('z');const at=Q.get('at');
   if(at){const j=await (await fetch('w/index.json')).json();const p=j.places.find(q=>q[0]===at);if(p){r=p[2];x=p[3];z=p[4]}}
   if(x!=null&&z!=null&&R[r]){const[lo0,la0]=R[r];lat=la0-(+z)/110950;lon=lo0+(+x)/(111320*Math.cos(la0*Math.PI/180))}}catch(e){}
- location.replace('./?fp='+lat.toFixed(6)+','+lon.toFixed(6))})();
+ location.replace('sky.html?fp='+lat.toFixed(6)+','+lon.toFixed(6))})();
 </script></body></html>
