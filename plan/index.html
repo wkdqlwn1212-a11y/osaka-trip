@@ -3326,7 +3326,7 @@ function trBox(tr){if(!tr||!tr.length)return'';return `<details class="dt trb" o
 function rvSrcL(x){if(x.u)return `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t||'블로그')}</a>`;const u=x.g==='nokanto'?`https://gall.dcinside.com/mgallery/board/view/?id=nokanto&no=${x.no}`:`https://gall.dcinside.com/board/view/?id=${x.g}&no=${x.no}`;return `<a href="${u}" target="_blank" rel="noopener">디시 ${esc(x.d||'')}</a>`}
 function rvCard(c,open){const li=(a,ic)=>(a||[]).map(t=>`<li>${ic} ${esc(t)}</li>`).join('');return `<details class="dt rvx"${open?' open':''}><summary>💬 먼저 다녀온 사람들 · ${esc(c.name)}</summary><ul class="rvl">${li(c.good,'👍')}${li(c.bad,'👎')}${li(c.tip,'💡')}</ul>${c.me?`<div class="tipb"><b>우리 일정엔</b>${esc(c.me)}</div>`:''}<div class="rvsrc">읽은 글: ${(c.src||[]).map(rvSrcL).join(' · ')}</div></details>`}
 function rvBox(s){const L=TD.rv2||[];if(!s||!s.at)return'';return L.filter(c=>(c.k||[]).includes(s.at)).map(c=>rvCard(c,false)).join('')}
-function extra(s,d){const link=(n,u)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n);let h=focLine(s)+trBox((TD.transit||{})[((d&&d.id)||'')+'|'+s.ti])+rvBox(s);
+function extra(s,d){const link=(n,u)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n);let h=(window.__factx?__factx(s,d):'')+focLine(s)+trBox((TD.transit||{})[((d&&d.id)||'')+'|'+s.ti])+rvBox(s);
  if(s.food||s.planB){h+=`<details class="dt"><summary>추천 식당 &amp; 메뉴</summary>`+(s.food||[]).map(f=>`<div class="fd"><span class="tg mn">메인</span><b>${link(f[0],f[2])}</b>${f[1]?`<span>${esc(f[1])}</span>`:''}</div>`).join('')+(s.planB?`<div class="fd"><span class="tg pb">플랜B</span><b>${link(s.planB[0],s.planB[2])}</b>${s.planB[1]?`<span>${esc(s.planB[1])}</span>`:''}</div>`:'')+`</details>`}
  if(s.rest)h+=`<details class="dt"><summary>휴식 · 화장실</summary><div class="fd">${esc(s.rest)}</div></details>`;
  if(s.exit)h+=`<details class="dt"><summary>출구 · 환승 팁</summary><div class="fd">${esc(s.exit)}</div></details>`;
@@ -4682,6 +4682,38 @@ requestAnimationFrame(frame);
 }
 }
 
+</script>
+<script>
+/* ===== S3 1단계: 확인한 사실 → '할 일·돈·주의' 카드 (일정 시각과 맞춰 계산) — 근거: facts/dotonbori.json ===== */
+(()=>{const N=4;/* 가족 4명 */
+ const yen=v=>v.toLocaleString('ko-KR')+'엔';const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+ const at=(s)=>{if(typeof s.st==='number')return s.st;const m=String(s.t||'').match(/(\d{1,2}):(\d{2})/);return m?(+m[1])*60+(+m[2]):null};
+ const R=[
+  {re:/돈키호테\s*도톤보리/,title:'돈키호테 도톤보리점 · 관람차',
+   go:s=>{const t=at(s),last=21*60+30;const out=[];
+    out.push({k:'money',h:`🎡 관람차(에비스타워) 4명 <b>${yen(4000)}</b> → 오사카 주유패스 카드를 보여주면 <b>${yen(3600)}</b> (−${yen(400)})`,n:'주유패스로 무료는 아님 · 1명 1,000엔, 곤돌라 1대 4명까지 = 가족이 한 대'});
+    if(t!=null)out.push({k:t<=last-15?'ok':'warn',h:t<=last-15?`⏱ 마지막 탑승 21:30 · 이 일정 도착 ${hm(t)} → <b>${Math.round(last-t)}분 여유</b>`:`⚠ 마지막 탑승 21:30인데 이 일정 도착 ${hm(t)} → 관람차 먼저 타세요`});
+    out.push({k:'do',h:'🪜 타는 곳: 1층 <b>면세 계산대 옆 계단</b> → 3층 매표기에서 표 사기 · 한 바퀴 약 15분'});
+    out.push({k:'do',h:'👥 붐비는 때: 주말 18~20시 · 1/6은 <b>수요일</b>'});return out},
+   src:'돈키호테 공식 donki.com/kanransha · 오사카관광국 · 워커플러스(2026-01)'},
+  {re:/신사이바시스지|글리코/,title:'신사이바시스지 → 에비스바시(글리코)',
+   go:s=>[{k:'do',h:'🛍 상점가 약 580m, 지붕 있어 비 와도 OK · 가게 약 180곳 · 주말 하루 약 12만 명(평일 약 6만)'},
+    {k:'do',h:'☕ 카페가 적은 편 → 쉬는 곳: 다이마루 <b>심재교 푸드홀</b> · 파르코 <b>네온 식당가</b>(포장해서 앉아 먹는 자리)'},
+    {k:'warn',h:'⚠ 마쓰모토키요시 신사이바시 미나미점: 2026년 9월부터 <b>리뉴얼 공사 안내문</b>(사진) → 1월 영업 여부 출발 전 확인'},
+    {k:'do',h:'📸 글리코 사인은 <b>에비스바시 다리 위</b>에서 찍는 게 가장 좋음 · 화장실은 다리 남서쪽'}],
+   src:'오사카관광국 · GLTJP(오사카시 감수) · 마프루(2025-01) · Commons 사진(2026-10)'},
+  {re:/도톤보리에서|도톤보리.*저녁|저녁.*도톤보리/,title:'도톤보리 저녁',
+   go:s=>[{k:'money',h:`🍜 킨류 라멘: 라멘 900엔 · 차슈멘 1,200엔 → 4명 라멘만 <b>${yen(3600)}</b> · 식권 자판기(캐시리스 결제 안내 있음)`,n:'2026년 10월 사진 기준'},
+    {k:'money',h:'🍊 IJOOZ 생오렌지주스 자판기 1컵 350엔(오렌지 4개, 45초)',n:'2023년 사진 — 지금 값은 다를 수 있음'},
+    {k:'warn',h:'⚠ 즈보라야(복어 요리)는 2020년 9월 폐점 — 지도에 남아 있어도 없음'},
+    {k:'do',h:'🦀 카니도라쿠 게 간판·🎡 관람차·글리코 사인은 3D에서 눌러 보면 위치·정보가 나와요'}],
+   src:'Commons 사진(CC, 2023·2026) · 언론 보도(2020)'}
+ ];
+ window.__factx=(s,d)=>{const t=(s.ti||'')+' '+(s.d||'');const r=R.find(x=>x.re.test(t));if(!r)return'';let L=[];try{L=r.go(s)}catch(e){return''}
+  return `<div class="mx"><div class="mxh">🎯 ${r.title}</div><div class="mxl">${L.map((x,i)=>`<div class="mxi mx-${x.k}"><span class="mxn">${i+1}</span><div class="mxt">${x.h}${x.n?`<small>${x.n}</small>`:''}</div></div>`).join('')}</div><div class="mxs">확인한 곳: ${r.src}</div></div>`};
+ const st=document.createElement('style');st.textContent=`.mx{margin:8px 0 6px;padding:10px 12px;border-radius:12px;background:light-dark(#f4f8ff,#10192b);border:1px solid light-dark(#cddcf6,#24385c)}
+ .mxh{font-weight:800;margin-bottom:6px}.mxl{display:flex;flex-direction:column;gap:7px}.mxi{display:flex;gap:8px;align-items:flex-start;line-height:1.45}.mxn{flex:none;width:20px;height:20px;border-radius:50%;background:light-dark(#2457c5,#4b7be0);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px}.mxt{flex:1;min-width:0}.mxt small{display:block;opacity:.7;font-size:.86em}.mx b{display:inline!important;font-size:inherit!important;margin:0!important}
+ .mx .mx-money b{color:light-dark(#0b6b2e,#6ee7a0)}.mx .mx-warn .mxt{color:light-dark(#a3001f,#ff8a9b)}.mx .mx-warn .mxn{background:#c0263f}.mx .mx-ok b{color:light-dark(#0b6b2e,#6ee7a0)}.mxs{margin-top:8px;font-size:.8em;opacity:.65}`;document.head.appendChild(st)})();
 </script>
 </body>
 </html>
