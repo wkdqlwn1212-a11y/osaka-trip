@@ -51,6 +51,12 @@ body.fp #joy{display:block}
 #find input{width:100%;box-sizing:border-box;margin:4px 0 6px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#0b1015;color:#fff;font:600 14px inherit}
 #fres{overflow:auto;flex:1}#fres div{padding:7px 4px;border-bottom:1px solid var(--line);cursor:pointer}#fres small{color:#9aa6b4}
 #msg{position:absolute;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:8;background:#b3261e;color:#fff;border-radius:10px;padding:8px 12px;max-width:90vw;display:none}
+
+.btn.on{background:#ffd23f;color:#111;border-color:#ffd23f}
+.sect{display:flex;flex-direction:column;gap:3px;margin:4px 0}.sect .fl{display:flex;gap:10px;align-items:flex-start;background:#f4f6f8;border-left:6px solid var(--c);border-radius:6px;padding:6px 8px;color:#14201f}.sect .fl.on{background:color-mix(in srgb,var(--c) 14%,#fff)}.sect .fl b{min-width:34px;font-size:15px}.sect .fl small{color:#6b7280}
+body.night .lb{background:rgba(8,6,18,.8);border:1px solid var(--c,#ffd23f);box-shadow:0 0 10px var(--c,#ffd23f),0 0 24px color-mix(in srgb,var(--c,#ffd23f) 35%,transparent)}
+body.night .lb .n{color:#fff;text-shadow:0 0 4px var(--c,#ffd23f),0 0 12px var(--c,#ffd23f)}body.night .lb .stem{background:var(--c,#ffd23f)!important;box-shadow:0 0 6px var(--c,#ffd23f)}
+.sm{font-size:12px;color:#5f6b73}.tm{margin:2px 0 6px;color:#14201f}.mon{background:#fff7e0;border:1px solid #f2d27a;border-radius:8px;padding:8px 10px;margin:8px 0;color:#3b2f0b}.mon ul{margin:4px 0 0;padding-left:18px}.ng{margin:4px 0;line-height:1.7}.ng a{color:#0b5cad;text-decoration:none}#plk{display:inline-flex;gap:4px;margin-right:6px}#plk .btn{padding:6px 9px}.st3 li{margin:4px 0;cursor:pointer}
 </style>
 </head>
 <body>
@@ -63,7 +69,7 @@ body.fp #joy{display:block}
  <button class="btn" id="fastB" type="button" hidden>2× 빠르게</button>
  <button class="btn" id="eyeB" type="button" hidden>🚁 드론 높이</button>
  <button class="btn" id="svB" type="button">📷 거리 사진</button>
- <button class="btn" id="fdB" type="button" style="background:#ffd23f;color:#111;border-color:#ffd23f">🔍 주변 찾기</button><button class="btn" id="spB" type="button">🏷 가게 이름표 켬</button>
+ <button class="btn" id="fdB" type="button" style="background:#ffd23f;color:#111;border-color:#ffd23f">🔍 주변 찾기</button><button class="btn" id="spB" type="button">🏷 가게 이름표 켬</button><button class="btn" id="ntB" type="button">🌃 밤 네온</button><button class="btn" id="xrB" type="button">🏢 층별 투시</button>
  <a class="btn" href="plan/" style="text-decoration:none;background:#e4002b;border-color:#e4002b;color:#fff">📋 일정표·정할 것·체크리스트·비용</a>
  <button class="btn" id="setB" type="button">⚙︎</button>
 </div>
@@ -203,7 +209,7 @@ function sampleMissing(L){if(pend)return;const miss=L.filter(o=>!gH.has(keyOf(o)
  scene.sampleHeightMostDetailed(cs).then(r=>{r.forEach((c,i)=>{if(c&&c.height!=null&&isFinite(c.height))gH.set(keyOf(miss[i]),c.height)})}).catch(()=>{}).finally(()=>{pend=false})}
 let lastW=0,cur=[];const V2=new Cesium.Cartesian2();
 scene.postRender.addEventListener(()=>{if(!D)return;const now=performance.now();if(now-lastW>350){lastW=now;cur=want();sampleMissing(cur);const keep=new Set();
-  for(const o of cur){const k=keyOf(o);keep.add(k);let t=live.get(k);if(!t){const el=document.createElement('div');el.className='lb'+(o.k==='s'?' st':o.k==='r'?' rc':o.k==='p'?(o===TARGET?' sp tg':' sp'):'');el.innerHTML=html(o)+'<i class="stem"></i>';el.onclick=()=>detail(o);LAB.appendChild(el);t={o,el,stem:el.querySelector('.stem')};live.set(k,t)}}
+  for(const o of cur){const k=keyOf(o);keep.add(k);let t=live.get(k);if(!t){const el=document.createElement('div');el.className='lb'+(o.k==='s'?' st':o.k==='r'?' rc':o.k==='p'?(o===TARGET?' sp tg':' sp'):'');el.innerHTML=html(o)+'<i class="stem"></i>';el.onclick=()=>detail(o);el.style.setProperty('--c',labCol(o));LAB.appendChild(el);t={o,el,stem:el.querySelector('.stem')};live.set(k,t)}}
   for(const[k,t]of live)if(!keep.has(k)){t.el.remove();live.delete(k)}}
  const W=LAB.clientWidth,H=LAB.clientHeight;const placed=[];const occ=now-(FP.oc||0)>300;if(occ)FP.oc=now;
  for(const t of live.values()){const o=t.o;let g=gH.get(keyOf(o));if(g==null&&!FP.on){try{const h=scene.sampleHeight(Cesium.Cartographic.fromDegrees(o.ll[1],o.ll[0]));if(h!=null&&isFinite(h)){g=h;gH.set(keyOf(o),h)}}catch(_){}}
@@ -218,10 +224,145 @@ scene.postRender.addEventListener(()=>{if(!D)return;const now=performance.now();
 function detail(o){const sh=$('#sheet');let h='';
  if(o.k==='s'){const s=o.s;h=`<h3>${o.i+1}. ${esc(s.t||'')} ${esc(s.ti)}</h3><p>${esc(s.d||'')}</p>${s.exit?`<p>🚪 ${esc(s.exit)}</p>`:''}${(s.tags||[]).length?`<p>${s.tags.map(esc).join(' · ')}</p>`:''}`}
  else if(o.k==='p'){const g=grpOf(o.cat);let bb=null,bd=30;const[kx,kz]=mPer(o.ll[0]);for(const b of D.B){const dd=Math.hypot((b.ll[1]-o.ll[1])*kx,(b.ll[0]-o.ll[0])*kz);if(dd<bd&&b.rows.length){bd=dd;bb=b}}
-  h=`<h3>${g[1].split(' ')[0]} ${esc(o.ko||o.ja)} <small style="color:#6b7280">${esc(o.ko&&o.ja!==o.ko?o.ja:'')}</small></h3><p>${g[1].slice(2)}${o.cat?` <small style="color:#6b7280">(${esc(o.cat)})</small>`:''}</p>${flr(o)?`<p>층: <b>${flr(o)}</b></p>`:''}${o.oh?`<p>🕘 ${esc(o.oh)}</p>`:'<p style="color:#6b7280;font-size:12px">영업시간 정보 없음</p>'}${bb?`<p><b>같은 건물 층별 안내</b> (${esc(bb.t)})</p><ol>${bb.rows.map(r=>`<li><b>${fl(r)}</b>${r.ic} ${esc(r.t)}${r.j?` <small style="color:#6b7280">${esc(r.j)}</small>`:''}</li>`).join('')}</ol>`:''}<div class="row"><a href="#" id="tgo">🎯 여기로 안내</a><a href="${gmap(o.ja||o.ko)}" target="_blank" rel="noopener">구글지도에서 보기</a><a href="${svUrl(o.ll[0],o.ll[1])}" target="_blank" rel="noopener">📷 거리 사진</a></div><p style="font-size:11px;color:#6b7280">가게 이름·위치: © OpenStreetMap 기여자</p>`}
+  h=`<h3>${g[1].split(' ')[0]} ${esc(o.ko||o.ja)} <small style="color:#6b7280">${esc(o.ko&&o.ja!==o.ko?o.ja:'')}</small></h3><p>${g[1].slice(2)}${o.cat?` <small style="color:#6b7280">(${esc(o.cat)})</small>`:''}</p>${flr(o)?`<p>층: <b>${flr(o)}</b></p>`:''}${o.oh?`<p>🕘 ${esc(o.oh)}</p>`:'<p style="color:#6b7280;font-size:12px">영업시간 정보 없음</p>'}${bb?`<p><b>같은 건물 층별 안내</b> (${esc(bb.t)})</p><ol>${bb.rows.map(r=>`<li><b>${fl(r)}</b>${r.ic} ${esc(r.t)}${r.j?` <small style="color:#6b7280">${esc(r.j)}</small>`:''}</li>`).join('')}</ol>`:''}<div class="row"><a href="#" id="xgo">🏢 이 건물 층별 투시</a><a href="#" id="tgo">🎯 여기로 안내</a><a href="${gmap(o.ja||o.ko)}" target="_blank" rel="noopener">구글지도에서 보기</a><a href="${svUrl(o.ll[0],o.ll[1])}" target="_blank" rel="noopener">📷 거리 사진</a></div><p style="font-size:11px;color:#6b7280">가게 이름·위치: © OpenStreetMap 기여자</p>`}
  else if(o.k==='r'){h=`<h3>⭐ ${esc(o.ko)} <small style="color:#6b7280">${esc(o.ja||'')}</small></h3>${o.why?`<p><b>왜 가요?</b> ${esc(o.why)}</p>`:''}${o.d?`<p>${esc(o.d)}</p>`:''}${o.st?`<p>🚃 ${esc(o.st)}</p>`:''}${o.oh?`<p>🕘 ${esc(o.oh)}</p>`:''}${o.p?`<p>💴 ${esc(o.p)}</p>`:''}${o.rv?`<p>👥 ${esc(o.rv)}</p>`:''}${o.tip?`<p>💡 ${esc(o.tip)}</p>`:''}${o.dur?`<p>⏱ ${esc(o.dur)}</p>`:''}<div class="row"><a href="${gmap(o.ja||o.ko)}" target="_blank" rel="noopener">구글지도에서 보기</a><a href="${svUrl(o.ll[0],o.ll[1])}" target="_blank" rel="noopener">📷 거리 사진</a>${(o.src||[]).slice(0,2).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">공식/출처</a>`).join('')}</div>`}
- else{const B=KO.sv;h=`<h3>${esc(o.t)} <small style="color:#6b7280">${esc(o.ja||'')}</small></h3><p style="color:#4b5560;margin:0">${esc(o.sub||'')}</p><ol>${o.rows.map(r=>`<li><b>${fl(r)}</b>${r.ic} ${esc(r.t)}${r.j?` <small style="color:#6b7280">${esc(r.j)}</small>`:''}${r.w&&!r.t.includes(r.w)?`<br><small>무엇: ${esc(r.w)}</small>`:''}${r.n>1?` <small>외 ${r.n-1}곳</small>`:''}<span class="bd ${(B[r.sv]||B[''])[1]}">${(B[r.sv]||B[''])[0]}</span></li>`).join('')}</ol><p style="font-size:12px;color:#5f6b73">층 표시가 없는 가게는 1층으로 추정했어요(1F?). 여기 없는 층은 확인된 정보가 없는 층이에요.</p><div class="row"><a href="${gmap(o.ja||o.t)}" target="_blank" rel="noopener">구글지도에서 보기</a><a href="${svUrl(o.ll[0],o.ll[1])}" target="_blank" rel="noopener">📷 거리 사진(간판 실제 모습)</a></div>`}
- sh.innerHTML=`<button class="btn x" type="button" style="background:#eef0f2;color:#14201f">닫기</button>`+h;sh.classList.add('open');sh.querySelector('.x').onclick=()=>sh.classList.remove('open');const tg=sh.querySelector('#tgo');if(tg)tg.onclick=ev=>{ev.preventDefault();sh.classList.remove('open');setTarget(o)}}
+ else{const B=KO.sv;h=`<h3>${esc(o.t)} <small style="color:#6b7280">${esc(o.ja||'')}</small></h3><p style="color:#4b5560;margin:0">${esc(o.sub||'')}</p><ol>${o.rows.map(r=>`<li><b>${fl(r)}</b>${r.ic} ${esc(r.t)}${r.j?` <small style="color:#6b7280">${esc(r.j)}</small>`:''}${r.w&&!r.t.includes(r.w)?`<br><small>무엇: ${esc(r.w)}</small>`:''}${r.n>1?` <small>외 ${r.n-1}곳</small>`:''}<span class="bd ${(B[r.sv]||B[''])[1]}">${(B[r.sv]||B[''])[0]}</span></li>`).join('')}</ol><p style="font-size:12px;color:#5f6b73">층 표시가 없는 가게는 1층으로 추정했어요(1F?). 여기 없는 층은 확인된 정보가 없는 층이에요.</p><div class="row"><a href="#" id="xgo">🏢 층별 투시(3D)</a><a href="${gmap(o.ja||o.t)}" target="_blank" rel="noopener">구글지도에서 보기</a><a href="${svUrl(o.ll[0],o.ll[1])}" target="_blank" rel="noopener">📷 거리 사진(간판 실제 모습)</a></div>`}
+ sh.innerHTML=`<button class="btn x" type="button" style="background:#eef0f2;color:#14201f">닫기</button>`+h;sh.classList.add('open');sh.querySelector('.x').onclick=()=>sh.classList.remove('open');const tg=sh.querySelector('#tgo');if(tg)tg.onclick=ev=>{ev.preventDefault();sh.classList.remove('open');setTarget(o)};const xg=sh.querySelector('#xgo');if(xg)xg.onclick=ev=>{ev.preventDefault();sh.classList.remove('open');showFloors(o.ll,o)}}
+/* ---------- 🌃 밤 네온: 실제 3D 사진의 간판 색만 살리고 나머지는 밤처럼 ---------- */
+const GCOL={food:'#ff4d6d',cafe:'#ffb703',conv:'#4cc9f0',drug:'#2ee6a6',gift:'#c77dff',wear:'#ff5ec4',game:'#5b7cff',see:'#ffd60a',stay:'#b8c0cc',etc:'#e5e7eb'};
+const grpCol=c=>GCOL[grpOf(c)[0]]||'#ffd23f';
+const labCol=o=>o.k==='p'?grpCol(o.cat):o.k==='b'?(((o.rows||[])[0]||{}).c||'#ffd23f'):o.k==='r'?'#ffd23f':'#ff5a7a';
+let NIGHT=false,NSH=null;
+const nightShader=()=>NSH||(NSH=new Cesium.CustomShader({lightingModel:Cesium.LightingModel.UNLIT,fragmentShaderText:`
+void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material){
+ vec3 c=material.diffuse;float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));
+ float sat=mx>0.0?(mx-mn)/mx:0.0;float lum=dot(c,vec3(0.299,0.587,0.114));
+ float sg=smoothstep(0.42,0.80,sat)*smoothstep(0.40,0.88,mx);
+ float wh=smoothstep(0.82,0.97,lum);
+ material.diffuse=c*vec3(0.17,0.19,0.32)+c*sg*1.75+vec3(wh*0.55)+vec3(0.008,0.010,0.028);}`}));
+function setNight(on){NIGHT=!!on;document.body.classList.toggle('night',NIGHT);try{localStorage.setItem('osk-night',NIGHT?'1':'0')}catch(e){}
+ try{const b=scene.postProcessStages.bloom;b.enabled=NIGHT;if(NIGHT){b.uniforms.glowOnly=false;b.uniforms.contrast=128;b.uniforms.brightness=-0.32;b.uniforms.delta=1.0;b.uniforms.sigma=2.4;b.uniforms.stepSize=1.0}}catch(e){}
+ scene.skyAtmosphere.show=!NIGHT;scene.backgroundColor=NIGHT?Cesium.Color.fromCssColorString('#04050b'):Cesium.Color.BLACK;
+ if(tileset)tileset.customShader=NIGHT?nightShader():undefined;const nb=$('#ntB');if(nb)nb.textContent=NIGHT?'🌃 밤 네온':'☀ 낮 모습'}
+scene.postRender.addEventListener(()=>{if(tileset&&NIGHT&&tileset.customShader!==NSH)tileset.customShader=nightShader()});
+{let v='0';try{v=localStorage.getItem('osk-night')??'0'}catch(e){}setNight(v==='1')}
+$('#ntB').onclick=()=>setNight(!NIGHT);
+/* ---------- 🏢 건물 층별 투시: 진짜 건물 윤곽(OSM) 안에 층을 겹쳐 보이고, 층마다 무엇이 있는지 ---------- */
+const WBF=new Map();
+const inPoly=(P,ll)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[yi,xi]=P[i],[yj,xj]=P[j];if(((yi>ll[0])!==(yj>ll[0]))&&(ll[1]<(xj-xi)*(ll[0]-yi)/(yj-yi)+xi))c=!c}return c};
+const cen=P=>{let a=0,b=0;for(const v of P){a+=v[0];b+=v[1]}return[a/P.length,b/P.length]};
+async function footAt(lat,lon){if(!WIDX)return null;const r=regOf(lat,lon);const[lo0,la0]=WREG[r];const KX=111320*Math.cos(la0*Math.PI/180);const x=(lon-lo0)*KX,z=-(lat-la0)*110950;const T=WIDX.tile;const ks=[];
+ for(let i=Math.floor((x-60)/T);i<=Math.floor((x+60)/T);i++)for(let j=Math.floor((z-60)/T);j<=Math.floor((z+60)/T);j++){const k=r+'_'+i+'_'+j;if(WIDX.set.has(k))ks.push(k)}
+ await Promise.all(ks.map(async k=>{if(WBF.has(k))return;try{const d=await(await fetch('w/'+k+'.json')).json();WBF.set(k,(d.B||[]).map(b=>Object.assign({},b,{ll:b.p.map(v=>[la0-v[1]/110950,lo0+v[0]/KX])})));
+  if(!Array.isArray(WT.get(k))){const L=[];for(const p of d.P){if(!p[2]||p[4]==='big_wheel')continue;L.push({k:'p',ll:[la0-p[1]/110950,lo0+p[0]/KX],ja:p[2],ko:p[3]||'',cat:p[4]||'',oh:p[5]||'',lv:p[6]||''})}WT.set(k,L)}}catch(e){}}));
+ let best=null,bd=28,ba=1e12;const[kx,kz]=mPer(lat);
+ for(const k of ks)for(const b of(WBF.get(k)||[])){if(!b.ll||b.ll.length<3)continue;const c=cen(b.ll);
+  if(inPoly(b.ll,[lat,lon])){const a=Math.abs(b.ll.reduce((s,v,i,P)=>{const w=P[(i+1)%P.length];return s+(v[1]*w[0]-w[1]*v[0])},0));if(bd>0||a<ba){best=b;bd=0;ba=a}continue}
+  if(bd>0){const d=Math.hypot((c[1]-lon)*kx,(c[0]-lat)*kz);if(d<bd){bd=d;best=b}}}
+ return best}
+let XR=null;
+function clearX(){if(!XR)return;for(const p of XR.prims)scene.primitives.remove(p);for(const e of XR.ents)viewer.entities.remove(e);XR=null;const xb=$('#xrB');if(xb)xb.classList.remove('on')}
+const fName=n=>n==='?'?'층?':n<0?'B'+(-n):n+'F';
+async function showFloors(ll,hint){clearX();msg('건물 층별 정보를 모으는 중…',2500);
+ const f=await footAt(ll[0],ll[1]);const[kx,kz]=mPer(ll[0]);
+ let db=hint&&hint.k==='b'?hint:null;
+ if(!db&&D){let bd=40;for(const b of D.B){if(!b.rows||!b.rows.length)continue;const d=Math.hypot((b.ll[1]-ll[1])*kx,(b.ll[0]-ll[0])*kz);if(f&&inPoly(f.ll,b.ll)&&d<120){if(bd>=0||d<-bd){db=b;bd=-d}continue}if(bd>=0&&d<bd){bd=d;db=b}}}
+ const FL=new Map();const addF=(n,it)=>{const a=FL.get(n)||[];if(!a.some(x=>x.t===it.t||(it.j&&x.j===it.j)))a.push(it);FL.set(n,a)};
+ if(db)for(const r of db.rows){const it={t:r.t,j:r.j||'',ic:r.ic||'•',c:r.c||'#ffd23f',w:r.w||'',sv:r.sv||''};if(r.f0==null){addF('?',it);continue}const a=Math.min(r.f0,r.f1??r.f0),b=Math.max(r.f0,r.f1??r.f0);for(let n=a;n<=b;n++)if(n!==0)addF(n,it)}
+ if(f)for(const p of allShops()){if(!inPoly(f.ll,p.ll))continue;const g=grpOf(p.cat);const l=parseFloat(p.lv);const n=isNaN(l)?'?':(l<0?Math.round(l):Math.max(1,Math.round(l)));addF(n,{t:p.ko||p.ja,j:p.ko&&p.ja!==p.ko?p.ja:'',ic:g[1].split(' ')[0],c:grpCol(p.cat),w:g[1].slice(2),sv:'osm'})}
+ const hM=(f&&f.h)||(db&&db.h)||0;const nums=[...FL.keys()].filter(n=>n!=='?');
+ const pos=nums.filter(n=>n>0);const guess=!pos.length;let top=Math.min(60,pos.length?Math.max(...pos):Math.max(1,Math.round(hM/3.4)));const bot=Math.min(1,...nums.filter(n=>n<0));
+ const FH=hM>0?Math.max(2.8,Math.min(6.5,hM/top)):3.4;
+ const poly=f?f.ll:(()=>{const dy=7/kz,dx=7/kx;return[[ll[0]-dy,ll[1]-dx],[ll[0]-dy,ll[1]+dx],[ll[0]+dy,ll[1]+dx],[ll[0]+dy,ll[1]-dx]]})();const c=cen(poly);
+ let g0=FP.on&&FP.gh!=null?FP.gh:null;
+ if(tileset){try{const out=poly.map(v=>{const dy=(v[0]-c[0])*kz,dx=(v[1]-c[1])*kx,L=Math.hypot(dx,dy)||1;return Cesium.Cartographic.fromDegrees(v[1]+dx/L*4/kx,v[0]+dy/L*4/kz)});const r=await scene.sampleHeightMostDetailed(out);const hs=r.map(q=>q&&q.height).filter(h=>h!=null&&isFinite(h));if(hs.length)g0=Math.min(...hs)}catch(e){}}
+ if(g0==null){const h=groundAt(c[0],c[1]);g0=h!=null?h-(hM||0):0}
+ const cg=Cesium.Cartographic.fromCartesian(cam.positionWC);const me=[Cesium.Math.toDegrees(cg.latitude),Cesium.Math.toDegrees(cg.longitude)];
+ let pv=poly[0],pd=1e9;for(const v of poly){const d=Math.hypot((v[1]-me[1])*kx,(v[0]-me[0])*kz);if(d<pd){pd=d;pv=v}}
+ const inst=[],ents=[];const hier=new Cesium.PolygonHierarchy(poly.map(v=>C3(v[0],v[1])));
+ for(let n=bot;n<=top;n++){if(n===0)continue;const its=FL.get(n)||[];const base=g0+(n>0?n-1:n)*FH;
+  const col=its.length?Cesium.Color.fromCssColorString(its[0].c).withAlpha(.40):Cesium.Color.WHITE.withAlpha(.09);
+  inst.push(new Cesium.GeometryInstance({geometry:new Cesium.PolygonGeometry({polygonHierarchy:hier,height:base+.12,extrudedHeight:base+FH*.84,vertexFormat:Cesium.PerInstanceColorAppearance.VERTEX_FORMAT}),attributes:{color:Cesium.ColorGeometryInstanceAttribute.fromColor(col)}}));
+  const txt=its.length?`${fName(n)}  ${its.slice(0,3).map(x=>x.ic+' '+cut(x.t,11)).join('   ')}${its.length>3?`  외 ${its.length-3}`:''}`:fName(n);
+  ents.push(viewer.entities.add({position:C3(pv[0],pv[1],base+FH*.42),label:{text:txt,font:its.length?'700 15px "Noto Sans KR",system-ui,sans-serif':'600 12px system-ui,sans-serif',fillColor:Cesium.Color.WHITE,showBackground:true,backgroundColor:its.length?Cesium.Color.fromCssColorString(its[0].c).withAlpha(.86).darken(.35,new Cesium.Color()):Cesium.Color.fromCssColorString('#101820').withAlpha(.6),backgroundPadding:new Cesium.Cartesian2(8,4),horizontalOrigin:Cesium.HorizontalOrigin.LEFT,verticalOrigin:Cesium.VerticalOrigin.CENTER,pixelOffset:new Cesium.Cartesian2(16,0),disableDepthTestDistance:Number.POSITIVE_INFINITY,scaleByDistance:new Cesium.NearFarScalar(40,1,900,.5)}}))}
+ const prims=[];if(inst.length){const ap=new Cesium.PerInstanceColorAppearance({translucent:true,closed:true,renderState:{depthTest:{enabled:false},depthMask:false,blending:Cesium.BlendingState.ALPHA_BLEND}});prims.push(scene.primitives.add(new Cesium.Primitive({geometryInstances:inst,appearance:ap,asynchronous:false})))}
+ XR={prims,ents};const xb=$('#xrB');if(xb)xb.classList.add('on');
+ if(!FP.on){try{cam.flyToBoundingSphere(new Cesium.BoundingSphere(C3(c[0],c[1],g0+top*FH/2),Math.max(25,top*FH*.7)),{offset:new Cesium.HeadingPitchRange(cam.heading,deg(-22),Math.max(110,top*FH*2.6)),duration:1.2})}catch(e){}}
+ const name=(db&&db.t)||(f&&(f.k||f.n))||(hint&&(hint.ko||hint.ja||hint.t))||'이 건물';const ja=(db&&db.ja)||(f&&f.n&&f.n!==name?f.n:'');
+ const rowsH=[];for(let n=top;n>=bot;n--){if(n===0)continue;const its=FL.get(n)||[];rowsH.push(`<div class="fl${its.length?' on':''}" style="--c:${its.length?its[0].c:'#3a4650'}"><b>${fName(n)}</b><span>${its.length?its.map(x=>`${x.ic} ${esc(x.t)}${x.j?` <small>${esc(x.j)}</small>`:''}`).join('<br>'):'<small>확인된 가게 정보 없음</small>'}</span></div>`)}
+ const unk=FL.get('?')||[];
+ const sh=$('#sheet');sh.innerHTML=`<button class="btn x" type="button" style="background:#eef0f2;color:#14201f">닫기</button><h3>🏢 ${esc(name)} ${ja?`<small style="color:#6b7280">${esc(ja)}</small>`:''}</h3><p style="margin:2px 0 8px;color:#4b5560">층별 단면 · ${guess?'높이로 어림한 ':'가게 정보가 있는 층까지 '}${top}층${bot<0?` + 지하 ${-bot}층`:''}${hM?` · 건물 높이 약 ${Math.round(hM)}m`:''}. 3D에는 층이 건물 안에 비쳐 보여요.</p><div class="sect">${rowsH.join('')}</div>${unk.length?`<p style="margin:8px 0 2px"><b>층 표시가 없는 가게</b> (대개 1층)</p><div class="sect">${unk.map(x=>`<div class="fl on" style="--c:${x.c}"><b>?</b><span>${x.ic} ${esc(x.t)}${x.j?` <small>${esc(x.j)}</small>`:''}</span></div>`).join('')}</div>`:''}<div class="row"><a href="#" id="xoff">투시 끄기</a><a href="${gmap((db&&(db.ja||db.t))||name)}" target="_blank" rel="noopener">구글지도</a><a href="${svUrl(c[0],c[1])}" target="_blank" rel="noopener">📷 거리 사진</a></div><p style="font-size:11px;color:#6b7280">층 정보: 공식 층 안내·조사·OpenStreetMap(© 기여자). 비어 있는 층은 확인된 정보가 없는 층이고, 지어내 넣지 않았어요. 건물 모양·높이: OpenStreetMap.</p>`;
+ sh.classList.add('open');sh.querySelector('.x').onclick=()=>sh.classList.remove('open');sh.querySelector('#xoff').onclick=ev=>{ev.preventDefault();clearX();sh.classList.remove('open')};
+ if(!f&&!db)msg('이 자리의 건물 모양을 못 찾았어요. 건물 가까이에서 다시 눌러 보세요.',4000)}
+let TAPX=false;
+$('#xrB').onclick=()=>{if(XR){clearX();TAPX=false;return}TAPX=!TAPX;$('#xrB').classList.toggle('on',TAPX);msg(TAPX?'층별로 보고 싶은 건물을 화면에서 눌러 주세요':'',TAPX?4000:1)};
+new Cesium.ScreenSpaceEventHandler(scene.canvas).setInputAction(e=>{if(!TAPX)return;let p=null;try{p=scene.pickPosition(e.position)}catch(_){}
+ if(!p){const r=cam.getPickRay(e.position);if(r){const t=-Cesium.Cartesian3.dot(r.origin,r.direction);p=null}}
+ if(!p){msg('건물 위를 눌러 주세요(3D가 다 그려진 뒤에).',3000);return}const g=Cesium.Cartographic.fromCartesian(p);TAPX=false;showFloors([Cesium.Math.toDegrees(g.latitude),Cesium.Math.toDegrees(g.longitude)])},Cesium.ScreenSpaceEventType.LEFT_CLICK);
+window.__X={showFloors,clearX,setNight};/* ---------- 내 일정(일정표와 같은 저장본)을 실제 3D에 그대로: A·B·C안, 직접 넣은 곳, 시간 ---------- */
+const LOC=(x,z)=>[34.67-z/110950,135.5+x/(111320*Math.cos(34.67*Math.PI/180))];
+let PL=null,BASE_DAYS=null,AUTO=null,PK='';try{PK=localStorage.getItem('osk-3dplan')||''}catch(e){}
+const tmm=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(t||'');return m?+m[1]*60+ +m[2]:null};
+const fmt=v=>{v=Math.round(v);return String(Math.floor(v/60)%24).padStart(2,'0')+':'+String(((v%60)+60)%60).padStart(2,'0')};
+const legMin=L=>!L?0:L.min!=null?L.min:L.m==='walk'?L.len/70:L.m==='bus'?L.len/300+5:L.len/(L.len>10000?1000:500)+4;
+function legOf(id,a,b){let L=D.legs[id];if(L)return L;if(/^fb_/.test(id)&&a&&b&&D.S[a]&&D.S[b]){const dd=dist(D.S[a],D.S[b]);const m=dd<1500?'walk':'train';return D.legs[id]={m,len:Math.round(dd*(m==='walk'?1.25:1.15)),p:[D.S[a],D.S[b]],fb:1}}return null}
+function timeDay(st,first){let prev=null,pv=first;for(const s of st){s._L=(s.legs||[]).map(id=>legOf(id,pv,s.at)).filter(Boolean);s._from=pv;const tr=s._L.reduce((a,L)=>a+legMin(L),0);let t;
+  if(!prev)t=s.lock&&s.lockT!=null?s.lockT:(tmm(s.t0)??480);else{const c=prev._st+prev._tr+(prev.dw||0);t=s.lock&&s.lockT!=null?Math.max(c,s.lockT):c}
+  s._st=t;s._tr=tr;s.t=fmt(t);s.arr=fmt(t+tr);prev=s;if(s.at&&D.S[s.at])pv=s.at}}
+async function loadMyPlan(){let st=null;const h={Accept:'application/vnd.github.raw+json'};try{const t=localStorage.getItem('osk-gh');if(t)h.Authorization='Bearer '+t}catch(e){}
+ try{let r=await fetch('https://api.github.com/repos/wkdqlwn1212-a11y/osaka-trip/contents/state.json?ref=sync&_='+Date.now(),{headers:h,cache:'no-store'});if(!r.ok)r=await fetch('https://raw.githubusercontent.com/wkdqlwn1212-a11y/osaka-trip/sync/state.json?_='+Date.now(),{cache:'no-store'});if(r.ok)st=await r.json()}catch(e){}
+ if(!st||!st.plans){msg('일정표 저장본을 못 불러와서 기본 일정으로 보여요(인터넷 확인).',5000);return}
+ PL={P:JSON.parse(st.plans),cur:st.cur||'A'};if(!PK||!PL.P[PK])PK=PL.cur;
+ const bar=document.createElement('span');bar.id='plk';bar.innerHTML=['A','B','C'].filter(k=>PL.P[k]).map(k=>`<button class="btn" data-k="${k}" type="button">${k}안${k===PL.cur?'·지금':''}</button>`).join('');$('#days').before(bar);bar.onclick=e=>{const b=e.target.closest('[data-k]');if(b)useP(b.dataset.k)};useP(PK)}
+function useP(k){if(!PL||!PL.P[k])return;PK=k;try{localStorage.setItem('osk-3dplan',k)}catch(e){}const p=PL.P[k];
+ for(const kk in(p.places||{})){const v=p.places[kk];if(!D.S[kk])D.S[kk]=LOC(v[0],v[1]);if(v[2]&&D.names&&!D.names[kk])D.names[kk]=v[2]}
+ D.days=BASE_DAYS.map((b,i)=>{const st=JSON.parse(JSON.stringify((p.days||[])[i]||b.steps));timeDay(st,i===0?null:'HOTEL');const nm=(p.names&&p.names[b.id])||b.name;
+  const main=st.filter(s=>s.at&&!/→/.test(s.ti)).map(s=>cut(s.ti.replace(/^(저녁|점심|아침|카페|간식)\s*:\s*/,''),14));const last=st[st.length-1];
+  return Object.assign({},b,{name:nm,sub:`${st[0]?st[0].t:''} 출발 → ${main.join(' → ')}${last?` → ${last.arr} 도착`:''}`,steps:st})});
+ document.querySelectorAll('#plk .btn').forEach(x=>x.classList.toggle('on',x.dataset.k===k));buildDays();showDay(curDay)}
+(function waitD(){if(!D){setTimeout(waitD,300);return}if(BASE_DAYS)return;BASE_DAYS=JSON.parse(JSON.stringify(D.days));
+ fetch('plan3d.json').then(r=>r.json()).then(j=>{for(const k in j.legs)D.legs[k]=j.legs[k];for(const k in j.S)if(!D.S[k])D.S[k]=j.S[k]}).catch(()=>{}).finally(loadMyPlan)})();
+/* 일정 목록: 시간·제목, 누르면 친절한 안내 */
+openSteps=function(){if(!D)return;const d=D.days[curDay];const sh=$('#sheet');
+ sh.innerHTML=`<button class="btn x" type="button" style="background:#eef0f2;color:#14201f">닫기</button><h3 style="color:${d.c}">${esc(d.t)} ${esc(d.name)}</h3>${PL?`<p class="sm">일정표에 저장된 <b>${PK}안</b> 그대로예요. 폰·PC 어디서 봐도 같아요.</p>`:''}<ol class="st3">${d.steps.map((s,k)=>`<li class="stp" data-k="${k}"><b>${s.t||''}</b> ${esc(s.ti)}${s.user?' <small>(직접 넣은 곳)</small>':''}${s.pick?` <small>✓ ${esc(s.pick.nm)}</small>`:''}<br><small>${esc(cut(s.d||'',64))}</small></li>`).join('')}</ol><p class="sm">누르면 그 장소 안내: 어떻게 가는지 · 돈 · 주변에서 살 수 있는 것 · 건물 층별.</p>`;
+ sh.classList.add('open');sh.querySelector('.x').onclick=()=>sh.classList.remove('open');sh.onclick=e=>{const li=e.target.closest('.stp');if(!li)return;const k=+li.dataset.k;const s=d.steps[k];detail({k:'s',ll:s.at&&D.S[s.at],s,i:k,id:'s'+curDay+'_'+k})}};
+/* 장소 안내 카드 */
+const dirOf=(a,b)=>{const[kx,kz]=mPer(a[0]);const an=Math.atan2((b[1]-a[1])*kx,(b[0]-a[0])*kz)*180/Math.PI;if(FP.on){const rel=((an-FP.hd*180/Math.PI)%360+540)%360-180;return Math.abs(rel)<30?'앞':Math.abs(rel)>150?'뒤':rel>0?(rel<100?'앞 오른쪽':'오른쪽 뒤'):(rel>-100?'앞 왼쪽':'왼쪽 뒤')}return['북','북동','동','남동','남','남서','서','북서'][Math.round(((an+360)%360)/45)%8]+'쪽'};
+function nearHTML(p){const L=[];const[kx,kz]=mPer(p[0]);for(const q of allShops()){const d=Math.hypot((q.ll[1]-p[1])*kx,(q.ll[0]-p[0])*kz);if(d<=230)L.push([q,d])}
+ if(!L.length)return'<p class="sm">주변 가게를 불러오는 중이에요…</p>';const G=new Map();for(const[q,d]of L.sort((a,b)=>a[1]-b[1])){const g=grpOf(q.cat);if(g[0]==='etc'||g[0]==='stay')continue;if(!G.has(g[0]))G.set(g[0],{g,a:[]});G.get(g[0]).a.push([q,d])}
+ return`<p style="margin:10px 0 4px"><b>🛍 걸어서 3분(230m) 안에서 살 수 있는 것·먹을 곳</b></p>`+GRP.filter(g=>G.has(g[0])).map(g=>{const a=G.get(g[0]).a;return`<div class="ng"><b>${g[1]}</b> <small>${a.length}곳</small><br>${a.slice(0,6).map(([q,d])=>`<a href="#" data-sh="${q.ll[0]},${q.ll[1]},${esc(q.ja)}">${esc(cut(q.ko||q.ja,13))}${flr(q)?` <small>${flr(q)}</small>`:''} <small>${Math.round(d/10)*10}m ${dirOf(p,q.ll)}</small></a>`).join(' · ')}</div>`}).join('')}
+function money(s){const per=t=>String(t).replace(/1인\s*(약\s*)?¥([\d,]+)(?:~([\d,]+))?/g,(m,_,a,b)=>{const f=v=>(+v.replace(/,/g,'')*4).toLocaleString();return m+` → 4명 ¥${f(a)}${b?'~'+f(b):''}`});
+ const tg=(s.tags||[]).map(t=>esc(per(t))),meal=s.meal?esc(per(s.meal)):'';
+ const tips=[s.d,s.rest,s.exit].filter(Boolean).join(' ').split(/(?:\.\s+|。|\)\.\s*|\s·\s)/).map(x=>x.trim()).filter(x=>x.length>6&&/무료|면세|할인|패스|싸요|싼 |저렴|아끼|바가지|정가|교통카드|ICOCA|현금|카드 가능|정리권|마감|휴무|줄이 길|붐비|예약(?:\s*필요|해 두|\s*불가|제)/.test(x)).slice(0,6);
+ return(tg.length||meal||tips.length)?`<div class="mon"><b>💴 돈·시간 아끼는 실행 정보</b>${tg.length?`<br>${tg.join(' · ')}`:''}${meal?`<br>🍽 ${meal}`:''}${tips.length?`<ul>${tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`:''}
+const _detail=detail;
+detail=function(o){if(o.k!=='s')return _detail(o);const s=o.s,p=o.ll||(s.at&&D.S[s.at]);const sh=$('#sheet');if(p)shopsNear(p[0],p[1],240);
+ const how=(s._L||[]).length?(s._L.map(L=>L.m==='walk'?`🚶 걸어서 약 ${Math.max(1,Math.round(legMin(L)))}분(${Math.round(L.len)}m)`:`${L.m==='bus'?'🚌':'🚃'} ${L.m==='bus'?'버스·택시':'전철'} 약 ${Math.round(legMin(L))}분`).join(' → ')):'';
+ const fd=(s.food||[]).filter(f=>f[0]);
+ sh.innerHTML=`<button class="btn x" type="button" style="background:#eef0f2;color:#14201f">닫기</button><h3>${o.i+1}. ${esc(s.ti)}</h3><p class="tm">🕘 <b>${s.t||''}</b>${s._tr>=1?` 출발 → <b>${s.arr}</b> 도착`:''}${s.dw>=1?` · 머무는 시간 약 ${Math.round(s.dw)}분`:''}${s.lock?' · ⏰ 시간 고정':''}</p>${how?`<p>${how}</p>`:''}<p>${esc(s.d||'')}</p>${s.exit?`<p>🚪 <b>나가는 곳·찾아가기</b> ${esc(s.exit)}</p>`:''}${s.rest?`<p>💡 ${esc(s.rest)}</p>`:''}${s.pick?`<p>✓ 고른 곳: <b>${esc(s.pick.nm)}</b></p>`:''}
+ ${fd.length?`<p style="margin:8px 0 2px"><b>🍽 먹을 곳(후보)</b></p><ol>${fd.map(f=>`<li><b>${esc(f[0])}</b> ${esc(f[1]||'')}${f[2]?` <a href="${esc(f[2])}" target="_blank" rel="noopener">자세히</a>`:''}</li>`).join('')}</ol>`:''}${money(s)}
+ ${(s.alt||[]).length?`<p style="margin:8px 0 2px"><b>🔀 다른 방법</b></p><ol>${s.alt.map(a=>`<li><b>${esc(a[0])}</b> ${esc(a[1]||'')}</li>`).join('')}</ol>`:''}
+ <div id="near3">${p?nearHTML(p):''}</div><div class="row">${p?`<a href="#" data-a="walk">▶ 앞 장소에서 여기까지 따라 걷기</a><a href="#" data-a="fp">🚶 여기서 1인칭</a><a href="#" data-a="xr">🏢 이 건물 층별</a><a href="#" data-a="fly">📍 위에서 보기</a>`:''}<a href="${gmap((D.names&&s.at&&D.names[s.at])||s.ti)}" target="_blank" rel="noopener">구글지도</a>${p?`<a href="${svUrl(p[0],p[1])}" target="_blank" rel="noopener">📷 거리 사진</a>`:''}${s.src?`<a href="${esc(s.src)}" target="_blank" rel="noopener">출처</a>`:''}</div>`;
+ sh.classList.add('open');sh.querySelector('.x').onclick=()=>sh.classList.remove('open');
+ sh.onclick=e=>{const a=e.target.closest('[data-a]');if(a){e.preventDefault();sh.classList.remove('open');const w=a.dataset.a;if(w==='walk')walkTo(o.i);else if(w==='fp')fpAt(p,FP.hd,true);else if(w==='xr')showFloors(p,null);else fly(p);return}
+  const q=e.target.closest('[data-sh]');if(q){e.preventDefault();const[la,lo,...ja]=q.dataset.sh.split(',');const it=allShops().find(z=>z.ll[0]===+la&&z.ll[1]===+lo)||{k:'p',ll:[+la,+lo],ja:ja.join(','),ko:'',cat:''};detail(it)}};
+ if(p){let n=0;const iv=setInterval(()=>{const el=$('#near3');if(!el||!sh.classList.contains('open')||++n>8){clearInterval(iv);return}el.innerHTML=nearHTML(p)},900)}};
+/* ▶ 따라 걷기: 실제 길(경로선)을 1인칭으로 걸어가며 주변 가게 이름표가 보여요. 전철 구간은 내리는 곳으로 넘어가요 */
+function walkTo(k){const d=D.days[curDay];const s=d.steps[k];if(!s)return;const segs=[];
+ for(const L of(s._L||[]))segs.push({walk:L.m==='walk',p:L.p,min:legMin(L),m:L.m});
+ const to=s.at&&D.S[s.at];if(!segs.length&&to)segs.push({walk:true,p:[to],min:0});if(!segs.length){msg('이 단계는 경로가 없어요',3000);return}
+ const st=(s._from&&D.S[s._from])||segs[0].p[0];FP.lat=st[0];FP.lon=st[1];FP.gh=null;FP.eye=Math.min(FP.eye,1.7)<1.8?FP.eye:12;if(!FP.on)setFP(true);FP.pt=deg(-6);
+ AUTO={segs,si:0,pi:0,t:performance.now(),o:{k:'s',ll:to,s,i:k,id:'s'+curDay+'_'+k},n:0};hud(`▶ ${s.ti} — 걸어가는 중 (화면을 움직이면 멈춰요)`);shopsNear(st[0],st[1])}
+scene.preRender.addEventListener(()=>{if(!AUTO)return;if(!FP.on){AUTO=null;return}const now=performance.now();const dt=Math.min(.1,(now-AUTO.t)/1000);AUTO.t=now;
+ if(FP.keys.size||FP.joy.id!=null){AUTO=null;hud('직접 걷기로 바꿨어요');return}
+ const sg=AUTO.segs[AUTO.si];if(!sg){const o=AUTO.o;AUTO=null;hud('도착: '+o.s.ti);detail(o);return}
+ if(!sg.walk){if(!AUTO.w){AUTO.w=now;hud(`${sg.m==='bus'?'🚌 버스·택시':'🚃 전철'} 약 ${Math.round(sg.min)}분 — 내리는 곳으로 넘어가요`)}if(now-AUTO.w>1700){const e=sg.p[sg.p.length-1];FP.lat=e[0];FP.lon=e[1];FP.gh=null;AUTO.si++;AUTO.pi=0;AUTO.w=0;shopsNear(e[0],e[1])}return}
+ let left=(FP.fast?14:6)*dt;
+ while(left>0&&AUTO.pi<sg.p.length){const tg=sg.p[AUTO.pi];const[kx,kz]=mPer(FP.lat);const dx=(tg[1]-FP.lon)*kx,dy=(tg[0]-FP.lat)*kz,dd=Math.hypot(dx,dy);
+  if(dd>0.5){let df=Math.atan2(dx,dy)-FP.hd;while(df>Math.PI)df-=2*Math.PI;while(df<-Math.PI)df+=2*Math.PI;FP.hd+=df*Math.min(1,dt*2.5)}
+  if(dd<=left){FP.lat=tg[0];FP.lon=tg[1];left-=dd;AUTO.pi++}else{FP.lat+=dy/dd*left/kz;FP.lon+=dx/dd*left/kx;left=0}}
+ if(AUTO.pi>=sg.p.length){AUTO.si++;AUTO.pi=0}if(++AUTO.n%40===0)shopsNear(FP.lat,FP.lon)});
+
 window.__R={viewer,FP,D:()=>D,fpAt,setFP};
 })();
 </script>
