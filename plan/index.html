@@ -1468,8 +1468,8 @@ G.bmatFor=()=>bmatShared||(bmatShared=facadeMat({}));
 let bOpac=1;G.setBO=o=>{if(Math.abs(o-bOpac)<.01)return;bOpac=o;for(const m of bmats){m.opacity=o;m.transparent=o<.999;m.depthWrite=o>.999}};
 /* ---------- 땅·길(램버트, 밤에는 정점색으로 빛나게) ---------- */
 function groundMat(off){const m=new THREE.MeshLambertMaterial({vertexColors:true,polygonOffset:true,polygonOffsetFactor:off,polygonOffsetUnits:off*2});
- m.onBeforeCompile=sh=>{fogify(sh);sh.uniforms.uNightE=U.uNightE;sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uNightE;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*uNightE;')};
- m.customProgramCacheKey=()=>'gnd2';return m}
+ m.onBeforeCompile=sh=>{fogify(sh);sh.uniforms.uNightE=U.uNightE;sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vGW;').replace('#include <project_vertex>','#include <project_vertex>\nvGW=(modelMatrix*vec4(transformed,1.0)).xyz;');sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uNightE;varying vec3 vGW;').replace('#include <color_fragment>','#include <color_fragment>\n{vec2 fw2=fwidth(vGW.xz);float px=max(fw2.x,fw2.y);float n1=fract(sin(dot(floor(vGW.xz*9.0),vec2(12.9898,78.233)))*43758.5453);float n2=fract(sin(dot(floor(vGW.xz*1.7),vec2(39.34,11.13)))*24634.63);diffuseColor.rgb*=mix(.92+.14*n1,1.0,smoothstep(.04,.12,px))*(.96+.07*n2);}').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*uNightE;')};
+ m.customProgramCacheKey=()=>'gnd3';return m}
 G.groundMat=groundMat;
 /* ---------- 물(물결 법선, 하늘 환경 반사·햇빛 반짝임은 PBR이, 알파 0 = SSR 표시) ---------- */
 function waterMat(off){const m=new THREE.MeshStandardMaterial({color:0x1d4a60,roughness:.32,metalness:0,envMapIntensity:.42});
@@ -1580,7 +1580,7 @@ const PALH={w:['#ffffff','#f6f1e8','#eef2f5','#f5ebe0','#e9e9e9','#faf3e3','#e6d
  g:['#ffffff','#e8f0f4','#f0f0f0','#e4ece8'],t:['#ffffff','#f3ece4','#ece4da'],k:['#ffffff','#f4efe4','#e8e2d6','#d9e0e6','#f0e4d8','#e2dccd']};
 const PALL={};for(const k in PALH)PALL[k]=PALH[k].map(toLin);
 const ROOFT={tile:['#ffffff','#e9edf2','#f3ede6','#d9dadc'].map(toLin),metal:['#8fa9cf','#b46a5f','#7aa58c','#e6e6e6','#9b8f7e','#6f86a8'].map(toLin),temple:['#c5c9cf'].map(toLin)};
-const RCG=[[.36,.37,.40],[.36,.37,.40],[.37,.38,.41],[.39,.40,.43],[.42,.43,.46],[.48,.49,.51],[.49,.50,.52],[.55,.55,.56],[.70,.66,.60],[.52,.52,.53],[.66,.63,.58],[.62,.60,.55],[.60,.58,.55],[.58,.6,.6],[.38,.39,.42],[.39,.40,.43],[.42,.43,.46],[.37,.38,.41]].map(G.linA);
+/* v20: 아스팔트가 하늘빛을 받아 진한 파랑(물처럼)으로 보이던 문제 → 푸른 기 뺀 아스팔트 회색 */const RCG=[[.40,.40,.39],[.40,.40,.39],[.41,.41,.40],[.42,.42,.41],[.45,.45,.44],[.50,.50,.49],[.51,.51,.50],[.56,.56,.55],[.70,.66,.60],[.54,.54,.53],[.66,.63,.58],[.62,.60,.55],[.60,.58,.55],[.60,.59,.56],[.41,.41,.40],[.42,.42,.41],[.45,.45,.44],[.41,.41,.40]].map(G.linA);
 const pickA=(arr,q)=>arr[Math.min(arr.length-1,Math.floor(q*arr.length))];
 /* 건물 종류·높이·면적·씨앗으로 외벽(u)·1층(g: 층+1)·지붕(r) 고르기 */
 function styleOf(key,cat,h,area,s1,s2){const trad=TRADK.has(key)||/^ck/.test(key);
@@ -3009,8 +3009,8 @@ function buildingAt(cx2,cy2){const r=renderer.domElement.getBoundingClientRect()
 const SHIDE=new Set(['area','rec','zone','tip','poi','radar']);
 const FOCD=TD.foc||{b:{},s:{},w:{},r:[]};
 const HLC={in:[1.0,0.36,0.02],see:[0.10,0.45,1.0],pass:[1.0,0.68,0.42]},HLH={in:'#ff5c05',see:'#1a73ff',st:'#12b886',wt:'#38bdf8',fl:'#ffd60a'};
-const HL={saved:new Map(),dirty:new Set(),grp:new THREE.Group(),key:'',n:0};scene.add(HL.grp);
-const HLM={st:new THREE.MeshBasicMaterial({color:HLH.st,transparent:true,opacity:.85,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-12,toneMapped:false}),
+const HL={saved:new Map(),dirty:new Set(),grp:new THREE.Group(),key:'',n:0};scene.add(HL.grp);window.__HL=HL;window.__HLM=null;
+const HLM=window.__HLM={st:new THREE.MeshBasicMaterial({color:HLH.st,transparent:true,opacity:.85,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-12,toneMapped:false}),
  wt:new THREE.MeshBasicMaterial({color:HLH.wt,transparent:true,opacity:.62,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-12,toneMapped:false}),
  fl:new THREE.MeshBasicMaterial({color:HLH.fl,transparent:true,opacity:.95,depthWrite:false,side:THREE.DoubleSide,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-16})};
 const focRule=s=>{if(!s||!s.at)return null;let def=null;for(const r of FOCD.r||[]){if(r.at!==s.at)continue;if(r.ti){try{if(new RegExp(r.ti).test(s.ti||''))return r}catch(e){}}else if(!def)def=r}return def};
