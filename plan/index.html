@@ -524,6 +524,7 @@ body.fpm .crst{top:auto!important;bottom:auto!important;top:140px!important}
 #fpui .fpcard .kw{font-weight:800}#fpui .fpcard .kj{color:#7a8088;font-weight:600;font-size:11px}
 
 #fpui .fpcred{position:absolute;right:8px;bottom:2px;font:600 9.5px/1.2 "Gothic A1",sans-serif;color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.7);pointer-events:none}
+#sgcard{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:3000;background:#fff;color:#111;border-radius:14px;padding:12px 16px;box-shadow:0 8px 30px rgba(0,0,0,.35);font:15px/1.5 system-ui,sans-serif;min-width:260px;max-width:92vw}#sgcard b{font-size:18px}#sgcard .k{color:#555}#sgcard .g{font-size:12px;color:#777}#sgcard .r{display:flex;gap:10px;align-items:center;margin-top:6px}#sgcard button{border:0;background:#eee;border-radius:8px;padding:6px 12px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style id="v132">
@@ -2416,6 +2417,63 @@ const CITYP=fetchJ('data/city.json').catch(()=>null);const CRIP=fetch('data/cr_i
 const [TW,TS,TE,TN]=T.bbox,NX=T.nx,NY=T.ny,EX=1.1;const dec=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));const HB=dec(T.h),MB=dec(T.m);
 const hLL=(lo,la)=>{const fx=Math.max(0,Math.min(NX-1.001,(lo-TW)/(TE-TW)*(NX-1))),fy=Math.max(0,Math.min(NY-1.001,(TN-la)/(TN-TS)*(NY-1)));const i=fx|0,j=fy|0,a=fx-i,b=fy-j,g=(x,y)=>(HB[y*NX+x]-2)*5;return Math.max(0,(g(i,j)*(1-a)+g(i+1,j)*a)*(1-b)+(g(i,j+1)*(1-a)+g(i+1,j+1)*a)*b)*EX};
 const terrY=(x,z)=>{const[lo,la]=toLL(x,z);return hLL(lo,la)};
+/* ===== v19 실제 가게 간판: OSM 가게 이름·종류·층을 건물 정면에 (일본어 크게 + 한국어 작게). 색은 확인 전이라 한 가지 기본형(지어내지 않음) ===== */
+const SG=(()=>{const W={idx:null,set:null,tiles:new Map(),meshes:new Map(),busy:false,last:0,hits:[]};
+ const REG={osaka:[135.5,34.67],kyoto:[135.775,34.99],nara:[135.83,34.683],kobe:[135.21,34.665],kix:[135.243,34.434]};
+ const regOf=(lat,lon)=>{let b='osaka',bd=1e9;for(const k in REG){const d=Math.hypot((lon-REG[k][0])*91.5,(lat-REG[k][1])*111);if(d<bd){bd=d;b=k}}return b};
+ const ICON=[[/ramen|noodle|udon|soba/,'🍜'],[/sushi|seafood|crab/,'🍣'],[/okonomiyaki|takoyaki|kushi|yakiniku|steak|beef|tonkatsu|yakitori|restaurant|food|izakaya|curry|chinese|korean|japanese|italian|burger|pizza|chicken|gyoza|tempura|western|french|thai|indian|asian|bbq|barbecue|teppanyaki|shabu/,'🍴'],[/cafe|coffee|tea|bakery|confectionery|dessert|ice_cream|pastry|cake/,'☕'],[/convenience|supermarket|grocery/,'🏪'],[/chemist|pharmacy|cosmetics|drug|beauty|perfumery/,'💊'],[/gift|souvenir|variety|department|mall|discount|second_hand|books|stationery|houseware|interior/,'🎁'],[/clothes|fashion|shoes|bag|jewelry|boutique|watches|accessories/,'👗'],[/electronics|mobile|camera|video_games|games|anime|toys|hobby|trading_card|amusement|arcade|karaoke|computer|music|model/,'🎮'],[/bar|pub/,'🍺'],[/hotel|hostel|guest_house/,'🏨'],[/attraction|museum|theatre|place_of_worship|shrine|temple|viewpoint|castle|monument|artwork|cinema/,'⭐']];
+ const iconOf=c=>{c=c||'';for(const[r,i]of ICON)if(r.test(c))return i;return''};
+ fetch('../w/index.json').then(r=>r.ok?r.json():null).then(j=>{if(j){W.idx=j;W.set=new Set(j.tiles)}}).catch(()=>{});
+ function edgeOf(poly,px,pz){let best=null,bd=1e9;let cx=0,cz=0;for(const v of poly){cx+=v[0];cz+=v[1]}cx/=poly.length;cz/=poly.length;
+  for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length];const ex=b[0]-a[0],ez=b[1]-a[1],L=Math.hypot(ex,ez);if(L<2.5)continue;let t=((px-a[0])*ex+(pz-a[1])*ez)/(L*L);t=Math.max(.12,Math.min(.88,t));const qx=a[0]+ex*t,qz=a[1]+ez*t,d=Math.hypot(px-qx,pz-qz);
+   if(d<bd){let nx=ez/L,nz=-ex/L;if((qx-cx)*nx+(qz-cz)*nz<0){nx=-nx;nz=-nz}bd=d;best={x:qx,z:qz,nx,nz,len:L}}}return best}
+ const inP=(P,x,z)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,zi]=P[i],[xj,zj]=P[j];if(((zi>z)!==(zj>z))&&(x<(xj-xi)*(z-zi)/(zj-zi)+xi))c=!c}return c};
+ async function loadTile(k,reg){if(W.tiles.has(k))return;W.tiles.set(k,null);let d;try{d=await(await fetch('../w/'+k+'.json')).json()}catch(e){W.tiles.delete(k);return}
+  const[lo0,la0]=REG[reg];const kx=111320*Math.cos(la0*Math.PI/180);const cv=(px,pz)=>toXZ(la0-pz/110950,lo0+px/kx);
+  const B=(d.B||[]).filter(b=>b.p&&b.p.length>2).map(b=>({p:b.p.map(v=>cv(v[0],v[1])),h:b.h||8}));
+  const S=[];for(const p of d.P||[]){if(!p[2]||p[4]==='big_wheel'||/parking|bicycle|atm|toilets|bench|vending|post_box|telephone/.test(p[4]||''))continue;const[x,z]=cv(p[0],p[1]);
+   let bb=null;for(const b of B)if(inP(b.p,x,z)){bb=b;break}if(!bb){let md=16;for(const b of B){let cx=0,cz=0;for(const v of b.p){cx+=v[0];cz+=v[1]}cx/=b.p.length;cz/=b.p.length;const dd=Math.hypot(cx-x,cz-z);if(dd<md){md=dd;bb=b}}}
+   if(!bb)continue;const e=edgeOf(bb.p,x,z);if(!e)continue;const lv=parseFloat(p[6]);const fl=isNaN(lv)?1:Math.max(-1,Math.round(lv));
+   S.push({ja:p[2],ko:p[3]||'',cat:p[4]||'',oh:p[5]||'',fl,x,z,e,bh:bb.h,ic:iconOf(p[4])})}
+  W.tiles.set(k,{S,B});build(k)}
+ function build(k){const T=W.tiles.get(k);if(!T||!T.S.length)return;
+  /* 같은 벽면 겹침 피하기: 같은 자리(4m)·같은 층이면 위로 쌓기 */
+  const used=new Map();const items=[];for(const s of T.S){if(items.length>=170)break;const vert=s.fl>=2||s.bh>14&&[...s.ja].length<=8;const key=Math.round(s.e.x/4)+','+Math.round(s.e.z/4)+(vert?'v':'h');const n=used.get(key)||0;used.set(key,n+1);if(n>3)continue;items.push(Object.assign({vert,stack:n},s))}
+  if(!items.length)return;const AW=2048,AH=2048;const cv=document.createElement('canvas');cv.width=AW;cv.height=AH;const g=cv.getContext('2d');g.fillStyle='#101418';g.fillRect(0,0,AW,AH);
+  let ax=0,ay=0,rowH=0;const recs=[];
+  for(const it of items){const ja=[...it.ja].slice(0,it.vert?9:16).join(''),ko=it.ko&&it.ko!==it.ja?[...it.ko].slice(0,it.vert?7:14).join(''):'';
+   const w=it.vert?110:Math.min(520,Math.max(200,ja.length*44+(it.ic?60:20))),h=it.vert?Math.min(560,ja.length*52+(ko?ko.length*30:0)+70):112;
+   if(ax+w>AW){ax=0;ay+=rowH+4;rowH=0}if(ay+h>AH)break;const r={x:ax,y:ay,w,h};ax+=w+4;rowH=Math.max(rowH,h);
+   g.fillStyle='#14202b';g.fillRect(r.x,r.y,w,h);g.strokeStyle='#e9eef2';g.lineWidth=5;g.strokeRect(r.x+3,r.y+3,w-6,h-6);g.fillStyle='#ffffff';g.textAlign='center';g.textBaseline='middle';
+   if(it.vert){let yy=r.y+26;if(it.ic){g.font='34px sans-serif';g.fillText(it.ic,r.x+w/2,yy);yy+=44}g.font='bold 44px "Noto Sans JP","Hiragino Sans",sans-serif';for(const ch of ja){g.fillText(ch,r.x+w/2,yy);yy+=50}if(ko){g.fillStyle='#ffd23f';g.font='bold 26px "Noto Sans KR",sans-serif';for(const ch of ko){g.fillText(ch,r.x+w/2,yy);yy+=29}}}
+   else{g.font='bold 46px "Noto Sans JP","Hiragino Sans",sans-serif';g.fillText((it.ic?it.ic+' ':'')+ja,r.x+w/2,r.y+44,w-20);if(ko){g.fillStyle='#ffd23f';g.font='bold 28px "Noto Sans KR",sans-serif';g.fillText(ko,r.x+w/2,r.y+88,w-20)}}
+   recs.push([it,r])}
+  const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;tex.generateMipmaps=true;
+  const pos=[],uv=[],idx=[];const hits=[];
+  for(const[it,r]of recs){const sc=it.vert?.0105:.0118;const ww=r.w*sc,hh=r.h*sc;const e=it.e;const tx=-e.nz,tz=e.nx;const ox=e.x+e.nx*.35,oz=e.z+e.nz*.35;const gy=terrY(ox,oz);
+   let y0;if(it.vert){y0=gy+Math.max(3.4,(Math.max(it.fl,2)-1)*3.3+.6)+it.stack*(hh+.4);const off=(it.stack%2?1:-1)*Math.min(e.len*.35,2.2);var cx=ox+tx*off,cz=oz+tz*off}else{y0=gy+(it.fl<0?2.4:2.7)+it.stack*(hh+.25);var cx=ox,cz=oz}
+   if(y0+hh>gy+Math.max(it.bh,6)+2)continue;const b=pos.length/3;const L=[cx-tx*ww/2,cz-tz*ww/2],R=[cx+tx*ww/2,cz+tz*ww/2];
+   pos.push(L[0],y0,L[1],R[0],y0,R[1],R[0],y0+hh,R[1],L[0],y0+hh,L[1]);const u0=r.x/AW,u1=(r.x+r.w)/AW,v1=1-r.y/AH,v0=1-(r.y+r.h)/AH;uv.push(u1,v0,u0,v0,u0,v1,u1,v1);idx.push(b,b+1,b+2,b,b+2,b+3);hits.push(it)}
+  if(!idx.length){tex.dispose();return}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeBoundingSphere();
+  const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide,toneMapped:false}));m.userData.signs=hits;m.renderOrder=2;scene.add(m);W.meshes.set(k,m)}
+ function centerXZ(){const d=new THREE.Vector3();cam.getWorldDirection(d);const p=cam.position;if(d.y<-.05){const t=Math.min(900,(p.y-terrY(p.x,p.z))/-d.y);return[p.x+d.x*t,p.z+d.z*t,p.y-terrY(p.x,p.z)]}return[p.x+d.x*120,p.z+d.z*120,p.y-terrY(p.x,p.z)]}
+ function tick(){const now=performance.now();if(now-W.last<900||!W.idx)return;W.last=now;const[x,z,alt]=centerXZ();if(alt>700){for(const[k,m]of W.meshes)m.visible=false;return}
+  const[lon,lat]=toLL(x,z);const reg=regOf(lat,lon);const[lo0,la0]=REG[reg];const kx=111320*Math.cos(la0*Math.PI/180);const wx=(lon-lo0)*kx,wz=-(lat-la0)*110950;const T=W.idx.tile,R=alt>300?250:420;
+  const want=new Set();for(let i=Math.floor((wx-R)/T);i<=Math.floor((wx+R)/T);i++)for(let j=Math.floor((wz-R)/T);j<=Math.floor((wz+R)/T);j++){const k=reg+'_'+i+'_'+j;if(W.set.has(k)){want.add(k);if(!W.tiles.has(k))loadTile(k,reg)}}
+  for(const[k,m]of W.meshes){const on=want.has(k);m.visible=on;if(!on&&W.meshes.size>7){scene.remove(m);m.geometry.dispose();m.material.map.dispose();m.material.dispose();W.meshes.delete(k);W.tiles.delete(k)}}}
+ setInterval(tick,450);
+ /* 간판 누르기 → 무엇을 파는 가게인지 */
+ const ray=new THREE.Raycaster();let down=null;addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY,performance.now()]},true);
+ addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>8||performance.now()-down[2]>500)return;const cvs=e.target;if(!cvs||cvs.tagName!=='CANVAS')return;const rc=cvs.getBoundingClientRect();
+  ray.setFromCamera(new THREE.Vector2((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1),cam);const ms=[...W.meshes.values()].filter(m=>m.visible);const h=ray.intersectObjects(ms,false)[0];if(!h)return;
+  const it=h.object.userData.signs[Math.floor(h.faceIndex/2)];if(it)card(it)},true);
+ function card(it){let el=document.getElementById('sgcard');if(!el){el=document.createElement('div');el.id='sgcard';document.body.appendChild(el)}
+  const KO={'🍜':'면 요리','🍣':'초밥·해산물','🍴':'식당','☕':'카페·디저트','🏪':'편의점·마트','💊':'드럭스토어·화장품','🎁':'기념품·잡화·할인점','👗':'옷·신발·가방','🎮':'전자·게임·장난감','🍺':'술집','🏨':'숙소','⭐':'볼거리'};
+  el.innerHTML=`<b>${it.ic||'🏷'} ${esc(it.ja)}</b>${it.ko&&it.ko!==it.ja?`<div class="k">${esc(it.ko)}</div>`:''}<div>${KO[it.ic]||'가게'}${it.cat?` · <small>${esc(it.cat)}</small>`:''} · ${it.fl<0?'지하 '+(-it.fl)+'층':it.fl+'층'}${isNaN(parseFloat(it.fl))?'':''}</div>${it.oh?`<div>🕘 ${esc(it.oh)}</div>`:'<div class="g">영업시간 정보 없음</div>'}<div class="r"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(it.ja)}" target="_blank" rel="noopener">구글지도</a><button type="button">닫기</button></div><div class="g">가게 이름·위치: © OpenStreetMap 기여자. 간판 색은 확인 전이라 기본형으로 보여요.</div>`;
+  el.hidden=false;el.querySelector('button').onclick=()=>{el.hidden=true}}
+ window.__SG=W;window.__CAMR=()=>cam;return W})();
+
+
 let terr;
 {const pos=new Float32Array(NX*NY*3),cd=new Float32Array(NX*NY*3),cn=new Float32Array(NX*NY*3),cc=new THREE.Color();
  const ramp=[[0,'#cdd6bd'],[60,'#b0c39a'],[250,'#86a473'],[600,'#66865b'],[900,'#e6ebe4']];
@@ -2922,7 +2980,7 @@ let bulkOpen=false,panelMsg='',dupOpen=false,pcCtx=null,undo=null;
 const v3=new THREE.Vector3(),tmp=new THREE.Vector3(),dirv=new THREE.Vector3(1,0,0);
 const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function stepPts(s){const out=[];for(const id of s.legs||[])if(legCurve[id])out.push(...legCurve[id].pts);return out}
-function flyTo(t,d,tilt){const off=new THREE.Vector3(-.35,tilt??.9,.75).normalize().multiplyScalar(d);fly={t0:performance.now(),fp:cam.position.clone(),ft:ctl.target.clone(),tp:t.clone().add(off),tt:t.clone()}}
+function flyTo(t,d,tilt){const off=new THREE.Vector3(-.35,tilt??.9,.75).normalize().multiplyScalar(d);fly={t0:performance.now(),fp:cam.position.clone(),ft:ctl.target.clone(),tp:t.clone().add(off),tt:t.clone()}} window.__FLY=(x,z,d,tl)=>flyTo(new THREE.Vector3(x,4,z),d||160,tl);
 /* 지금 보는 방향을 유지한 채 그 장소로 이동. 휴대폰은 아래쪽 카드, PC는 오른쪽 카드에 안 가리게 화면 위·왼쪽에 보이도록 */
 function flyKeep(t,dist){const dir=new THREE.Vector3().subVectors(cam.position,ctl.target);const cd=dir.length()||600;dir.normalize();const d=dist||Math.min(1300,Math.max(260,cd));
  const f=new THREE.Vector3(-dir.x,0,-dir.z);if(f.lengthSq()<1e-6)f.set(0,0,-1);f.normalize();const rg=new THREE.Vector3(-f.z,0,f.x);const ct=t.clone();

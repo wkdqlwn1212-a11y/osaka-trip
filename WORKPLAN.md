@@ -59,6 +59,18 @@
 - [ ] S10 품질: 탭 가로 화면 스크린샷 검수, 성능 단계, 가독성
 - [ ] 기타: PLATEAU 텍스처 jpg 80개 옮기기
 
+## 4-1. 본 앱(plan/index.html) 구조 메모 (2026-12-15 조사)
+- 앱 본문은 `<script type="text/plain" id="appsrc">`(three 모듈 로드 후 일반 스크립트로 실행). 약 985KB, TRIP_DATA 블록 포함.
+- 좌표: `LAT0=34.67,LON0=135.5,KX,KZ`, `toLL(x,z)→[lon,lat]`(순서 주의), `toXZ(lat,lon)→[x,z]`, 지형 높이 `terrY(x,z)`('/* 광역 지형 */' 블록).
+- 카메라: `cam`, `ctl.target`, `flyTo(t,d,tilt)`. 디버그용 `window.__FLY(x,z,d,tilt)`, `window.__CAMR()` 추가함.
+- 렌더: GFX(품질 단계 자동, composer). 주요 모듈: PT(PLATEAU, '/* ===== v18' FACADE 셰이더: aBase·aSeed·aInfo(높이,교토)·aTint), CR(동선 주변 건물 조각), FPX(1인칭), v13 층별 안내(.fllay), v17 일정 카드(지나가는 건물 좌우·층별).
+- 노출된 함수: window.__PT, __CR, __FPX, __GFXR, __refit, __renderx, __stepx, __dayx, __sheet 등.
+- 시험 도구: `/home/claude/testsign.py 출력.png "JS||SLEEP초||JS"` (sync 상태 흉내, three 로컬). 예: `window.__FLY(250,95,95,.45)` = 도톤보리 돈키호테 근처.
+- 스크린샷으로 본 현재 수준: 건물이 흰 상자+파란 창 격자(그린 외벽). 사용자 말대로 "수준이 낮음" → 외벽 재질·1층 가게 앞·간판·조명 전면 개편 필요.
+
+## 4-2. 진행 메모
+- v19 간판 모듈 `SG`(OSM 가게 → 건물 정면 간판, 타일별 아틀라스 1장, 누르면 카드): `const terrY=` 바로 뒤에 넣음. 타일당 약 30개 생성됨. **아직 화면에 안 보임**(PLATEAU 건물 벽과 OSM 윤곽이 달라 벽 속에 묻히는 듯). 고칠 것: PLATEAU 벽면 기준으로 붙이기 또는 바깥으로 더 띄우기, 크기·높이 확인. **아직 푸시 안 함(로컬 커밋만).**
+
 ## 5. 이어서 하는 법
 1. 이 파일의 첫 번째 [ ] 또는 [~] 단계부터 한다.
 2. 단계가 끝날 때마다: 스크린샷으로 확인 → 커밋·푸시 → 이 파일 상태 갱신 → 사용자에게 링크와 한두 줄 보고(한국어).
