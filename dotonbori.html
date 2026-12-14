@@ -32,7 +32,7 @@ const AN=R.capabilities.getMaxAnisotropy();
 const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=AN;t.wrapS=t.wrapT=THREE.RepeatWrapping;return t};
 const rnd=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
 /* 벽: 3m 한 칸 = 창문 + 창틀 + 에어컨/발코니 */
-const WALLS=['#8b8580','#a79f94','#6f7378','#b8aea0','#5d5a57','#9a8f84'].map((col,i)=>{const base=tex(256,256,(g,w,h)=>{g.fillStyle=col;g.fillRect(0,0,w,h);g.fillStyle='rgba(0,0,0,.08)';for(let y=0;y<h;y+=8)g.fillRect(0,y,w,1);g.fillStyle='#2a2f36';g.fillRect(46,60,164,120);g.fillStyle='#3d4a58';g.fillRect(54,68,70,104);g.fillRect(132,68,70,104);g.fillStyle='#cfd5da';g.fillRect(40,184,176,8);if(i%2){g.fillStyle='#d9d9d4';g.fillRect(150,196,46,30);g.fillStyle='#9aa0a4';g.fillRect(156,202,34,18)}g.fillStyle='rgba(0,0,0,.25)';g.fillRect(0,250,w,6)});
+const WALLS=['#c9c1b4','#d8d2c6','#a9b0b6','#e2d6c2','#b7a08a','#cfc7d0','#9fb2a8','#d9c7a8'].map((col,i)=>{const base=tex(256,256,(g,w,h)=>{g.fillStyle=col;g.fillRect(0,0,w,h);g.fillStyle='rgba(0,0,0,.08)';for(let y=0;y<h;y+=8)g.fillRect(0,y,w,1);g.fillStyle='#2a2f36';g.fillRect(46,60,164,120);g.fillStyle='#3d4a58';g.fillRect(54,68,70,104);g.fillRect(132,68,70,104);g.fillStyle='#cfd5da';g.fillRect(40,184,176,8);if(i%2){g.fillStyle='#d9d9d4';g.fillRect(150,196,46,30);g.fillStyle='#9aa0a4';g.fillRect(156,202,34,18)}g.fillStyle='rgba(0,0,0,.25)';g.fillRect(0,250,w,6)});
  const em=tex(256,256,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);g.fillStyle=i%3?'#ffd9a0':'#cfe6ff';g.fillRect(54,68,70,104);g.fillRect(132,68,70,104)});return {base,em}});
 const SHOP=tex(512,256,(g,w,h)=>{g.fillStyle='#1d1f24';g.fillRect(0,0,w,h);g.fillStyle='#e9d9b8';g.fillRect(20,70,472,170);for(let x=20;x<492;x+=118){g.fillStyle='#1d1f24';g.fillRect(x,70,8,170)}g.fillStyle='rgba(120,80,40,.35)';for(let y=110;y<240;y+=40)g.fillRect(28,y,456,6);g.fillStyle='#b8282c';g.fillRect(0,0,w,58);g.fillStyle='rgba(255,255,255,.15)';for(let x=0;x<w;x+=40)g.fillRect(x,0,20,58)});
 const SHOPE=tex(512,256,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);g.fillStyle='#ffdcaa';g.fillRect(20,70,472,170)});
@@ -70,12 +70,14 @@ blds.forEach((b,bi)=>{const e=streetEdge(b);if(!e)return;const lab=near((b.bb[0]
   const tx=(e.cx-e.ax)/e.L,tz=(e.cz-e.az)/e.L;s.position.set(e.ax+tx*.8+e.nx*(H/8+.1),4.6+H/2,e.az+tz*.8+e.nz*(H/8+.1));s.rotation.y=Math.atan2(tx,tz);S.add(s);signs.push({s,b,lab,name,ja})}});
 /* 가로등 */
 {const lg=new THREE.CylinderGeometry(.07,.09,5,6);const lm=new THREE.MeshStandardMaterial({color:0x30343a});const bg=new THREE.SphereGeometry(.28,10,8);const bm=new THREE.MeshBasicMaterial({color:0xfff0d0,toneMapped:false});
- for(const b of blds){const e=streetEdge(b);if(!e||e.L<8)continue;const x=e.mx+e.nx*2.2,z=e.mz+e.nz*2.2;if(inside(x,z,.5))continue;const p=new THREE.Mesh(lg,lm);p.position.set(x,2.5,z);S.add(p);const l=new THREE.Mesh(bg,bm);l.position.set(x,5.1,z);S.add(l)}}
+ const LP=[];for(const b of blds){const e=streetEdge(b);if(!e||e.L<8)continue;const x=e.mx+e.nx*2.2,z=e.mz+e.nz*2.2;if(inside(x,z,.5))continue;const p=new THREE.Mesh(lg,lm);p.position.set(x,2.5,z);S.add(p);const l=new THREE.Mesh(bg,bm);l.position.set(x,5.1,z);S.add(l);LP.push([x,z])}
+ const W=[];for(let i=0;i<LP.length;i++){let bj=-1,bd=1e9;for(let j=0;j<LP.length;j++){if(i===j)continue;const d=Math.hypot(LP[i][0]-LP[j][0],LP[i][1]-LP[j][1]);if(d<bd&&d>4){bd=d;bj=j}}if(bj>=0&&bd<30&&i<bj)for(let k=0;k<2;k++){const a=LP[i],c=LP[bj];for(let t=0;t<8;t++){const u0=t/8,u1=(t+1)/8;const y=u=>4.6+k*.25-Math.sin(u*Math.PI)*.6;W.push(a[0]+(c[0]-a[0])*u0,y(u0),a[1]+(c[1]-a[1])*u0,a[0]+(c[0]-a[0])*u1,y(u1),a[1]+(c[1]-a[1])*u1)}}}
+ const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(W,3));S.add(new THREE.LineSegments(wg,new THREE.LineBasicMaterial({color:0x111111})))}
 /* 낮·밤 */
 let night=true;const setN=()=>{S.background=new THREE.Color(night?0x070a14:0x9cc4ea);S.fog=new THREE.Fog(night?0x070a14:0xbcd3e6,120,900);hemi.intensity=night?1.1:1.1;sun.intensity=night?.05:1.6;for(const m of mats)m.emissiveIntensity=night?.28:0;shopM.emissiveIntensity=night?.45:0;bloom.strength=night?.55:0;for(const m of signMats)m.color.setScalar(night?1.15:1);document.getElementById('dn').textContent=night?'☀️ 낮':'🌙 밤'};setN();
 document.getElementById('dn').onclick=()=>{night=!night;setN()};
 /* 1인칭 */
-const F={x:150,z:112,yaw:-Math.PI/2,pitch:.05,jx:0,jy:0,keys:new Set()};
+const Q=new URLSearchParams(location.search);const F={x:+Q.get('x')||150,z:+Q.get('z')||112,yaw:Q.get('yaw')!=null?+Q.get('yaw'):-Math.PI/2,pitch:.05,jx:0,jy:0,keys:new Set()};
 addEventListener('keydown',e=>F.keys.add(e.key.toLowerCase()));addEventListener('keyup',e=>F.keys.delete(e.key.toLowerCase()));
 {let d=null;R.domElement.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,m:0}});addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;d.m+=Math.abs(dx)+Math.abs(dy);d.x=e.clientX;d.y=e.clientY;F.yaw-=dx*.005;F.pitch=Math.max(-1.1,Math.min(1.1,F.pitch-dy*.005))});
  addEventListener('pointerup',e=>{if(d&&d.m<8)tap(e);d=null})}
@@ -89,6 +91,6 @@ R.setAnimationLoop(()=>{const now=performance.now(),dt=Math.min(.1,(now-last)/10
  const sp=2.2*dt;const dx=(-Math.sin(F.yaw)*f+Math.cos(F.yaw)*s)*sp,dz=(-Math.cos(F.yaw)*f-Math.sin(F.yaw)*s)*sp;if(!inside(F.x+dx,F.z,.3))F.x+=dx;if(!inside(F.x,F.z+dz,.3))F.z+=dz;
  cam.position.set(F.x,1.7,F.z);cam.rotation.set(F.pitch,F.yaw,0,'YXZ');comp.render()});
 addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);comp.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
-if(inside(F.x,F.z)){for(let r=2;r<60;r+=2){let ok=false;for(let a=0;a<6.28;a+=.5){const x=150+Math.cos(a)*r,z=112+Math.sin(a)*r;if(!inside(x,z,1)){F.x=x;F.z=z;ok=true;break}}if(ok)break}}
+if(inside(F.x,F.z)){const X0=F.x,Z0=F.z;for(let r=2;r<60;r+=2){let ok=false;for(let a=0;a<6.28;a+=.5){const x=X0+Math.cos(a)*r,z=Z0+Math.sin(a)*r;if(!inside(x,z,1)){F.x=x;F.z=z;ok=true;break}}if(ok)break}}
 document.getElementById('load').remove();
 </script></body></html>
