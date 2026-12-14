@@ -49,6 +49,42 @@
     "Commons: Dotombori Shopping Street at night 20190201.jpg",
     "Commons: Osaka (53443136026).jpg (CC BY 2.0, 2023)"
    ]
+  },
+  {
+   "id": "ebisubashi",
+   "ko": "에비스바시",
+   "ja": "戎橋",
+   "shape": "2007년 11월 새 다리, 원형 기본 디자인, 가운데 둥근 광장, 난간 바깥 경사로(물가 산책로로)",
+   "size": "옛 다리(1925) 길이 36.1m·폭 10.9m → 3D 폭 11m로",
+   "info": [
+    "글리코 사인 사진은 다리 위가 가장 좋음(오사카시 감수 GLTJP)",
+    "화장실: 다리 남서쪽(GLTJP)"
+   ],
+   "sources": [
+    "https://www.city.osaka.lg.jp/chuo/cmsfiles/contents/0000024/24018/36emisu.pdf",
+    "https://www.gltjp.com/ja/directory/item/14648/",
+    "https://tabi-mag.jp/os0139/"
+   ]
+  },
+  {
+   "id": "riverwalk",
+   "ko": "톤보리 리버워크",
+   "ja": "とんぼりリバーウォーク",
+   "shape": "운하 양쪽 물가 나무 데크 + 물 쪽 난간(사진)",
+   "where": "OpenStreetMap 보행로 선(에비스바시~다자에몬바시 등)",
+   "sources": [
+    "OpenStreetMap",
+    "Commons: Osaka (53853435577).jpg (CC BY 2.0, 2024)"
+   ]
+  },
+  {
+   "id": "paving",
+   "ko": "도톤보리 거리 돌 포장",
+   "shape": "회색·적갈색 돌 포장(사진) — 무늬는 근사",
+   "sources": [
+    "Commons: Nakaza Kuidaore 2025-04.jpg",
+    "Commons: Dotombori Shopping Street at night 20190201.jpg"
+   ]
   }
  ],
  "shops": [
@@ -111,6 +147,42 @@
    "note": "2020년 폐점. 지도 자료(OSM)에는 아직 남아 있음 → 앱에서 '폐점' 표시 필요",
    "sources": [
     "언론 보도(2020)"
+   ]
+  },
+  {
+   "ja": "IJOOZ(생오렌지주스 자판기)",
+   "money": "1컵 350엔(2023 사진) · 오렌지 4개, 45초",
+   "note": "가격은 바뀌었을 수 있음",
+   "sources": [
+    "Commons: Osaka (53443276528).jpg (CC BY 2.0, 2023)"
+   ]
+  },
+  {
+   "ja": "大阪王将",
+   "sign": "빨간 세로 간판 흰 글씨(사진)",
+   "sources": [
+    "Commons: Osaka (53853435577).jpg (2024)"
+   ]
+  },
+  {
+   "ja": "かに道楽",
+   "sign": "지붕 위 흰 판 빨간 글씨 + 입구 위 게 조형물(사진)",
+   "sources": [
+    "Commons: Osaka (53853435577).jpg (2024)"
+   ]
+  },
+  {
+   "ja": "マツモトキヨシ",
+   "sign": "짙은 파랑 띠에 노란 글씨 + '薬' 표시(사진)",
+   "sources": [
+    "Commons: Hanshin Tigers Supporter 2026-10 at Dotonbori (2026-10)"
+   ]
+  },
+  {
+   "ja": "がんこ寿司",
+   "sign": "흰 세로 간판 검은 글씨(사진)",
+   "sources": [
+    "Commons: Dotombori Shopping Street at night 20190201.jpg"
    ]
   }
  ]
