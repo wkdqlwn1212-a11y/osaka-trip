@@ -1765,8 +1765,9 @@ G.details=(A,d,key,info)=>{const SY=G.surfY;const rnd=rng(key.length*131+d.b.len
 let detVis={};const DK=MOB?.62:1;G.detLOD=camD=>{const want={roof:camD<2400*DK,sign:camD<1800*DK,awn:camD<1300*DK,pole:camD<1100*DK,wire:camD<650*DK};if(U.uMute.value>.5)for(const k in want)want[k]=false;for(const k in want){if(detVis[k]===want[k])continue;detVis[k]=want[k];for(const o of DET[k])o.visible=want[k]}};
 G.setMute=v=>{U.uMute.value=v;detVis={};kk()};
 /* ---------- 나무(공원 안, 인스턴스) ---------- */
-const treeGeo=new THREE.IcosahedronGeometry(1,MOB?0:1);treeGeo.translate(0,1,0);
-const treeMat=new THREE.MeshLambertMaterial({color:0xffffff,flatShading:true});treeMat.onBeforeCompile=sh=>{fogify(sh)};treeMat.customProgramCacheKey=()=>'tree2';
+const treeGeo=(()=>{/* v20: 각진 덩어리 대신 울퉁불퉁한 둥근 수관 */const g=new THREE.IcosahedronGeometry(1,MOB?1:2);const p=g.attributes.position;const v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const n=Math.sin(v.x*5.1+v.y*3.7)*Math.cos(v.z*4.3-v.y*2.9)*.5+Math.sin(v.x*11.3-v.z*9.7)*.25;v.multiplyScalar(.9+.16*n);if(v.y<-.4)v.y=-.4+(v.y+.4)*.5;p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();g.translate(0,1,0);return g})();
+const trunkGeo=(()=>{const g=new THREE.CylinderGeometry(.13,.2,1,7);g.translate(0,.5,0);return g})();const trunkMat=new THREE.MeshLambertMaterial({color:0x4a3b2e});trunkMat.onBeforeCompile=sh=>{fogify(sh)};trunkMat.customProgramCacheKey=()=>'trunk1';
+const treeMat=new THREE.MeshLambertMaterial({color:0xffffff,flatShading:false});treeMat.onBeforeCompile=sh=>{fogify(sh)};treeMat.customProgramCacheKey=()=>'tree2';
 function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function pip(x,z,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i],b=pts[j];if(((a[1]>z)!==(b[1]>z))&&(x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0]))c=!c}return c}
 G.trees=(A,d,key)=>{const R=rng(key.length*977+d.b.length);const cap=MOB?1600:2600;const list=[];let area=0;const polys=[];
@@ -1775,9 +1776,11 @@ G.trees=(A,d,key)=>{const R=rng(key.length*977+d.b.length);const cap=MOB?1600:26
  if(!polys.length)return;const dens=Math.min(1/230,cap/area);
  for(const p of polys){let want=Math.round(p.s*dens);let tries=want*4;while(want>0&&tries-->0){const x=p.x0+R()*(p.x1-p.x0),z=p.z0+R()*(p.z1-p.z0);if(!pip(x,z,p.pts))continue;list.push(x,z);want--}}
  const N=list.length/2;if(!N)return;const im=new THREE.InstancedMesh(treeGeo,treeMat,N);const mx=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),ps=new THREE.Vector3(),cl=new THREE.Color(),up=new THREE.Vector3(0,1,0);
- for(let i=0;i<N;i++){const x=list[i*2],z=list[i*2+1],r=2.4+R()*2.6,h=r*(1.1+R()*.5);ps.set(x,G.surfY(x,z)+1.2,z);q.setFromAxisAngle(up,R()*6.28);sc.set(r,h,r);mx.compose(ps,q,sc);im.setMatrixAt(i,mx);
-  const k=R();cl.setRGB(.22+k*.14,.36+k*.13,.20+k*.06,THREE.SRGBColorSpace);if(R()<.28)cl.setRGB(.46+k*.1,.40+k*.08,.28,THREE.SRGBColorSpace);im.setColorAt(i,cl)}
- im.castShadow=true;im.receiveShadow=true;scene.add(im)};
+ const tr=new THREE.InstancedMesh(trunkGeo,trunkMat,N);
+ for(let i=0;i<N;i++){const x=list[i*2],z=list[i*2+1],r=2.4+R()*2.6,h=r*(1.1+R()*.5);const gy=G.surfY(x,z);const lift=1.6+r*.35;ps.set(x,gy+lift,z);q.setFromAxisAngle(up,R()*6.28);sc.set(r,h,r);mx.compose(ps,q,sc);im.setMatrixAt(i,mx);
+  ps.set(x,gy,z);sc.set(r*.22,lift+h*.5,r*.22);mx.compose(ps,q,sc);tr.setMatrixAt(i,mx);
+  /* 1월: 상록수는 짙은 초록, 낙엽수는 잎이 져서 갈회색 */const k=R();cl.setRGB(.15+k*.08,.25+k*.09,.13+k*.05,THREE.SRGBColorSpace);if(R()<.32)cl.setRGB(.38+k*.07,.34+k*.06,.29+k*.05,THREE.SRGBColorSpace);im.setColorAt(i,cl)}
+ im.castShadow=true;im.receiveShadow=true;tr.castShadow=true;scene.add(im);scene.add(tr)};
 /* ---------- 시가지 자동 채우기(같은 외벽 디자인) ---------- */
 const boxGeo=(()=>{const g=new THREE.BoxGeometry(1,1,1);g.translate(0,.5,0);return g})();
 let cityMat=null;const cityMeshes=[];
@@ -2514,7 +2517,7 @@ const SG=(()=>{const W={idx:null,set:null,tiles:new Map(),meshes:new Map(),last:
      if(!last&&s.ko){const kw=Math.min(inner,tw(s.ko,h2));text(F,s.ko,x+(inner-kw)/2,yb+ph*.1,h2,.025,s.fg,sis[k],inner)}}}}
   for(const o of byEdge.values()){const{e,B}=o;const g=B.g;const FH=3.4;const all=[];for(const L of o.fl.values())all.push(...L);
    /* 세로 간판: 2층 이상 가게가 있거나 가게가 2곳 이상인 벽, 벽 길이가 충분할 때 — 오른쪽 끝에 붙임 */
-   const useBlade=(all.some(s=>s.it.fl>=2||s.it.fl<0)||all.length>=2)&&(e.u1-e.u0)>=3.2&&B.ht>=6.5;let u1=e.u1;
+   const useBlade=false/* v20: 세로 간판은 실제 모양을 확인한 곳만(사실 데이터) */;let u1=e.u1;
    if(useBlade){const L=all.slice().sort((a,b)=>(b.it.fl===a.it.fl?a.u-b.u:b.it.fl-a.it.fl));const sis=L.map(s=>{const si=signs.length;signs.push(s.it);return si});blade(e,e.u1-.35,g,g+Math.max(6,B.ht)-.25,L,sis);u1=e.u1-.9}
    let yMin=-1e9;const bands=[...o.fl.keys()].sort((a,b)=>a-b);
    for(const band of bands){const list=o.fl.get(band);const want=band<0?g+1.45:band===1?g+3.95:g+FH*(band-1)+FH*.5+.2;const top=g+Math.max(B.ht,4.8)-.15;
@@ -2538,13 +2541,69 @@ const SG=(()=>{const W={idx:null,set:null,tiles:new Map(),meshes:new Map(),last:
  /* 간판 누르기 → 무엇을 파는 가게인지 */
  const ray=new THREE.Raycaster();let down=null;addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY,performance.now()]},true);
  addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>8||performance.now()-down[2]>500)return;const cvs=e.target;if(!cvs||cvs.tagName!=='CANVAS')return;const rc=cvs.getBoundingClientRect();
-  ray.setFromCamera(new THREE.Vector2((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1),cam);const ms=[...W.meshes.values()].filter(m=>m.visible);const h=ray.intersectObjects(ms,false)[0];if(!h||h.distance>140)return;
+  ray.setFromCamera(new THREE.Vector2((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1),cam);
+  if(W.fx&&W.fx.grp&&W.fx.grp.visible){const hf=ray.intersectObject(W.fx.grp,true)[0];if(hf&&hf.distance<400){let o=hf.object;while(o&&!o.userData.lm)o=o.parent;if(o&&LMI[o.userData.lm]){e.stopPropagation();lmCard(LMI[o.userData.lm]);return}}}
+  const ms=[...W.meshes.values()].filter(m=>m.visible);const h=ray.intersectObjects(ms,false)[0];if(!h||h.distance>140)return;
   const U=h.object.userData;const it=U.signs[U.qs[Math.floor(h.faceIndex/2)]];if(it){e.stopPropagation();card(it)}},true);
  const KOW={'🍜':'면 요리'};
+ function lmCard(L){let el=document.getElementById('sgcard');if(!el){el=document.createElement('div');el.id='sgcard';document.body.appendChild(el)}el.innerHTML=`<b>${esc(L.t)}</b>${L.rows.map(r=>`<div>${r}</div>`).join('')}<div class="r"><button type="button">닫기</button></div><div class="g">출처: ${esc(L.src)}</div>`;el.hidden=false;el.querySelector('button').onclick=()=>{el.hidden=true}}
  function card(it){let el=document.getElementById('sgcard');if(!el){el=document.createElement('div');el.id='sgcard';document.body.appendChild(el)}const L=look(it.ja,it.cat);const kc=KOC[it.cat]||L.k||'가게';
   el.innerHTML=`<b>${esc(it.ja)}</b>${it.ko&&it.ko!==it.ja?`<div class="k">${esc(it.ko)}</div>`:''}<div>${esc(kc)} · ${it.fl<0?'지하 '+(-it.fl)+'층':it.fl+'층'}</div>${it.oh?`<div>🕘 ${esc(it.oh)}</div>`:'<div class="g">영업시간 정보 없음</div>'}<div class="r"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(it.ja)}" target="_blank" rel="noopener">구글지도</a><button type="button">닫기</button></div><div class="g">가게 이름·층: © OpenStreetMap 기여자 · 간판 색은 업종별 기본색(일부 체인만 실제 색)</div>`;
   el.hidden=false;el.querySelector('button').onclick=()=>{el.hidden=true}}
  W.near=(x,z,r)=>{const out=[];for(const[k,T]of W.tiles){if(!T||!T.S)continue;const b=T.bb;if(x<b[0]-r||x>b[1]+r||z<b[2]-r||z>b[3]+r)continue;for(const s of T.S){const d=Math.hypot(s.x-x,s.z-z);if(d<=r)out.push([d,s])}}return out.sort((a,b)=>a[0]-b[0])};
+
+ /* ===== 사실로 확인한 랜드마크(사진·공식 자료로 확인한 모양·크기·위치만) =====
+   · 에비스타워 관람차: 돈키호테 도톤보리점(宗右衛門町7-13) 운하 쪽 벽, 장원형, 최고 77.4m, 곤돌라 32대, 노란 철골(사진)
+   · 카니도라쿠 본점: 1층 입구 위 움직이는 붉은 게 조형물(사진)
+   · 글리코 사인: 운하를 향한 대형 LED 전광판(그림 내용은 상표라 그리지 않고 빛나는 판으로만)
+   · 도톤보리 거리 가로등: 흰 공 모양 등 여러 개가 달린 장식 가로등(사진) — 위치는 거리 따라 일정 간격(정확한 위치 아님) */
+ const FXG={on:false,grp:null,sig:null,t0:performance.now()};
+ const LM=[{k:'ferris',x:250,z:85,dir:[0,1]},{k:'crab',x:138,z:126,dir:[0,1]},{k:'glico',x:97,z:119,dir:[0,-1]}];
+ const LMI={ferris:{t:'에비스타워 관람차 · えびすタワー',rows:['돈키호테 도톤보리점(宗右衛門町7-13) 운하 쪽 벽에 붙은 장원형 관람차 · 최고 77.4m · 곤돌라 32대(4인승)','<b>요금 1인 1,000엔</b> · 오사카 주유패스 카드를 보여주면 <b>100엔 할인</b>(주유패스 무료 대상 아님)','운영 11:00~22:00(마지막 탑승 21:30) · 1바퀴 약 15분','타는 곳: 1층 면세 계산대 옆 계단 → 3층 매표기','붐비는 때: 주말 18~20시 → 1/6(수)은 평일이라 덜 붐빌 가능성'],src:'돈키호테 공식 donki.com/kanransha · 오사카관광국 (2026-12 확인)'},
+  crab:{t:'카니도라쿠 도톤보리 본점 · かに道楽',rows:['1층 입구 위에 다리가 움직이는 큰 게 간판(사진으로 확인)','도톤보리 거리 북쪽, 에비스바시에서 동쪽으로 약 20m'],src:'Wikimedia Commons 사진(CC) · OpenStreetMap'},
+  glico:{t:'글리코 사인 · グリコサイン',rows:['운하를 향한 대형 LED 전광판(그림은 상표라 여기선 빛나는 판으로만 표시)','사진은 에비스바시 다리 위나 강변 산책로(톤보리 리버워크)에서 찍어요'],src:'OpenStreetMap 위치 · 공개 사진'}};
+ function faceOf(I,x,z,dir){const B=bldOf(I,x,z);if(!B)return null;const E=edgesOf(I,B);let best=null,bs=-1e9;for(const e of E){const al=e.nx*dir[0]+e.nz*dir[1];const sc=al*3+Math.min(e.u1-e.u0,30)*.05-Math.hypot((e.mx-x),(e.mz-z))*.02;if(al>.5&&sc>bs){bs=sc;best=e}}return best?{e:best,B}:null}
+ const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:.1},o||{}));
+ function ferris(f){const{e,B}=f;const g=B.g;const W2=10,top=g+77.4,bot=g+12.5;const cx=e.mx+e.rx*((e.u0+e.u1)/2),cz=e.mz+e.rz*((e.u0+e.u1)/2);const off=2.4;
+  const grp=new THREE.Group();const yel=M(0xf2c200,{roughness:.45,metalness:.35});const pts=[];const yc1=bot+W2,yc2=top-W2;const N=120;
+  /* 장원형 경로: 위·아래 반원 + 양옆 직선 */const P=t=>{const L1=yc2-yc1,Lc=Math.PI*W2,Lt=2*L1+2*Lc;let s=t*Lt;if(s<L1)return[W2,yc1+s];s-=L1;if(s<Lc){const a=s/W2;return[W2*Math.cos(a),yc2+W2*Math.sin(a)]}s-=Lc;if(s<L1)return[-W2,yc2-s];s-=L1;const a=Math.PI+s/W2;return[W2*Math.cos(a),yc1+W2*Math.sin(a)]};
+  const W3=(u,y,o)=>new THREE.Vector3(cx+e.rx*u+e.nx*o,y,cz+e.rz*u+e.nz*o);
+  for(const[o,rr]of[[off,.55],[off+1.6,.42]]){const cp=[];for(let i=0;i<=N;i++){const[u,y]=P(i/N);cp.push(W3(u,y,o))}const curve=new THREE.CatmullRomCurve3(cp,true);grp.add(new THREE.Mesh(new THREE.TubeGeometry(curve,240,rr,8,true),yel))}
+  /* 두 레일을 잇는 가로대 + 벽에 고정하는 팔(인스턴스) */const bar=new THREE.CylinderGeometry(.16,.16,1,6);const ib=new THREE.InstancedMesh(bar,yel,64);const tmp=new THREE.Object3D();let nb=0;const put=(a,b)=>{tmp.position.copy(a).add(b).multiplyScalar(.5);tmp.scale.set(1,a.distanceTo(b),1);tmp.lookAt(b);tmp.rotateX(Math.PI/2);tmp.updateMatrix();ib.setMatrixAt(nb++,tmp.matrix)};
+  for(let i=0;i<48;i++){const[u,y]=P(i/48);const a=W3(u,y,off),b=W3(u,y,off+1.6);put(a,b);if(i%3===0)put(a,W3(u,y,.1))}ib.count=nb;ib.instanceMatrix.needsUpdate=true;grp.add(ib);
+  /* 곤돌라 32대(붉은 주황) */const gm=M(0xe2401c,{roughness:.35,metalness:.2});const gg=new THREE.SphereGeometry(1.05,14,10);const ig=new THREE.InstancedMesh(gg,gm,32);for(let i=0;i<32;i++){const[u,y]=P((i+.5)/32);tmp.position.copy(W3(u,y,off+.8+1.3));tmp.scale.set(1.15,1,1);tmp.rotation.set(0,0,0);tmp.updateMatrix();ig.setMatrixAt(i,tmp.matrix)}ig.instanceMatrix.needsUpdate=true;grp.add(ig);
+  grp.userData.lm='ferris';return grp}
+ function crab(f){/* 벽에 매달린 게: 등이 길 쪽(+z), 다리는 벽면(x-y)으로 퍼짐 */const{e,B}=f;const g=B.g;const u=Math.max(e.u0+3.6,Math.min(e.u1-3.6,(LM[1].x-e.mx)*e.rx+(LM[1].z-e.mz)*e.rz));
+  const grp=new THREE.Group();grp.position.set(e.mx+e.rx*u+e.nx*.9,g+5.4,e.mz+e.rz*u+e.nz*.9);grp.rotation.y=Math.atan2(e.nx,e.nz);
+  const red=M(0xd23a1e,{roughness:.45}),light=M(0xf3a06e,{roughness:.6}),dark=M(0x1d130e);
+  const body=new THREE.Mesh(new THREE.SphereGeometry(1,28,18),red);body.scale.set(2.0,1.35,.62);grp.add(body);
+  const shell=new THREE.Mesh(new THREE.SphereGeometry(1,20,12),light);shell.scale.set(1.2,.7,.3);shell.position.set(0,-.35,.38);grp.add(shell);
+  for(const s of[-1,1]){const st=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.5,6),red);st.position.set(s*.42,1.35,.35);grp.add(st);const eye=new THREE.Mesh(new THREE.SphereGeometry(.17,12,10),dark);eye.position.set(s*.42,1.62,.38);grp.add(eye)}
+  const seg=new THREE.CylinderGeometry(.13,.09,1,8);seg.translate(0,.5,0);const legs=[];
+  for(const s of[-1,1])for(let i=0;i<4;i++){const root=new THREE.Group();root.position.set(s*1.75,.55-i*.42,.05);root.rotation.z=-s*(1.25+i*.12);/* 옆으로 뻗고 */
+   const a=new THREE.Mesh(seg,red);a.scale.set(1,1.7,1);root.add(a);const k=new THREE.Group();k.position.y=1.7;k.rotation.z=s*(1.05+i*.08);/* 아래로 꺾임 */root.add(k);const b=new THREE.Mesh(seg,red);b.scale.set(.8,1.9,.8);k.add(b);const k2=new THREE.Group();k2.position.y=1.9;k2.rotation.z=s*.35;k.add(k2);const c=new THREE.Mesh(seg,light);c.scale.set(.55,1.0,.55);k2.add(c);grp.add(root);legs.push({root,s,i,b0:root.rotation.z})}
+  for(const s of[-1,1]){const arm=new THREE.Group();arm.position.set(s*1.1,1.0,.25);arm.rotation.z=-s*.55;const a=new THREE.Mesh(seg,red);a.scale.set(1.3,1.25,1.3);arm.add(a);const cl=new THREE.Mesh(new THREE.SphereGeometry(.5,14,10),red);cl.scale.set(.75,1.25,.55);cl.position.y=1.7;arm.add(cl);const pin=new THREE.Mesh(new THREE.ConeGeometry(.16,.9,8),red);pin.position.set(s*.3,2.4,0);pin.rotation.z=-s*.35;arm.add(pin);grp.add(arm)}
+  body.onBeforeRender=()=>{const t=(performance.now()-FXG.t0)/1000;for(const L of legs){L.root.rotation.z=L.b0+Math.sin(t*1.4+L.i*.9)*.1*L.s}};
+  grp.userData.lm='crab';return grp}
+ function glico(f){const{e,B}=f;const g=B.g;const W=10.85,H=20;const u=Math.max(e.u0+W/2,Math.min(e.u1-W/2,(LM[2].x-e.mx)*e.rx+(LM[2].z-e.mz)*e.rz));const y0=g+7.5;
+  const grp=new THREE.Group();const fr=new THREE.Mesh(new THREE.BoxGeometry(W+.8,H+.8,.5),M(0x1b1d20,{roughness:.7}));const c=new THREE.Vector3(e.mx+e.rx*u+e.nx*.4,y0+H/2,e.mz+e.rz*u+e.nz*.4);fr.position.copy(c);fr.rotation.y=Math.atan2(e.nx,e.nz);grp.add(fr);
+  /* LED 판: 내용(상표 그림)은 그리지 않고 밝게 빛나는 화면으로 */const cv=document.createElement('canvas');cv.width=128;cv.height=256;const x=cv.getContext('2d');const gr=x.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#5fb6ff');gr.addColorStop(.6,'#bfe6ff');gr.addColorStop(1,'#e8f6ff');x.fillStyle=gr;x.fillRect(0,0,128,256);x.fillStyle='rgba(255,255,255,.18)';for(let i=0;i<256;i+=4)x.fillRect(0,i,128,1);
+  const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;const sc=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshBasicMaterial({map:tx,toneMapped:false}));sc.position.copy(c).add(new THREE.Vector3(e.nx*.27,0,e.nz*.27));sc.rotation.y=Math.atan2(e.nx,e.nz);grp.add(sc);
+  grp.userData.lm='glico';return grp}
+ function lamps(I){/* 도톤보리 거리(보행자 길, 중심선 z≈141) 양쪽 장식 가로등 — 한 번에 그리기(인스턴스) */const grp=new THREE.Group();const poleM=M(0x1f2a26,{roughness:.6,metalness:.4}),globeM=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xfff3dc,emissiveIntensity:.25,roughness:.3});
+  const pole=new THREE.CylinderGeometry(.09,.13,4.6,8);pole.translate(0,2.3,0);const arm=new THREE.CylinderGeometry(.04,.04,1.3,6);arm.rotateZ(Math.PI/2);const glb=new THREE.SphereGeometry(.24,14,10);
+  const P=[];const line=[[100,141],[297,142],[390,138]];for(let k=0;k<line.length-1;k++){const[a0,a1]=line[k],[b0,b1]=line[k+1];const L=Math.hypot(b0-a0,b1-a1);const tx=(b0-a0)/L,tz=(b1-a1)/L;const nx=-tz,nz=tx;
+   for(let s=8;s<L;s+=17){for(const side of[-1,1]){let off=4.1;let x=a0+tx*(s+(side>0?8:0)),z=a1+tz*(s+(side>0?8:0));let px=x+nx*off*side,pz=z+nz*off*side;let tries=0;while(solidAt(I,px,pz)&&tries<5){off-=.6;px=x+nx*off*side;pz=z+nz*off*side;tries++}if(tries>=5)continue;P.push([px,groundY(px,pz),pz,tx,tz,nx,nz])}}}
+  const n=P.length;const ip=new THREE.InstancedMesh(pole,poleM,n),ia=new THREE.InstancedMesh(arm,poleM,n),ig=new THREE.InstancedMesh(glb,globeM,n*5);const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),v=new THREE.Vector3(),one=new THREE.Vector3(1,1,1),up=new THREE.Vector3(0,1,0);
+  P.forEach(([px,gy,pz,tx,tz,nx,nz],i)=>{m4.makeTranslation(px,gy,pz);ip.setMatrixAt(i,m4);q.setFromAxisAngle(up,Math.atan2(tx,tz)+Math.PI/2);m4.compose(v.set(px,gy+4.45,pz),q,one);ia.setMatrixAt(i,m4);
+   [[0,4.95],[-.6,4.55],[.6,4.55],[-.3,4.25],[.3,4.25]].forEach(([dx,dy],k)=>{m4.makeTranslation(px+tx*dx,gy+dy,pz+tz*dx);ig.setMatrixAt(i*5+k,m4)})});
+  for(const o of[ip,ia,ig]){o.instanceMatrix.needsUpdate=true;o.computeBoundingSphere&&o.computeBoundingSphere();grp.add(o)}grp.userData.n=n;return grp}
+ function buildFX(){const I=ptIndex();const sig=W.ptSig;if(FXG.sig===sig&&FXG.grp)return;FXG.sig=sig;if(FXG.grp){scene.remove(FXG.grp);FXG.grp.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
+  const root=new THREE.Group();root.name='facts';const made=[];for(const L of LM){const f=faceOf(I,L.x,L.z,L.dir);if(!f){made.push(L.k+':벽없음');continue}try{const o=L.k==='ferris'?ferris(f):L.k==='crab'?crab(f):glico(f);root.add(o);made.push(L.k)}catch(err){made.push(L.k+':'+err.message)}}
+  try{const lp=lamps(I);root.add(lp);made.push('lamps'+lp.userData.n)}catch(err){made.push('lamps:'+err.message)}
+  root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(root);FXG.grp=root;W.fxMade=made;kick()}
+ setInterval(()=>{try{let x,z,alt;[x,z,alt]=centerXZ();const near=Math.hypot(x-200,z-120)<900;if(near&&W.idx&&!(window.__PT&&window.__PT.busy>0)){buildFX()}if(FXG.grp)FXG.grp.visible=near}catch(e){}},1500);
+ W.fx=FXG;W.buildFX=buildFX;W.dbgFace=(x,z)=>{const I=ptIndex();const B=bldOf(I,x,z);if(!B)return 'no bld';const E=edgesOf(I,B);return B.key+' ht '+B.ht.toFixed(1)+' poly '+B.poly.length+' edges '+E.map(e=>[e.nx.toFixed(2),e.nz.toFixed(2),(e.u1-e.u0).toFixed(1),e.mx.toFixed(0),e.mz.toFixed(0)].join('/')).join(' ')};
  W.look=look;W.KOC=KOC;W.cleanJa=cleanJa;W.build=build;
  window.__SG=W;window.__CAMR=()=>cam;return W})();
 
@@ -3055,7 +3114,7 @@ let bulkOpen=false,panelMsg='',dupOpen=false,pcCtx=null,undo=null;
 const v3=new THREE.Vector3(),tmp=new THREE.Vector3(),dirv=new THREE.Vector3(1,0,0);
 const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function stepPts(s){const out=[];for(const id of s.legs||[])if(legCurve[id])out.push(...legCurve[id].pts);return out}
-function flyTo(t,d,tilt){const off=new THREE.Vector3(-.35,tilt??.9,.75).normalize().multiplyScalar(d);fly={t0:performance.now(),fp:cam.position.clone(),ft:ctl.target.clone(),tp:t.clone().add(off),tt:t.clone()}} window.__FLY=(x,z,d,tl)=>flyTo(new THREE.Vector3(x,4,z),d||160,tl);
+function flyTo(t,d,tilt){const off=new THREE.Vector3(-.35,tilt??.9,.75).normalize().multiplyScalar(d);fly={t0:performance.now(),fp:cam.position.clone(),ft:ctl.target.clone(),tp:t.clone().add(off),tt:t.clone()}} window.__FLY=(x,z,d,tl)=>flyTo(new THREE.Vector3(x,4,z),d||160,tl);window.__DAYS=()=>DAYS;
 /* 지금 보는 방향을 유지한 채 그 장소로 이동. 휴대폰은 아래쪽 카드, PC는 오른쪽 카드에 안 가리게 화면 위·왼쪽에 보이도록 */
 function flyKeep(t,dist){const dir=new THREE.Vector3().subVectors(cam.position,ctl.target);const cd=dir.length()||600;dir.normalize();const d=dist||Math.min(1300,Math.max(260,cd));
  const f=new THREE.Vector3(-dir.x,0,-dir.z);if(f.lengthSq()<1e-6)f.set(0,0,-1);f.normalize();const rg=new THREE.Vector3(-f.z,0,f.x);const ct=t.clone();
@@ -3889,47 +3948,109 @@ const PT=(()=>{const R={idx:null,live:new Map(),busy:0,last:0,pend:new Map(),on:
  fetch('data/pt/index.json').then(r=>r.ok?r.json():null).then(j=>{R.idx=j;kick()}).catch(()=>{});
  /* 실제 건물 모양 + 깔끔한 외벽(창문·1층 가게 띠): 사진이 뭉개지지 않게 벽은 그림, 지붕만 항공사진 */
  const FACADE=`
+ /* v20 사실형 외벽: 하늘이 비치는 유리(프레넬)·알루미늄 창틀·타일/콘크리트/금속 패널·빗물 자국·1층 밝은 가게 유리 */
  vec3 N=normalize(vWN);float wall=1.0-smoothstep(0.35,0.62,abs(N.y));
  float sd=vSeed;float hh=vInfo.x;float kyo=vInfo.y;
- vec3 P0=vec3(.63,.62,.60),P1=vec3(.70,.64,.54),P2=vec3(.77,.76,.72),P3=vec3(.50,.40,.32),P4=vec3(.40,.41,.43),P5=vec3(.58,.55,.50);
- float pk=fract(sd*5.17);vec3 baseC=pk<.22?P0:pk<.4?P1:pk<.58?P2:pk<.7?P3:pk<.84?P4:P5;
- if(kyo>.5&&hh<11.0){baseC=mix(vec3(.27,.21,.16),vec3(.36,.29,.22),fract(sd*3.1));}
- vec2 tg=normalize(vec2(-N.z,N.x)+1e-5);float uu=dot(vWP.xz,tg);float vv=vWP.y-vBase;
- float fh=mix(3.1,3.9,fract(sd*7.3));float cw=mix(2.3,3.6,fract(sd*13.1));
- bool tower=hh>45.0;if(tower){fh=3.9;cw=1.6;}
- vec2 g=vec2(uu/cw,vv/fh);vec2 fr=fract(g);vec2 fw=max(fwidth(g),vec2(1e-4));
- float x0=tower?.06:.2,x1=tower?.94:.8,y0=tower?.12:.3,y1=tower?.96:.84;
- float wx=smoothstep(x0-fw.x,x0+fw.x,fr.x)*(1.0-smoothstep(x1-fw.x,x1+fw.x,fr.x));
- float wy=smoothstep(y0-fw.y,y0+fw.y,fr.y)*(1.0-smoothstep(y1-fw.y,y1+fw.y,fr.y));
- float win=wx*wy;float far=smoothstep(.22,.55,max(fw.x,fw.y));win=mix(win,(x1-x0)*(y1-y0),far);
- float top=step(vv,hh-.9);win*=top;
- float gfl=1.0-smoothstep(fh*1.05-fw.y*fh,fh*1.05+fw.y*fh,vv);
- if(kyo>.5&&hh<11.0){float lat=smoothstep(.42-fw.x*4.,.42,abs(fract(uu/0.12)-.5));win=lat*.35*(1.0-far)+.12*far;gfl*=.3;}
- vec3 glass=mix(vec3(.13,.17,.22),vec3(.38,.46,.56),clamp(.5+.5*N.x*0.3+.25,0.,1.));
- vec3 shop=vec3(.30,.28,.26);
- vec3 wallC=mix(baseC,glass,win*.9);wallC=mix(wallC,mix(shop,vec3(.62,.58,.5),wy*wx*.5),gfl*.85);
- float edge=1.0-smoothstep(.0,.35+fw.y*fh,hh-vv);wallC=mix(wallC,baseC*.82,edge*.6);
- vec3 roofC=kyo>.5&&hh<11.0?vec3(.29,.30,.33):vec3(.52,.52,.5);
+ vec2 tg=normalize(vec2(-N.z,N.x)+1e-5);float uu=dot(vWP.xz,tg)+sd*37.0;float vv=vWP.y-vBase;
+ float pk=fract(sd*5.17),cl=fract(sd*11.31),c2=fract(sd*23.7),c3=fract(sd*41.3);
+ bool tower=hh>45.0;bool trad=kyo>.5&&hh<11.0;
+ bool resi=!tower&&!trad&&cl<.30&&hh>7.0;
+ bool curtain=tower||(!resi&&!trad&&cl>.84&&hh>18.0);
+ vec3 W0=vec3(.80,.77,.70),W1=vec3(.66,.60,.52),W2=vec3(.88,.87,.84),W3=vec3(.50,.46,.42),W4=vec3(.64,.64,.62),W5=vec3(.57,.59,.61),W6=vec3(.75,.71,.65);
+ vec3 baseC=pk<.18?W0:pk<.34?W2:pk<.47?W1:pk<.6?W4:pk<.72?W5:pk<.85?W6:W3;
+ bool tile=pk<.47||(pk>=.72&&pk<.85);bool panel=pk>=.47&&pk<.72;
+ if(trad)baseC=mix(vec3(.27,.21,.16),vec3(.36,.29,.22),fract(sd*3.1));
+ float fh=resi?2.95:curtain?3.9:mix(3.2,3.7,fract(sd*7.3));
+ float g0=trad?0.0:resi?3.1:mix(3.9,4.6,fract(sd*3.7));
+ vec2 fwv=max(fwidth(vec2(uu,vv)),vec2(1e-4));float px=max(fwv.x,fwv.y);
+ float vf=max(vv-g0,0.0);float fl=floor(vf/fh);float fy=fract(vf/fh);
+ float bay=resi?mix(5.6,7.0,fract(sd*2.3)):curtain?1.5:mix(1.7,2.5,fract(sd*13.1));
+ float bx=uu/bay;float bi=floor(bx);float fx=fract(bx);
+ float aax=fwv.x/bay*1.2,aay=fwv.y/fh*1.2;
+ float sill=resi?.30:curtain?.0:mix(.30,.38,c2),head=resi?.84:curtain?1.0:mix(.80,.88,c2);
+ float jx=resi?.10:curtain?.0:mix(.06,.14,c3);
+ float wy=curtain?1.0:smoothstep(sill-aay,sill+aay,fy)*(1.0-smoothstep(head-aay,head+aay,fy));
+ float wx=curtain?1.0:smoothstep(jx-aax,jx+aax,fx)*(1.0-smoothstep(1.0-jx-aax,1.0-jx+aax,fx));
+ float upper=step(g0,vv)*step(vv,hh-.7);
+ float win=wx*wy*upper;
+ /* 창틀: 창 가장자리 + 가운데 세로 창살(멀리언) — 멀리서는 흐리게 */
+ float fmx=min(min(fx-jx,1.0-jx-fx),1e3);float fmy=min(fy-sill,head-fy);
+ float frm=win*(1.0-smoothstep(.0,max(.045,fwv.x*1.3),min(fmx*bay,curtain?1e3:fmy*fh)));
+ float midm=win*(1.0-smoothstep(.0,max(.03,fwv.x*1.3),abs(fract(bx*(curtain?1.0:2.0))-.5)*bay*(curtain?1.0:.5)*2.0));
+ float flr=curtain?(1.0-smoothstep(.0,max(.06,fwv.y*1.3),abs(fy-.04)*fh)):0.0;
+ float far=smoothstep(.06,.22,px);
+ frm=max(frm,max(midm,flr))*(1.0-far);
+ /* 발코니(맨션): 바닥판 + 난간(반투명 유리 또는 쇠창살) */
+ float balc=0.0,rail=0.0;
+ if(resi){float by=fy*fh;balc=upper*(1.0-smoothstep(.16-fwv.y,.16+fwv.y,by));rail=upper*step(.16,by)*(1.0-smoothstep(1.05-fwv.y,1.05+fwv.y,by));}
+ /* 하늘 반사 */
+ vec3 V=normalize(vWP-cameraPosition);vec3 Nw=normalize(vec3(N.x,N.y*(1.0-wall),N.z));vec3 R=reflect(V,Nw);
+ float ry=R.y;vec3 sky=mix(uHor,uZen,smoothstep(.0,.65,ry));
+ vec3 opp=mix(vec3(.36,.34,.31),vec3(.52,.50,.46),fract(sd*17.3+bi*.13))*mix(1.0,.3,uNightE);/* 길 건너 건물이 비침 */
+ vec3 env=ry>0.0?mix(opp,sky,smoothstep(.30,.75,ry)):mix(opp*.8,uGround*.45,smoothstep(0.0,-.3,ry));
+ float cosT=clamp(dot(-V,Nw),0.0,1.0);float fres=.05+.95*pow(1.0-cosT,5.0);
+ float wsel=fract(sd*4.9+bi*.37+fl*.61);
+ vec3 inside=wsel<.55?vec3(.035,.04,.045):wsel<.8?vec3(.16,.15,.13):vec3(.42,.40,.36);
+ if(curtain)inside=mix(vec3(.05,.08,.10),vec3(.10,.15,.18),fract(sd*9.1));
+ /* 벽 재질 결: 타일 줄눈 / 패널 이음매 / 빗물 자국 / 아래쪽 때 */
+ vec3 wallC=baseC*(.94+.12*fract(sin(dot(vec2(bi,fl),vec2(12.99,78.23)))*43758.5));
+ if(tile){float tj=1.0-smoothstep(.0,max(.004,fwv.y*.9),abs(fract(vv/.0675)-.5)*.0675);float tv=1.0-smoothstep(.0,max(.004,fwv.x*.9),abs(fract(uu/.235+floor(vv/.0675)*.5)-.5)*.235);wallC*=1.0-.10*max(tj,tv)*(1.0-smoothstep(.006,.02,px));}
+ if(panel){float pj=1.0-smoothstep(.0,max(.008,fwv.x),abs(fract(uu/1.8)-.5)*1.8);float pv=1.0-smoothstep(.0,max(.008,fwv.y),abs(fract(vv/fh)-.5)*fh);wallC*=1.0-.16*max(pj,pv)*(1.0-smoothstep(.02,.06,px));}
+ float under=wx*(1.0-wy)*step(fy,sill)*smoothstep(0.0,sill,fy)*upper;wallC*=1.0-.13*under*(.6+.4*fract(bi*.73+fl*.29));
+ float streak=(1.0-win)*smoothstep(.55,1.0,fract(sin(floor(uu*1.7)*91.7)*437.5))*.07*upper;wallC*=1.0-streak;
+ wallC*=1.0-.10*(1.0-smoothstep(0.0,1.2,vv))*(1.0-step(g0,vv));
+ float edge=1.0-smoothstep(.0,.35+fwv.y,hh-vv);wallC=mix(wallC,wallC*.78,edge*.7);
+ /* 1층: 위쪽 간판띠 · 큰 유리 · 밝은 실내(낮엔 따뜻한 형광등빛) · 기둥 */
+ float sb=mix(3.8,6.2,fract(sd*5.9));float sx=fract(uu/sb);float sid=floor(uu/sb);
+ float pil=1.0-smoothstep(.0,max(.05,fwv.x*1.5),min(sx,1.0-sx)*sb-.18);
+ float bandTop=g0-.15,bandBot=g0-.95;
+ float fascia=step(bandBot,vv)*step(vv,bandTop);
+ float gl=step(.08,vv)*step(vv,bandBot)*(1.0-pil);
+ float shut=step(.95,fract(sd*7.7+sid*.53));
+ float sh1=fract(sd*3.3+sid*.71);vec3 shopIn=mix(vec3(.34,.30,.25),vec3(.55,.52,.47),sh1);/* 낮에 밖에서 보면 가게 안은 바깥보다 어둡다 */
+ /* 가게 안: 안쪽으로 갈수록 어두운 깊이감 + 허리 높이 진열대 그늘 + 천장 조명 줄(가까이서만) */
+ float dep=.78+.22*fract(sin(sid*12.7+sd*3.1)*437.1);shopIn*=dep;
+ float counter=smoothstep(.95,1.05,vv)*(1.0-smoothstep(1.05,1.25,vv));shopIn*=1.0-.22*(1.0-smoothstep(0.0,1.0,vv))-.08*counter;
+ float lamp=(1.0-smoothstep(.0,max(.02,fwv.y*1.2),abs(vv-(bandBot-.18))))*(1.0-far);shopIn=mix(shopIn,vec3(1.0,.97,.9),lamp*.6);
+ shopIn=mix(shopIn,shopIn*.55,smoothstep(bandBot-.45,bandBot,vv));
+ vec3 shopRef=mix(shopIn,env,fres*.5);float mull=1.0-smoothstep(.0,max(.03,fwv.x*1.3),abs(fract(uu/1.25)-.5)*1.25);shopRef=mix(shopRef,vec3(.25,.25,.26),mull*.85*(1.0-far));
+ vec3 fasC=mix(vec3(.18,.18,.19),vec3(.74,.72,.68),fract(sd*8.3+sid*.31));
+ vec3 gfC=mix(wallC*.85,fasC,fascia);
+ vec3 shutC=vec3(.55,.56,.57)*(1.0-.12*(1.0-smoothstep(.0,max(.01,fwv.y),abs(fract(vv/.08)-.5)*.08)));
+ gfC=mix(gfC,mix(shopRef,shutC,shut*(1.0-uNightE*0.0)),gl);
+ float isG=trad?0.0:(1.0-step(g0,vv));
+ /* 합치기 */
+ vec3 glassC=inside;
+ vec3 c=mix(wallC,glassC,win*.98);
+ c=mix(c,vec3(.72,.73,.74),frm*.9);
+ if(resi){c=mix(c,vec3(.80,.79,.76),balc);c=mix(c,mix(c,vec3(.62,.66,.68),.55),rail);}
+ c=mix(c,gfC,isG);
+ if(trad){float lat=smoothstep(.42-fwv.x*4.,.42,abs(fract(uu/0.12)-.5));float tw=step(.9,vv)*step(vv,hh-.6);c=mix(baseC,baseC*.55,lat*.6*tw*(1.0-far));}
+ vec3 roofC=trad?vec3(.29,.30,.33):vec3(.50,.50,.48);
  #ifdef USE_MAP
   roofC=diffuseColor.rgb;
  #endif
+ vec3 cc=mix(pow(roofC,vec3(2.2)),pow(c,vec3(2.2)),wall);
  #ifdef USE_MAP
- vec3 cc=mix(roofC,pow(wallC,vec3(2.2)),wall);
- #else
- vec3 cc=pow(mix(roofC,wallC,wall),vec3(2.2));
+  cc=mix(roofC,mix(pow(c,vec3(2.2)),diffuseColor.rgb,.75),wall);
  #endif
  cc=mix(cc,vTint.rgb,vTint.a);
  diffuseColor.rgb=cc;
- float ng=uNightE*win*wall*(1.0-gfl*0.0)*step(.35,fract(sd*91.7+floor(g.x)*.37+floor(g.y)*.61));
+ /* 유리는 빛 대신 반사로 밝기(해·하늘 비침), 1층 실내는 스스로 밝음 */
+ float glassAmt=wall*(win*(1.0-frm)+isG*gl*(1.0-shut));
+ vec3 refl=pow(env,vec3(2.2))*fres*glassAmt*(1.0-uNightE*.6)*1.15;
+ refl+=pow(shopIn,vec3(2.2))*isG*gl*(1.0-shut)*wall*(.22+uNightE*2.2);
+ vec2 g=vec2(bx,vf/fh);
+ float ng=uNightE*win*wall*step(.42,fract(sd*91.7+bi*.37+fl*.61));
  `;
  function facadeMat(map){const m=new THREE.MeshLambertMaterial(map?{map}:{color:0xffffff});
   m.onBeforeCompile=sh=>{try{GFX.fogify(sh)}catch(e){}sh.uniforms.uNightE=GFX.U.uNightE;
    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float aBase;attribute float aSeed;attribute vec2 aInfo;attribute vec4 aTint;varying float vBase;varying float vSeed;varying vec2 vInfo;varying vec4 vTint;varying vec3 vWP;varying vec3 vWN;')
     .replace('#include <project_vertex>','#include <project_vertex>\nvWP=(modelMatrix*vec4(transformed,1.0)).xyz;vWN=normalize(mat3(modelMatrix)*objectNormal);vBase=aBase;vSeed=aSeed;vInfo=aInfo;vTint=aTint;');
-   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uNightE;varying float vBase;varying float vSeed;varying vec2 vInfo;varying vec4 vTint;varying vec3 vWP;varying vec3 vWN;')
+   sh.uniforms.uHor=GFX.U.uHor;sh.uniforms.uZen=GFX.U.uZen;sh.uniforms.uGround=GFX.U.uGround;sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uNightE;uniform vec3 uHor;uniform vec3 uZen;uniform vec3 uGround;varying float vBase;varying float vSeed;varying vec2 vInfo;varying vec4 vTint;varying vec3 vWP;varying vec3 vWN;')
     .replace('#include <map_fragment>','#include <map_fragment>\n'+FACADE)
-    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.0,.82,.55)*ng*.9;');};
-  m.customProgramCacheKey=()=>'ptf'+(map?1:0);return m}
+    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.0,.82,.55)*ng*.9+refl;');};
+  m.customProgramCacheKey=()=>'ptf20'+(map?1:0);return m}
  const untex=facadeMat(null);
  const areaOf=k=>loaded.find(a=>a.key===k);
  /* OSM 상자 건물 숨기기(실제 건물이 들어온 자리) — 불러온 실제 건물을 내리면 되돌림 */

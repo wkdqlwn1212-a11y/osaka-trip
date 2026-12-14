@@ -1,0 +1,117 @@
+{
+ "area": "도톤보리·에비스바시",
+ "updated": "2026-12-15",
+ "rule": "사진·공식 자료로 확인한 사실만. 사진은 보고 판단만 하고 저장소에 넣지 않음. 상표 그림·캐릭터는 그리지 않음.",
+ "landmarks": [
+  {
+   "id": "ferris",
+   "ko": "에비스타워 관람차",
+   "ja": "えびすタワー(ドン・キホーテ道頓堀店)",
+   "where": "宗右衛門町7-13, 운하 북쪽 건물의 운하 쪽 벽",
+   "shape": "장원형 레일(노란 철골) · 최고 77.4m · 곤돌라 32대(붉은 주황, 4인승, 180° 수평 회전)",
+   "money": "1인 1,000엔 · 오사카 주유패스 카드 제시 시 100엔 할인",
+   "hours": "11:00~22:00(마지막 탑승 21:30)",
+   "board": "1층 면세 계산대 옆 계단 → 3층 매표기",
+   "sources": [
+    "https://donki.com/kanransha",
+    "https://osaka-info.jp/experience/ja/osaka/spot/424",
+    "Commons: Ebisu Tower Ferris wheel and Don Quijote Dōtonbori store in Osaka, Japan.jpg (CC0, 2025)",
+    "Commons: Dotonbori 20221026161357.jpg (CC BY 2.0)"
+   ]
+  },
+  {
+   "id": "crab",
+   "ko": "카니도라쿠 도톤보리 본점 게 간판",
+   "ja": "かに道楽 道頓堀本店",
+   "where": "도톤보리 거리 북쪽, 1층 입구 위",
+   "shape": "다리가 움직이는 붉은 게 조형물",
+   "sources": [
+    "Commons: Dotombori Shopping Street at night 20190201.jpg (CC BY-SA 4.0)",
+    "Commons: Kani Doraku Restaurant 20190201.jpg (CC BY-SA 4.0)"
+   ]
+  },
+  {
+   "id": "glico",
+   "ko": "글리코 사인",
+   "ja": "グリコサイン",
+   "where": "에비스바시 남서쪽, 운하를 향한 벽",
+   "shape": "대형 LED 전광판(그림은 상표라 빛나는 판으로만)",
+   "sources": [
+    "OpenStreetMap"
+   ]
+  },
+  {
+   "id": "lamps",
+   "ko": "도톤보리 거리 장식 가로등",
+   "shape": "흰 공 모양 등이 여러 개 달린 가로등(사진)",
+   "note": "정확한 기둥 위치는 아직 확인 안 됨 → 거리 따라 일정 간격으로 배치",
+   "sources": [
+    "Commons: Dotombori Shopping Street at night 20190201.jpg",
+    "Commons: Osaka (53443136026).jpg (CC BY 2.0, 2023)"
+   ]
+  }
+ ],
+ "shops": [
+  {
+   "ja": "星乃珈琲店",
+   "floor": "1F",
+   "sign": "짙은 갈색 바탕 금색 글씨",
+   "sources": [
+    "Commons: Osaka (53443136026).jpg (2023)"
+   ]
+  },
+  {
+   "ja": "ぼてぢゅう",
+   "floor": "2F",
+   "sign": "크림색 판에 검은 붓글씨, 1·2층 사이 큰 판",
+   "sources": [
+    "Commons: Osaka (53443136026).jpg (2023)"
+   ]
+  },
+  {
+   "ja": "白木屋",
+   "floor": "4F",
+   "sign": "흰 판 검은 글씨",
+   "sources": [
+    "Commons: Osaka (53443136026).jpg (2023)"
+   ]
+  },
+  {
+   "ja": "串かつだるま 道頓堀店",
+   "sign": "세로 간판 '元祖 串かつ'(흰 바탕) · '大阪名物'(빨간 바탕 금색), 보라색 노렌",
+   "note": "큰 얼굴 조형물은 캐릭터라 그리지 않음",
+   "sources": [
+    "Commons: Osaka (53443136181).jpg (2023)"
+   ]
+  },
+  {
+   "ja": "金龍ラーメン 道頓堀店",
+   "money": "라멘 900엔 · 차슈멘 1,200엔(2026-10 사진의 식권 자판기), 캐시리스 결제 안내 있음",
+   "sources": [
+    "Commons: Hanshin Tigers Winning Sale at Kinryu (2026-10)"
+   ]
+  },
+  {
+   "ja": "中座くいだおれビル",
+   "sign": "흰 테 격자 안에 가게 간판: 1F ツルハドラッグ(대형 화면), まねきねこ, 鳥貴族(노란 바탕), スシロー, いちびり庵 등",
+   "note": "쿠이다오레 타로 인형은 캐릭터라 그리지 않음",
+   "sources": [
+    "Commons: Nakaza Kuidaore 2025-04.jpg (CC BY-SA 4.0)"
+   ]
+  },
+  {
+   "ja": "マツモトキヨシ 心斎橋南店",
+   "note": "2026-09부터 리뉴얼 공사 안내문(사진). 1월 영업 여부는 출발 전 확인",
+   "sources": [
+    "Commons: Hanshin Tigers Supporter 2026-10 at Dotonbori (2026-10)"
+   ]
+  },
+  {
+   "ja": "づぼらや",
+   "note": "2020년 폐점. 지도 자료(OSM)에는 아직 남아 있음 → 앱에서 '폐점' 표시 필요",
+   "sources": [
+    "언론 보도(2020)"
+   ]
+  }
+ ]
+}
