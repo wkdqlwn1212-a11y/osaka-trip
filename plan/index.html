@@ -1338,10 +1338,10 @@ function makeFacades(){const SC=MOB?.5:1,W=FW*SC|0,H=FH*SC|0;
  ()=>{GL(0,0,FW,FH,'#2b5876','#6c98b4',.3);c.save();c.globalAlpha=.06;for(let i=0;i<4;i++){c.fillStyle=i%2?'#fff':'#9cc';c.fillRect(i*128,0,128,FH)}c.restore();
   for(let x=0;x<FW;x+=128)B(x-4,0,8,FH,'#22303a',.56,0);B(0,232,FW,24,'#28414f',.52,0);B(0,230,FW,3,'#1d2a33',.56,0)},
  ()=>{GL(0,0,FW,198,'#1e252c','#37434e',.28);B(0,198,FW,58,'#3a4550',.5,0);for(let x=0;x<FW;x+=128)B(x-3,0,6,FH,'#151a1f',.6,0);B(0,198,FW,3,'#151a1f',.6,0)},
- ()=>{for(let y=0;y<FH;y+=14){B(0,y,FW,14,'#ebe5d9',.54);B(0,y+12,FW,2,'#cec7ba',.44)}B(0,0,FW,FH,null,null,0);NZ(500,'#9a9284',.1);
+ ()=>{for(let y=0;y<FH;y+=14){B(0,y,FW,14,'#e7e5e0',.54);B(0,y+12,FW,2,'#c9c6bf',.44)}B(0,0,FW,FH,null,null,0);NZ(500,'#9a9284',.1);
   B(296,50,148,150,'#f3f3f1',.7,0);GL(303,60,134,132,'#46525e','#6c7a87',.24);B(368,60,5,132,'#f3f3f1',.6,0);B(292,40,156,12,'#d8d3ca',.8,0);
   B(66,74,96,80,'#f3f3f1',.7,0);GL(72,80,84,68,'#4a5662','#6f7d8a',.24);B(16,0,8,FH,'#bdb6aa',.78,0);B(0,244,FW,12,'#cfc8bc',.6,0)},
- ()=>{B(0,0,FW,FH,'#cdbfaa',.45,0);for(let y=0,r=0;y<FH;y+=24,r++){const o=r%2?24:0;for(let x=-48+o;x<FW;x+=48){const j=R()*.06;B(x+1.5,y+1.5,45,21,`rgb(${(214-j*300)|0},${(201-j*300)|0},${(184-j*300)|0})`,.56)}}
+ ()=>{B(0,0,FW,FH,'#c9c4bb',.45,0);for(let y=0,r=0;y<FH;y+=24,r++){const o=r%2?24:0;for(let x=-48+o;x<FW;x+=48){const j=R()*.06;B(x+1.5,y+1.5,45,21,`rgb(${(210-j*300)|0},${(204-j*300)|0},${(194-j*300)|0})`,.56)}}
   B(300,66,96,80,'#e9e9e7',.66,0);GL(305,71,86,70,'#9fb0bb','#c2cdd4',.25);for(let k=1;k<5;k++)B(305+k*17,71,2,70,'#8c959b',.27,0);
   B(56,168,104,62,'#d3d6d8',.88,0);CI(96,199,22,'#8f969b',.84,0);CI(96,199,6,'#c9cdd0',.86,0);B(64,230,88,6,'#a5abb0',.6,0);B(430,60,30,22,'#d9dcde',.8,0)},
  ()=>{B(0,0,FW,FH,'#3a2b20',.5,0);for(let x=0;x<FW;x+=9){B(x,24,5,212,'#5c4635',.72,0);B(x+5,24,4,212,'#1e1610',.3,255)}
@@ -1593,7 +1593,7 @@ const sub=(x1,z1,x2,z2,L)=>Math.max(1,Math.ceil(Math.hypot(x2-x1,z2-z1)/L));
 G.areaBase=(minx,maxx,minz,maxz)=>{const v=[];for(let s=0;s<=4;s++)for(let t=0;t<=4;t++)v.push(G.surfY(minx+(maxx-minx)*s/4,minz+(maxz-minz)*t/4));v.sort((a,b)=>a-b);return v[12]};
 const toLin=hex=>{const c=new THREE.Color(hex);return[c.r,c.g,c.b]};
 /* 외벽 색(텍스처에 곱하는 색이라 흰색 근처 + 벽돌·연녹·연청 같은 변화) */
-const PALH={w:['#ffffff','#f6f1e8','#eef2f5','#f5ebe0','#e9e9e9','#faf3e3','#e6d2c4','#e3ebe4','#efe6d8','#dde4ea'],
+const PALH={w:['#ffffff','#f3f1ec','#eef2f5','#e9e6e0','#e9e9e9','#f4f0e6','#d8d8d5','#e3ebe4','#e6e3dc','#dde4ea','#c9ccd0','#b9b2a8'],/* v32 주황빛 줄이고 일본 주택 외벽에 흔한 흰·회·베이지·짙은 회갈색 */
  g:['#ffffff','#e8f0f4','#f0f0f0','#e4ece8'],t:['#ffffff','#f3ece4','#ece4da'],k:['#ffffff','#f4efe4','#e8e2d6','#d9e0e6','#f0e4d8','#e2dccd']};
 const PALL={};for(const k in PALH)PALL[k]=PALH[k].map(toLin);
 const ROOFT={tile:['#ffffff','#e9edf2','#f3ede6','#d9dadc'].map(toLin),metal:['#8fa9cf','#b46a5f','#7aa58c','#e6e6e6','#9b8f7e','#6f86a8'].map(toLin),temple:['#c5c9cf'].map(toLin)};
