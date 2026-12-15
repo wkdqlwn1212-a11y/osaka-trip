@@ -1166,7 +1166,7 @@ class GameCtl extends THREE.EventDispatcher{
   h.addEventListener('dblclick',e=>{if(!this._ok(e)||this._lastType!=='mouse')return;e.preventDefault();this.zoomAt(e.clientX,e.clientY,-.85)});
   h.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')this.hover=true});
   h.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){this.hover=false;this.keys.clear()}});
-  addEventListener('keydown',e=>{if(!this.hover||e.metaKey||e.ctrlKey||e.altKey)return;const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;const k=e.key.toLowerCase();
+  addEventListener('keydown',e=>{if(!this.hover||e.metaKey||e.ctrlKey||e.altKey)return;if(window.__BSELK&&/^Arrow/.test(e.key))return;const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;const k=e.key.toLowerCase();
    if(/^(w|a|s|d|q|e|r|f|\+|=|-|arrowup|arrowdown|arrowleft|arrowright)$/.test(k)){this.keys.add(k);this.vel.set(0,0);e.preventDefault()}});
   addEventListener('keyup',e=>this.keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>this.keys.clear());
  }
@@ -1277,7 +1277,7 @@ G.linA=a=>a.map(SL);
 const U={uMute:{value:0},uSunW:{value:new THREE.Vector3(0,1,0)},uSunV:{value:new THREE.Vector3(0,1,0)},uSunCol:{value:new THREE.Color(1,1,1)},uSunGlow:{value:new THREE.Color(0,0,0)},
  uFogDens:{value:1e-4},uNight:{value:0},uNightE:{value:0},uLit:{value:0},uWinE:{value:2.2},uTime:{value:0},uHor:{value:new THREE.Color('#cfe0eb')},uZen:{value:new THREE.Color('#4f8fd8')},
  uGround:{value:new THREE.Color('#b8b4ab')},uDbg:{value:0},uMarkW:{value:0}};
-G.U=U;
+Object.assign(U,{uSelMode:{value:0},uSelKind:{value:0},uSelSeed:{value:0},uSelBid:{value:-9},uSelT:{value:0},uSelPos:{value:new THREE.Vector3()},uSelF:{value:new THREE.Vector3()}});G.U=U;
 const FOGV_P='#include <fog_pars_vertex>\n#ifdef USE_FOG\nvarying vec3 vFogVP;\n#endif\n';
 const FOGV='#include <fog_vertex>\n#ifdef USE_FOG\nvFogVP=mvPosition.xyz;\n#endif\n';
 const FOGF_P='#include <fog_pars_fragment>\n#ifdef USE_FOG\nvarying vec3 vFogVP;\nuniform vec3 uSunV;uniform vec3 uSunGlow;uniform float uFogDens;\n#endif\n';
@@ -1384,9 +1384,9 @@ function makeFacades(){const SC=MOB?.5:1,W=FW*SC|0,H=FH*SC|0;
 const FT0=performance.now();const FAC=makeFacades();G.facMs=Math.round(performance.now()-FT0);G.FAC=FAC;
 const uTileV=TILE.map(t=>new THREE.Vector4(t[0],t[1],t[2],t[3]));
 /* ---------- 건물 재질(PBR + 외벽 텍스처·요철 + 간판·밤 창문) ---------- */
-const FAC_V=`attribute vec3 aSty;attribute float aB;flat varying vec3 vSty;flat varying float vB;flat varying float vH;varying vec3 vWP;varying vec2 vUvm;
+const FAC_V=`attribute vec3 aSty;attribute float aB;flat varying vec3 vSty;flat varying float vB;flat varying float vH;flat varying float vBid;varying vec3 vWP;varying vec2 vUvm;
 #ifndef CITYI
-attribute vec2 uvm;attribute float aH;
+attribute vec2 uvm;attribute float aH;attribute float aBid;
 #endif
 `;
 const FAC_V2=`#include <project_vertex>
@@ -1399,12 +1399,15 @@ wq=modelMatrix*wq;vWP=wq.xyz;
 vec3 isc=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
 float fwd=abs(normal.z)>0.5?isc.x:isc.z;vUvm=vec2(uv.x*fwd,uv.y*isc.y-1.5);vH=isc.y-1.5;
 #else
-vUvm=uvm;vH=aH;
+vUvm=uvm;vH=aH;vBid=aBid;
+#endif
+#ifdef CITYI
+vBid=-1.0;
 #endif
 vSty=aSty;vB=aB;}
 `;
 const FAC_FP=`precision highp sampler2DArray;uniform sampler2DArray uFac;uniform sampler2DArray uNrm;uniform vec4 uTile[22];uniform float uNight;uniform float uLit;uniform float uWinE;uniform float uDbg;
-flat varying vec3 vSty;flat varying float vB;flat varying float vH;varying vec3 vWP;varying vec2 vUvm;
+flat varying vec3 vSty;flat varying float vB;flat varying float vH;flat varying float vBid;varying vec3 vWP;varying vec2 vUvm;uniform float uSelMode;uniform float uSelKind;uniform float uSelBid;uniform float uSelT;uniform vec3 uSelPos;uniform vec3 uSelF;
 ${HASH}`;
 const FAC_F=`
 vec3 fN=normalize(cross(dFdx(vWP),dFdy(vWP)));if(dot(fN,cameraPosition-vWP)<0.0)fN=-fN;
@@ -1456,14 +1459,14 @@ float isMet=float(li==21)*isRoof;
 const bmats=[];
 function facadeMat(o){o=o||{};const m=new THREE.MeshStandardMaterial({vertexColors:!o.inst,flatShading:true,side:o.inst?THREE.FrontSide:THREE.DoubleSide,roughness:.84,metalness:0,envMapIntensity:.8});
  if(o.inst)m.defines={CITYI:1};
- m.onBeforeCompile=sh=>{fogify(sh);Object.assign(sh.uniforms,{uFac:{value:FAC.alb},uNrm:{value:FAC.nrm},uTile:{value:uTileV},uNight:U.uNight,uLit:U.uLit,uWinE:U.uWinE,uDbg:U.uDbg,uMute:U.uMute});
+ m.onBeforeCompile=sh=>{fogify(sh);Object.assign(sh.uniforms,{uFac:{value:FAC.alb},uNrm:{value:FAC.nrm},uTile:{value:uTileV},uNight:U.uNight,uLit:U.uLit,uWinE:U.uWinE,uDbg:U.uDbg,uMute:U.uMute,uSelMode:U.uSelMode,uSelKind:U.uSelKind,uSelBid:U.uSelBid,uSelT:U.uSelT,uSelPos:U.uSelPos,uSelF:U.uSelF});
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+FAC_V).replace('#include <project_vertex>',FAC_V2);
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uMute;\n'+FAC_FP).replace('#include <color_fragment>','#include <color_fragment>\n'+FAC_F+"\nfloat hlK=smoothstep(0.42,0.52,vsat);float muK=uMute*(1.0-hlK);\nfloat gLm=dot(diffuseColor.rgb,vec3(0.299,0.587,0.114));\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.80+0.16*gLm),muK*0.9);\nfEm*=1.0-0.82*muK;\ndiffuseColor.rgb=mix(diffuseColor.rgb,vc*0.95,uMute*hlK*0.55);\nfEm+=vc*uMute*hlK*(0.06+0.40*uNight);\n")
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uMute;\n'+FAC_FP).replace('#include <color_fragment>','#include <color_fragment>\n'+FAC_F+"\nfloat hlK=smoothstep(0.42,0.52,vsat);float muK=uMute*(1.0-hlK);\nfloat gLm=dot(diffuseColor.rgb,vec3(0.299,0.587,0.114));\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.80+0.16*gLm),muK*0.9);\nfEm*=1.0-0.82*muK;\ndiffuseColor.rgb=mix(diffuseColor.rgb,vc*0.95,uMute*hlK*0.55);\nfEm+=vc*uMute*hlK*(0.06+0.40*uNight);\n/* v34 건물 고르기(OSM 건물) */if(uSelMode>.5&&uSelKind>1.5&&abs(vBid-uSelBid)<.5&&distance(vWP.xz,uSelPos.xy)<uSelPos.z){vec3 hb=vec3(.12,.55,1.0);if(uSelMode<1.5){diffuseColor.rgb=mix(diffuseColor.rgb,hb,.62+.22*uSelT);fEm+=hb*(.16+.4*uSelT);}else{bool inF=vWP.y>=uSelF.x&&vWP.y<uSelF.y;vec3 ha=vec3(1.0,.62,.05);if(inF){diffuseColor.rgb=mix(diffuseColor.rgb,ha,.74+.2*uSelT);fEm+=ha*(.22+.45*uSelT);}else{diffuseColor.rgb=mix(diffuseColor.rgb,hb,.36);fEm+=hb*.05;}}}\n")
    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(mix(mix(roughnessFactor,0.07,glassM),0.42,signM),0.38,isMet);')
    .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(mix(metalnessFactor,0.5,glassM),0.6,isMet);')
    .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize((viewMatrix*vec4(nWd,0.0)).xyz);')
    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=fEm;')};
- m.customProgramCacheKey=()=>'fac4'+(o.inst?1:0);bmats.push(m);return m}
+ m.customProgramCacheKey=()=>'fac5'+(o.inst?1:0);bmats.push(m);return m}
 const TRADK=new Set(['higashiyama','inari','nara']);let bmatShared=null;
 G.bmatFor=()=>bmatShared||(bmatShared=facadeMat({}));
 let bOpac=1;G.setBO=o=>{if(Math.abs(o-bOpac)<.01)return;bOpac=o;for(const m of bmats){m.opacity=o;m.transparent=o<.999;m.depthWrite=o>.999}};
@@ -1776,10 +1779,10 @@ G.buildArea=(A,d,key)=>{const{cx,cz}=A;const SY=G.surfY;const NB=d.b.length;A.ra
     const t0p=P(q0[0][0],q0[0][1],y1),t1p=P(q0[1][0],q0[1][1],y1),t2p=P(q0[2][0],q0[2][1],y1),t3p=P(q0[3][0],q0[3][1],y1);pushTri(t0p,t1p,t2p,pc,pst,ab,ph,[0,0,0,0,0,0]);pushTri(t0p,t2p,t3p,pc,pst,ab,ph,[0,0,0,0,0,0]);I.ph={sm,tmm,hs,ht,R}}}
   const r1v=RP.length/3;if(r1v>r0v)A.rv.set(bi,[r0v,r1v-r0v])}
  const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.BufferAttribute(pos,3));bg.setAttribute('color',new THREE.BufferAttribute(col,3));bg.setAttribute('uvm',new THREE.BufferAttribute(uvA,2));
- const aSty=new THREE.BufferAttribute(sty,3);bg.setAttribute('aSty',aSty);bg.setAttribute('aB',new THREE.BufferAttribute(aBA,1));bg.setAttribute('aH',new THREE.BufferAttribute(aHA,1));bg.setIndex(new THREE.BufferAttribute(ind,1));bg.computeVertexNormals();
+ const aSty=new THREE.BufferAttribute(sty,3);bg.setAttribute('aSty',aSty);bg.setAttribute('aB',new THREE.BufferAttribute(aBA,1));bg.setAttribute('aH',new THREE.BufferAttribute(aHA,1));bg.setIndex(new THREE.BufferAttribute(ind,1));bg.computeVertexNormals();{const bid=new Float32Array(nv);for(let bi=0;bi<NB;bi++){const s0=A.bv[bi],e0=bi+1<NB?A.bv[bi+1]:nv;for(let q=s0;q<e0;q++)bid[q]=bi}bg.setAttribute('aBid',new THREE.BufferAttribute(bid,1))}
  const bmesh=new THREE.Mesh(bg,G.bmatFor(key));bmesh.castShadow=true;bmesh.receiveShadow=true;scene.add(bmesh);A.bg=bg;A.colD=col.slice();A.colN=col.slice();A.bmesh=bmesh;A.aSty=aSty;nB+=NB;
  if(RP.length){const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(RP,3));const rca=new THREE.Float32BufferAttribute(RC,3);rg.setAttribute('color',rca);rg.setAttribute('uvm',new THREE.Float32BufferAttribute(RU,2));
-  rg.setAttribute('aSty',new THREE.Float32BufferAttribute(RS,3));rg.setAttribute('aB',new THREE.Float32BufferAttribute(RB,1));rg.setAttribute('aH',new THREE.Float32BufferAttribute(RH,1));rg.computeVertexNormals();
+  rg.setAttribute('aSty',new THREE.Float32BufferAttribute(RS,3));rg.setAttribute('aB',new THREE.Float32BufferAttribute(RB,1));rg.setAttribute('aH',new THREE.Float32BufferAttribute(RH,1));rg.computeVertexNormals();{const n=RP.length/3,bid=new Float32Array(n).fill(-5);for(const[bi,v]of A.rv)for(let q=v[0];q<v[0]+v[1]&&q<n;q++)bid[q]=bi;rg.setAttribute('aBid',new THREE.BufferAttribute(bid,1))}
   const rm=new THREE.Mesh(rg,G.bmatFor(key));rm.castShadow=true;rm.receiveShadow=true;scene.add(rm);A.roofMesh=rm;A.roofCol0=new Float32Array(RC)}
  /* 땅(공원 등)·물 */
  {const P2=[],C2=[],CN=[],PW=[];
@@ -1938,6 +1941,7 @@ const TREE29=(()=>{const TW=256,TH=320;
  const geo=(()=>{const P=[],N=[],UV=[],I=[];for(let k=0;k<3;k++){const th=k*Math.PI/3,c=Math.cos(th),s=Math.sin(th);const base=P.length/3;
    for(const[u,v]of[[0,0],[1,0],[1,1],[0,1]]){const lx=u-.5;P.push(lx*c,v,-lx*s);const nx=lx*c*1.6,ny=(v-.42)*1.1+.45,nz=-lx*s*1.6;const l=Math.hypot(nx,ny,nz)||1;N.push(nx/l,ny/l,nz/l);UV.push(u,v)}
    I.push(base,base+1,base+2,base,base+2,base+3,base,base+2,base+1,base,base+3,base+2)}
+  /* v34 위에서 볼 때(공중 지도) 별 모양 선으로 보이지 않게: 수관 높이에 가로 판 하나(수관 부분 무늬) */{const base=P.length/3;const hy=.62,hs=.46;for(const[x,z,u,v]of[[-hs,-hs,0,.25],[hs,-hs,1,.25],[hs,hs,1,.95],[-hs,hs,0,.95]]){P.push(x,hy,z);N.push(0,1,0);UV.push(u,v)}I.push(base,base+2,base+1,base,base+3,base+2,base,base+1,base+2,base,base+2,base+3)}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));g.setIndex(I);return g})();
  const mat=(tex,key)=>{const m=new THREE.MeshLambertMaterial({map:tex,alphaTest:.5,side:THREE.FrontSide});
   m.onBeforeCompile=sh=>{fogify(sh);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float aVar;').replace('#include <uv_vertex>','#include <uv_vertex>\nvMapUv.x=(vMapUv.x+aVar)*0.25;');
@@ -3086,15 +3090,16 @@ void main(){
   for(const[k,m]of W.meshes){const on=want.has(k);m.visible=on;if(!on&&W.meshes.size>6){scene.remove(m);m.traverse(o=>{if(o.geometry)o.geometry.dispose()});W.meshes.delete(k);const T=W.tiles.get(k);if(T)T.built=null}}}
  setInterval(()=>{try{tick()}catch(e){}},400);
  /* 간판 누르기 → 무엇을 파는 가게인지 */
- const ray=new THREE.Raycaster();let down=null;addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY,performance.now()]},true);
- addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>8||performance.now()-down[2]>500)return;const cvs=e.target;if(!cvs||cvs.tagName!=='CANVAS')return;const rc=cvs.getBoundingClientRect();
+ const ray=new THREE.Raycaster();let down=null;addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY,e.timeStamp]},true);
+ addEventListener('pointerup',e=>{/* v34 처리 지연(무거운 화면)과 상관없이 실제로 누른 시간으로 판단 */if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>8||e.timeStamp-down[2]>(e.pointerType==='touch'?560:1100))return;const cvs=e.target;if(!cvs||cvs.tagName!=='CANVAS')return;const rc=cvs.getBoundingClientRect();
   ray.setFromCamera(new THREE.Vector2((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1),cam);
   if(W.ib&&(W.ib.size||W.bd.size)){const hb=ray.intersectObjects([...W.ib.values(),...W.bd.values()],true)[0];if(hb&&hb.distance<120){let o=hb.object;while(o&&!o.userData.ib&&!o.userData.bd)o=o.parent;if(o){e.stopPropagation();if(o.userData.ib){const D=ibData()||[];const P=D.find(q=>q.k===o.userData.ib);if(P)lmCard(ibCardOf(P))}else{const L=o.userData.items||[];lmCard({t:'🏢 층별 안내',rows:L.map(it=>`<b>${it.fl<0?'B'+(-it.fl):(it.fl||1)+'F'}</b> ${esc(it.ko&&it.ko!==it.ja?it.ko:it.ja)} <span style="opacity:.7">${esc(it.ko&&it.ko!==it.ja?it.ja:'')} ${esc(KOC[it.cat]||'')}</span>${it.oh?' · 🕘 '+esc(it.oh):''}`),src:'OpenStreetMap(가게·층·영업시간)'})}return}}}
   if(W.lmk&&W.lmk.children.length){const hl=ray.intersectObject(W.lmk,true)[0];if(hl&&hl.distance<900){let o=hl.object;while(o&&!o.userData.lm)o=o.parent;if(o&&LMI[o.userData.lm]){e.stopPropagation();lmCard(LMI[o.userData.lm]);return}}}
   if(W.fx&&W.fx.grp&&W.fx.grp.visible){const hf=ray.intersectObject(W.fx.grp,true)[0];if(hf&&hf.distance<400){let o=hf.object;while(o&&!o.userData.lm)o=o.parent;if(o&&LMI[o.userData.lm]){e.stopPropagation();lmCard(LMI[o.userData.lm]);return}}}
-  const ms=[...W.meshes.values()].filter(m=>m.visible);const h=ray.intersectObjects(ms,true).find(x=>x.object.userData&&(x.object.userData.qs||x.object.userData.objs));if(!h||h.distance>140)return;
+  const ms=[...W.meshes.values()].filter(m=>m.visible);const h=ray.intersectObjects(ms,true).find(x=>x.object.userData&&(x.object.userData.qs||x.object.userData.objs));
+  if(!h||h.distance>140){/* v34 건물 고르기 */try{if(W.selTap&&W.selTap(ray,e)){e.stopImmediatePropagation()}}catch(err){console.warn('selTap',err)}return}
   if(h.object.userData.objs){const it=h.object.userData.objs[h.instanceId];if(it){e.stopPropagation();card(it)}return}
-  const U=h.object.userData;const it=U.signs[U.qs[Math.floor(h.faceIndex/2)]];if(it){e.stopPropagation();card(it)}},true);
+  const U=h.object.userData;const it=U.signs[U.qs[Math.floor(h.faceIndex/2)]];if(it){e.stopImmediatePropagation();card(it);if(W.selShop&&!it.inf&&!it.obj&&!it.street)W.selShop(it)}},true);
  const KOW={'🍜':'면 요리'};
  function lmCard(L){let el=document.getElementById('sgcard');if(!el){el=document.createElement('div');el.id='sgcard';document.body.appendChild(el)}el.innerHTML=`<b>${esc(L.t)}</b>${L.rows.map(r=>`<div>${r}</div>`).join('')}<div class="r"><button type="button">닫기</button></div><div class="g">출처: ${esc(L.src)}</div>`;el.hidden=false;el.querySelector('button').onclick=()=>{el.hidden=true}}
  const RCK={motorway:'고속도로',trunk:'간선도로',primary:'큰길(주요 도로)',secondary:'큰길',tertiary:'중간 길',residential:'동네 길',living_street:'생활 도로',unclassified:'작은 길',service:'진입로',pedestrian:'보행자 거리',footway:'보행로'};
@@ -3456,7 +3461,101 @@ void main(){
     IX.push(b,b+1,b+2,b,b+2,b+3, b+5,b+4,b+7,b+5,b+7,b+6, b+3,b+2,b+6,b+3,b+6,b+7)}}
   if(!IX.length)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setIndex(IX);g.computeVertexNormals();const me=new THREE.Mesh(g,WLM);me.castShadow=me.receiveShadow=true;return me}
  const WLM=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85,side:THREE.DoubleSide});
-window.__SG=W;window.__CAMR=()=>cam;window.__SCN=()=>scene;return W})();
+
+ /* ===== v34 건물 고르기: 누르면 그 건물만 '핑' 하고 전체 색이 바뀌고, 그 건물에 무엇이 있는지 층별로 뜸.
+    조작기(◀▶▲▼·확인·뒤로)나 키보드 화살표·엔터·Esc로: 옆 건물 → (확인) 층 → (확인) 가게. 층을 고르면 그 층만 다른 색, 가게를 고르면 그 가게 자리에 표시.
+    공중(지도)·1인칭 똑같이. 자료: PLATEAU(용도·층수·이름·町丁目) + 가게(OSM·Overture, 층) — 짐작 없이 있는 자료만 ===== */
+ const SEL={on:false,lv:0,B:null,F:[],fi:0,unk:[],shops:[],si:0,t0:0,mk:null,busy:0};
+ const GU=GFX.U;
+ const bSeed=(x,z)=>((Math.sin(x*12.9898+z*78.233)*43758.5453)%1+1)%1;
+ const isHidA=(A,bi)=>{const P=A.bg&&A.bg.attributes.position;if(!P||A.bv==null)return false;const s=A.bv[bi],a=P.array;return a[s*3]===a[s*3+3]&&a[s*3+1]===a[s*3+4]&&a[s*3+2]===a[s*3+5]};
+ const flN=n=>n<0?'B'+(-n):n+'F';
+ function bFromPT(id,i){const PT=window.__PT;const T=PT&&PT.live.get(id);const b=T&&T.b&&T.b[i];if(!b||!b[6])return null;const h=b[6];let r=0;for(let k=0;k<h.length;k+=2)r=Math.max(r,Math.hypot(h[k]-b[2],h[k+1]-b[3]));
+  return{kind:'p',key:'p'+id+'_'+i,cx:b[2],cz:b[3],g:groundY(b[2],b[3]),ht:b[5]||8,hull:h,r,seed:bSeed(b[2],b[3]),pbB:b}}
+ function bFromA(A,bi){const b=A.raw&&A.raw.b&&A.raw.b[bi];if(!b)return null;const n=b[1]&4095;const h=[];let cx=0,cz=0;for(let i=0;i<n;i++){const x=A.cx+b[2+i*2]/2,z=A.cz+b[3+i*2]/2;h.push(x,z);cx+=x/n;cz+=z/n}let r=0;for(let k=0;k<h.length;k+=2)r=Math.max(r,Math.hypot(h[k]-cx,h[k+1]-cz));
+  return{kind:'a',key:'a'+A.key+'_'+bi,A,bi,cx,cz,g:A.bgc?A.bgc[bi]:groundY(cx,cz),ht:A.bh?A.bh[bi]:9,hull:h,r}}
+ /* 화면을 누른 곳의 건물(실제 건물 PLATEAU 우선, 없으면 OSM) */
+ function pickB(ray){const PT=window.__PT;const objs=[],info=new Map();
+  if(PT&&PT.live)for(const[id,T]of PT.live)if(T.mesh&&T.mesh.visible){objs.push(T.mesh);info.set(T.mesh,{T,id})}
+  for(const A of loaded){if(A.bmesh&&A.bmesh.visible){objs.push(A.bmesh);info.set(A.bmesh,{A})}if(A.roofMesh&&A.roofMesh.visible){objs.push(A.roofMesh);info.set(A.roofMesh,{A,roof:1})}}
+  ray.far=6000;let hs=[];try{hs=ray.intersectObjects(objs,false)}catch(e){}ray.far=Infinity;
+  for(const h of hs){const m=info.get(h.object);if(!m||h.faceIndex==null)continue;const g=h.object.geometry;const vi=g.index?g.index.array[h.faceIndex*3]:h.faceIndex*3;
+   if(m.T){const L=m.T.b;if(!L)continue;let lo=0,hi=L.length-1,f=-1;while(lo<=hi){const md=(lo+hi)>>1;if(L[md][0]<=vi){f=md;lo=md+1}else hi=md-1}
+    if(f<0||vi>=L[f][0]+L[f][1]){f=L.findIndex(b=>vi>=b[0]&&vi<b[0]+b[1])}if(f<0)continue;const B=bFromPT(m.id,f);if(B)return{B,p:h.point}}
+   else{const A=m.A;let bi=-1;if(m.roof){if(A.rv)for(const[k,v]of A.rv)if(vi>=v[0]&&vi<v[0]+v[1]){bi=k;break}}else{const bv=A.bv;let lo=0,hi=bv.length-1;while(lo<=hi){const md=(lo+hi)>>1;if(bv[md]<=vi){bi=md;lo=md+1}else hi=md-1}}
+    if(bi<0||isHidA(A,bi))continue;const B=bFromA(A,bi);if(B)return{B,p:h.point}}}
+  return null}
+ /* PLATEAU 속성·가게(층별) 모으기 — 건물이 있는 칸 자료를 아직 안 받았으면 받고 다시 그림 */
+ function tileKeysNear(x,z){const[lon,lat]=toLL(x,z);const reg=regOf(lat,lon);const[lo0,la0]=REG[reg];const kx=111320*Math.cos(la0*Math.PI/180);const TS=W.idx.tile;const wx=(lon-lo0)*kx,wz=-(lat-la0)*110950;const out=[];
+  for(let i=Math.floor((wx-60)/TS);i<=Math.floor((wx+60)/TS);i++)for(let j=Math.floor((wz-60)/TS);j<=Math.floor((wz+60)/TS);j++){const k=reg+'_'+i+'_'+j;if(W.set.has(k))out.push([k,reg])}return out}
+ function ensureData(B){const ks=tileKeysNear(B.cx,B.cz);let wait=0;for(const[k,reg]of ks){if(!W.tiles.has(k)){wait++;loadTile(k,reg)}else if(W.tiles.get(k)===null)wait++}
+  if(wait&&SEL.busy<40){SEL.busy++;setTimeout(()=>{if(SEL.on&&SEL.B&&SEL.B.key===B.key){fillB(B);render()}},700)}}
+ function pbOfB(B){if(B.pbB&&B.pbB.pb)return B.pbB.pb;for(const[k,T]of W.tiles){if(!T||!T.PB)continue;for(const p of T.PB){if(Math.abs(p.x-B.cx)>B.r+4||Math.abs(p.z-B.cz)>B.r+4)continue;if(pipF(B.hull,p.x,p.z))return p}}return null}
+ function itemsOfB(B){const out=[];const I=ptIndex();const seen=new Set();for(const[k,T]of W.tiles){if(!T||!T.S)continue;for(const it of T.S){if(Math.abs(it.x-B.cx)>B.r+14||Math.abs(it.z-B.cz)>B.r+14)continue;if(seen.has(it))continue;const q=bldOf(I,it.x,it.z);if(q&&q.key===B.key){seen.add(it);out.push(it)}}}return out}
+ function fillB(B){B.pb=pbOfB(B);B.items=itemsOfB(B);const pb=B.pb;const st=Math.max(1,(pb&&pb.st)||NF(B.ht)),sb=(pb&&pb.sb)||0;const fh=B.ht/st;const F=[];
+  for(let n=st;n>=1;n--)F.push({n,y0:B.g+(n-1)*fh,y1:B.g+n*fh,items:[]});for(let n=1;n<=sb;n++)F.push({n:-n,y0:null,y1:null,items:[]});const unk=[];
+  for(const it of B.items){if(it.flUnk){unk.push(it);continue}const n=it.fl||1;let f=F.find(q=>q.n===n);if(!f){f={n,y0:n>0?B.g+(n-1)*fh:null,y1:n>0?B.g+n*fh:null,items:[]};F.push(f)}f.items.push(it)}
+  F.sort((a,b)=>b.n-a.n);B.F=F;B.unk=unk;
+  let nm=pb&&pb.nm?pb.nm:'';if(!nm&&B.kind==='a'){const bm=B.A.raw.bm;const e=bm&&bm[B.bi];if(e&&e[0])nm=e[0]}if(!nm){const c=new Map();for(const it of B.items)if(it.bn)c.set(it.bn,(c.get(it.bn)||0)+1);let bc=0;for(const[k,v]of c)if(v>bc){bc=v;nm=k}}B.nm=nm}
+ /* 강조(셰이더 유니폼) + '핑' */
+ let pingRaf=0;function ping(){SEL.t0=performance.now();if(pingRaf)return;const st=()=>{const t=(performance.now()-SEL.t0)/700;GU.uSelT.value=t<1?Math.pow(1-t,1.6):0;kick();if(t<1&&SEL.on)pingRaf=requestAnimationFrame(st);else{pingRaf=0;GU.uSelT.value=0;kick()}};pingRaf=requestAnimationFrame(st)}
+ function applyU(){const B=SEL.B;if(!SEL.on||!B){GU.uSelMode.value=0;if(SEL.mk)SEL.mk.visible=false;kick();return}
+  GU.uSelKind.value=B.kind==='p'?1:2;GU.uSelSeed.value=B.seed||0;GU.uSelBid.value=B.bi!=null?B.bi:-9;GU.uSelPos.value.set(B.cx,B.cz,B.r+1.5);
+  const f=SEL.lv>=1?B.F[SEL.fi]:null;if(SEL.lv===0){GU.uSelMode.value=1}else{GU.uSelMode.value=2;if(f&&f.y0!=null)GU.uSelF.value.set(f.y0,f.y1,0);else GU.uSelF.value.set(-1e5,-1e5,0)}
+  /* 가게 자리 표시(아래 화살표 + 기둥) */if(!SEL.mk){const g=new THREE.Group();const m=new THREE.MeshBasicMaterial({color:0xffb21e,depthTest:false,transparent:true,opacity:.95});const c=new THREE.Mesh(new THREE.ConeGeometry(.55,1.1,16),m);c.rotation.x=Math.PI;c.position.y=.55;const r=new THREE.Mesh(new THREE.TorusGeometry(.8,.09,8,28),m);r.rotation.x=Math.PI/2;r.position.y=-.2;g.add(c,r);g.renderOrder=40;c.renderOrder=40;r.renderOrder=40;scene.add(g);SEL.mk=g}
+  const it=SEL.lv===2?SEL.shops[SEL.si]:null;if(it){const p=it.at||[it.x,it.z];const y=f&&f.y0!=null?(f.y0+f.y1)/2+1.6:B.g+3.2;SEL.mk.position.set(p[0],y,p[1]);SEL.mk.visible=true}else SEL.mk.visible=false;ping();kick()}
+ /* 화면 */
+ let pan=null,pad=null;function ui(){if(pan)return;const st=document.createElement('style');st.textContent=`#bsel{position:absolute;left:8px;top:58px;z-index:2999;width:min(62vw,330px);max-height:36vh;overflow:auto;background:rgba(18,24,34,.88);color:#eef3f8;border-radius:12px;padding:7px 9px;font:12.5px/1.4 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#bsel .h{display:flex;gap:6px;align-items:flex-start}#bsel .h b{flex:1;font-size:13.5px}#bsel .x{border:0;background:#ffffff22;color:#fff;border-radius:8px;padding:1px 8px;font-size:14px}#bsel .m{color:#b9c7d6;font-size:11.5px;margin:1px 0 4px}
+#bsel .r{display:flex;gap:6px;padding:3px 4px;border-radius:7px;cursor:pointer}#bsel .r .n{min-width:30px;font-weight:700;color:#9fd0ff}#bsel .r .i{flex:1;color:#dfe7ef}#bsel .r.on{background:#ffb21e;color:#111}#bsel .r.on .n,#bsel .r.on .i{color:#111}#bsel .r.e .i{color:#7f8c99}
+#bsel .s{display:inline-block;margin:2px 3px 0 0;padding:1px 7px;border-radius:9px;background:#ffffff1f;cursor:pointer}#bsel .s.on{background:#fff;color:#111;font-weight:700}#bsel .t{color:#8ea2b6;font-size:11px;margin-top:4px}
+#bpad{position:absolute;right:10px;bottom:70px;z-index:3001;display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,46px);gap:5px;touch-action:none}
+#bpad button{border:0;border-radius:12px;background:rgba(18,24,34,.82);color:#fff;font:700 18px system-ui;box-shadow:0 2px 8px rgba(0,0,0,.35)}#bpad button:active{background:#ffb21e;color:#111}#bpad .ok{background:#1e8bff;font-size:13px}#bpad .bk{font-size:12px}
+body.bsel-on #fpui .fpcard,body.bsel-on #ibnear{display:none!important}`;document.head.appendChild(st);
+  const host=document.getElementById('fig')||document.body;pan=document.createElement('div');pan.id='bsel';pan.hidden=true;host.appendChild(pan);pad=document.createElement('div');pad.id='bpad';pad.hidden=true;
+  pad.innerHTML='<i></i><button data-k="up" aria-label="위">▲</button><button class="bk" data-k="back">뒤로</button><button data-k="left" aria-label="왼쪽">◀</button><button class="ok" data-k="ok">확인</button><button data-k="right" aria-label="오른쪽">▶</button><i></i><button data-k="down" aria-label="아래">▼</button><i></i>';host.appendChild(pad);
+  const stopE=e=>e.stopPropagation();for(const ev of['pointerdown','pointerup','click'])pad.addEventListener(ev,stopE),pan.addEventListener(ev,stopE);
+  pad.addEventListener('click',e=>{const b=e.target.closest('button');if(b)keyAct(b.dataset.k)});
+  pan.addEventListener('click',e=>{if(e.target.closest('.x')){off();return}const s=e.target.closest('[data-si]');if(s){SEL.lv=2;SEL.si=+s.dataset.si;applyU();render();return}const r=e.target.closest('[data-fi]');if(r){SEL.fi=+r.dataset.fi;SEL.lv=1;SEL.shops=(SEL.B.F[SEL.fi]||{}).items||[];SEL.si=0;applyU();render();return}const u=e.target.closest('[data-unk]');if(u){const it=SEL.B.unk[+u.dataset.unk];if(it)card(it)}})}
+ function render(){if(!pan)return;const B=SEL.B;if(!SEL.on||!B){pan.hidden=true;pad.hidden=true;document.body.classList.remove('bsel-on');return}pan.hidden=false;pad.hidden=false;document.body.classList.add('bsel-on');
+  const pb=B.pb;const meta=[pb?UKO[pb.uc]||'':'',pb&&pb.st?'지상 '+pb.st+'층':'약 '+NF(B.ht)+'층',pb&&pb.sb?'지하 '+pb.sb+'층':'',pb&&pb.ch?'📍'+pb.ch:''].filter(Boolean).join(' · ');
+  const nm=B.nm||(pb?UKO[pb.uc]:'')||'건물';const sh=(it)=>esc(it.ko&&it.ko!==it.ja?it.ko:it.ja)+(KOC[it.cat]?` <span style="opacity:.7">${esc(KOC[it.cat])}</span>`:'');
+  let rows='';const F=B.F;let emptyRun=[];const flush=()=>{if(!emptyRun.length)return;const a=emptyRun[0],b=emptyRun[emptyRun.length-1];rows+=`<div class="r e" data-fi="${a.i}"><span class="n">${a.n===b.n?flN(a.n):flN(b.n)+'~'+flN(a.n)}</span><span class="i">가게 자료 없음</span></div>`;emptyRun=[]};
+  F.forEach((f,i)=>{const on=SEL.lv>=1&&i===SEL.fi;if(!f.items.length&&!on){emptyRun.push({i,n:f.n});return}flush();
+   rows+=`<div class="r${on?' on':''}${f.items.length?'':' e'}" data-fi="${i}"><span class="n">${flN(f.n)}</span><span class="i">${f.items.length?f.items.slice(0,on?99:4).map((it,k)=>on?`<span class="s${SEL.lv===2&&k===SEL.si?' on':''}" data-si="${k}">${sh(it)}</span>`:sh(it)).join(on?'':' · ')+(!on&&f.items.length>4?` 외 ${f.items.length-4}`:''):'가게 자료 없음'}</span></div>`});flush();
+  if(B.unk.length)rows+=`<div class="r e"><span class="n">층?</span><span class="i">${B.unk.slice(0,8).map((it,k)=>`<span class="s" data-unk="${k}">${sh(it)}</span>`).join('')}</span></div>`;
+  const tip=SEL.lv===0?'◀▶▲▼ 옆 건물 · 확인 = 층 고르기':SEL.lv===1?'▲▼ 위·아래 층 · 확인 = 이 층 가게 · 뒤로 = 건물':'◀▶ 이 층 다른 가게 · 확인 = 가게 자세히 · 뒤로 = 층';
+  pan.innerHTML=`<div class="h"><b>🏢 ${esc(nm)}</b><button class="x" aria-label="닫기">✕</button></div><div class="m">${esc(meta)}${B.items.length?` · 가게 ${B.items.length}곳`:''}</div>${rows}<div class="t">${tip}</div>`;
+  const on=pan.querySelector('.r.on');if(on)on.scrollIntoView({block:'nearest'})}
+ function sel(B,lv,fi){SEL.on=true;SEL.B=B;SEL.busy=0;fillB(B);ensureData(B);SEL.lv=lv||0;SEL.fi=fi!=null?fi:Math.max(0,B.F.findIndex(f=>f.n===1));SEL.shops=(B.F[SEL.fi]||{}).items||[];SEL.si=0;window.__BSELK=true;ui();applyU();render()}
+ function off(){SEL.on=false;SEL.B=null;window.__BSELK=false;applyU();render()}
+ /* 옆 건물: 지금 보는 방향 기준 왼쪽·오른쪽·앞·뒤로 가장 가까운 건물 */
+ function neighbor(dir){const B=SEL.B;if(!B)return null;const fw=new THREE.Vector3();cam.getWorldDirection(fw);let fx=fw.x,fz=fw.z;const l=Math.hypot(fx,fz)||1;fx/=l;fz/=l;const rx=-fz,rz=fx;
+  const dv=dir==='left'?[-rx,-rz]:dir==='right'?[rx,rz]:dir==='up'?[fx,fz]:[-fx,-fz];let best=null,bs=1e9;const consider=(cx,cz,mk)=>{const vx=cx-B.cx,vz=cz-B.cz,d=Math.hypot(vx,vz);if(d<2||d>220)return;const c=(vx*dv[0]+vz*dv[1])/d;if(c<.42)return;const s=d*Math.pow(2.2-c,2);if(s<bs){bs=s;best=mk}};
+  const I=ptIndex();if(I){const seen=new Set();for(const recs of I.grid.values())for(const r of recs){if(seen.has(r.key)||r.key===B.key)continue;seen.add(r.key);if(Math.abs(r.cx-B.cx)>220||Math.abs(r.cz-B.cz)>220)continue;consider(r.cx,r.cz,()=>{const ix=r.key.lastIndexOf('_');return bFromPT(r.key.slice(1,ix),+r.key.slice(ix+1))})}}
+  for(const A of loaded){if(!A.raw||!A.bbx||B.cx<A.minx-230||B.cx>A.maxx+230||B.cz<A.minz-230||B.cz>A.maxz+230)continue;const bb=A.bbx,n=A.raw.b.length;for(let bi=0;bi<n;bi++){const o=bi*4;const x=(bb[o]+bb[o+1])/2,z=(bb[o+2]+bb[o+3])/2;if(Math.abs(x-B.cx)>220||Math.abs(z-B.cz)>220)continue;if('a'+A.key+'_'+bi===B.key||isHidA(A,bi))continue;consider(x,z,()=>bFromA(A,bi))}}
+  return best?best():null}
+ function follow(B){if(window.__FPON&&window.__FPX){const F=window.__FPX;const a=Math.atan2(B.cx-F.x,B.cz-F.z);let d=a-(F.yaw+(F.ly||0));while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;if(Math.abs(d)>.6){const y0=F.yaw,t0=performance.now();const st=()=>{const t=Math.min(1,(performance.now()-t0)/350);F.yaw=y0+d*t*(2-t);kick();if(t<1)requestAnimationFrame(st)};requestAnimationFrame(st)}}else if(window.__PAN)window.__PAN(B.cx,B.cz)}
+ function keyAct(k){if(!SEL.on)return false;const B=SEL.B;
+  if(k==='back'){if(SEL.lv===2)SEL.lv=1;else if(SEL.lv===1)SEL.lv=0;else{off();return true}applyU();render();return true}
+  if(SEL.lv===0){if(k==='ok'){SEL.lv=1;const i1=B.F.findIndex(f=>f.n===1);const withI=B.F.map((f,i)=>[f,i]).filter(([f])=>f.items.length&&f.n>0);SEL.fi=i1>=0?i1:0;if(withI.length&&!B.F[SEL.fi].items.length)SEL.fi=withI[withI.length-1][1];SEL.shops=B.F[SEL.fi].items;SEL.si=0;applyU();render();return true}
+   const nb=neighbor(k);if(nb){sel(nb,0);follow(nb)}else ping();return true}
+  if(SEL.lv===1){if(k==='up'||k==='down'){const ni=SEL.fi+(k==='up'?-1:1);if(ni>=0&&ni<B.F.length){SEL.fi=ni;SEL.shops=B.F[ni].items;SEL.si=0}applyU();render();return true}
+   if(k==='ok'){if(SEL.shops.length){SEL.lv=2;SEL.si=0;applyU();render()}else ping();return true}
+   const nb=neighbor(k);if(nb){sel(nb,0);follow(nb)}return true}
+  if(SEL.lv===2){if(k==='ok'){const it=SEL.shops[SEL.si];if(it)card(it);return true}const dlt=(k==='right'||k==='down')?1:-1;const n=SEL.shops.length;if(n){SEL.si=(SEL.si+dlt+n)%n}applyU();render();return true}
+  return false}
+ addEventListener('keydown',e=>{if(!SEL.on)return;if(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))return;const m={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Enter:'ok',Escape:'back',Backspace:'back'}[e.key];if(!m)return;e.preventDefault();e.stopImmediatePropagation();keyAct(m)},true);
+ /* 누르기(공중·1인칭): 건물 → 고르기, 고른 건물을 또 누르면 누른 높이의 층 */
+ W.selTap=(ray,e)=>{const h=pickB(ray);if(!h){if(SEL.on&&!window.__FPON){off();return true}return false}
+  if(SEL.on&&SEL.B&&SEL.B.key===h.B.key){const B=SEL.B;const i=B.F.findIndex(f=>f.y0!=null&&h.p.y>=f.y0-.05&&h.p.y<f.y1+.05);if(i>=0){SEL.lv=1;SEL.fi=i;SEL.shops=B.F[i].items;SEL.si=0;applyU();render();return true}}
+  sel(h.B,0);return true};
+ /* 간판(가게)을 누르면: 그 건물·층·가게까지 한 번에 */
+ W.selShop=it=>{try{const I=ptIndex();const q=bldOf(I,it.x,it.z);if(!q)return;let B=null;if(q.key[0]==='p'){const ix=q.key.lastIndexOf('_');B=bFromPT(q.key.slice(1,ix),+q.key.slice(ix+1))}else{const ix=q.key.lastIndexOf('_');const A=loaded.find(a=>a.key===q.key.slice(1,ix));if(A)B=bFromA(A,+q.key.slice(ix+1))}if(!B)return;
+  sel(B,0);const fi=B.F.findIndex(f=>f.items.includes(it));if(fi>=0){SEL.lv=2;SEL.fi=fi;SEL.shops=B.F[fi].items;SEL.si=Math.max(0,SEL.shops.indexOf(it))}else if(B.unk.includes(it)){SEL.lv=0}applyU();render()}catch(e){console.warn('selShop',e)}};
+ W.sel=SEL;W.selOff=off;W.selKey=keyAct;
+ W.tapAt=(fx,fy)=>{const c=document.querySelector('#fig canvas');const r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2(fx*2-1,-(fy*2-1)),cam);const ms=[...W.meshes.values()].filter(m=>m.visible);const h=r.intersectObjects(ms,true).find(x=>x.object.userData&&x.object.userData.qs);if(h&&h.distance<140){const U2=h.object.userData;const it=U2.signs[U2.qs[Math.floor(h.faceIndex/2)]];if(it&&!it.inf&&!it.obj&&!it.street){W.selShop(it);return 'shop '+it.ja}}return W.selTap(r,{})};/* 시험용 */
+ window.__SG=W;window.__CAMR=()=>cam;window.__SCN=()=>scene;return W})();
 
 
 let terr;
@@ -3966,7 +4065,7 @@ let bulkOpen=false,panelMsg='',dupOpen=false,pcCtx=null,undo=null;
 const v3=new THREE.Vector3(),tmp=new THREE.Vector3(),dirv=new THREE.Vector3(1,0,0);
 const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function stepPts(s){const out=[];for(const id of s.legs||[])if(legCurve[id])out.push(...legCurve[id].pts);return out}
-function flyTo(t,d,tilt){const off=new THREE.Vector3(-.35,tilt??.9,.75).normalize().multiplyScalar(d);fly={t0:performance.now(),fp:cam.position.clone(),ft:ctl.target.clone(),tp:t.clone().add(off),tt:t.clone()}} window.__FLY=(x,z,d,tl)=>flyTo(new THREE.Vector3(x,4,z),d||160,tl);window.__TOXZ=toXZ;window.__DAYS=()=>DAYS;
+function flyTo(t,d,tilt){const off=new THREE.Vector3(-.35,tilt??.9,.75).normalize().multiplyScalar(d);fly={t0:performance.now(),fp:cam.position.clone(),ft:ctl.target.clone(),tp:t.clone().add(off),tt:t.clone()}} window.__FLY=(x,z,d,tl)=>flyTo(new THREE.Vector3(x,4,z),d||160,tl);window.__PAN=(x,z)=>{const t=ctl.target;const off=cam.position.clone().sub(t);const tt=new THREE.Vector3(x,t.y,z);fly={t0:performance.now(),fp:cam.position.clone(),ft:t.clone(),tp:tt.clone().add(off),tt}};window.__TOXZ=toXZ;window.__DAYS=()=>DAYS;
 /* 지금 보는 방향을 유지한 채 그 장소로 이동. 휴대폰은 아래쪽 카드, PC는 오른쪽 카드에 안 가리게 화면 위·왼쪽에 보이도록 */
 function flyKeep(t,dist){const dir=new THREE.Vector3().subVectors(cam.position,ctl.target);const cd=dir.length()||600;dir.normalize();const d=dist||Math.min(1300,Math.max(260,cd));
  const f=new THREE.Vector3(-dir.x,0,-dir.z);if(f.lengthSq()<1e-6)f.set(0,0,-1);f.normalize();const rg=new THREE.Vector3(-f.z,0,f.x);const ct=t.clone();
@@ -4549,7 +4648,7 @@ const FPX=(()=>{const F={on:false,x:0,z:0,yaw:0,pitch:-.04,ly:0,lp:0,eye:1.6,mi:
  function joyUp(e){if(F.joy.id!==e.pointerId)return;F.joy.id=null;F.joy.x=0;F.joy.y=0;knob.style.transform=''}
  /* ---- 키보드 ---- */
  const MOVEK=['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'];
- addEventListener('keydown',e=>{if(!F.on)return;if(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))return;const k=(e.key||'').toLowerCase();if(k==='escape'){exit();return}
+ addEventListener('keydown',e=>{if(!F.on)return;if(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))return;const k=(e.key||'').toLowerCase();if(window.__BSELK&&/^(arrow|enter|escape|backspace)/.test(k))return;if(k==='escape'){exit();return}
   if(MOVEK.includes(k)||k==='q'||k==='e'||k==='shift'){F.keys.add(k);if(F.follow&&MOVEK.includes(k))setFollow(false);e.preventDefault();e.stopPropagation();kick()}},true);
  addEventListener('keyup',e=>{F.keys.delete((e.key||'').toLowerCase())},true);addEventListener('blur',()=>F.keys.clear());
 
@@ -4739,7 +4838,7 @@ const FPX=(()=>{const F={on:false,x:0,z:0,yaw:0,pitch:-.04,ly:0,lp:0,eye:1.6,mi:
   if(!F.follow&&!F.hint&&now-F.navT>500){F.navT=now;const g=GP.length?nearGP(F.x,F.z):null;if(g&&g.d>18&&g.d<1500){let rel=Math.atan2(g.x-F.x,g.z-F.z)-(F.yaw+F.ly);while(rel>Math.PI)rel-=2*Math.PI;while(rel<-Math.PI)rel+=2*Math.PI;const k=((Math.round(-rel/(Math.PI/4))%8)+8)%8;setHud(`🟩 동선(초록 화살표 길)까지 ${ARW[k]} ${Math.round(g.d)}m · ▶ 따라 걷기를 누르면 이어서 걸어요`)}else navHud()}if(F.show&&now-F.scanT>(F.follow?200:260)){F.scanT=now;scan()}if(F.show)placeTags();
   if(now-F.ugT>1200){F.ugT=now;const L=GFX.ugNear(F.x,F.z,140,loaded);ugB.hidden=L.length<2;if(L.length>=2)ugB.textContent=`⬇ 지하 상가·역 ${L.length}곳`;layoutUI()}};
  function buildUI(){ui=document.createElement('div');ui.id='fpui';
-  ui.innerHTML=`<div class="fpbar"><button type="button" class="fpx">✕ 나가기</button><button type="button" class="fpf">${NAR()?'▶ 따라 걷기':'▶ 동선 따라 걷기'}</button><button type="button" class="fpsp">${MULTS[F.mi]}×${NAR()?'':' 빠르기'}</button><button type="button" class="fpsh on">${NAR()?'🏢 층':'🏢 층 안내'}</button></div><div class="fphud" hidden></div><div class="fpcross"></div><div class="fpjoy"><i></i></div><div class="fpcard" hidden></div><div class="fptags"></div><button type="button" class="fpug" hidden></button><div class="fpin" hidden></div><div class="fpmetro" hidden>🚇 지하철 구간: 땅 위로 빠르게 지나가요</div><div class="fphelp">${COARSE?'왼쪽 원을 밀면 걷기 · 화면을 끌면 둘러보기 · 톡 누르면 그곳으로':'WASD·화살표 걷기 · 끌기 둘러보기 · 톡 누르면 그곳으로 · Esc 나가기'}</div><div class="fpcred">건물: 국토교통성 PLATEAU · 가게·길: OpenStreetMap · 가게: Overture Maps</div>`;
+  ui.innerHTML=`<div class="fpbar"><button type="button" class="fpx">✕ 나가기</button><button type="button" class="fpf">${NAR()?'▶ 따라 걷기':'▶ 동선 따라 걷기'}</button><button type="button" class="fpsp">${MULTS[F.mi]}×${NAR()?'':' 빠르기'}</button><button type="button" class="fpsh on">${NAR()?'🏢 층':'🏢 층 안내'}</button></div><div class="fphud" hidden></div><div class="fpcross"></div><div class="fpjoy"><i></i></div><div class="fpcard" hidden></div><div class="fptags"></div><button type="button" class="fpug" hidden></button><div class="fpin" hidden></div><div class="fpmetro" hidden>🚇 지하철 구간: 땅 위로 빠르게 지나가요</div><div class="fphelp">${COARSE?'왼쪽 원 = 걷기 · 끌기 = 둘러보기 · 건물 톡 = 건물·층·가게 고르기 · 땅 톡 = 그곳으로':'WASD 걷기 · 끌기 둘러보기 · 건물 클릭 = 고르기(화살표·엔터) · 땅 클릭 = 그곳으로 · Esc 나가기'}</div><div class="fpcred">건물: 국토교통성 PLATEAU · 가게·길: OpenStreetMap · 가게: Overture Maps</div>`;
   fig.appendChild(ui);hud=ui.querySelector('.fphud');card=ui.querySelector('.fpcard');tagsEl=ui.querySelector('.fptags');joyEl=ui.querySelector('.fpjoy');knob=joyEl.firstChild;ugB=ui.querySelector('.fpug');metroEl=ui.querySelector('.fpmetro');inEl=ui.querySelector('.fpin');fB=ui.querySelector('.fpf');spB=ui.querySelector('.fpsp');shB=ui.querySelector('.fpsh');
   ui.querySelector('.fpx').onclick=exit;fB.onclick=()=>setFollow(!F.follow);spB.onclick=()=>{F.mi=(F.mi+1)%MULTS.length;spB.textContent=MULTS[F.mi]+'×'+(NAR()?'':' 빠르기')};
   shB.onclick=()=>{F.show=!F.show;shB.classList.toggle('on',F.show);if(!F.show){GFX.clearFloors(true);F.foc=null;card.hidden=true;for(const t of F.tags)t.el.remove();F.tags=[];clearSigns();clearSpr();clearStreets()}kick()};
@@ -4940,15 +5039,20 @@ const PT=(()=>{const R={idx:null,live:new Map(),busy:0,last:0,pend:new Map(),on:
  refl+=pow(shopIn,vec3(2.2))*isG*gl*(1.0-shut)*wall*(.22+com*.38+uNightE*2.2);
  vec2 g=vec2(bx,vf/fh);
  float ng=uNightE*win*wall*step(.42,fract(sd*91.7+bi*.37+fl*.61));
+ /* v34 건물 고르기(PLATEAU 건물): 고른 건물 전체 파랑(핑), 층을 고르면 그 층만 주황 */
+ vec3 selE=vec3(0.0);
+ if(uSelMode>.5&&uSelKind<1.5&&abs(sd-uSelSeed)<3e-6&&distance(vWP.xz,uSelPos.xy)<uSelPos.z){vec3 hb=vec3(.12,.55,1.0);
+  if(uSelMode<1.5){diffuseColor.rgb=mix(diffuseColor.rgb,hb,.62+.22*uSelT);selE=hb*(.16+.4*uSelT);}
+  else{bool inF=vWP.y>=uSelF.x&&vWP.y<uSelF.y;vec3 ha=vec3(1.0,.62,.05);if(inF){diffuseColor.rgb=mix(diffuseColor.rgb,ha,.74+.2*uSelT);selE=ha*(.22+.45*uSelT);}else{diffuseColor.rgb=mix(diffuseColor.rgb,hb,.36);selE=hb*.05;}}}
  `;
  function facadeMat(map){const m=new THREE.MeshLambertMaterial(map?{map}:{color:0xffffff});
-  m.onBeforeCompile=sh=>{try{GFX.fogify(sh)}catch(e){}sh.uniforms.uNightE=GFX.U.uNightE;
+  m.onBeforeCompile=sh=>{try{GFX.fogify(sh)}catch(e){}sh.uniforms.uNightE=GFX.U.uNightE;for(const k of['uSelMode','uSelKind','uSelSeed','uSelT','uSelPos','uSelF'])sh.uniforms[k]=GFX.U[k];
    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float aBase;attribute float aSeed;attribute vec2 aInfo;attribute vec4 aTint;varying float vBase;varying float vSeed;varying vec2 vInfo;varying vec4 vTint;varying vec3 vWP;varying vec3 vWN;')
     .replace('#include <project_vertex>','#include <project_vertex>\nvWP=(modelMatrix*vec4(transformed,1.0)).xyz;vWN=normalize(mat3(modelMatrix)*objectNormal);vBase=aBase;vSeed=aSeed;vInfo=aInfo;vTint=aTint;');
-   sh.uniforms.uHor=GFX.U.uHor;sh.uniforms.uZen=GFX.U.uZen;sh.uniforms.uGround=GFX.U.uGround;sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uNightE;uniform vec3 uHor;uniform vec3 uZen;uniform vec3 uGround;varying float vBase;varying float vSeed;varying vec2 vInfo;varying vec4 vTint;varying vec3 vWP;varying vec3 vWN;')
+   sh.uniforms.uHor=GFX.U.uHor;sh.uniforms.uZen=GFX.U.uZen;sh.uniforms.uGround=GFX.U.uGround;sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uNightE;uniform vec3 uHor;uniform vec3 uZen;uniform vec3 uGround;uniform float uSelMode;uniform float uSelKind;uniform float uSelSeed;uniform float uSelT;uniform vec3 uSelPos;uniform vec3 uSelF;varying float vBase;varying float vSeed;varying vec2 vInfo;varying vec4 vTint;varying vec3 vWP;varying vec3 vWN;')
     .replace('#include <map_fragment>','#include <map_fragment>\n'+FACADE)
-    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.0,.82,.55)*ng*.9+refl;');};
-  m.customProgramCacheKey=()=>'ptf32'+(map?1:0);return m}
+    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.0,.82,.55)*ng*.9+refl+selE;');};
+  m.customProgramCacheKey=()=>'ptf33'+(map?1:0);return m}
  const untex=facadeMat(null);
  const areaOf=k=>loaded.find(a=>a.key===k);
  /* OSM 상자 건물 숨기기(실제 건물이 들어온 자리) — 불러온 실제 건물을 내리면 되돌림 */
