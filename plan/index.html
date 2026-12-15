@@ -2409,7 +2409,8 @@ G.ugNear=(x,z,r,areas)=>{const out=[],seen=new Set();const add=(nm,f0,f1,k)=>{co
 /* 1인칭 정면 건물 카드 */
 G.fpCard=(A,bi,d)=>{const items=flItems(A,bi);const head=G.bHead(A,bi);const rows=items.length?groupFloors(items):[];
  const li=r=>{const L=r.list.map(it=>G.koLab(it)).filter(x=>x.f>-9).sort((a,b)=>b.f-a.f);const h=L.slice(0,6).map(x=>`${x.ic}<b class="kw">${esc(x.t)}</b>${x.j?` <small class="kj">${esc(x.j)}</small>`:''}`).join(' · ');return `<li><i class="fdot" style="background:${r.col}"></i><b>${r.k==='?'?'층?':flName(r.f)}</b>${h}${L.length>6?` 외 ${L.length-6}`:''}</li>`};
- return `<div class="fph"><b>🏢 ${head}</b><span>${Math.round(d)}m 앞</span></div>${rows.length?`<ol class="fpl">${rows.slice(0,9).map(li).join('')}</ol>${rows.length>9?`<div class="note">… ${rows.length-9}개 층 더</div>`:''}`:'<div class="note">이 건물 안 가게·시설은 지도 자료에 없어요</div>'}${A.bgd&&A.bgd.get(bi)?`<div class="note">층 안내 출처: ${esc(A.bgd.get(bi).src)}</div>`:''}<button class="fpmore" data-fpmore="1">층별 전체 보기</button>`};
+ let pbl='';try{const rb=A.raw&&A.raw.b&&A.raw.b[bi];if(rb&&window.__SG&&__SG.pbAt){const n=rb[1]&4095;let cx=0,cz=0;for(let j=0;j<n;j++){cx+=A.cx+rb[2+j*2]/2;cz+=A.cz+rb[3+j*2]/2}const pb=__SG.pbAt(cx/n,cz/n);if(pb)pbl=`<div class="note">${esc(__SG.pbLine(pb))} <small>(PLATEAU)</small></div>`}}catch(e){}
+ return `<div class="fph"><b>🏢 ${head}</b><span>${Math.round(d)}m 앞</span></div>${pbl}${rows.length?`<ol class="fpl">${rows.slice(0,9).map(li).join('')}</ol>${rows.length>9?`<div class="note">… ${rows.length-9}개 층 더</div>`:''}`:'<div class="note">이 건물 안 가게·시설은 지도 자료에 없어요</div>'}${A.bgd&&A.bgd.get(bi)?`<div class="note">층 안내 출처: ${esc(A.bgd.get(bi).src)}</div>`:''}<button class="fpmore" data-fpmore="1">층별 전체 보기</button>`};
 G.fpTag=(A,bi)=>{const I=G.bInfo(A,bi);const items=flItems(A,bi);const nm=I.nm||I.ja;const L=items.map(it=>[it,G.koLab(it)]).filter(x=>x[1].f>-9).sort((a,b)=>b[1].f-a[1].f);const top=L.slice(0,3).map(([it,k])=>`${it.f0==null?'':flName(it.f0)+' '}${k.ic}${k.t}${k.j?' '+k.j:''}`);
  if(!nm&&!top.length)return null;return {t:nm?nm:(I.t||'건물'),s:top.join(' · '),n:items.length}};
 /* 시가지 채우기: 실제 건물이 들어온 칸은 가짜 건물 숨기기 + 땅 색 맞추기 */
@@ -2643,6 +2644,7 @@ void main(){
   const I=L.inst;mk(G.body,M.body,I.vm,true);mk(G.front,M.front,I.vm);mk(G.pole,M.metal,I.park);mk(G.pole,M.metal,I.tpole);mk(G.pbox,M.pbox,I.park);mk(G.bike,M.bike,I.bike,true);mk(G.term,M.term,I.term);mk(G.stone,M.stone,I.stone);mk(G.hok,M.wood,I.hok);mk(G.plinth,M.stone,I.art);mk(G.blob,M.bronze,I.art);
   mk(G.board,M.term,I.board);mk(G.bpanel,M.bpanel,I.board);mk(G.bface,M.bface,I.board);mk(G.lamp,M.lamp,I.lamp);mk(G.booth,M.glass,I.booth);mk(G.broof,M.green,I.booth)}
  const AWM=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85,side:THREE.DoubleSide});
+ W.mk=new Map();const MKM=new THREE.MeshLambertMaterial({color:0xe9e9e4,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
  const lantM=new THREE.MeshStandardMaterial({color:0xd42a1c,emissive:0xff4a26,emissiveIntensity:.55,roughness:.6});
  mat.onBeforeCompile=sh=>{try{GFX.fogify(sh)}catch(e){}sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>','#ifdef USE_MAP\n diffuseColor.a*=texture2D(map,vMapUv).r;\n#endif')};mat.customProgramCacheKey=()=>'wsg1';
  /* ---- 업종 색(기본형) · 확실한 체인만 실제 간판 색 ---- */
@@ -2714,10 +2716,12 @@ void main(){
    for(const p of ov.P||[]){if(!p[2]||SKIP.test(p[4]||'')||CLOSED.test(p[2]))continue;const[x,z]=cv(p[0],p[1]);const n=nm(p[2]);let dup=null;const gx=Math.floor(x/40),gz=Math.floor(z/40);
     for(let a=-1;a<=1&&!dup;a++)for(let b=-1;b<=1&&!dup;b++)for(const[n2,s2]of G.get((gx+a)+','+(gz+b))||[]){if(Math.hypot(s2.x-x,s2.z-z)<45&&(n2===n||(n.length>=3&&n2.length>=3&&(n2.includes(n)||n.includes(n2))))){dup=s2;break}}
     if(dup){if(!dup.bn&&p[7])dup.bn=p[7];continue}const fl=p[6]===''?null:Math.max(-3,Math.min(40,+p[6]));const it={ja:String(p[2]),ko:p[3]||'',cat:p[4]||'',oh:'',fl:fl==null?1:fl,flUnk:fl==null,bn:p[7]||'',cf:p[8]||0,x,z,reg,ov:1};S.push(it);const q=gx+','+gz;let a2=G.get(q);if(!a2)G.set(q,a2=[]);a2.push([n,it])}}}catch(e){}
-  let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const s of S){x0=Math.min(x0,s.x);x1=Math.max(x1,s.x);z0=Math.min(z0,s.z);z1=Math.max(z1,s.z)}
-  W.tiles.set(k,{S,O,bb:[x0,x1,z0,z1],built:null})}
+  /* v25 PLATEAU 건물 속성(용도·지상/지하 층수·이름·町丁目) */let PB=[];try{const r=await fetch('../pb/'+k+'.json');if(r.ok){const pb=await r.json();PB=(pb.B||[]).map(q=>{const[x,z]=cv(q[0],q[1]);return{x,z,uc:q[2],st:q[3],nm:q[4],h:q[5],sb:q[6],ch:q[7]}})}}catch(e){}
+  let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const s of S.length?S:PB){x0=Math.min(x0,s.x);x1=Math.max(x1,s.x);z0=Math.min(z0,s.z);z1=Math.max(z1,s.z)}
+  /* v25 실제 길 이름·횡단보도(OSM via Overture) */let RD={R:[],X:[]};try{const r=await fetch('../rd/'+k+'.json');if(r.ok){const rd=await r.json();const C=P=>{const o=[];for(let i=0;i<P.length;i+=2){const[x,z]=cv(P[i],P[i+1]);o.push(x,z)}return o};RD.R=(rd.R||[]).map(q=>({c:q[0],nm:q[1],en:q[2],ko:q[3],wd:q[4],fl:q[5],P:C(q[6])}));RD.X=(rd.X||[]).map(C)}}catch(e){}
+  W.tiles.set(k,{S,O,PB,RD,bb:[x0,x1,z0,z1],built:null})}
  function needPT(T){/* 이 구역에 걸친 실제 건물 조각이 아직 안 들어왔으면 기다리기 */const PT=window.__PT;if(!PT||!PT.ready||!PT.ready())return'';const idx=PT.idx||null;return''}
- function build(k){const T=W.tiles.get(k);if(!T||(!T.S.length&&!(T.O&&T.O.length)))return;const I=ptIndex();const sig=W.ptSig;if(T.built===sig)return;T.built=sig;
+ function build(k){const T=W.tiles.get(k);if(!T||(!T.S.length&&!(T.O&&T.O.length)&&!(T.PB&&T.PB.length)&&!(T.RD&&(T.RD.R.length||T.RD.X.length))))return;const I=ptIndex();const sig=W.ptSig;if(T.built===sig)return;T.built=sig;try{applyPB(T,I)}catch(e){}
   const old=W.meshes.get(k);if(old){scene.remove(old);old.traverse(o=>{if(o.geometry)o.geometry.dispose()});W.meshes.delete(k)}
   /* 가게 → 건물 벽 */const byEdge=new Map();let nOK=0,nNo=0;
   for(const it of T.S){const B=bldOf(I,it.x,it.z);if(!B){nNo++;continue}const E=edgesOf(I,B);if(!E.length){nNo++;continue}const e=pickEdge(E,it.x,it.z);if(!e){nNo++;continue}
@@ -2791,7 +2795,17 @@ void main(){
      R.forEach((s,i)=>{const si=signs.length;signs.push(s.it);s.it.at=[e.mx+e.rx*(pos[i]+s.w*sc/2)+e.nx*.6,e.mz+e.rz*(pos[i]+s.w*sc/2)+e.nz*.6];drawSign(e,s,pos[i],yc,sc,si);if(band===1&&NOREN.test(s.it.cat)&&s.w*sc>.9)noren(e,pos[i]+s.w*sc/2,g,s,si)})});
     yMin=yb+nr*(rh+.12)+.1}}
   const OL=placeObjs(T,I,signs,rect,text);
-  W.stat[k]={ok:nOK,no:nNo,signs:signs.length,q:nq,obj:OL.n};if(!nq&&!OL.n)return;if(gDirty){gTex.needsUpdate=true;gDirty=false}
+  /* v25 길 이름 표지판(파란 판, 실제 이름 — 일본어 + 영어/한국어) · 큰길 가운데 점선 · 횡단보도 줄무늬 */let nST=0;const MKP=[],MKI=[];
+  if(T.RD){const RW={motorway:22,trunk:20,primary:16,secondary:12,tertiary:9,residential:6,living_street:5,unclassified:6,service:4,pedestrian:6};
+   const quad=(ax,az,bx,bz,hw)=>{const dx=bx-ax,dz=bz-az,L=Math.hypot(dx,dz)||1;const nx=-dz/L*hw,nz=dx/L*hw;const ya=groundY(ax,az)+.06,yb=groundY(bx,bz)+.06;const v=MKP.length/3;MKP.push(ax+nx,ya,az+nz,bx+nx,yb,bz+nz,bx-nx,yb,bz-nz,ax-nx,ya,az-nz);MKI.push(v,v+1,v+2,v,v+2,v+3)};
+   for(const r of T.RD.R){if(r.fl)continue;const P=r.P;if(/^(trunk|primary|secondary|tertiary)$/.test(r.c)){/* 가운데 흰 점선 3m+4.5m */for(let i=0;i+3<P.length;i+=2){const ax=P[i],az=P[i+1],bx=P[i+2],bz=P[i+3];const L=Math.hypot(bx-ax,bz-az);for(let s=0;s+3<=L;s+=7.5){const t0=s/L,t1=(s+3)/L;quad(ax+(bx-ax)*t0,az+(bz-az)*t0,ax+(bx-ax)*t1,az+(bz-az)*t1,.08)}}}
+    if(!r.nm)continue;/* 길 이름 표지판: 길을 따라 약 110m마다, 길 오른쪽 가장자리, 길 방향을 바라보게(양면) */let acc=60;for(let i=0;i+3<P.length;i+=2){const ax=P[i],az=P[i+1],bx=P[i+2],bz=P[i+3];const L=Math.hypot(bx-ax,bz-az);if(L<1)continue;let s=Math.max(0,110-acc);while(s<=L){const t=s/L;const x=ax+(bx-ax)*t,z=az+(bz-az)*t;const ux=(bx-ax)/L,uz=(bz-az)/L;const half=(r.wd||RW[r.c]||6)/2+.9;const px=x-uz*half,pz=z+ux*half;
+      if(nST<40&&!solidAt(I,px,pz)){const g=groundY(px,pz);const si=signs.length;signs.push({ja:r.nm,ko:r.ko||'',cat:'street',road:r,x:px,z:pz,fl:1,street:1});const nm=cleanJa(r.nm).slice(0,10),sub=(r.ko||r.en||'').slice(0,22);const H=.34,h2=.15;const wj=tw(nm,H),ws=sub?tw(sub,h2):0;const W2=Math.max(1.2,Math.max(wj,ws)+.3);
+       for(const sgn of[1,-1]){const F={mx:px,mz:pz,rx:uz*sgn,rz:-ux*sgn,nx:ux*sgn,nz:uz*sgn};rect(F,-.04,.04,g,g+3.0,-.02,'#8a9096',si);rect(F,-W2/2,W2/2,g+2.35,g+2.95,.0,'#1f4fa3',si);rect(F,-W2/2+.04,W2/2-.04,g+2.39,g+2.91,.005,'#1f4fa3',si);text(F,nm,-Math.min(wj,W2-.2)/2,sub?g+2.55:g+2.48,H,.012,'#ffffff',si,W2-.2);if(sub)text(F,sub,-Math.min(ws,W2-.2)/2,g+2.41,h2,.012,'#dbe7ff',si,W2-.2)}nST++}
+      s+=110}acc=(acc+L)%110}}
+   for(const X of T.RD.X){/* 횡단보도: 길 방향과 나란한 흰 줄, 0.45m 간격 */for(let i=0;i+3<X.length;i+=2){const ax=X[i],az=X[i+1],bx=X[i+2],bz=X[i+3];const L=Math.hypot(bx-ax,bz-az);if(L<2||L>40)continue;const ux=(bx-ax)/L,uz=(bz-az)/L;for(let s=.3;s+.45<=L;s+=.9){const cx=ax+ux*(s+.225),cz=az+uz*(s+.225);quad(cx-uz*2,cz+ux*2,cx+uz*2,cz-ux*2,.225)}}}}
+  {const old=W.mk.get(k);if(old){scene.remove(old);old.geometry.dispose();W.mk.delete(k)}if(MKI.length){const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.Float32BufferAttribute(MKP,3));g2.setIndex(MKI);g2.computeBoundingSphere();const mm=new THREE.Mesh(g2,MKM);mm.renderOrder=1;scene.add(mm);W.mk.set(k,mm)}}
+  W.stat[k]={ok:nOK,no:nNo,signs:signs.length,q:nq,obj:OL.n,st:nST};if(!nq&&!OL.n)return;if(gDirty){gTex.needsUpdate=true;gDirty=false}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));geo.setAttribute('color',new THREE.Float32BufferAttribute(CO,3));geo.setIndex(IX);geo.computeBoundingSphere();
   const m=new THREE.Mesh(geo,mat);m.userData={signs,qs:QS};m.renderOrder=3;
   if(lant.length){const lg=new THREE.CylinderGeometry(.21,.21,.62,12);const im=new THREE.InstancedMesh(lg,lantM,lant.length);const m4=new THREE.Matrix4();lant.forEach(([x,y,z],i)=>{m4.makeTranslation(x,y,z);im.setMatrixAt(i,m4)});im.instanceMatrix.needsUpdate=true;m.add(im)}
@@ -2819,7 +2833,8 @@ void main(){
   const U=h.object.userData;const it=U.signs[U.qs[Math.floor(h.faceIndex/2)]];if(it){e.stopPropagation();card(it)}},true);
  const KOW={'🍜':'면 요리'};
  function lmCard(L){let el=document.getElementById('sgcard');if(!el){el=document.createElement('div');el.id='sgcard';document.body.appendChild(el)}el.innerHTML=`<b>${esc(L.t)}</b>${L.rows.map(r=>`<div>${r}</div>`).join('')}<div class="r"><button type="button">닫기</button></div><div class="g">출처: ${esc(L.src)}</div>`;el.hidden=false;el.querySelector('button').onclick=()=>{el.hidden=true}}
- function card(it){if(it&&it.obj)return objCard(it);let el=document.getElementById('sgcard');if(!el){el=document.createElement('div');el.id='sgcard';document.body.appendChild(el)}const L=look(it.ja,it.cat);const kc=KOC[it.cat]||L.k||'가게';
+ const RCK={motorway:'고속도로',trunk:'간선도로',primary:'큰길(주요 도로)',secondary:'큰길',tertiary:'중간 길',residential:'동네 길',living_street:'생활 도로',unclassified:'작은 길',service:'진입로',pedestrian:'보행자 거리',footway:'보행로'};
+ function card(it){if(it&&it.obj)return objCard(it);if(it&&it.street){const r=it.road||{};return lmCard({t:'🛣 '+it.ja,rows:[r.ko||r.en?esc(r.ko||r.en):'',RCK[r.c]||r.c||'',r.wd?'폭 약 '+r.wd+'m':''].filter(Boolean),src:'OpenStreetMap(Overture Maps 경유)'})}let el=document.getElementById('sgcard');if(!el){el=document.createElement('div');el.id='sgcard';document.body.appendChild(el)}const L=look(it.ja,it.cat);const kc=KOC[it.cat]||L.k||'가게';
   el.innerHTML=`<b>${esc(it.ja)}</b>${it.ko&&it.ko!==it.ja?`<div class="k">${esc(it.ko)}</div>`:''}<div>${esc(kc)} · ${it.fl<0?'지하 '+(-it.fl)+'층':it.fl+'층'}</div>${it.oh?`<div>🕘 ${esc(it.oh)}</div>`:'<div class="g">영업시간 정보 없음</div>'}<div class="r"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(it.ja)}" target="_blank" rel="noopener">구글지도</a><button type="button">닫기</button></div><div class="g">가게 이름·층: © OpenStreetMap 기여자 · 간판 색은 업종별 기본색(일부 체인만 실제 색)</div>`;
   el.hidden=false;el.querySelector('button').onclick=()=>{el.hidden=true}}
  W.near=(x,z,r)=>{const out=[];for(const[k,T]of W.tiles){if(!T||!T.S)continue;const b=T.bb;if(x<b[0]-r||x>b[1]+r||z<b[2]-r||z>b[3]+r)continue;for(const s of T.S){const d=Math.hypot(s.x-x,s.z-z);if(d<=r)out.push([d,s])}}return out.sort((a,b)=>a[0]-b[0])};
@@ -3070,7 +3085,7 @@ void main(){
    c.fillStyle=r[3]?'#0b1220':'#1e293b';c.font=`${r[3]?800:600} ${FS}px ${IBF}`;ls.forEach((t,i)=>c.fillText(t,PAD+150,y+i*LH));y+=ls.length*LH+22}
   c.strokeStyle=col;c.lineWidth=6;rr(c,3,3,W0-6,H-6,24);c.stroke();return cv}
  function bdCanvas(list,title){const W0=768,PAD=24;const cv=document.createElement('canvas');cv.width=W0;const rows=list.slice(0,8);const RH=96;const H=118+rows.length*RH+(list.length>rows.length?60:16);cv.height=H;const c=cv.getContext('2d');
-  c.fillStyle='#14181f';rr(c,0,0,W0,H,18);c.fill();c.fillStyle='#ffd34d';c.font=`800 46px ${IBF}`;let tt=title;while(c.measureText(tt).width>W0-PAD*2&&tt.length>2)tt=tt.slice(0,-1);c.fillText(tt,PAD,60);c.fillStyle='#b9c7d6';c.font=`600 27px ${IBF}`;c.fillText(`층별 안내 · ${list.length}곳`,PAD,100);
+  c.fillStyle='#14181f';rr(c,0,0,W0,H,18);c.fill();c.fillStyle='#ffd34d';c.font=`800 46px ${IBF}`;let tt=title;while(c.measureText(tt).width>W0-PAD*2&&tt.length>2)tt=tt.slice(0,-1);c.fillText(tt,PAD,60);c.fillStyle='#b9c7d6';c.font=`600 27px ${IBF}`;c.fillText(`층별 안내 · ${list.length}곳${list.pbInfo?' · '+list.pbInfo:''}`,PAD,100);
   let y=118;for(const it of rows){const fl=it.flUnk?'?':it.fl<0?'B'+(-it.fl):(it.fl||1)+'F';c.fillStyle=it.flUnk?'#94a3b8':'#ffffff';rr(c,PAD,y+12,92,70,12);c.fill();c.fillStyle='#111827';c.font=`800 40px ${IBF}`;const fw=c.measureText(fl).width;c.fillText(fl,PAD+46-fw/2,y+61);
    const op=nowOpen(it);c.fillStyle=op===true?'#22c55e':op===false?'#ef4444':'#64748b';c.beginPath();c.arc(W0-PAD-14,y+47,13,0,7);c.fill();
    const ko=it.ko&&it.ko!==it.ja?it.ko.replace(/\s*[\(（][^\)）]*[\)）]/g,''):'';const kc=KOC[it.cat]||'';c.fillStyle='#ffffff';c.font=`800 44px ${IBF}`;let t1=ko||cleanJa(it.ja);const mw=W0-PAD*2-150;while(c.measureText(t1).width>mw&&t1.length>2)t1=t1.slice(0,-1);c.fillText(t1,PAD+108,y+50);
@@ -3096,8 +3111,8 @@ void main(){
     g.userData.ib=o.k;g.traverse(m=>{m.userData.ib=o.k});scene.add(g);IBM.set(o.k,g);kick()}}
   /* ② 건물 층별 안내판: 가게가 있는 건물 중 55m 안 가까운 10곳 */const cand=[];for(const T of W.tiles.values()){if(!T||!T.bd)continue;for(const b of T.bd){const d=Math.hypot(b.x-cx,b.z-cz);if(d<55)cand.push([b,d-4*Math.min(4,b.items.length-1)])}}cand.sort((a,b)=>a[1]-b[1]);const keep2=new Set(cand.slice(0,10).map(a=>a[0].key));
   for(const[k,g]of BDM)if(!keep2.has(k)){ibDispose(g);BDM.delete(k)}
-  for(const[b]of cand.slice(0,10)){if(BDM.has(b.key))continue;const L=b.items.slice().sort((p,q)=>((p.flUnk?1:0)-(q.flUnk?1:0))||(q.fl||1)-(p.fl||1)||String(p.ja).localeCompare(String(q.ja)));const bc={};for(const i of L)if(i.bn)bc[i.bn]=(bc[i.bn]||0)+1;const bnm=Object.entries(bc).sort((a,b)=>b[1]-a[1])[0];const main=L.find(i=>i.ko)||L[0];const title=bnm?bnm[0].slice(0,18):(main.ko&&main.ko!==main.ja?main.ko.split(' · ')[0]:cleanJa(main.ja)).slice(0,16)+(L.length>1?' 외':'');
-   const g=ibBlade(bdCanvas(L,title),1.75,2.5);const e=b.e;const u=e.u0+.35;const ww=g.userData.w;
+  for(const[b]of cand.slice(0,10)){if(BDM.has(b.key))continue;const L=b.items.slice().sort((p,q)=>((p.flUnk?1:0)-(q.flUnk?1:0))||(q.fl||1)-(p.fl||1)||String(p.ja).localeCompare(String(q.ja)));const bc={};for(const i of L)if(i.bn)bc[i.bn]=(bc[i.bn]||0)+1;const bnm=Object.entries(bc).sort((a,b)=>b[1]-a[1])[0];const main=L.find(i=>i.ko)||L[0];const pbb=W.pbAt(b.x-b.e.nx*2,b.z-b.e.nz*2);const title=pbb&&pbb.nm?pbb.nm.slice(0,18):bnm?bnm[0].slice(0,18):(main.ko&&main.ko!==main.ja?main.ko.split(' · ')[0]:cleanJa(main.ja)).slice(0,16)+(L.length>1?' 외':'');
+   if(pbb){L.pbInfo=(UKO[pbb.uc]||'')+(pbb.st?' '+pbb.st+'층':'')}const g=ibBlade(bdCanvas(L,title),1.75,2.5);const e=b.e;const u=e.u0+.35;const ww=g.userData.w;
    const px=e.mx+e.rx*u,pz=e.mz+e.rz*u;g.position.set(px+e.nx*(.22+ww/2),b.g+3.35,pz+e.nz*(.22+ww/2));g.rotation.y=Math.atan2(e.rx,e.rz);g.userData.bd=b.key;g.userData.items=L;g.traverse(m=>{m.userData.bdk=b.key});scene.add(g);BDM.set(b.key,g);kick()}}
  W.ibTick=ibTick;W.lmTick=lmTick;W.ibErr='';setInterval(()=>{try{ibTick()}catch(e){W.ibErr=String(e&&e.stack||e).slice(0,300)}},900);
 
@@ -3120,6 +3135,24 @@ void main(){
  W.itemsForOSM=(A,bi)=>{const b=A.raw&&A.raw.b&&A.raw.b[bi];if(!b)return[];const n=b[1]&4095;if(n<3)return[];const P=[];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let j=0;j<n;j++){const x=A.cx+b[2+j*2]/2,z=A.cz+b[3+j*2]/2;P.push(x,z);x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}
   const out=[];for(const T of W.tiles.values()){if(!T||!T.S)continue;const bb=T.bb;if(bb[1]<x0-5||bb[0]>x1+5||bb[3]<z0-5||bb[2]>z1+5)continue;for(const s of T.S){if(s.x<x0-3||s.x>x1+3||s.z<z0-3||s.z>z1+3)continue;if(!pipF(P,s.x,s.z)){let dm=1e9;for(let j=0;j<n;j++){const a=j*2,c=((j+1)%n)*2;const ax=P[a],az=P[a+1],bx=P[c],bz=P[c+1];const dx=bx-ax,dz=bz-az,L2=dx*dx+dz*dz||1;let t=((s.x-ax)*dx+(s.z-az)*dz)/L2;t=Math.max(0,Math.min(1,t));dm=Math.min(dm,Math.hypot(ax+dx*t-s.x,az+dz*t-s.z))}if(dm>3)continue}
    const kc=KOC[s.cat]||'';out.push({nm:(s.ko&&s.ko!==s.ja?s.ko+' · ':'')+s.ja+(kc?' ('+kc+')':''),k:FOODK.test(s.cat)?'f':'s',f0:s.flUnk?null:s.fl,f1:s.flUnk?null:s.fl})}}return out};
+
+ /* v25 PLATEAU 실제 건물 용도로 모든 건물 외벽 스타일 결정 + 카드·안내판에 실제 정보 */
+ const UCLS=[0,1,2,3,2,4,5,6,6,4,7,7,7,7,7,7,7,7];
+ const UKO=['용도 미상','업무시설(사무실)','상업시설','숙박시설(호텔)','상업 복합시설','주택','아파트·맨션','1층 가게+주택','1층 가게+맨션','작업장 겸용 주택','관공서','학교·병원·복지시설','운수·창고','공장','농림어업 시설','공급 처리 시설','방위 시설','기타'];W.UKO=UKO;
+ function applyPB(T,I){if(!T.PB||!T.PB.length||!I)return;const PT=window.__PT;if(!PT||!PT.live)return;const touched=new Set();
+  for(const p of T.PB){const B=bldOf(I,p.x,p.z);if(!B||!B.key)continue;const ix=B.key.lastIndexOf('_');const PTT=PT.live.get(B.key.slice(1,ix));if(!PTT||!PTT.b||!PTT.mesh)continue;const b=PTT.b[+B.key.slice(ix+1)];if(!b)continue;
+   if(b.pb&&b.pb!==p&&(b.pb.st||0)>=(p.st||0))continue;b.pb=p;const cls=UCLS[p.uc]||0;const A=PTT.mesh.geometry.attributes.aInfo;if(!A)continue;
+   for(let v=b[0];v<b[0]+b[1];v++){const y=A.getY(v);const ny=(Math.round(y)%2)+2*cls;if(y!==ny)A.setY(v,ny)}touched.add(A)}
+  for(const A of touched)A.needsUpdate=true;if(touched.size)kick()}
+ W.pbAt=(x,z)=>{const I=ptIndex();if(!I)return null;const B=bldOf(I,x,z);if(!B||!B.key)return null;const ix=B.key.lastIndexOf('_');const PTT=window.__PT.live.get(B.key.slice(1,ix));const b=PTT&&PTT.b&&PTT.b[+B.key.slice(ix+1)];return b&&b.pb?b.pb:null};
+ W.pbLine=p=>p?`🏢 ${UKO[p.uc]||'건물'}${p.st?` · 지상 ${p.st}층`:''}${p.sb?` · 지하 ${p.sb}층`:''}${p.nm?` · ${p.nm}`:''}${p.ch?` · 📍${p.ch}`:''}`:'';
+
+ /* v25 지금 어디인지: 가장 가까운 실제 길 이름 + 町丁目(PLATEAU) — 화면 아래 작은 한 줄 */
+ let wEl=null,wTxt='';function whereTick(){const F=window.__FPX;if(!window.__FPON||!F){if(wEl)wEl.hidden=true;return}let best=null,bd=28;for(const T of W.tiles.values()){if(!T||!T.RD)continue;for(const r of T.RD.R){if(!r.nm)continue;const P=r.P;for(let i=0;i+3<P.length;i+=2){const ax=P[i],az=P[i+1],bx=P[i+2],bz=P[i+3];const dx=bx-ax,dz=bz-az,L2=dx*dx+dz*dz||1;let t=((F.x-ax)*dx+(F.z-az)*dz)/L2;t=Math.max(0,Math.min(1,t));const d=Math.hypot(ax+dx*t-F.x,az+dz*t-F.z);if(d<bd){bd=d;best=r}}}}
+  const pb=W.pbAt(F.x,F.z);const parts=[];if(best)parts.push(best.nm+(best.ko||best.en?` (${best.ko||best.en})`:''));if(pb&&pb.ch)parts.push(pb.ch);const t=parts.length?'📍 '+parts.join(' · '):'';
+  if(!wEl){wEl=document.createElement('div');wEl.id='where';document.body.appendChild(wEl);const st=document.createElement('style');st.textContent='#where{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:39;background:rgba(16,20,28,.72);color:#fff;border-radius:10px;padding:3px 10px;font:600 12.5px/1.4 '+IBF+';pointer-events:none;white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis}';document.head.appendChild(st)}
+  if(t!==wTxt){wTxt=t;wEl.textContent=t}wEl.hidden=!t}
+ setInterval(()=>{try{whereTick()}catch(e){}},800);
 window.__SG=W;window.__CAMR=()=>cam;return W})();
 
 
@@ -4468,30 +4501,31 @@ const PT=(()=>{const R={idx:null,live:new Map(),busy:0,last:0,pend:new Map(),on:
  const FACADE=`
  /* v20 사실형 외벽: 하늘이 비치는 유리(프레넬)·알루미늄 창틀·타일/콘크리트/금속 패널·빗물 자국·1층 밝은 가게 유리 */
  vec3 N=normalize(vWN);float wall=1.0-smoothstep(0.35,0.62,abs(N.y));
- float sd=vSeed;float hh=vInfo.x;float kyo=mod(vInfo.y,2.0);float com=step(1.5,vInfo.y);/* v23 com: 가게가 모인 상점가 건물(지도 자료 밀도로 판정) */
+ float sd=vSeed;float hh=vInfo.x;float kyo=mod(vInfo.y,2.0);float cls=floor(vInfo.y*.5+.01);float com=0.0;/* v25 cls: PLATEAU 실제 건물 용도 1업무 2상업 3숙박 4주택 5공동주택 6점포겸용 7공공·기타 (0 모름) */
  vec2 tg=normalize(vec2(-N.z,N.x)+1e-5);float uu=dot(vWP.xz,tg)+sd*37.0;float vv=vWP.y-vBase;
  float pk=fract(sd*5.17),cl=fract(sd*11.31),c2=fract(sd*23.7),c3=fract(sd*41.3);
- bool tower=hh>60.0;bool trad=kyo>.5&&hh<11.0;
- bool resi=!tower&&!trad&&cl<.30&&hh>7.0;
- bool curtain=tower||(!resi&&!trad&&cl>.93&&hh>30.0);
+ bool known=cls>.5;bool office=cls>.5&&cls<1.5,commB=cls>1.5&&cls<2.5,hotelB=cls>2.5&&cls<3.5,house=cls>3.5&&cls<4.5,apt=cls>4.5&&cls<5.5,mixd=cls>5.5&&cls<6.5,inst=cls>6.5;
+ bool tower=hh>60.0;bool trad=kyo>.5&&hh<11.0&&(!known||house||mixd);
+ bool resi=known?((house||apt||mixd||hotelB)&&!trad):(!tower&&!trad&&cl<.30&&hh>7.0);
+ bool curtain=(tower&&!resi)||(!known&&!resi&&!trad&&cl>.93&&hh>30.0)||(office&&hh>45.0);
  /* v21 색 다양화: 오사카에 흔한 외벽 12색(오프화이트·베이지·갈색 타일·회색 콘크리트·청회색 패널·벽돌색·짙은 석재) */
  vec3 PAL[12];PAL[0]=vec3(.80,.77,.70);PAL[1]=vec3(.88,.87,.84);PAL[2]=vec3(.66,.60,.52);PAL[3]=vec3(.75,.71,.65);PAL[4]=vec3(.64,.64,.62);PAL[5]=vec3(.57,.59,.61);PAL[6]=vec3(.50,.46,.42);PAL[7]=vec3(.60,.42,.34);PAL[8]=vec3(.83,.80,.74);PAL[9]=vec3(.42,.43,.44);PAL[10]=vec3(.70,.66,.58);PAL[11]=vec3(.54,.50,.47);
  int pi=int(floor(pk*12.0));vec3 baseC=PAL[0];for(int q=0;q<12;q++)if(q==pi)baseC=PAL[q];
  bool tile=pi==0||pi==2||pi==3||pi==6||pi==7||pi==10;bool panel=pi==4||pi==5||pi==9||pi==11;
  bool fins=!resi&&!trad&&!curtain&&cl>=.30&&cl<.42&&hh>12.0;bool oldc=!resi&&!trad&&!curtain&&!fins&&cl>=.42&&cl<.52;
  if(trad)baseC=mix(vec3(.27,.21,.16),vec3(.36,.29,.22),fract(sd*3.1));
- float fh=resi?2.95:curtain?3.9:mix(3.2,3.7,fract(sd*7.3));
- float g0=trad?0.0:resi?3.1:mix(3.9,4.6,fract(sd*3.7));
+ float fh=resi?(hotelB?2.9:2.95):curtain?3.9:mix(3.2,3.7,fract(sd*7.3));
+ float g0=trad?0.0:(house||apt)?0.0:(mixd||commB)?mix(3.9,4.6,fract(sd*3.7)):resi?3.1:mix(3.9,4.6,fract(sd*3.7));
  vec2 fwv=max(fwidth(vec2(uu,vv)),vec2(1e-4));float px=max(fwv.x,fwv.y);
  float vf=max(vv-g0,0.0);float fl=floor(vf/fh);float fy=fract(vf/fh);
- float bay=resi?mix(5.6,7.0,fract(sd*2.3)):curtain?1.5:mix(1.7,2.5,fract(sd*13.1));
+ float bay=hotelB?mix(3.2,3.8,fract(sd*2.3)):house?mix(2.6,3.4,fract(sd*2.3)):resi?mix(5.6,7.0,fract(sd*2.3)):curtain?1.5:mix(1.7,2.5,fract(sd*13.1));
  float bx=uu/bay;float bi=floor(bx);float fx=fract(bx);
  float aax=fwv.x/bay*1.2,aay=fwv.y/fh*1.2;
- float sill=resi?.30:curtain||fins?.0:oldc?.42:mix(.30,.38,c2),head=resi?.84:curtain||fins?1.0:oldc?.80:mix(.80,.88,c2);
- float jx=resi?.10:curtain||fins?.0:oldc?.24:mix(.06,.14,c3);
+ float sill=hotelB?.28:house?.35:resi?.30:curtain||fins?.0:oldc?.42:mix(.30,.38,c2),head=hotelB?.82:house?.78:resi?.84:curtain||fins?1.0:oldc?.80:mix(.80,.88,c2);
+ float jx=hotelB?.18:house?.22:resi?.10:curtain||fins?.0:oldc?.24:mix(.06,.14,c3);
  float wy=curtain||fins?1.0:smoothstep(sill-aay,sill+aay,fy)*(1.0-smoothstep(head-aay,head+aay,fy));
  float wx=curtain||fins?1.0:smoothstep(jx-aax,jx+aax,fx)*(1.0-smoothstep(1.0-jx-aax,1.0-jx+aax,fx));
- float upper=step(g0,vv)*step(vv,hh-.7);
+ float upper=step(max(g0,(house||apt)?.5:0.0),vv)*step(vv,hh-.7);
  float win=wx*wy*upper;
  /* 창틀: 창 가장자리 + 가운데 세로 창살(멀리언) — 멀리서는 흐리게 */
  float fmx=min(min(fx-jx,1.0-jx-fx),1e3);float fmy=min(fy-sill,head-fy);
@@ -4503,7 +4537,7 @@ const PT=(()=>{const R={idx:null,live:new Map(),busy:0,last:0,pend:new Map(),on:
  /* 세로 루버(핀) 외벽: 0.6m마다 금속 핀, 층마다 띠 */float finM=0.0;if(fins){float fq=abs(fract(uu/.6)-.5)*.6;finM=upper*(1.0-smoothstep(.07,.07+max(.01,fwv.x),fq));float band=upper*(1.0-smoothstep(.0,max(.05,fwv.y*1.2),abs(fy-.02)*fh-.12));finM=max(finM,band);}
  /* 발코니(맨션): 바닥판 + 난간(반투명 유리 또는 쇠창살) */
  float balc=0.0,rail=0.0;
- if(resi){float by=fy*fh;balc=upper*(1.0-smoothstep(.16-fwv.y,.16+fwv.y,by));rail=upper*step(.16,by)*(1.0-smoothstep(1.05-fwv.y,1.05+fwv.y,by));}
+ if(resi&&!house&&!hotelB){float by=fy*fh;balc=upper*(1.0-smoothstep(.16-fwv.y,.16+fwv.y,by));rail=upper*step(.16,by)*(1.0-smoothstep(1.05-fwv.y,1.05+fwv.y,by));}
  /* 하늘 반사 */
  vec3 V=normalize(vWP-cameraPosition);vec3 Nw=normalize(vec3(N.x,N.y*(1.0-wall),N.z));vec3 R=reflect(V,Nw);
  float ry=R.y;vec3 sky=mix(uHor,uZen,smoothstep(.0,.65,ry));
@@ -4511,16 +4545,21 @@ const PT=(()=>{const R={idx:null,live:new Map(),busy:0,last:0,pend:new Map(),on:
  vec3 env=ry>0.0?mix(opp,sky,smoothstep(.30,.75,ry)):mix(opp*.8,uGround*.45,smoothstep(0.0,-.3,ry));
  float cosT=clamp(dot(-V,Nw),0.0,1.0);float fres=.05+.95*pow(1.0-cosT,5.0);
  float wsel=fract(sd*4.9+bi*.37+fl*.61);
- vec3 inside=wsel<.55?vec3(.035,.04,.045):wsel<.8?vec3(.16,.15,.13):vec3(.42,.40,.36);
+ /* v25 창 안쪽: 검은 구멍 대신 실제 생활감(커튼·블라인드·형광등) — 용도별 */
+ vec3 cur=mix(vec3(.80,.76,.68),vec3(.88,.86,.82),fract(wsel*7.3));vec3 blind=vec3(.62,.64,.66)*(.9+.1*step(.5,fract(fy*fh/.07)));
+ vec3 inside=wsel<.14?vec3(.06,.065,.07):wsel<.6?cur:wsel<.82?vec3(.30,.29,.27):vec3(.62,.58,.50);
+ if(office||inst)inside=wsel<.12?vec3(.08,.09,.10):wsel<.7?blind:vec3(.58,.62,.66);
+ if(hotelB)inside=wsel<.2?vec3(.07,.07,.08):cur*.95;
+ if(commB)inside=wsel<.15?vec3(.10,.10,.11):vec3(.66,.64,.60);
  if(curtain)inside=mix(vec3(.09,.10,.10),vec3(.16,.18,.18),fract(sd*9.1));
  /* 벽 재질 결: 타일 줄눈 / 패널 이음매 / 빗물 자국 / 아래쪽 때 */
  vec3 wallC=baseC*(.94+.12*fract(sin(dot(vec2(bi,fl),vec2(12.99,78.23)))*43758.5));
  if(tile){float tj=1.0-smoothstep(.0,max(.004,fwv.y*.9),abs(fract(vv/.0675)-.5)*.0675);float tv=1.0-smoothstep(.0,max(.004,fwv.x*.9),abs(fract(uu/.235+floor(vv/.0675)*.5)-.5)*.235);wallC*=1.0-.10*max(tj,tv)*(1.0-smoothstep(.006,.02,px));}
  if(panel){float pj=1.0-smoothstep(.0,max(.008,fwv.x),abs(fract(uu/1.8)-.5)*1.8);float pv=1.0-smoothstep(.0,max(.008,fwv.y),abs(fract(vv/fh)-.5)*fh);wallC*=1.0-.16*max(pj,pv)*(1.0-smoothstep(.02,.06,px));}
- float under=wx*(1.0-wy)*step(fy,sill)*smoothstep(0.0,sill,fy)*upper;wallC*=1.0-.13*under*(.6+.4*fract(bi*.73+fl*.29));
- float streak=(1.0-win)*smoothstep(.55,1.0,fract(sin(floor(uu*1.7)*91.7)*437.5))*(oldc?.18:.07)*upper;wallC*=1.0-streak;if(oldc)wallC*=.9;
- wallC*=1.0-.10*(1.0-smoothstep(0.0,1.2,vv))*(1.0-step(g0,vv));
- float edge=1.0-smoothstep(.0,.35+fwv.y,hh-vv);wallC=mix(wallC,wallC*.78,edge*.7);
+ float under=wx*(1.0-wy)*step(fy,sill)*smoothstep(0.0,sill,fy)*upper;wallC*=1.0-.05*under*(.6+.4*fract(bi*.73+fl*.29));
+ float streak=(1.0-win)*smoothstep(.55,1.0,fract(sin(floor(uu*1.7)*91.7)*437.5))*(oldc?.07:.025)*upper;wallC*=1.0-streak;if(oldc)wallC*=.97;
+ wallC*=1.0-.04*(1.0-smoothstep(0.0,1.2,vv))*(1.0-step(g0,vv));
+ float edge=1.0-smoothstep(.0,.35+fwv.y,hh-vv);wallC=mix(wallC,wallC*.9,edge*.7);
  /* 1층: 위쪽 간판띠 · 큰 유리 · 밝은 실내(낮엔 따뜻한 형광등빛) · 기둥 */
  float sb=mix(3.8,6.2,fract(sd*5.9));float sx=fract(uu/sb);float sid=floor(uu/sb);
  float pil=1.0-smoothstep(.0,max(.05,fwv.x*1.5),min(sx,1.0-sx)*sb-.18);
@@ -4528,7 +4567,7 @@ const PT=(()=>{const R={idx:null,live:new Map(),busy:0,last:0,pend:new Map(),on:
  float fascia=step(bandBot,vv)*step(vv,bandTop);
  float gl=step(.08,vv)*step(vv,bandBot)*(1.0-pil);
  float shut=step(.95,fract(sd*7.7+sid*.53))*(1.0-com);
- float sh1=fract(sd*3.3+sid*.71);vec3 shopIn=mix(vec3(.62,.57,.48),vec3(.80,.77,.70),sh1);/* 낮에 밖에서 보면 가게 안은 바깥보다 어둡다 */
+ float sh1=fract(sd*3.3+sid*.71);vec3 shopIn=mix(vec3(.30,.29,.27),vec3(.44,.42,.38),sh1);/* v25 자료 없는 1층: 판자벽처럼 보이던 밝은 베이지 대신 실제 유리(살짝 어두운 안쪽 + 하늘·거리 비침) *//* 낮에 밖에서 보면 가게 안은 바깥보다 어둡다 */
  /* 가게 안: 안쪽으로 갈수록 어두운 깊이감 + 허리 높이 진열대 그늘 + 천장 조명 줄(가까이서만) */
  float dep=.78+.22*fract(sin(sid*12.7+sd*3.1)*437.1);shopIn*=dep;
  float counter=smoothstep(.95,1.05,vv)*(1.0-smoothstep(1.05,1.25,vv));shopIn*=1.0-.22*(1.0-smoothstep(0.0,1.0,vv))-.08*counter;
@@ -4549,12 +4588,12 @@ const PT=(()=>{const R={idx:null,live:new Map(),busy:0,last:0,pend:new Map(),on:
  if(com>.5){/* v23 상점가 1층: 이름은 모르지만 불 켜진 가게 — 밝고 따뜻한 실내, 선반 그림자, 잔잔한 물건 질감(색 덩어리 없이) */vec3 base=mix(vec3(.86,.80,.68),vec3(.96,.93,.86),sh1)*mix(vec3(1.0),vec3(.95,.98,1.04),step(.5,fract(sd*4.1+sid*.37)));
   float topL=smoothstep(bandBot-1.0,bandBot-.15,vv);float shelf=(1.0-smoothstep(0.0,.035,abs(vv-1.05)))+(1.0-smoothstep(0.0,.03,abs(vv-1.62)))*.7;float n=fract(sin(floor(uu/.18)*12.9+floor(vv/.3)*7.7+sd*3.1)*4375.5);
   vec3 items=base*mix(.74,1.02,n);shopIn=mix(base,items,step(.28,vv)*step(vv,1.9)*.7*(1.0-far));shopIn*=1.0-.2*shelf*(1.0-far);shopIn=mix(shopIn,vec3(1.0,.97,.9),topL*.35);}
- vec3 shopRef=mix(shopIn,env,fres*.5);float mull=1.0-smoothstep(.0,max(.02,fwv.x*1.1),abs(fract(uu/2.4)-.5)*2.4-.02);shopRef=mix(shopRef,vec3(.55,.56,.57),mull*.6*(1.0-far));
+ vec3 shopRef=mix(shopIn,env,clamp(fres*.85+.12,0.,1.));float mull=1.0-smoothstep(.0,max(.012,fwv.x*1.1),abs(fract(uu/2.4)-.5)*2.4-.03);float trn=1.0-smoothstep(.0,max(.012,fwv.y*1.1),abs(vv-2.15)-.025);shopRef=mix(shopRef,vec3(.17,.18,.19),max(mull,trn)*.85*(1.0-far));
  vec3 fasC=mix(vec3(.18,.18,.19),vec3(.74,.72,.68),fract(sd*8.3+sid*.31));
  vec3 gfC=mix(wallC*.85,fasC,fascia);
  vec3 shutC=vec3(.55,.56,.57)*(1.0-.12*(1.0-smoothstep(.0,max(.01,fwv.y),abs(fract(vv/.08)-.5)*.08)));
  gfC=mix(gfC,mix(shopRef,shutC,shut*(1.0-uNightE*0.0)),gl);
- float isG=trad?0.0:(1.0-step(g0,vv));
+ float isG=(trad||house||apt)?0.0:(1.0-step(g0,vv));
  /* 합치기 */
  vec3 glassC=inside;
  vec3 c=mix(wallC,glassC,win*.98);
@@ -4596,7 +4635,7 @@ const PT=(()=>{const R={idx:null,live:new Map(),busy:0,last:0,pend:new Map(),on:
    sh.uniforms.uHor=GFX.U.uHor;sh.uniforms.uZen=GFX.U.uZen;sh.uniforms.uGround=GFX.U.uGround;sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uNightE;uniform vec3 uHor;uniform vec3 uZen;uniform vec3 uGround;varying float vBase;varying float vSeed;varying vec2 vInfo;varying vec4 vTint;varying vec3 vWP;varying vec3 vWN;')
     .replace('#include <map_fragment>','#include <map_fragment>\n'+FACADE)
     .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.0,.82,.55)*ng*.9+refl;');};
-  m.customProgramCacheKey=()=>'ptf26'+(map?1:0);return m}
+  m.customProgramCacheKey=()=>'ptf28'+(map?1:0);return m}
  const untex=facadeMat(null);
  const areaOf=k=>loaded.find(a=>a.key===k);
  /* OSM 상자 건물 숨기기(실제 건물이 들어온 자리) — 불러온 실제 건물을 내리면 되돌림 */
