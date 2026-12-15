@@ -5128,7 +5128,7 @@ const PT=(()=>{const R={idx:null,live:new Map(),busy:0,last:0,pend:new Map(),on:
  #ifdef USE_MAP
   cc=mix(roofC,mix(pow(c,vec3(2.2)),diffuseColor.rgb,.75),wall);
  #endif
- cc=mix(cc,vTint.rgb,vTint.a*(1.0-wall*.85));/* v21 표시 색은 지붕에, 벽은 실제 색 유지 */
+ cc=mix(cc,vTint.rgb,vTint.a*(1.0-wall*(vTint.a>.9?.45:.85)));/* v35 일정 건물(들어가는 곳·밖에서 보는 곳)은 벽까지 색 *//* v21 표시 색은 지붕에, 벽은 실제 색 유지 */
  diffuseColor.rgb=cc;
  /* 유리는 빛 대신 반사로 밝기(해·하늘 비침), 1층 실내는 스스로 밝음 */
  if(trad)win=0.;
@@ -5150,7 +5150,7 @@ const PT=(()=>{const R={idx:null,live:new Map(),busy:0,last:0,pend:new Map(),on:
    sh.uniforms.uHor=GFX.U.uHor;sh.uniforms.uZen=GFX.U.uZen;sh.uniforms.uGround=GFX.U.uGround;sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uNightE;uniform vec3 uHor;uniform vec3 uZen;uniform vec3 uGround;uniform float uSelMode;uniform float uSelKind;uniform float uSelSeed;uniform float uSelT;uniform vec3 uSelPos;uniform vec3 uSelF;varying float vBase;varying float vSeed;varying vec2 vInfo;varying vec4 vTint;varying vec3 vWP;varying vec3 vWN;')
     .replace('#include <map_fragment>','#include <map_fragment>\n'+FACADE)
     .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.0,.82,.55)*ng*.9+refl+selE;');};
-  m.customProgramCacheKey=()=>'ptf35'+(map?1:0);return m}
+  m.customProgramCacheKey=()=>'ptf35b'+(map?1:0);return m}
  const untex=facadeMat(null);
  const areaOf=k=>loaded.find(a=>a.key===k);
  /* OSM 상자 건물 숨기기(실제 건물이 들어온 자리) — 불러온 실제 건물을 내리면 되돌림 */
@@ -5159,7 +5159,7 @@ const PT=(()=>{const R={idx:null,live:new Map(),busy:0,last:0,pend:new Map(),on:
   let rk=null,rs=0;const rv=A.rv&&A.rv.get(bi);if(rv&&A.roofMesh){const RP=A.roofMesh.geometry.attributes.position;rs=rv[0];rk=RP.array.slice(rv[0]*3,(rv[0]+rv[1])*3);for(let i=rv[0];i<rv[0]+rv[1];i++){RP.array[i*3+1]=-9000;}RP.needsUpdate=true}
   const h0=A.bh[bi];if(hm>2)A.bh[bi]=hm;
   return()=>{P.array.set(keep,s*3);P.needsUpdate=true;if(rk&&A.roofMesh){const RP=A.roofMesh.geometry.attributes.position;RP.array.set(rk,rs*3);RP.needsUpdate=true}A.bh[bi]=h0}}
- function syncTint(T){if(!T.tA||!T.map)return;let ch=false;const ta=T.tA.array;for(const m of T.map){const A=m[0];if(!A.bg)continue;const C=A.bg.attributes.color;if(!C)continue;const k=A.bv[m[1]]*3;const r=C.array[k],g=C.array[k+1],b=C.array[k+2];const d0=A.colD,dn=A.colN;const isD=(d0&&Math.abs(d0[k]-r)+Math.abs(d0[k+1]-g)+Math.abs(d0[k+2]-b)<.02)||(dn&&Math.abs(dn[k]-r)+Math.abs(dn[k+1]-g)+Math.abs(dn[k+2]-b)<.02);const a=isD?0:.72;const B=T.b[m[2]];if(!B)continue;const i0=B[0]*4;if(Math.abs(ta[i0+3]-a)<.01&&(a===0||Math.abs(ta[i0]-r)<.01))continue;ch=true;for(let i=B[0];i<B[0]+B[1];i++){ta[i*4]=r;ta[i*4+1]=g;ta[i*4+2]=b;ta[i*4+3]=a}}if(ch){T.tA.needsUpdate=true;kick()}}
+ function syncTint(T){if(!T.tA||!T.map)return;let ch=false;const ta=T.tA.array;for(const m of T.map){const A=m[0];if(!A.bg)continue;const C=A.bg.attributes.color;if(!C)continue;const k=A.bv[m[1]]*3;const r=C.array[k],g=C.array[k+1],b=C.array[k+2];const d0=A.colD,dn=A.colN;const isD=(d0&&Math.abs(d0[k]-r)+Math.abs(d0[k+1]-g)+Math.abs(d0[k+2]-b)<.02)||(dn&&Math.abs(dn[k]-r)+Math.abs(dn[k+1]-g)+Math.abs(dn[k+2]-b)<.02);const hl=window.__HL&&__HL.saved&&__HL.saved.has(A.key+':'+m[1]);const pass=hl&&r>.7&&g>.5&&b>.25;const a=hl?(pass?.5:.96):isD?0:.72;const B=T.b[m[2]];if(!B)continue;const i0=B[0]*4;if(Math.abs(ta[i0+3]-a)<.01&&(a===0||Math.abs(ta[i0]-r)<.01))continue;ch=true;for(let i=B[0];i<B[0]+B[1];i++){ta[i*4]=r;ta[i*4+1]=g;ta[i*4+2]=b;ta[i*4+3]=a}}if(ch){T.tA.needsUpdate=true;kick()}}
  function applyHide(T){for(const k of Object.keys(T.hide||{})){if(T.done.has(k))continue;const A=areaOf(k);if(!A||!A.bg)continue;T.done.add(k);for(const e of T.hide[k]){const bi=Array.isArray(e)?e[0]:e,hm=Array.isArray(e)?e[1]:0;const u=hideB(A,bi,hm);if(u){T.undo.push(u);if(Array.isArray(e)&&e[2]!=null)(T.map||(T.map=[])).push([A,bi,e[2]])}}}}
  async function gunzip(buf){if(typeof DecompressionStream==='undefined')throw new Error('no gzip');const ds=new DecompressionStream('gzip');return await new Response(new Blob([buf]).stream().pipeThrough(ds)).arrayBuffer()}
  async function texOf(id){const r=await fetch(`data/pt/${id}.jpg`);if(!r.ok)throw new Error('tex');const bl=await r.blob();let bm;
