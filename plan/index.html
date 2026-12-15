@@ -3650,14 +3650,23 @@ void main(){
   {k:'ncitys',nm:'난바 CITY 남관',ja:'なんばCITY 南館',pt:[236.9,827.2],r:70,
    meta:'쇼핑몰 · 본관(지하2~2층)·남관(지하1~2층) 합쳐 약 200곳 · 가게 11:00~21:00 · 식당 11:00~22:00 · 난카이 난바역과 바로 연결',
    F:[[2,'🏠 무인양품']],note:'면세 카운터는 본관 지하2층 · 난카이 난바역 입구 근처에 관광안내소',src:'MATCHA · 워커플러스 · 무인양품 매장 정보 · LIVE JAPAN'},
+  {k:'yodo',nm:'요도바시 우메다(요도바시카메라·LINKS UMEDA)',ja:'ヨドバシ梅田',pt:[-333,-3800],r:95,
+   meta:'가전 양판점 + 쇼핑몰 · 10:00~21:00 · JR 오사카역·한큐 우메다역과 지하로 바로 연결 · 쇼핑몰 LINKS UMEDA(지하1~7층 약 200곳)',
+   F:[[6,'⛰ 이시이 스포츠·아트 스포츠(등산·스키·러닝)'],[5,'🧸 장난감·게임·취미(2019년 이 층으로 옮겨 넓힘) · 키즈 화장실·아기 쉼터'],[4,'🏠 생활 가전·침구·피트니스 기구'],[3,'📺 TV·오디오·이어폰 · 🧳 여행 가방·변압기 · 아웃도어 · 음반'],[1,'📦 인터넷 주문 찾는 카운터']],
+   src:'요도바시카메라 공식 매장·층 정보 · BCN 리테일(2019)'},
+  {k:'kyotost',nm:'교토역 빌딩 · JR 교토 이세탄',ja:'京都駅ビル・ジェイアール京都伊勢丹',pt:[23600,-35000],r:270,
+   meta:'역 빌딩(백화점·전문점·식당가) · 이세탄 10:00~20:00 · 교토역과 바로 연결 · 무료 전망 복도·광장',
+   F:[[11,'🍽 이세탄 식당가 「잇 파라다이스」(11:00~22:00) · 전문점가 「더 큐브」 먹거리'],[10,'🍜 교토 라멘코지(전국 유명 라멘 모음, 점심엔 줄) · 🌉 공중 경로 스카이웨이 — 지상 약 45m, 길이 185m 유리 복도(무료), 밤엔 「스타 브리지」 조명'],[7,'🍽 이세탄 오픈뷰 레스토랑(7~10층, 11:00~23:00)'],[2,'🍱 와쇼쿠코지(일식 골목)']],
+   note:'171계단 대계단(LED 약 1만 5천 개 조명) · 위쪽 광장에서 교토타워가 가깝게 보여요',src:'GLTJP 공식 확인 정보 · 워커플러스(교토역빌딩개발 인터뷰) · 이세탄 공식'},
   {k:'nparks',nm:'난바 파크스',ja:'なんばパークス',pt:[190.8,923.2],r:170,re:/なんばパークス|Namba\s*Parks/i,
    meta:'쇼핑몰 · 약 250곳 · 쇼핑 11:00~21:00 · 식당 11:00~23:00',
    F:[[9,'🌳 옥상 공원 「파크스 가든」 꼭대기(1~9층 계단식, 약 500종 10만 그루)'],[2,'🏞 캐니언 스트리트(협곡 모양 통로)']],
    note:'오사카 시내 최대급 영화관이 있어요',src:'오사카관광국 · 오사카시 건축 자료 · LIVE JAPAN'}];
+ const FDKW={daimaru:/大丸/,parco:/PARCO|パルコ/i,taka:/高島屋|髙島屋/,hankyu:/阪急うめだ|阪急百貨店|阪急梅田/,lucuas:/LUCUA\s*SOUTH|ルクア\s*サウス|ルクアサウス/i,lucua:/ルクア(?!\s*サウス|サウス)|LUCUA(?!\s*SOUTH)|Rukua/i,gfos:/グランフロント/,gfon:/グランフロント/,hanshin:/阪神梅田|阪神百貨店/,hep:/HEP\s*FIVE|ヘップ/i,mio:/ミオ|MIO/i,ncitys:/なんばCITY|なんばシティ/i,yodo:/ヨドバシ|LINKS/i,kyotost:/京都駅|伊勢丹/,nparks:/なんばパークス|Namba\s*Parks|パークス/i,donki:/ドン.?キホーテ/};
  W.FD=FD;
- function fdOf(B){for(const e of FD){if(e.pt){const d=Math.hypot(e.pt[0]-B.cx,e.pt[1]-B.cz);if(d<e.r&&(!B.hull||pipF(B.hull,e.pt[0],e.pt[1])||d<Math.min(e.r,Math.max(25,(B.r||20)*.9))))return e}
-   if(e.re&&!e.pt){if(e.re.test(B.nm||''))return e;for(const it of B.items||[])if(/department|mall|shopping/.test(it.cat||'')&&e.re.test(it.ja||''))return e}else if(e.re&&e.pt&&Math.hypot(e.pt[0]-B.cx,e.pt[1]-B.cz)<e.r*2.2&&e.re.test(B.nm||''))return e}return null}
- function applyFD(B){const e=fdOf(B);if(!e)return;B.fd=e;const F=B.F;const fh=Math.max(3.2,B.ht/Math.max(1,F.filter(q=>q.n>0).length));
+ function fdOf(B){let best=null,bd=1e9;for(const e of FD){if(!e.pt)continue;const d=Math.hypot(e.pt[0]-B.cx,e.pt[1]-B.cz);const inside=B.hull&&B.hull.length>2&&pipF(B.hull,e.pt[0],e.pt[1]);if(inside&&d<e.r*4){const s=d*.25;if(s<bd){bd=s;best=e}}else if(d<Math.min(e.r,Math.max(25,(B.r||20)*.9))&&d<bd){bd=d;best=e}}if(best)return best;
+  for(const e of FD){if(!e.re)continue;if(e.pt&&Math.hypot(e.pt[0]-B.cx,e.pt[1]-B.cz)>e.r*2.2)continue;if(e.re.test(B.nm||''))return e;if(!e.pt)for(const it of B.items||[])if(/department|mall|shopping/.test(it.cat||'')&&e.re.test(it.ja||''))return e}return null}
+ function applyFD(B){const e=fdOf(B);if(!e)return;B.fd=e;const F=B.F;const own=FDKW[e.k];/* 다른 큰 건물 이름이 붙은 가게(주소 모으기·위치 오차로 섞여 들어온 것)는 빼기 */for(const f of F){f.items=f.items.filter(it=>{const j=(it.ja||'')+' '+(it.ko||'');if(!j||(own&&own.test(j)))return true;for(const k in FDKW){if(k===e.k||(own&&String(FDKW[k])===String(own)))continue;if(FDKW[k].test(j))return false}return true})}const fh=Math.max(3.2,B.ht/Math.max(1,F.filter(q=>q.n>0).length));
   for(const[n,t]of e.F){let f=F.find(q=>q.n===n);if(!f){f={n,y0:n>0?B.g+(n-1)*fh:null,y1:n>0?B.g+n*fh:null,items:[]};F.push(f)}f.items.unshift({ko:t,ja:'',cat:'',lmRow:1,fd:1})}
   F.sort((a,b)=>b.n-a.n);const mx=Math.max(...e.F.map(q=>q[0]));B.F=F.filter(f=>f.n<=mx||f.items.length);if(e.up)B.F.unshift({n:Math.max(mx,...B.F.map(f=>f.n))+1,y0:null,y1:null,items:[{ko:e.up,ja:'',cat:'',lmRow:1,fd:1}],up:1});B.nm=e.nm+' ('+e.ja+')'}
 
