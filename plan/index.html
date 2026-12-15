@@ -1545,7 +1545,7 @@ let clkShown=null,clkT={date:'2027-01-05',min:900};
 function dayDate(id){return DATES[id]||'2027-01-05'}
 function targetClock(){let id=cur&&cur!=='all'?cur:'d1';let min=900;
  if(P&&DAYS[P.d]){const d=DAYS[P.d],s=d.steps[P.si];id=d.id;if(s){const st=s.st??tm(s.t)??900,tr=s.tr||0;min=playing&&P.dur?st+Math.min(1,P.el/P.dur)*tr:(st+tr)}}
- min=750;return{date:dayDate(id),min}}
+ min=window.__TMIN!=null?window.__TMIN:750;return{date:dayDate(id),min}}
 function toMs(date,min){const[y,m,d]=date.split('-').map(Number);return Date.UTC(y,m-1,d,0,0)+(min-540)*60000}
 G.clock=()=>clkShown||clkT;G.clockText=()=>{const c=clkShown||clkT;const m=Math.round(c.min)%1440;return`${c.date.slice(5).replace('-','/')} ${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`};
 G.setManual=min=>{ST.tm=min;saveST();kk()};
