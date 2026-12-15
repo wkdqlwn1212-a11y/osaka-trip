@@ -525,7 +525,7 @@ body.fpm .crst{top:auto!important;bottom:auto!important;top:140px!important}
 #fpui .fpcard .kw{font-weight:800}#fpui .fpcard .kj{color:#7a8088;font-weight:600;font-size:11px}
 
 #fpui .fpcred{position:absolute;right:8px;bottom:2px;font:600 9.5px/1.2 "Gothic A1",sans-serif;color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.7);pointer-events:none}
-#sgcard{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:3000;background:#fff;color:#111;border-radius:14px;padding:12px 16px;box-shadow:0 8px 30px rgba(0,0,0,.35);font:15px/1.5 system-ui,sans-serif;min-width:260px;max-width:92vw}#sgcard b{font-size:18px}#sgcard .k{color:#555}#sgcard .g{font-size:12px;color:#777}#sgcard .r{display:flex;gap:10px;align-items:center;margin-top:6px}#sgcard button{border:0;background:#eee;border-radius:8px;padding:6px 12px}
+#sgcard{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:3000;background:rgba(255,255,255,.97);color:#111;border-radius:12px;padding:9px 12px;box-shadow:0 6px 22px rgba(0,0,0,.3);font:13.5px/1.45 system-ui,sans-serif;min-width:220px;max-width:min(380px,88vw);max-height:44vh;overflow-y:auto}#sgcard b{font-size:15px}#sgcard .k{color:#555}#sgcard .g{font-size:12px;color:#777}#sgcard .r{display:flex;gap:10px;align-items:center;margin-top:6px}#sgcard button{border:0;background:#eee;border-radius:8px;padding:6px 12px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style id="v132">
@@ -1958,6 +1958,7 @@ function flItems(A,bi){const out=[];const seen=new Set();const add=(nm,k,f0,f1,e
  const L=A.fl&&A.fl.get(bi);if(L)for(const f of L){const o=f.poi||{n:f.n,ko:f.ko,sub:f.sub};add(poiName(o),f.k,f.f0,f.f1,{sub:f.sub,o:f.poi})}
  if(T)for(const it of T.items){if(it.k==='r')continue;const q=it.o;const nm=poiName(q);if(L&&L.some(f=>f.poi===q))continue;add(nm,pk(q),q.f0!=null?q.f0:null,q.f1!=null?q.f1:null,{sub:q.sub,o:q})}
  const X=A.pxb&&A.pxb.get(bi);if(X)for(const q of X){if(seen.has(nrm(q.n)+"|"+(q.f0==null?"?":q.f0)))continue;const nm=q.ko||(/[\u3040-\u30ff\u4e00-\u9fff]/.test(q.n)&&q.en?q.en+" ("+q.n+")":q.n);add(nm,q.k,q.f0!=null?q.f0:null,q.f1!=null?q.f1:null,{sub:q.sub,px:1,o:q})}
+ try{const X2=window.__SG&&window.__SG.itemsForOSM?window.__SG.itemsForOSM(A,bi):[];for(const q of X2)add(q.nm,q.k,q.f0,q.f1,{sg:1})}catch(e){}
  return out}
 G.flItems=flItems;
 function groupFloors(items){const g=new Map();for(const it of items){if(it.f0==null){const k='?';if(!g.has(k))g.set(k,{k,f:1,list:[]});g.get(k).list.push(it);continue}
@@ -2407,7 +2408,7 @@ G.ugNear=(x,z,r,areas)=>{const out=[],seen=new Set();const add=(nm,f0,f1,k)=>{co
  return out.sort((a,b)=>b.f0-a.f0)};
 /* 1인칭 정면 건물 카드 */
 G.fpCard=(A,bi,d)=>{const items=flItems(A,bi);const head=G.bHead(A,bi);const rows=items.length?groupFloors(items):[];
- const li=r=>{const L=r.list.map(it=>G.koLab(it)).filter(x=>x.f>-9).sort((a,b)=>b.f-a.f);const h=L.slice(0,6).map(x=>`${x.ic}<b class="kw">${esc(x.t)}</b>${x.j?` <small class="kj">${esc(x.j)}</small>`:''}`).join(' · ');return `<li><i class="fdot" style="background:${r.col}"></i><b>${r.k==='?'?'1층?':flName(r.f)}</b>${h}${L.length>6?` 외 ${L.length-6}`:''}</li>`};
+ const li=r=>{const L=r.list.map(it=>G.koLab(it)).filter(x=>x.f>-9).sort((a,b)=>b.f-a.f);const h=L.slice(0,6).map(x=>`${x.ic}<b class="kw">${esc(x.t)}</b>${x.j?` <small class="kj">${esc(x.j)}</small>`:''}`).join(' · ');return `<li><i class="fdot" style="background:${r.col}"></i><b>${r.k==='?'?'층?':flName(r.f)}</b>${h}${L.length>6?` 외 ${L.length-6}`:''}</li>`};
  return `<div class="fph"><b>🏢 ${head}</b><span>${Math.round(d)}m 앞</span></div>${rows.length?`<ol class="fpl">${rows.slice(0,9).map(li).join('')}</ol>${rows.length>9?`<div class="note">… ${rows.length-9}개 층 더</div>`:''}`:'<div class="note">이 건물 안 가게·시설은 지도 자료에 없어요</div>'}${A.bgd&&A.bgd.get(bi)?`<div class="note">층 안내 출처: ${esc(A.bgd.get(bi).src)}</div>`:''}<button class="fpmore" data-fpmore="1">층별 전체 보기</button>`};
 G.fpTag=(A,bi)=>{const I=G.bInfo(A,bi);const items=flItems(A,bi);const nm=I.nm||I.ja;const L=items.map(it=>[it,G.koLab(it)]).filter(x=>x[1].f>-9).sort((a,b)=>b[1].f-a[1].f);const top=L.slice(0,3).map(([it,k])=>`${it.f0==null?'':flName(it.f0)+' '}${k.ic}${k.t}${k.j?' '+k.j:''}`);
  if(!nm&&!top.length)return null;return {t:nm?nm:(I.t||'건물'),s:top.join(' · '),n:items.length}};
@@ -2451,7 +2452,7 @@ const SG=(()=>{const W={idx:null,set:null,tiles:new Map(),meshes:new Map(),last:
  const mat=new THREE.MeshBasicMaterial({map:gTex,vertexColors:true,transparent:true,alphaTest:.03,depthWrite:true,fog:true});
 
  /* ===== v21 1층 가게 앞면: 자료에 있는 실제 가게마다 유리 너머 매장 안(진열대·옷걸이·탁자·카운터)이 깊이 있게 보임 · 그 날짜·시각에 영업 중이면 불 켜짐, 아니면 셔터 ===== */
- const SFK=c=>/^(pharmacy|chemist|drugstore|cosmetics|beauty|perfumery|medical_supply|optician)$/.test(c)?1:/^(convenience|supermarket|grocery|greengrocer|butcher|alcohol|wine|beverages|frozen_food|health_food)$/.test(c)?2:/^(clothes|shoes|fashion|boutique|bag|jewelry|watches|fashion_accessories|tailor|second_hand|sports|outdoor|leather|hat)$/.test(c)?3:/^(bar|pub|izakaya|nightclub|biergarten|karaoke_box|karaoke|wine_bar)$/.test(c)?5:/^(electronics|mobile_phone|computer|games|video_games|toys|anime|hobby|video|camera|hifi|model|trading_card|manga|musical_instrument)$/.test(c)?6:/^(gift|confectionery|bakery|souvenir|deli|tea|pastry|chocolate|wagashi|craft|variety_store|department_store|mall|houseware|interior_decoration|furniture|doityourself|hardware|kitchen|tableware|antiques|art|frame|pottery|kimono|fabric|florist|general|pet|bed|lighting|cosmetics_shop)$/.test(c)?7:/^(books|stationery|music|newsagent|copyshop)$/.test(c)?8:/restaurant|japanese|ramen|noodle|sushi|udon|soba|cafe|coffee|fast_food|burger|curry|beef|barbecue|yakiniku|chinese|korean|italian|french|indian|thai|pizza|steak|seafood|tempura|tonkatsu|okonomiyaki|takoyaki|food_court|ice_cream|donburi|kushi|yakitori|teahouse|dessert|pancake|crepe|bistro|diner|western|asian|vietnamese|spanish|mexican|kebab|sandwich|bubble_tea|juice|gyoza|unagi|oden|tofu|shabu|sukiyaki|kaiseki|cafeteria|teppanyaki|crab/.test(c)?4:0;
+ const SFK=c=>/^(hairdresser|beauty|massage|nail|spa|tattoo|fitness_centre)$/.test(c)?9:/^(karaoke_box|karaoke|nightclub|music_venue|amusement_arcade)$/.test(c)?10:/^(hotel|hostel|guest_house|motel|apartment)$/.test(c)?11:/^(pharmacy|chemist|drugstore|cosmetics|perfumery|medical_supply|optician)$/.test(c)?1:/^(convenience|supermarket|grocery|greengrocer|butcher|alcohol|wine|beverages|frozen_food|health_food)$/.test(c)?2:/^(clothes|shoes|fashion|boutique|bag|jewelry|watches|fashion_accessories|tailor|second_hand|sports|outdoor|leather|hat)$/.test(c)?3:/^(bar|pub|izakaya|nightclub|biergarten|karaoke_box|karaoke|wine_bar)$/.test(c)?5:/^(electronics|mobile_phone|computer|games|video_games|toys|anime|hobby|video|camera|hifi|model|trading_card|manga|musical_instrument)$/.test(c)?6:/^(gift|confectionery|bakery|souvenir|deli|tea|pastry|chocolate|wagashi|craft|variety_store|department_store|mall|houseware|interior_decoration|furniture|doityourself|hardware|kitchen|tableware|antiques|art|frame|pottery|kimono|fabric|florist|general|pet|bed|lighting|cosmetics_shop)$/.test(c)?7:/^(books|stationery|music|newsagent|copyshop)$/.test(c)?8:/restaurant|japanese|ramen|noodle|sushi|udon|soba|cafe|coffee|fast_food|burger|curry|beef|barbecue|yakiniku|chinese|korean|italian|french|indian|thai|pizza|steak|seafood|tempura|tonkatsu|okonomiyaki|takoyaki|food_court|ice_cream|donburi|kushi|yakitori|teahouse|dessert|pancake|crepe|bistro|diner|western|asian|vietnamese|spanish|mexican|kebab|sandwich|bubble_tea|juice|gyoza|unagi|oden|tofu|shabu|sukiyaki|kaiseki|cafeteria|teppanyaki|crab/.test(c)?4:0;
  const DW=['Su','Mo','Tu','We','Th','Fr','Sa'];
  function ohDay(oh,wd){/* 그날 영업 구간 [[열림,닫힘(분)]] · 정보 없음 null · 휴무 [] */
   if(!oh)return null;const s=String(oh).trim();if(/^24\/7/.test(s))return[[0,1440]];let res=null,any=false;
@@ -2461,7 +2462,7 @@ const SG=(()=>{const W={idx:null,set:null,tiles:new Map(),meshes:new Map(),last:
    const iv=[];for(const t of rest.matchAll(/(\d{1,2}):(\d{2})\s*[-–~]\s*(\d{1,2}):(\d{2})/g)){const o=+t[1]*60+ +t[2];let c=+t[3]*60+ +t[4];if(c<=o)c+=1440;iv.push([o,c])}
    if(iv.length)res=iv}
   return res===null&&any?[]:res}
- const TYP=[[600,1200],[600,1320],[540,1320],[660,1200],[660,1320],[1080,1560],[600,1260],[600,1200],[600,1260]];
+ const TYP=[[600,1200],[600,1320],[540,1320],[660,1200],[660,1320],[1080,1560],[600,1260],[600,1200],[600,1260],[600,1260],[1080,1740],[0,1440]];
  function ohSlots(it,k,wd){const a=ohDay(it.oh,wd);let L;if(a===null){/* v22 영업시간 모르면 셔터 내리지 않음(유령 거리처럼 보이지 않게) */L=[[0,1440]]}
   else{L=a.slice();const y=ohDay(it.oh,(wd+6)%7);if(y)for(const[o,c]of y)if(c>1440)L.push([o-1440,c-1440])}
   L.sort((p,q)=>p[0]-q[0]);if(!L.length)return[0,0,0,0];if(L.length>2)L=[L[0],[L[1][0],Math.max(...L.slice(1).map(v=>v[1]))]];return[L[0][0],L[0][1],L[1]?L[1][0]:0,L[1]?L[1][1]:0]}
@@ -2505,7 +2506,7 @@ vec3 shelf(vec2 q,float k,float sd,float top){
  return c;}
 void main(){
  #include <logdepthbuf_fragment>
- float W=vBox.x,H=vBox.y,D=vBox.z,k=vBox.w,sd=vMs.x;
+ float W=vBox.x,H=vBox.y,D=vBox.z,k=vBox.w,sd=vMs.x,up=vMs.y;
  vec3 T=vec3(vFr.x,0.,vFr.y),N=vec3(vFr.z,0.,vFr.w);
  vec3 V=normalize(vW-cameraPosition);
  vec3 d=vec3(dot(V,T),V.y,-dot(V,N));
@@ -2513,12 +2514,13 @@ void main(){
  vec2 p=vUV;
  float m=mod(uClock,1440.);
  float op=((m>=vOH.x&&m<vOH.y)||(m>=vOH.z&&m<vOH.w))?1.:0.;
- float nP=max(1.,floor(W/1.9+.5));float pw=W/nP;float fxm=fract(p.x/pw)*pw;
+ float nP=max(1.,floor(W/(up>.5?1.6:1.9)+.5));float pw=W/nP;float fxm=fract(p.x/pw)*pw;
  float frame=max(step(fxm,.045),step(pw-.045,fxm));frame=max(frame,step(p.x,.06));frame=max(frame,step(W-.06,p.x));
  frame=max(frame,step(H-.09,p.y));frame=max(frame,step(p.y,.11));
- if(H>2.55)frame=max(frame,step(abs(p.y-2.25),.03));
+ if(H>2.55&&up<.5)frame=max(frame,step(abs(p.y-2.25),.03));if(up>.5){frame=max(frame,step(p.y,.13));frame=max(frame,step(abs(p.y-(H-.55)),.03));}
  vec3 col;
- if(op<.5){
+ if(op<.5&&up>.5){/* 위층이 영업 전이면 블라인드 */float sl=step(.5,fract(p.y/.055));vec3 bc=mix(vec3(.80,.78,.74),vec3(.70,.68,.64),sl)*mix(1.,.22,uNight);col=bc;vec3 frC0=vec3(.55,.56,.57)*mix(1.,.2,uNight);col=mix(col,frC0,frame);
+ }else if(op<.5){
   float rib=.5+.5*sin(p.y*6.2832/.085);vec3 sc=vec3(.60,.61,.60)*(.86+.14*rib);
   sc*=1.-.22*smoothstep(.6,0.,p.y);sc*=.92+.08*h2(vec2(floor(p.x*3.),sd));
   float lit=mix(1.,.16,uNight);col=sc*lit;
@@ -2531,7 +2533,10 @@ void main(){
   if(ty<t){t=ty;sf=d.y>0.?1:2;}
   if(tx<t){t=tx;sf=3;}
   vec3 hp=vec3(p,0.)+d*t;
-  bool shopK=(k>.5&&k<2.5)||(k>5.5);
+  bool shopK=(k>.5&&k<2.5)||(k>5.5&&k<8.5);bool salon=k>8.5&&k<9.5,club=k>9.5&&k<10.5,hotel=k>10.5;
+  if(salon){float tg=D*.45/d.z;if(tg<t){vec3 q=vec3(p,0.)+d*tg;if(q.y<1.05&&abs(fract(q.x/1.3)-.5)<.22){t=tg;hp=q;sf=8;}}}
+  if(club){float tg=D*.5/d.z;if(tg<t){vec3 q=vec3(p,0.)+d*tg;if(q.y<.78&&q.x>W*.08&&q.x<W*.92){t=tg;hp=q;sf=9;}}}
+  if(hotel){float tg=D*.55/d.z;if(tg<t){vec3 q=vec3(p,0.)+d*tg;if(q.y<.62&&q.x>W*.15&&q.x<W*.85){t=tg;hp=q;sf=10;}}}
   if(shopK&&W>2.){float tg=D*.48/d.z;if(tg<t){vec3 q=vec3(p,0.)+d*tg;if(q.y<1.35&&q.x>W*.16&&q.x<W*.84){t=tg;hp=q;sf=4;}}}
   if(k>2.5&&k<3.5){float tg=D*.4/d.z;if(tg<t){vec3 q=vec3(p,0.)+d*tg;if(q.x>W*.1&&q.x<W*.9){float cx=floor(q.x/.07);float bot=1.55-(.5+.5*h2(vec2(cx,sd+4.)));if(q.y>bot&&q.y<1.6){t=tg;hp=q;sf=5;}}}}
   if(k>4.5&&k<5.5){float tg=D*.6/d.z;if(tg<t){vec3 q=vec3(p,0.)+d*tg;if(q.y<1.05){t=tg;hp=q;sf=6;}}}
@@ -2539,7 +2544,13 @@ void main(){
   bool warm=k>3.5&&k<5.5;
   vec3 wallC=warm?vec3(.62,.48,.34):(k>2.5&&k<3.5)?vec3(.90,.89,.86):vec3(.92,.92,.91);
   if(k>4.5&&k<5.5)wallC=vec3(.30,.20,.13);
-  if(sf==0){
+  if(salon)wallC=vec3(.94,.94,.93);if(club)wallC=vec3(.12,.09,.15);if(hotel)wallC=vec3(.82,.74,.62);
+  if(sf==0&&(salon||club||hotel)){col=wallC;
+   if(salon){float mr=step(abs(fract(hp.x/1.3)-.5),.28)*step(.8,hp.y)*step(hp.y,1.9);col=mix(col,vec3(.66,.74,.80)+.12*smoothstep(.0,.3,fract(hp.y*.8+hp.x*.2)),mr);}
+   if(club){float sc=step(abs(fract(hp.x/2.2)-.5),.3)*step(1.05,hp.y)*step(hp.y,1.85);col=mix(col,mix(vec3(.25,.6,1.2),vec3(1.1,.35,.8),step(.5,fract(sd+hp.x/4.4))),sc);}
+   if(hotel){float lp=1.-smoothstep(.08,.22,length(vec2(fract(hp.x/2.4)-.5,(hp.y-1.5)*.8)));col+=vec3(1.,.8,.5)*lp*1.2;}
+  }else if(sf==8){col=vec3(.14,.14,.16);}else if(sf==9){col=vec3(.45,.08,.12)*(.8+.2*step(.5,fract(hp.x/.6)));}else if(sf==10){col=mix(vec3(.93,.93,.92),vec3(.62,.52,.42),step(.42,hp.y));}
+  else if(sf==0){
    if(warm){col=wallC;
     if(k<4.5){float mb=step(1.75,hp.y)*step(hp.y,2.3);float mc=step(.15,fract(hp.x/.9));vec3 menu=vec3(.95,.92,.82)*(.85+.15*step(.5,fract(hp.y*14.)));col=mix(col,menu,mb*mc);}
     else{vec3 s=shelf(vec2(hp.x,hp.y-.95),k,sd,1.45);if(hp.y>.95&&s.x>=0.)col=s*1.25;}}
@@ -2550,8 +2561,8 @@ void main(){
   }else if(sf==1){
    vec2 c=hp.xz;float panel=step(fract(c.y/1.3),.2)*step(W*.14,c.x)*step(c.x,W*.86);
    float dl=1.-smoothstep(.07,.12,length(fract(c/1.2)-.5));
-   vec3 lc=warm?vec3(1.,.82,.58):vec3(1.,.98,.95);
-   col=vec3(.80,.80,.79)*(warm?.55:1.);col=mix(col,lc*2.6,warm?dl:panel);
+   vec3 lc=warm||hotel?vec3(1.,.82,.58):club?mix(vec3(1.,.25,.75),vec3(.25,.8,1.),step(.5,fract(c.x/2.0))):vec3(1.,.98,.95);if(club||hotel)panel=0.;
+   col=vec3(.80,.80,.79)*(warm||hotel?.55:club?.12:1.);col=mix(col,lc*2.6,warm||club||hotel?dl:panel);
   }else if(sf==2){
    if(warm||(k>2.5&&k<3.5)){float pl=floor(hp.x/.18);col=vec3(.46,.31,.18)*(.85+.15*h2(vec2(pl,sd)));}
    else{vec2 g=fract(hp.xz/.6);col=vec3(.78,.78,.76)*(1.-.12*step(.96,max(g.x,g.y)));}
@@ -2563,8 +2574,9 @@ void main(){
   else if(sf==6){col=vec3(.28,.17,.09)*(.85+.15*step(.97,fract(hp.x/.6)));col=mix(col,vec3(.55,.38,.22),step(1.0,hp.y));}
   else{vec2 f=fract(vec2(hp.x,hp.z-.9)/1.55)-.5;col=vec3(.50,.34,.20);col=mix(col,vec3(.95),1.-smoothstep(.06,.08,length(f*1.55-vec2(.1,.0))));}
   float dep=clamp(hp.z/D,0.,1.);col*=mix(1.06,.72,dep);
-  float il=(k>4.5&&k<5.5)?.62:warm?.82:1.0;
+  float il=(k>4.5&&k<5.5)?.62:warm?.82:club?.7:hotel?.8:1.0;
   col*=il*(1.+.35*uNight);
+  if(hotel&&up>.5){float cu=1.-step(W*.27,p.x)*step(p.x,W*.73);float fold=.85+.15*sin(p.x*18.);col=mix(col,vec3(.86,.81,.72)*fold*(1.+.3*uNight),cu);}
   vec3 R=reflect(V,N);vec3 env=mix(vec3(.42,.43,.44),mix(uHor,uZen,clamp(R.y*1.5,0.,1.)),smoothstep(.0,.3,R.y))*(1.-.85*uNight);
   float cosT=clamp(-dot(V,N),0.,1.);float fr=.05+.95*pow(1.-cosT,5.);
   col=mix(col,env,clamp(fr*(1.-.5*uNight)+.06*(1.-uNight),0.,1.));
@@ -2637,7 +2649,7 @@ void main(){
  const CAT=[[/ramen|noodle|udon|soba/,'#8e1b1b','#fff7e0','라멘·면'],[/sushi|seafood|crab|fish/,'#123d6b','#ffffff','초밥·해산물'],[/takoyaki|okonomiyaki|kushi|teppanyaki/,'#c0392b','#fff3c4','오사카 먹거리'],[/yakiniku|barbecue|bbq|steak|beef|shabu|sukiyaki/,'#3b2414','#ffd9a0','고기 요리'],[/izakaya|pub|bar|nightclub|biergarten/,'#2a1f3d','#ffd27a','술집'],[/cafe|coffee|tea|bakery|confectionery|dessert|ice_cream|pastry|cake|chocolate/,'#5b3a29','#fff3e3','카페·디저트'],[/burger|fast_food|chicken|pizza/,'#d35400','#ffffff','간편식'],[/restaurant|food|japanese|curry|chinese|korean|italian|french|western|thai|indian|asian|tempura|tonkatsu|gyoza|yakitori|udon|donburi/,'#7a2e1f','#fff4e6','식당'],[/convenience|supermarket|grocery/,'#1e6b3a','#ffffff','편의점·마트'],[/chemist|pharmacy|drug/,'#0b6e70','#ffffff','드럭스토어'],[/cosmetics|beauty|perfumery|hairdresser/,'#a0306a','#ffffff','화장품·미용'],[/clothes|fashion|shoes|bag|jewelry|boutique|watches|accessories|hat/,'#262626','#f2f2f2','옷·잡화'],[/electronics|mobile|camera|computer/,'#1d3f91','#ffffff','전자제품'],[/video_games|games|anime|toys|hobby|trading_card|model|manga|books|music/,'#3a2a8c','#ffe94d','게임·애니·책'],[/amusement|arcade|karaoke|cinema|theatre/,'#5b1f7a','#ffffff','오락'],[/gift|souvenir|variety|department|mall|discount|second_hand|stationery|houseware|interior|general/,'#9a6a00','#ffffff','기념품·잡화'],[/hotel|hostel|guest_house|apartment/,'#33475b','#ffffff','숙소'],[/bank|atm|exchange|money/,'#2f4f4f','#ffffff','은행·환전'],[/shrine|temple|place_of_worship/,'#8b0000','#ffffff','신사·절'],[/attraction|museum|gallery|viewpoint|castle|monument/,'#4a4a10','#ffffff','볼거리']];
  const BRAND=[/* 사진으로 확인한 도톤보리 가게 간판 색(facts/dotonbori.json) */[/星乃珈琲/,'#2b1d14','#d8b66a'],[/ぼてぢゅう/,'#f1e4bf','#1b1b1b'],[/白木屋/,'#ffffff','#111111'],[/鳥貴族/,'#f4c400','#111111'],[/スシロー/,'#ffffff','#c8102e'],[/まねきねこ/,'#ffffff','#111111'],[/ツルハ/,'#e9442b','#ffffff'],[/いちびり庵/,'#ffffff','#111111'],[/串かつだるま/,'#ffffff','#111111'],[/がんこ/,'#ffffff','#111111'],[/かに道楽/,'#ffffff','#c8102e'],[/大阪王将/,'#d7000f','#ffffff'],[/マツモトキヨシ/,'#1f3d8f','#ffd200'],
   [/ファミリーマート|FamilyMart/i,'#ffffff','#00843d'],[/ローソン|LAWSON/i,'#0068b7','#ffffff'],[/セブン-?イレブン|7-Eleven/i,'#ffffff','#e1251b'],[/スターバックス|Starbucks/i,'#00704a','#ffffff'],[/ユニクロ|UNIQLO/i,'#e60012','#ffffff'],[/ダイソー|DAISO/i,'#e4007f','#ffffff'],[/マクドナルド|McDonald/i,'#da291c','#ffc72c'],[/吉野家/,'#f39800','#ffffff'],[/すき家/,'#e60012','#ffffff'],[/かに道楽/,'#c8102e','#ffffff']];
- const KOC={'ramen':'라멘','noodle':'면 요리','udon':'우동','soba':'소바','sushi':'초밥','seafood':'해산물','takoyaki':'타코야키','okonomiyaki':'오코노미야키','convenience':'편의점','supermarket':'슈퍼','chemist':'드럭스토어','pharmacy':'약국·드럭','cafe':'카페','coffee_shop':'카페','bar':'바','pub':'이자카야','izakaya':'이자카야','fast_food':'간편식','burger':'햄버거','restaurant':'식당','japanese':'일식','clothes':'옷','shoes':'신발','cosmetics':'화장품','electronics':'전자제품','video_games':'게임','toys':'장난감','anime':'애니','books':'책','department_store':'백화점','mall':'쇼핑몰','gift':'선물·기념품','variety_store':'잡화','second_hand':'중고','karaoke_box':'노래방','amusement_arcade':'오락실','hotel':'호텔','barbecue':'고기','yakiniku':'야키니쿠','confectionery':'과자','bakery':'빵','watches':'시계','jewelry':'보석','bag':'가방','music':'음반','theatre':'극장','teppanyaki':'철판구이','shabushabu':'샤부샤부','noodle;ramen':'라멘'};
+ const KOC={'ramen':'라멘','noodle':'면 요리','udon':'우동','soba':'소바','sushi':'초밥','seafood':'해산물','takoyaki':'타코야키','okonomiyaki':'오코노미야키','convenience':'편의점','supermarket':'슈퍼','chemist':'드럭스토어','pharmacy':'약국·드럭','cafe':'카페','coffee_shop':'카페','bar':'바','pub':'이자카야','izakaya':'이자카야','fast_food':'간편식','burger':'햄버거','restaurant':'식당','japanese':'일식','clothes':'옷','shoes':'신발','cosmetics':'화장품','electronics':'전자제품','video_games':'게임','toys':'장난감','anime':'애니','books':'책','department_store':'백화점','mall':'쇼핑몰','gift':'선물·기념품','variety_store':'잡화','second_hand':'중고','karaoke_box':'노래방','amusement_arcade':'오락실','hotel':'호텔','barbecue':'고기','yakiniku':'야키니쿠','confectionery':'과자','bakery':'빵','watches':'시계','jewelry':'보석','bag':'가방','music':'음반','theatre':'극장','teppanyaki':'철판구이','shabushabu':'샤부샤부','noodle;ramen':'라멘','chinese':'중식','korean':'한식','italian':'이탈리안','french':'프렌치','steak':'스테이크','thai':'태국 음식','asian':'아시아 음식','chicken':'닭 요리','dessert':'디저트','teahouse':'찻집','bubble_tea':'버블티','nightclub':'클럽','music_venue':'라이브·음악','boutique':'옷(편집숍)','fashion_accessories':'패션 소품','sports':'스포츠 용품','furniture':'가구·인테리어','mobile_phone':'휴대폰','hobby':'취미','alcohol':'술','optician':'안경','beauty':'미용(네일·에스테)','hairdresser':'미용실','massage':'마사지','fitness_centre':'헬스장','hostel':'호스텔','bureau_de_change':'환전소','attraction':'볼거리','gallery':'갤러리','museum':'박물관','post_office':'우체국','curry':'카레','izakaya':'이자카야','yakitori':'야키토리','tempura':'튀김','tonkatsu':'돈카츠','ice_cream':'아이스크림','pizza':'피자','indian':'인도 음식','vietnamese':'베트남 음식','mexican':'멕시칸','spanish':'스페인 음식','western':'양식','sandwich':'샌드위치','juice':'주스','theme_park':'테마파크','cinema':'영화관','tattoo':'타투','pet':'반려동물','bicycle':'자전거','perfumery':'향수','kimono':'기모노','tobacco':'담배','deli':'먹거리 가게','shop':'가게','doityourself':'생활용품·DIY','kushi':'꼬치튀김'};
  const look=(ja,cat)=>{for(const[r,bg,fg]of BRAND)if(r.test(ja))return{bg,fg,k:''};for(const[r,bg,fg,k]of CAT)if(r.test(cat))return{bg,fg,k};return{bg:'#2d3a44',fg:'#ffffff',k:'가게'}};
  const SKIP=/parking|bicycle|atm$|toilets|bench|vending|post_box|telephone|information|fire_station|police|waste|recycling|charging|taxi|bus_stop|car_|motorcycle|fuel|clinic|dentist|doctors|hospital|school|kindergarten|social|office|company|estate|insurance|lawyer|government|townhall|community|billboard|big_wheel|fountain|bridge|ferry|shelter|drinking/;
  const cleanJa=s=>{s=String(s).replace(/\s*[\(（][^\)）]*[\)）]\s*/g,' ').trim();const m=s.match(/^(.{2,}?)\s+\S{1,10}店$/);if(m)s=m[1];return s.slice(0,16)};
@@ -2685,6 +2697,8 @@ void main(){
  function spec(it){const L=look(it.ja,it.cat);const SY=styleOf(it,L);const up=it.fl!==1;const H1=it.fl===1?.5:it.fl<0?.34:.4,H2=H1*.46;const ja=cleanJa(it.ja);let ko=(it.ko&&it.ko!==it.ja?it.ko.replace(/\s*[\(（][^\)）]*[\)）]/g,'').slice(0,14):'');const kc=KOC[it.cat]||L.k||'';if(kc&&!ko.includes(kc))ko=ko?ko+' · '+kc:kc;
   const badge=up?(it.fl<0?'B'+(-it.fl):it.fl+'F'):'';const bw=badge?H1*1.05:0;const pad=H1*.22;FONT=SY.font;const w1=tw(ja,H1);FONT='g';const w2=ko?tw(ko,H2):0;const w=Math.max(w1,w2)+pad*2+(badge?bw+pad*.6:0);const h=H1+(ko?H2+H1*.12:0)+pad*1.5;
   return{it,ja,ko,badge,bw,pad,H1,H2,w:Math.max(w,h*1.25),h,bg:SY.bg,fg:SY.fg,fr:SY.fr,ac:SY.ac,st:SY.st,font:SY.font}}
+ /* v24 층 배치: 1층은 높게(가게 유리 0~2.7m · 간판 2.95~3.95m), 2층부터 3.3m씩(아래 0.8m 간판띠 + 창) */
+ const FB=n=>n<=1?0:4.0+(n-2)*3.3;const NF=ht=>ht<4.6?1:1+Math.max(0,Math.floor((ht-4.0+.3)/3.3));
  function rowsFit(list,u0,u1){const avail=(u1-u0);const gap=.18;let rows=[list];for(let nr=1;nr<=3;nr++){rows=[];for(let r=0;r<nr;r++)rows.push([]);list.forEach((s,i)=>rows[i%nr].push(s));
    const need=Math.max(...rows.map(R=>R.reduce((a,s)=>a+s.w,0)+gap*(R.length-1)));const sc=Math.min(1,avail/need);if(sc>=.62||nr===3)return{rows,sc:Math.max(sc,.38)}}return{rows,sc:1}}
  function place(R,u0,u1,sc){/* 원하는 자리 순서대로 놓되 겹치면 옆으로 밀기 */const gap=.18*sc;R.sort((a,b)=>a.u-b.u);const pos=[];let x=u0;for(const s of R){const w=s.w*sc;let l=Math.max(x,s.u-w/2);pos.push(l);x=l+w+gap}
@@ -2695,6 +2709,11 @@ void main(){
   const CLOSED=/づぼらや/;/* 2020-09 폐점(facts) */
   const S=[],O=[];for(const p of d.P||[]){const c0=p[4]||'';if(p[2]&&OBJK.test(c0)&&!(c0==='information'&&/センター|案内所|インフォメーション|Information|information|ツーリスト/.test(p[2]))){const[x,z]=cv(p[0],p[1]);O.push({ja:String(p[2]),ko:p[3]||'',cat:c0,x,z,reg,obj:true,fl:1});continue}
    if(!p[2]||(SKIP.test(c0)&&c0!=='information')||CLOSED.test(p[2]))continue;const[x,z]=cv(p[0],p[1]);const lv=parseFloat(String(p[6]||'').split(';')[0]);const fl=isNaN(lv)?1:lv>=0?Math.round(lv)+1:Math.round(lv);S.push({ja:String(p[2]),ko:p[3]||'',cat:p[4]||'',oh:p[5]||'',fl:Math.max(-3,Math.min(40,fl)),x,z,reg})}
+  /* v24 Overture Maps 공개 장소 자료(메타·마이크로소프트·포스퀘어 등, 실제 가게 4만 4천 곳) 합치기 — 같은 이름 45m 안은 하나로, 주소에 적힌 층(2F·3階·B1F)·건물 이름 사용 */
+  try{const r=await fetch('../ov/'+k+'.json');if(r.ok){const ov=await r.json();const nm=s=>String(s).toLowerCase().replace(/[\s　・\-‐－()（）【】\[\]「」]/g,'');const G=new Map();for(const s of S){const q=Math.floor(s.x/40)+','+Math.floor(s.z/40);let a=G.get(q);if(!a)G.set(q,a=[]);a.push([nm(s.ja),s])}
+   for(const p of ov.P||[]){if(!p[2]||SKIP.test(p[4]||'')||CLOSED.test(p[2]))continue;const[x,z]=cv(p[0],p[1]);const n=nm(p[2]);let dup=null;const gx=Math.floor(x/40),gz=Math.floor(z/40);
+    for(let a=-1;a<=1&&!dup;a++)for(let b=-1;b<=1&&!dup;b++)for(const[n2,s2]of G.get((gx+a)+','+(gz+b))||[]){if(Math.hypot(s2.x-x,s2.z-z)<45&&(n2===n||(n.length>=3&&n2.length>=3&&(n2.includes(n)||n.includes(n2))))){dup=s2;break}}
+    if(dup){if(!dup.bn&&p[7])dup.bn=p[7];continue}const fl=p[6]===''?null:Math.max(-3,Math.min(40,+p[6]));const it={ja:String(p[2]),ko:p[3]||'',cat:p[4]||'',oh:'',fl:fl==null?1:fl,flUnk:fl==null,bn:p[7]||'',cf:p[8]||0,x,z,reg,ov:1};S.push(it);const q=gx+','+gz;let a2=G.get(q);if(!a2)G.set(q,a2=[]);a2.push([n,it])}}}catch(e){}
   let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const s of S){x0=Math.min(x0,s.x);x1=Math.max(x1,s.x);z0=Math.min(z0,s.z);z1=Math.max(z1,s.z)}
   W.tiles.set(k,{S,O,bb:[x0,x1,z0,z1],built:null})}
  function needPT(T){/* 이 구역에 걸친 실제 건물 조각이 아직 안 들어왔으면 기다리기 */const PT=window.__PT;if(!PT||!PT.ready||!PT.ready())return'';const idx=PT.idx||null;return''}
@@ -2702,16 +2721,18 @@ void main(){
   const old=W.meshes.get(k);if(old){scene.remove(old);old.traverse(o=>{if(o.geometry)o.geometry.dispose()});W.meshes.delete(k)}
   /* 가게 → 건물 벽 */const byEdge=new Map();let nOK=0,nNo=0;
   for(const it of T.S){const B=bldOf(I,it.x,it.z);if(!B){nNo++;continue}const E=edgesOf(I,B);if(!E.length){nNo++;continue}const e=pickEdge(E,it.x,it.z);if(!e){nNo++;continue}
-   const s=spec(it);s.u=(it.x-e.mx)*e.rx+(it.z-e.mz)*e.rz;s.B=B;let o=byEdge.get(e);if(!o)byEdge.set(e,o={e,B,fl:new Map()});const FH=3.4;const nf=Math.max(1,Math.floor((B.ht-.6)/FH));const band=it.fl<0?-1:Math.min(it.fl,nf);let L=o.fl.get(band);if(!L)o.fl.set(band,L=[]);L.push(s);nOK++}
-  try{markCom(T,I)}catch(e){}
-  {/* v22 건물별 층별 안내판 후보: 가게가 가장 많은 벽, 가게들 가운데 자리 */const bm=new Map();for(const o of byEdge.values()){const k2=o.B.key;let r=bm.get(k2);const all=[...o.fl.values()].flat();if(!r){r={key:k2,B:o.B,e:o.e,n:0,items:[],us:[]};bm.set(k2,r)}for(const s of all)r.items.push(s.it);if(all.length>r.n){r.n=all.length;r.e=o.e;r.us=all.map(s=>s.u)}}
+   const s=spec(it);s.u=(it.x-e.mx)*e.rx+(it.z-e.mz)*e.rz;s.B=B;let o=byEdge.get(e);if(!o)byEdge.set(e,o={e,B,fl:new Map(),unk:[]});const FH=3.4;const nf=NF(B.ht);
+   if(it.flUnk&&nf>2){s.badge='층?';o.unk.push(s);nOK++;continue}/* v24 층을 모르는 가게(높은 건물): 층 간판에 넣지 않고 세로 간판·층별 안내판에 '층?'으로 */
+   const band=it.fl<0?-1:Math.min(it.fl,nf);let L=o.fl.get(band);if(!L)o.fl.set(band,L=[]);L.push(s);nOK++}
+  /* v24: 상점가 짐작(markCom) 끔 — 사용자: 짐작 말고 실제 자료만 */
+  {/* v22 건물별 층별 안내판 후보: 가게가 가장 많은 벽, 가게들 가운데 자리 */const bm=new Map();for(const o of byEdge.values()){const k2=o.B.key;let r=bm.get(k2);const all=[...o.fl.values()].flat().concat(o.unk||[]);if(!r){r={key:k2,B:o.B,e:o.e,n:0,items:[],us:[]};bm.set(k2,r)}for(const s of all)r.items.push(s.it);if(all.length>r.n){r.n=all.length;r.e=o.e;r.us=all.map(s=>s.u)}}
    T.bd=[...bm.values()].map(r=>{const e=r.e;const u=r.us.length?r.us.reduce((a,b)=>a+b,0)/r.us.length:(e.u0+e.u1)/2;return{key:r.key,e,u,g:r.B.g,items:r.items,x:e.mx+e.rx*u,z:e.mz+e.rz*u}})}
   const P=[],UV=[],CO=[],IX=[],QS=[],signs=[];const col=new THREE.Color();let nq=0;
   const FP=[],FUV=[],FBX=[],FFR=[],FOH=[],FMS=[],FIX=[],FQ=[];let nfr=0;const wd=W.wdOf();const AWP=[],AWC=[],AWI=[];
-  function front(e,ua,ub,y0,y1,s,si){const k=SFK(s.it.cat);const w=ub-ua,h=y1-y0;if(w<.9||h<1.8)return;const D=k===4||k===5?5.5:k===2?6.5:4.6;const off=.05;
+  function front(e,ua,ub,y0,y1,s,si,up){const k=SFK(s.it.cat);const w=ub-ua,h=y1-y0;if(w<.9||h<(up?1.2:1.8))return;const D=k===4||k===5?5.5:k===2?6.5:4.6;const off=up?.06:.05;
    const ax=e.mx+e.rx*ua+e.nx*off,az=e.mz+e.rz*ua+e.nz*off,bx=e.mx+e.rx*ub+e.nx*off,bz=e.mz+e.rz*ub+e.nz*off;const b=FP.length/3;
    FP.push(ax,y0,az,bx,y0,bz,bx,y1,bz,ax,y1,az);FUV.push(0,0,w,0,w,h,0,h);const oh=ohSlots(s.it,k,wd);const sd=hsh(s.it.ja)*97;
-   for(let i=0;i<4;i++){FBX.push(w,h,D,k);FFR.push(e.rx,e.rz,e.nx,e.nz);FOH.push(oh[0],oh[1],oh[2],oh[3]);FMS.push(sd,0,0)}FIX.push(b,b+1,b+2,b,b+2,b+3);FQ.push(si);nfr++;
+   for(let i=0;i<4;i++){FBX.push(w,h,D,k);FFR.push(e.rx,e.rz,e.nx,e.nz);FOH.push(oh[0],oh[1],oh[2],oh[3]);FMS.push(sd,up?1:0,0)}FIX.push(b,b+1,b+2,b,b+2,b+3);FQ.push(si);nfr++;if(up)return;
    /* v22 가게 앞 차양(어닝): 업종·가게 색, 벽에서 0.95m 나와 비스듬히 + 앞 띠 */if(hsh(s.it.ja+'aw')<.7&&w>=1.2){const ac=new THREE.Color(s.st==='stripe'&&s.ac?s.ac:s.bg);const hsl={};ac.getHSL(hsl);if(hsl.l>.85||hsl.l<.08)ac.setHSL(hsh(s.it.cat),.45,.38);const y2=y1+.32,y3=y1-.02,o0=.06,o1=.95;
     const P0=[ax+e.nx*o0,y2,az+e.nz*o0],P1=[bx+e.nx*o0,y2,bz+e.nz*o0],P2=[bx+e.nx*o1,y3,bz+e.nz*o1],P3=[ax+e.nx*o1,y3,az+e.nz*o1];const v0=AWP.length/3;AWP.push(...P0,...P1,...P2,...P3,...P3,...P2,P2[0],y3-.26,P2[2],P3[0],y3-.26,P3[2]);for(let i=0;i<8;i++){const f=i<4?1:.82;AWC.push(ac.r*f,ac.g*f,ac.b*f)}AWI.push(v0,v0+1,v0+2,v0,v0+2,v0+3,v0+4,v0+5,v0+6,v0+4,v0+6,v0+7)}}
   const cu=32/GN;
@@ -2749,17 +2770,21 @@ void main(){
    rect(e,ul-.08,ul+W+.08,y1-.05,y1+.03,.2,'#5b4636',si);/* 막대 */rect(e,ul,ul+W,y0,y1-.05,.22,bg,si);for(const f of[1/3,2/3])rect(e,ul+W*f-.012,ul+W*f+.012,y0,y1-.35,.225,'#0f1420',si);
    const t=[...s.ja].slice(0,5).join('');const h=.24;const w=Math.min(W-.2,tw(t,h));text(e,t,uc-w/2,y1-.38,h,.23,'#ffffff',si,W-.2);
    if(LANT.test(s.it.cat))for(const d of[-1.05,1.05]){const u=uc+d;lant.push([e.mx+e.rx*u+e.nx*.42,g+2.35,e.mz+e.rz*u+e.nz*.42])}}
-  for(const o of byEdge.values()){const{e,B}=o;const g=B.g;const FH=3.4;const all=[];for(const L of o.fl.values())all.push(...L);
+  for(const o of byEdge.values()){const{e,B}=o;const g=B.g;const FH=3.4;const all=[];for(const L of o.fl.values())all.push(...L);all.push(...(o.unk||[]));
    /* 세로 간판: 2층 이상 가게가 있거나 가게가 2곳 이상인 벽, 벽 길이가 충분할 때 — 오른쪽 끝에 붙임 */
    const useBlade=all.length>=1&&(e.u1-e.u0)>=2.6&&B.ht>=5;let u1=e.u1;/* v21: 소텐보리처럼 건물마다 세로 간판(실제 입주 가게 이름) — 벽에 고정 */
-   if(useBlade){const L=all.slice().sort((a,b)=>(b.it.fl===a.it.fl?a.u-b.u:b.it.fl-a.it.fl));const sis=L.map(s=>{const si=signs.length;signs.push(s.it);return si});blade(e,e.u1-.35,g,g+Math.max(6,B.ht)-.25,L,sis);u1=e.u1-.9}
+   if(useBlade){const L=all.slice().sort((a,b)=>((a.it.flUnk?1:0)-(b.it.flUnk?1:0))||(b.it.fl===a.it.fl?a.u-b.u:b.it.fl-a.it.fl));const sis=L.map(s=>{const si=signs.length;signs.push(s.it);return si});blade(e,e.u1-.35,g,g+Math.max(6,B.ht)-.25,L,sis);u1=e.u1-.9}
    {const L1=(o.fl.get(1)||[]).slice().sort((a,b)=>a.u-b.u);const ua0=e.u0+.25,ub0=u1-.25,len=ub0-ua0;
     if(L1.length&&B.ht>=3.2&&len>=1.2){const n=Math.min(L1.length,Math.max(1,Math.floor(len/1.3)));const sel=L1.slice(0,n);const cs=sel.map(s=>Math.min(ub0-.6,Math.max(ua0+.6,s.u)));
      for(let i=1;i<cs.length;i++)if(cs[i]<cs[i-1]+1.3)cs[i]=cs[i-1]+1.3;for(let i=cs.length-1;i>=0;i--){const lim=ub0-.6-(cs.length-1-i)*1.3;if(cs[i]>lim)cs[i]=lim}
-     const y0=g+.02,y1=g+Math.min(2.9,B.ht-.6);
+     const y0=g+.02,y1=g+Math.min(2.7,B.ht-.6);
      sel.forEach((s,i)=>{let a=i?(cs[i-1]+cs[i])/2:Math.max(ua0,cs[i]-4.5),b=i<cs.length-1?(cs[i]+cs[i+1])/2:Math.min(ub0,cs[i]+4.5);a=Math.max(a,cs[i]-4.5);b=Math.min(b,cs[i]+4.5);const si=signs.length;signs.push(s.it);front(e,a+.06,b-.06,y0,y1,s,si)})}}
    let yMin=-1e9;const bands=[...o.fl.keys()].sort((a,b)=>a-b);
-   for(const band of bands){const list=o.fl.get(band);const want=band<0?g+1.45:band===1?g+3.95:g+FH*(band-1)+FH*.5+.2;const top=g+Math.max(B.ht,4.8)-.15;
+   /* v24 위층 창: 그 층 실제 입주 가게 업종의 실내(진열·탁자·거울·노래방 조명·객실)가 창 너머로 보임 — 층별로 무엇이 있는지 겉에서 바로 보이게 */
+   for(const band of bands){if(band<2)continue;const Lb=(o.fl.get(band)||[]).filter(s=>!s.it.flUnk).slice().sort((a,b)=>a.u-b.u);const base=g+FB(band);if(!Lb.length||base+2.95>g+B.ht-.3)continue;const ua0=e.u0+.3,ub0=u1-.3;if(ub0-ua0<1.4)continue;const n=Math.min(Lb.length,Math.max(1,Math.floor((ub0-ua0)/1.6)));const sel=Lb.slice(0,n);
+    const cs=sel.map(s=>Math.min(ub0-.7,Math.max(ua0+.7,s.u)));for(let i=1;i<cs.length;i++)if(cs[i]<cs[i-1]+1.6)cs[i]=cs[i-1]+1.6;for(let i=cs.length-1;i>=0;i--){const lim=ub0-.7-(cs.length-1-i)*1.6;if(cs[i]>lim)cs[i]=lim}
+    sel.forEach((s,i)=>{const a=i?(cs[i-1]+cs[i])/2:ua0,b2=i<cs.length-1?(cs[i]+cs[i+1])/2:ub0;const si=signs.length;signs.push(s.it);front(e,a+.05,b2-.05,base+.9,base+2.95,s,si,true)})}
+   for(const band of bands){const list=o.fl.get(band);const want=band<0?g+1.45:band===1?g+3.45:g+FB(band)+.42;const top=g+Math.max(B.ht,4.8)-.15;
     const{rows,sc}=rowsFit(list,e.u0,u1);const R2=rows.filter(R=>R.length);const rh=Math.max(...list.map(s=>s.h))*sc;const nr=R2.length;
     let yb=Math.max(want-(nr*(rh+.12)-.12)/2,yMin);if(yb+nr*(rh+.12)-.12>top)yb=Math.max(yMin,top-(nr*(rh+.12)-.12));
     R2.forEach((R,r)=>{const yc=yb+r*(rh+.12)+rh/2;const pos=place(R,e.u0,u1,sc);
@@ -3046,7 +3071,7 @@ void main(){
   c.strokeStyle=col;c.lineWidth=6;rr(c,3,3,W0-6,H-6,24);c.stroke();return cv}
  function bdCanvas(list,title){const W0=768,PAD=24;const cv=document.createElement('canvas');cv.width=W0;const rows=list.slice(0,8);const RH=96;const H=118+rows.length*RH+(list.length>rows.length?60:16);cv.height=H;const c=cv.getContext('2d');
   c.fillStyle='#14181f';rr(c,0,0,W0,H,18);c.fill();c.fillStyle='#ffd34d';c.font=`800 46px ${IBF}`;let tt=title;while(c.measureText(tt).width>W0-PAD*2&&tt.length>2)tt=tt.slice(0,-1);c.fillText(tt,PAD,60);c.fillStyle='#b9c7d6';c.font=`600 27px ${IBF}`;c.fillText(`층별 안내 · ${list.length}곳`,PAD,100);
-  let y=118;for(const it of rows){const fl=it.fl<0?'B'+(-it.fl):(it.fl||1)+'F';c.fillStyle='#ffffff';rr(c,PAD,y+12,92,70,12);c.fill();c.fillStyle='#111827';c.font=`800 40px ${IBF}`;const fw=c.measureText(fl).width;c.fillText(fl,PAD+46-fw/2,y+61);
+  let y=118;for(const it of rows){const fl=it.flUnk?'?':it.fl<0?'B'+(-it.fl):(it.fl||1)+'F';c.fillStyle=it.flUnk?'#94a3b8':'#ffffff';rr(c,PAD,y+12,92,70,12);c.fill();c.fillStyle='#111827';c.font=`800 40px ${IBF}`;const fw=c.measureText(fl).width;c.fillText(fl,PAD+46-fw/2,y+61);
    const op=nowOpen(it);c.fillStyle=op===true?'#22c55e':op===false?'#ef4444':'#64748b';c.beginPath();c.arc(W0-PAD-14,y+47,13,0,7);c.fill();
    const ko=it.ko&&it.ko!==it.ja?it.ko.replace(/\s*[\(（][^\)）]*[\)）]/g,''):'';const kc=KOC[it.cat]||'';c.fillStyle='#ffffff';c.font=`800 44px ${IBF}`;let t1=ko||cleanJa(it.ja);const mw=W0-PAD*2-150;while(c.measureText(t1).width>mw&&t1.length>2)t1=t1.slice(0,-1);c.fillText(t1,PAD+108,y+50);
    c.fillStyle='#c3d0dd';c.font=`600 28px ${IBF}`;let t2=[kc,ko?cleanJa(it.ja):'',op===true?'영업 중':op===false?'영업 안 함':''].filter(Boolean).join(' · ');while(c.measureText(t2).width>mw&&t2.length>2)t2=t2.slice(0,-1);c.fillText(t2,PAD+108,y+86);y+=RH}
@@ -3071,7 +3096,7 @@ void main(){
     g.userData.ib=o.k;g.traverse(m=>{m.userData.ib=o.k});scene.add(g);IBM.set(o.k,g);kick()}}
   /* ② 건물 층별 안내판: 가게가 있는 건물 중 55m 안 가까운 10곳 */const cand=[];for(const T of W.tiles.values()){if(!T||!T.bd)continue;for(const b of T.bd){const d=Math.hypot(b.x-cx,b.z-cz);if(d<55)cand.push([b,d-4*Math.min(4,b.items.length-1)])}}cand.sort((a,b)=>a[1]-b[1]);const keep2=new Set(cand.slice(0,10).map(a=>a[0].key));
   for(const[k,g]of BDM)if(!keep2.has(k)){ibDispose(g);BDM.delete(k)}
-  for(const[b]of cand.slice(0,10)){if(BDM.has(b.key))continue;const L=b.items.slice().sort((p,q)=>(q.fl||1)-(p.fl||1)||String(p.ja).localeCompare(String(q.ja)));const main=L.find(i=>i.ko)||L[0];const title=(main.ko&&main.ko!==main.ja?main.ko.split(' · ')[0]:cleanJa(main.ja)).slice(0,16)+(L.length>1?' 외':'');
+  for(const[b]of cand.slice(0,10)){if(BDM.has(b.key))continue;const L=b.items.slice().sort((p,q)=>((p.flUnk?1:0)-(q.flUnk?1:0))||(q.fl||1)-(p.fl||1)||String(p.ja).localeCompare(String(q.ja)));const bc={};for(const i of L)if(i.bn)bc[i.bn]=(bc[i.bn]||0)+1;const bnm=Object.entries(bc).sort((a,b)=>b[1]-a[1])[0];const main=L.find(i=>i.ko)||L[0];const title=bnm?bnm[0].slice(0,18):(main.ko&&main.ko!==main.ja?main.ko.split(' · ')[0]:cleanJa(main.ja)).slice(0,16)+(L.length>1?' 외':'');
    const g=ibBlade(bdCanvas(L,title),1.75,2.5);const e=b.e;const u=e.u0+.35;const ww=g.userData.w;
    const px=e.mx+e.rx*u,pz=e.mz+e.rz*u;g.position.set(px+e.nx*(.22+ww/2),b.g+3.35,pz+e.nz*(.22+ww/2));g.rotation.y=Math.atan2(e.rx,e.rz);g.userData.bd=b.key;g.userData.items=L;g.traverse(m=>{m.userData.bdk=b.key});scene.add(g);BDM.set(b.key,g);kick()}}
  W.ibTick=ibTick;W.lmTick=lmTick;W.ibErr='';setInterval(()=>{try{ibTick()}catch(e){W.ibErr=String(e&&e.stack||e).slice(0,300)}},900);
@@ -3079,9 +3104,9 @@ void main(){
  /* v22 가까이 가면 화면에도 크게: 45m 안 가장 가까운 장소의 핵심(일정·할 일·시간·요금)을 읽기 쉬운 카드로 — 누르면 전체 */
  let nearEl=null,nearK='';
  function nearTick(){const F=window.__FPX;const D=ibData();if(!window.__FPON||!F||!D){if(nearEl)nearEl.hidden=true;nearK='';return}let best=null,bd=1e9;for(const o of D){const d=Math.hypot(o.x-F.x,o.z-F.z);if(d<bd){bd=d;best=o}}
-  if(!best||bd>(nearK===best.k?60:45)){if(nearEl)nearEl.hidden=true;nearK='';return}if(!nearEl){nearEl=document.createElement('div');nearEl.id='ibnear';document.body.appendChild(nearEl);const st=document.createElement('style');st.textContent='#ibnear{position:fixed;left:10px;top:96px;z-index:40;max-width:min(430px,48vw);background:rgba(16,20,28,.9);color:#fff;border-radius:16px;padding:12px 14px 10px;font:600 16px/1.45 '+IBF+';box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer}#ibnear b{font-size:20px;display:block;margin-bottom:2px}#ibnear .r{color:#cfe0f5;margin-top:3px}#ibnear .r i{font-style:normal;color:#ffd34d;margin-right:6px}#ibnear .m{color:#9fb3c8;font-size:13px;margin-top:6px}';document.head.appendChild(st);nearEl.addEventListener('pointerup',e=>{e.stopPropagation();const o=(ibData()||[]).find(q=>q.k===nearEl.dataset.k);if(o)lmCard(ibCardOf(o))})}
+  if(!best||bd>(nearK===best.k?60:45)){if(nearEl)nearEl.hidden=true;nearK='';return}if(!nearEl){nearEl=document.createElement('div');nearEl.id='ibnear';document.body.appendChild(nearEl);const st=document.createElement('style');st.textContent='#ibnear{position:fixed;left:8px;top:92px;z-index:40;max-width:min(300px,58vw);background:rgba(16,20,28,.82);color:#fff;border-radius:12px;padding:6px 10px;font:600 13px/1.4 '+IBF+';box-shadow:0 3px 12px rgba(0,0,0,.3);cursor:pointer}#ibnear b{font-size:13.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ibnear .r{display:none;color:#cfe0f5;margin-top:2px;font-weight:500}#ibnear.open .r{display:block}#ibnear .r i{font-style:normal;color:#ffd34d;margin-right:5px}#ibnear .m{color:#9fb3c8;font-size:11.5px;margin-top:1px}#ibnear .fb{display:none;margin-top:5px;border:0;border-radius:8px;padding:3px 9px;background:#ffd34d;color:#111;font:700 12px '+IBF+'}#ibnear.open .fb{display:inline-block}';document.head.appendChild(st);nearEl.addEventListener('pointerup',e=>{e.stopPropagation();if(e.target.classList.contains('fb')){const o=(ibData()||[]).find(q=>q.k===nearEl.dataset.k);if(o)lmCard(ibCardOf(o));return}nearEl.classList.toggle('open')})}
   if(nearK!==best.k){nearK=best.k;const p=best.pl||{};const s0=best.steps[0]&&best.steps[0];const R=[];if(s0)R.push(['일정',`${s0.d.t} ${s0.s.t||''} · ${s0.s.ti}`]);if(s0&&s0.s.d)R.push(['할 일',s0.s.d.slice(0,70)+(s0.s.d.length>70?'…':'')]);if(s0&&s0.s.meal)R.push(['식사',s0.s.meal]);if(!s0&&p.why)R.push(['왜',p.why]);const oh=p.oh||(best.hr&&best.hr.oh);if(oh)R.push(['시간',oh]);if(p.p)R.push(['요금',p.p]);if(best.hr&&best.hr.deadline)R.push(['마감',best.hr.deadline.join(' — ')]);
-   nearEl.dataset.k=best.k;nearEl.innerHTML=`<b>📍 ${esc(p.ko||(s0&&s0.s.ti)||best.k)}</b>${R.slice(0,4).map(r=>`<div class="r"><i>${esc(r[0])}</i>${esc(r[1])}</div>`).join('')}<div class="m">${Math.round(bd)}m · 누르면 전체 정보</div>`}else{const m=nearEl.querySelector('.m');if(m)m.textContent=`${Math.round(bd)}m · 누르면 전체 정보`}nearEl.hidden=false}
+   nearEl.dataset.k=best.k;nearEl.innerHTML=`<b>📍 ${esc(p.ko||(s0&&s0.s.ti)||best.k)}</b>${R.slice(0,3).map(r=>`<div class="r"><i>${esc(r[0])}</i>${esc(r[1])}</div>`).join('')}<div class="m">${Math.round(bd)}m · 눌러서 펼치기</div><button class="fb" type="button">전체 정보</button>`;nearEl.classList.remove('open')}else{const m=nearEl.querySelector('.m');if(m)m.textContent=`${Math.round(bd)}m · 눌러서 펼치기`}nearEl.hidden=false}
  setInterval(()=>{try{nearTick()}catch(e){}},700);
 
  /* v23 상점가 판정: 지도 자료 가게가 28m 안에 5곳 이상 모인 건물 → 1층을 불 켜진 가게 앞모습으로(이름은 안 붙임). PLATEAU 정점 속성 aInfo.y 에 +2 */
@@ -3089,6 +3114,12 @@ void main(){
   const bb=T.bb;const seen=new Set();const touched=new Set();for(const[id,PTT]of PT.live){if(!PTT.b||!PTT.mesh)continue;const e=PTT.e.bb;if(e[1]<bb[0]-30||e[0]>bb[1]+30||e[3]<bb[2]-30||e[2]>bb[3]+30)continue;const A=PTT.mesh.geometry.attributes.aInfo;if(!A)continue;
    PTT.b.forEach((b,i)=>{if(b.arc||b.lmh||b.com)return;const x=b[2],z=b[3];if(x<bb[0]-30||x>bb[1]+30||z<bb[2]-30||z>bb[3]+30)return;const gx=Math.floor(x/28),gz=Math.floor(z/28);let n=0;for(let dx=-1;dx<=1&&n<5;dx++)for(let dz=-1;dz<=1&&n<5;dz++){const a=G.get((gx+dx)+','+(gz+dz));if(a)for(const s of a){if(Math.hypot(s.x-x,s.z-z)<28+Math.sqrt(polyA(b[6]||[])||0)*.5){n++;if(n>=5)break}}}
     if(n>=5){b.com=1;for(let v=b[0];v<b[0]+b[1];v++){const y=A.getY(v);if(y<1.5)A.setY(v,y+2)}touched.add(A)}})}for(const A of touched)A.needsUpdate=true;if(touched.size)kick()}
+
+ /* v24 1인칭 건물 카드(OSM 건물)에 이 모듈의 가게(OSM+Overture)도 넣기: 건물 바닥 다각형 안·3m 이내 */
+ const FOODK=/restaurant|japanese|ramen|noodle|sushi|cafe|coffee|fast_food|bar|pub|izakaya|yakiniku|chinese|korean|italian|french|seafood|steak|thai|asian|chicken|dessert|bakery|confectionery|teahouse|bubble_tea|nightclub|curry|okonomiyaki|takoyaki|tempura|yakitori|kushi|burger|pizza|indian|western/;
+ W.itemsForOSM=(A,bi)=>{const b=A.raw&&A.raw.b&&A.raw.b[bi];if(!b)return[];const n=b[1]&4095;if(n<3)return[];const P=[];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let j=0;j<n;j++){const x=A.cx+b[2+j*2]/2,z=A.cz+b[3+j*2]/2;P.push(x,z);x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}
+  const out=[];for(const T of W.tiles.values()){if(!T||!T.S)continue;const bb=T.bb;if(bb[1]<x0-5||bb[0]>x1+5||bb[3]<z0-5||bb[2]>z1+5)continue;for(const s of T.S){if(s.x<x0-3||s.x>x1+3||s.z<z0-3||s.z>z1+3)continue;if(!pipF(P,s.x,s.z)){let dm=1e9;for(let j=0;j<n;j++){const a=j*2,c=((j+1)%n)*2;const ax=P[a],az=P[a+1],bx=P[c],bz=P[c+1];const dx=bx-ax,dz=bz-az,L2=dx*dx+dz*dz||1;let t=((s.x-ax)*dx+(s.z-az)*dz)/L2;t=Math.max(0,Math.min(1,t));dm=Math.min(dm,Math.hypot(ax+dx*t-s.x,az+dz*t-s.z))}if(dm>3)continue}
+   const kc=KOC[s.cat]||'';out.push({nm:(s.ko&&s.ko!==s.ja?s.ko+' · ':'')+s.ja+(kc?' ('+kc+')':''),k:FOODK.test(s.cat)?'f':'s',f0:s.flUnk?null:s.fl,f1:s.flUnk?null:s.fl})}}return out};
 window.__SG=W;window.__CAMR=()=>cam;return W})();
 
 
@@ -4372,7 +4403,7 @@ const FPX=(()=>{const F={on:false,x:0,z:0,yaw:0,pitch:-.04,ly:0,lp:0,eye:1.6,mi:
   if(!F.follow&&!F.hint&&now-F.navT>500){F.navT=now;const g=GP.length?nearGP(F.x,F.z):null;if(g&&g.d>18&&g.d<1500){let rel=Math.atan2(g.x-F.x,g.z-F.z)-(F.yaw+F.ly);while(rel>Math.PI)rel-=2*Math.PI;while(rel<-Math.PI)rel+=2*Math.PI;const k=((Math.round(-rel/(Math.PI/4))%8)+8)%8;setHud(`🟩 동선(초록 화살표 길)까지 ${ARW[k]} ${Math.round(g.d)}m · ▶ 따라 걷기를 누르면 이어서 걸어요`)}else navHud()}if(F.show&&now-F.scanT>(F.follow?200:260)){F.scanT=now;scan()}if(F.show)placeTags();
   if(now-F.ugT>1200){F.ugT=now;const L=GFX.ugNear(F.x,F.z,140,loaded);ugB.hidden=L.length<2;if(L.length>=2)ugB.textContent=`⬇ 지하 상가·역 ${L.length}곳`;layoutUI()}};
  function buildUI(){ui=document.createElement('div');ui.id='fpui';
-  ui.innerHTML=`<div class="fpbar"><button type="button" class="fpx">✕ 나가기</button><button type="button" class="fpf">${NAR()?'▶ 따라 걷기':'▶ 동선 따라 걷기'}</button><button type="button" class="fpsp">${MULTS[F.mi]}×${NAR()?'':' 빠르기'}</button><button type="button" class="fpsh on">${NAR()?'🏢 층':'🏢 층 안내'}</button></div><div class="fphud" hidden></div><div class="fpcross"></div><div class="fpjoy"><i></i></div><div class="fpcard" hidden></div><div class="fptags"></div><button type="button" class="fpug" hidden></button><div class="fpin" hidden></div><div class="fpmetro" hidden>🚇 지하철 구간: 땅 위로 빠르게 지나가요</div><div class="fphelp">${COARSE?'왼쪽 원을 밀면 걷기 · 화면을 끌면 둘러보기 · 톡 누르면 그곳으로':'WASD·화살표 걷기 · 끌기 둘러보기 · 톡 누르면 그곳으로 · Esc 나가기'}</div><div class="fpcred">건물: 국토교통성 PLATEAU · 가게·길: OpenStreetMap</div>`;
+  ui.innerHTML=`<div class="fpbar"><button type="button" class="fpx">✕ 나가기</button><button type="button" class="fpf">${NAR()?'▶ 따라 걷기':'▶ 동선 따라 걷기'}</button><button type="button" class="fpsp">${MULTS[F.mi]}×${NAR()?'':' 빠르기'}</button><button type="button" class="fpsh on">${NAR()?'🏢 층':'🏢 층 안내'}</button></div><div class="fphud" hidden></div><div class="fpcross"></div><div class="fpjoy"><i></i></div><div class="fpcard" hidden></div><div class="fptags"></div><button type="button" class="fpug" hidden></button><div class="fpin" hidden></div><div class="fpmetro" hidden>🚇 지하철 구간: 땅 위로 빠르게 지나가요</div><div class="fphelp">${COARSE?'왼쪽 원을 밀면 걷기 · 화면을 끌면 둘러보기 · 톡 누르면 그곳으로':'WASD·화살표 걷기 · 끌기 둘러보기 · 톡 누르면 그곳으로 · Esc 나가기'}</div><div class="fpcred">건물: 국토교통성 PLATEAU · 가게·길: OpenStreetMap · 가게: Overture Maps</div>`;
   fig.appendChild(ui);hud=ui.querySelector('.fphud');card=ui.querySelector('.fpcard');tagsEl=ui.querySelector('.fptags');joyEl=ui.querySelector('.fpjoy');knob=joyEl.firstChild;ugB=ui.querySelector('.fpug');metroEl=ui.querySelector('.fpmetro');inEl=ui.querySelector('.fpin');fB=ui.querySelector('.fpf');spB=ui.querySelector('.fpsp');shB=ui.querySelector('.fpsh');
   ui.querySelector('.fpx').onclick=exit;fB.onclick=()=>setFollow(!F.follow);spB.onclick=()=>{F.mi=(F.mi+1)%MULTS.length;spB.textContent=MULTS[F.mi]+'×'+(NAR()?'':' 빠르기')};
   shB.onclick=()=>{F.show=!F.show;shB.classList.toggle('on',F.show);if(!F.show){GFX.clearFloors(true);F.foc=null;card.hidden=true;for(const t of F.tags)t.el.remove();F.tags=[];clearSigns();clearSpr();clearStreets()}kick()};
