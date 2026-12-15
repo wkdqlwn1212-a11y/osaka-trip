@@ -2784,6 +2784,10 @@ void main(){
      for(let i=1;i<cs.length;i++)if(cs[i]<cs[i-1]+1.3)cs[i]=cs[i-1]+1.3;for(let i=cs.length-1;i>=0;i--){const lim=ub0-.6-(cs.length-1-i)*1.3;if(cs[i]>lim)cs[i]=lim}
      const y0=g+.02,y1=g+Math.min(2.7,B.ht-.6);
      sel.forEach((s,i)=>{let a=i?(cs[i-1]+cs[i])/2:Math.max(ua0,cs[i]-4.5),b=i<cs.length-1?(cs[i]+cs[i+1])/2:Math.min(ub0,cs[i]+4.5);a=Math.max(a,cs[i]-4.5);b=Math.min(b,cs[i]+4.5);const si=signs.length;signs.push(s.it);front(e,a+.06,b-.06,y0,y1,s,si)})}}
+   /* v26 층을 모르는 입주 가게만 있는 벽: 1층 간판 자리에 '이 건물 입주' 판(실제 이름, 층 미상 표시) — 지어내지 않고 정보만 */
+   if((o.unk||[]).length&&!(o.fl.get(1)||[]).length&&B.ht>=5){const L=o.unk.slice().sort((a,b)=>(b.it.cf||0)-(a.it.cf||0)).slice(0,4);const ua=e.u0+.3,ub=u1-.3;const W3=ub-ua;if(W3>=2.2){const si0=signs.length;for(const s of L)signs.push(s.it);const y0=g+2.95,y1=g+3.9;
+     rect(e,ua,ub,y0,y1,.05,'#20262e',si0);rect(e,ua+.03,ub-.03,y0+.03,y1-.03,.06,'#2b333d',si0);const hd='입주(층 미상)';const h0=.17;text(e,hd,ua+.12,y1-.27,h0,.07,'#ffd34d',si0,W3-.24);
+     let x=ua+.12;const yl=y0+.12,hh2=.3;for(let i=0;i<L.length;i++){const s=L[i];const nm=cleanJa(s.it.ja).slice(0,12);const kc=KOC[s.it.cat]||'';const t=nm+(kc?' '+kc:'');const tw2=Math.min(W3*.48,tw(t,hh2));if(x+tw2>ub-.1)break;text(e,t,x,yl,hh2,.07,'#ffffff',si0+i,W3);x+=tw2+.35}}}
    let yMin=-1e9;const bands=[...o.fl.keys()].sort((a,b)=>a-b);
    /* v24 위층 창: 그 층 실제 입주 가게 업종의 실내(진열·탁자·거울·노래방 조명·객실)가 창 너머로 보임 — 층별로 무엇이 있는지 겉에서 바로 보이게 */
    for(const band of bands){if(band<2)continue;const Lb=(o.fl.get(band)||[]).filter(s=>!s.it.flUnk).slice().sort((a,b)=>a.u-b.u);const base=g+FB(band);if(!Lb.length||base+2.95>g+B.ht-.3)continue;const ua0=e.u0+.3,ub0=u1-.3;if(ub0-ua0<1.4)continue;const n=Math.min(Lb.length,Math.max(1,Math.floor((ub0-ua0)/1.6)));const sel=Lb.slice(0,n);
