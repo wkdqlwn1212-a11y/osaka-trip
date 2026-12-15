@@ -4729,7 +4729,8 @@ const FPX=(()=>{const F={on:false,x:0,z:0,yaw:0,pitch:-.04,ly:0,lp:0,eye:1.6,mi:
   if(lg&&lg.m!=='plane'){const len=lg.len||100;lg.curve.getPointAt(Math.max(0,1-32/len),tv);lg.curve.getPointAt(1,tv2);x=tv.x;z=tv.z;yaw=Math.atan2(tv2.x-tv.x,tv2.z-tv.z)}
   if(s0.at&&S[s0.at]){const px=S[s0.at][0],pz=S[s0.at][1];let ax=px,az=pz+60;if(lg&&lg.m!=='plane'){const len=lg.len||100;lg.curve.getPointAt(Math.max(0,1-90/len),tv);if(Math.hypot(tv.x-px,tv.z-pz)>8){ax=tv.x;az=tv.z}}
    let dx=ax-px,dz=az-pz;const L=Math.hypot(dx,dz)||1;dx/=L;dz/=L;let t=0;while(t<200&&inB(px+dx*t,pz+dz*t))t+=2;let t2=t+38;while(t2>t+8&&inB(px+dx*t2,pz+dz*t2))t2-=3;x=px+dx*t2;z=pz+dz*t2;yaw=Math.atan2(-dx,-dz)}
-  if(x==null)return;setTimeout(()=>{F.pitch=.16},0);goTo(x,z,yaw,`📍 ${s0.ti.replace(/\s*\(.*?\)\s*/g,' ').slice(0,30)} 도착 지점 · ▶ 따라 걷기는 여기서부터`);F.hint=performance.now()+4200;F.fresh=performance.now()};
+  if(x==null)return;/* v31 목적지 벽이 코앞이면(14m 안) 목적지를 화면 가장자리에 둔 채 길이 트인 쪽으로 최대 49° 돌려 봄 */{let d0=0;const sx=Math.sin(yaw),cz=Math.cos(yaw);while(d0<20&&!inB(x+sx*(d0+1.5),z+cz*(d0+1.5)))d0+=1.5;if(d0<14&&F.bestYaw){const by=F.bestYaw(x,z,yaw);let dd=((by-yaw)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;dd=Math.max(-.85,Math.min(.85,dd));yaw+=dd}}
+  setTimeout(()=>{F.pitch=.16},0);goTo(x,z,yaw,`📍 ${s0.ti.replace(/\s*\(.*?\)\s*/g,' ').slice(0,30)} 도착 지점 · ▶ 따라 걷기는 여기서부터`);F.hint=performance.now()+4200;F.fresh=performance.now()};
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fpstep]');if(!b)return;e.preventDefault();e.stopPropagation();let d=di();if(d<0)d=0;F.enterAt(d,+b.dataset.fpstep)},true);
  F.enter=enter;F.exit=exit;F.inB=inB;addEventListener('resize',()=>{if(F.on)layoutUI()});
  {const b=document.getElementById('fpb');if(b)b.onclick=()=>F.on?exit():enter()}
