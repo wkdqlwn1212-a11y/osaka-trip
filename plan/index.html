@@ -599,6 +599,7 @@ body.app #qr,body.app .pc,body.app .mmenu,body.app .aish,body.app .cap{opacity:.
 body.app .bsheet{position:fixed;z-index:30;background:var(--card,#fff);color:var(--ink,#13201f);display:flex;flex-direction:column;box-sizing:border-box}
 body.app.shsheet .bsheet{left:0;right:0;top:0;height:100%;border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.28);will-change:transform;transform:translate3d(0,100vh,0)}
 body.app.shside{--sideW:clamp(360px,31vw,500px)}
+@media (max-height:499px){body.app.shside{--sideW:clamp(280px,36vw,360px)}body.app .hlleg{font-size:10.5px!important;gap:2px 7px!important;padding:4px 8px!important}body.app .hlleg .hlk:has(i.ps),body.app .hlleg .hlk:has(i.fl),body.app .hlleg .hlk:has(i.wt){display:none!important}body.app .hlleg .hlx{min-height:26px!important;padding:0 9px!important}}
 body.app.shside .bsheet{top:0;right:0;bottom:0;width:var(--sideW);border-left:1px solid var(--line,#ddd);box-shadow:-4px 0 18px rgba(0,0,0,.12);transform:none!important;padding-bottom:0!important}
 body.app.shside .figcol{right:var(--sideW)}
 .bsheet .bs-head{flex:none;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -806,7 +807,7 @@ addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG')t.style.di
 /* v15 앱 화면 1단계: 페이지가 뜨자마자 지도 전체 화면 + 시트로 배치(3D 데이터 받기 전) */
 (()=>{const B=document.body,fig=document.getElementById('fig');if(!fig||!document.querySelector)return;
  B.classList.add('app');document.documentElement.classList.add('appmode');window.__shellOn=true;
- const isSide=()=>innerWidth>=960&&innerHeight>=500;
+ const isSide=()=>(innerWidth>=960&&innerHeight>=500)||(innerWidth>=640&&innerHeight<500&&innerWidth>innerHeight*1.45);/* v36 폰 가로: 아래 시트가 화면 절반을 덮던 것 → 오른쪽 옆 칸 */
  const mode=()=>{const sd=isSide();B.classList.toggle('shside',sd);B.classList.toggle('shsheet',!sd)};mode();
  /* v35 오른쪽 일정표를 옆으로 접어 3D를 크게 */{const st=document.createElement('style');st.textContent='body.app.shside.shcol .bsheet{transform:translate3d(100%,0,0)!important;visibility:hidden}body.app.shside.shcol .figcol{right:0!important}body.app.shside.shcol #apptop{width:min(100%,900px)}#shcolb{position:fixed;top:50%;right:var(--sideW,400px);transform:translateY(-50%);z-index:60;width:30px;height:84px;border:1px solid var(--line,#ccc);border-right:0;border-radius:14px 0 0 14px;background:var(--card,#fff);color:var(--ink,#111);font:800 13px/1.1 system-ui,sans-serif;box-shadow:-3px 0 10px rgba(0,0,0,.18);display:none;cursor:pointer;padding:0;writing-mode:vertical-rl}body.app.shside #shcolb{display:block}body.app.shside.shcol #shcolb{right:0}';document.head.appendChild(st);
   const b=document.createElement('button');b.id='shcolb';b.type='button';const set=c=>{B.classList.toggle('shcol',c);b.textContent=c?'◀ 일정':'접기 ▶';b.title=c?'일정표 펴기':'일정표 접기 — 3D를 크게';b.setAttribute('aria-label',b.title);try{localStorage.setItem('osk-shcol',c?'1':'0')}catch(_){}dispatchEvent(new Event('resize'));setTimeout(()=>dispatchEvent(new Event('resize')),280)};
@@ -5742,7 +5743,7 @@ ctl.addEventListener('start',()=>{fly=null});
  bt.addEventListener('click',e=>{e.stopPropagation();on=!on;bt.setAttribute('aria-pressed',String(on));try{localStorage.setItem('osk-mm',on?'1':'0')}catch(_){}key='';toast(on?'미니맵을 켰어요. 확대하면 오른쪽 위에 나와요':'미니맵을 껐어요');layoutKey='';kick()});
  const days=()=>cur==='all'?DAYS:DAYS.filter(d=>d.id===cur);
  function nextAt(){if(P&&DAYS[P.d]){const st=DAYS[P.d].steps;for(let j=P.si;j<st.length;j++)if(st[j].at&&S[st[j].at])return st[j].at}return null}
- function draw(now,camD){const sz=(document.body.classList.contains('shside')||fig.clientWidth>=760)?150:112;
+ function draw(now,camD){const sz=((document.body.classList.contains('shside')||fig.clientWidth>=760)&&fig.clientHeight>=460)?150:112;
   if(MM._sz!==sz){MM._sz=sz;MM.width=MM.height=Math.round(sz*dpr);MM.style.setProperty('width',sz+'px','important');MM.style.setProperty('height',sz+'px','important');key=''}
   const t=ctl.target;R=Math.min(26000,Math.max(900,camD*4.2));CX=t.x;CZ=t.z;
   const k=sz/2/R*dpr,H=sz*dpr/2;const X=x=>H+(x-CX)*k,Y=z=>H+(z-CZ)*k;
