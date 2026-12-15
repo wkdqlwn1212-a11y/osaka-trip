@@ -1662,6 +1662,11 @@ function roadMat27(){const m=new THREE.MeshLambertMaterial({polygonOffset:true,p
    float jd2=min(min(fu,1.0-fu)*sl,min(fv,1.0-fv)*rw);c*=mix(1.0,.62,(1.0-smoothstep(.006,.012+px*.6,jd2))*mid);em=.8;
   }else if(t>18.5&&t<19.5){/* 자갈 */float g1=rdh(floor(p*55.0)),g2=rdh(floor(p*23.0+3.1));c=vec3(.70,.68,.63)*(.86+.2*rdv(p*.7))*mix(1.0,.78+.44*g1,fine*.8);c*=mix(1.0,.9+.2*g2,mid*.6);em=.6;
   }else if(t>19.5&&t<20.5){/* 돌계단(위에서 본 디딤판·챌판 줄) */float fs=fract(u/.34);vec3 sc=vec3(.62,.60,.57)*(.9+.12*rdh(vec2(floor(u/.34),floor(v/1.2))))*(.95+.06*rdv(p*2.0));float rs=1.0-smoothstep(.0,.06+px*2.0,fs);c=mix(sc,sc*.55,rs*.85);c*=mix(1.0,.7,(1.0-smoothstep(.0,.03+px,hw-abs(v)))*mid);em=.7;
+  }else if(t>21.5&&t<22.5){/* v33 철길(OSM railway): 자갈(도상)·콘크리트 침목 0.6m마다·레일 2줄(일본 재래선 궤간 1,067mm) */
+   float g1=rdh(floor(p*38.0)),g2=rdv(p*1.6);c=vec3(.46,.43,.40)*(.82+.25*g2)*mix(1.0,.75+.5*g1,fine*.8);
+   float sl=fract(u/.6);float slp=step(abs(v),1.05)*(1.0-smoothstep(.16,.16+px*2.0,abs(sl-.5)*.6));c=mix(c,vec3(.62,.61,.58)*(.92+.1*rdh(vec2(floor(u/.6),1.0))),slp*.9);
+   float rl=min(abs(v-.535),abs(v+.535));float rail=1.0-smoothstep(.035,.035+px,rl);vec3 rc=mix(vec3(.30,.27,.24),vec3(.72,.73,.75),1.0-smoothstep(.0,.018+px,rl));c=mix(c,rc,rail);em=.3;
+  }else if(t>20.5&&t<21.5){/* 나무 데크(OSM surface=wood, 예: 강변 산책로) */float pl=fract(u/.15);float pid=floor(u/.15);vec3 wc=mix(vec3(.50,.41,.32),vec3(.61,.51,.40),rdh(vec2(pid,floor(v/2.4)+3.0)))*(.9+.12*rdv(vec2(u*.5,v*6.0)));c=wc*mix(1.0,.5,(1.0-smoothstep(.0,.08+px*3.0,min(pl,1.0-pl)))*mid);em=.6;
   }else if(t>7.5&&t<8.5){vec2 q=vec2(u,v)/.3;vec2 id=floor(q),f=fract(q);float hv=rdh(id);c=vec3(.67,.64,.59)*(.9+.14*hv)*(.95+.08*rdv(p*.4));
    float gr=min(min(f.x,1.0-f.x),min(f.y,1.0-f.y))*.3;c*=mix(1.0,.7,(1.0-smoothstep(.004,.008+px*.6,gr))*mid);c=mix(c,vec3(.56,.51,.47)*(.9+.14*hv),step(abs(v),.62)*.75);em=.9;
   }else if(t<11.5){c=paver(u,v,p,px,mid,vec3(.61,.59,.56));
@@ -1713,6 +1718,17 @@ G.roadNet=(d,cx,cz,SY,key)=>{if(!RMAT27)RMAT27=roadMat27();
  g.setAttribute('aR',new THREE.Float32BufferAttribute(AR,4));g.setAttribute('aK',new THREE.Float32BufferAttribute(AK,3));
  const me=new THREE.Mesh(g,RMAT27);me.receiveShadow=true;me.userData.road27=1;scene.add(me);return me};
 
+
+/* v33 철길 바닥: 라벤더색 띠 대신 실제 철길 모습(도상 자갈·침목·레일) — OSM railway 선, 고가는 7m 위 */
+G.railNet=(d,cx,cz,SY)=>{const PS=[],NS=[],AR=[],AK=[];
+ for(const r of d.rl){const t=r[0],n=r[1];if(n<2)continue;const P=[];for(let i=0;i<n;i++)P.push([cx+r[2+i*2]/2,cz+r[3+i*2]/2]);const hw=1.7;const yo=t?7:.12;let u=0;
+  const M=[];for(let i=0;i<n;i++){let ax=0,az=0;for(const s of[i-1,i]){if(s<0||s>=n-1)continue;const dx=P[s+1][0]-P[s][0],dz=P[s+1][1]-P[s][1],l=Math.hypot(dx,dz)||1;ax+=-dz/l;az+=dx/l}const l=Math.hypot(ax,az)||1;M.push([ax/l,az/l])}
+  for(let i=0;i<n-1;i++){const A=P[i],B=P[i+1];const len=Math.hypot(B[0]-A[0],B[1]-A[1]);if(len<.05)continue;const m=Math.max(1,Math.ceil(len/20));
+   for(let s=0;s<m;s++){const f0=s/m,f1=(s+1)/m;const pt=(f,off)=>{const mx=M[i][0]+(M[i+1][0]-M[i][0])*f,mz=M[i][1]+(M[i+1][1]-M[i][1])*f;const x=A[0]+(B[0]-A[0])*f+mx*off,z=A[1]+(B[1]-A[1])*f+mz*off;return[x,SY(x,z)+yo,z]};
+    const u0=u+len*f0,u1=u+len*f1;const V=(f,uu,off)=>[...pt(f,off),uu,off];const a=V(f0,u0,hw),b=V(f1,u1,hw),c=V(f1,u1,-hw),e=V(f0,u0,-hw);
+    for(const q of[a,b,c,a,c,e]){PS.push(q[0],q[1],q[2]);NS.push(0,1,0);AR.push(q[3],q[4],hw,22);AK.push(0,100,hw)}}u+=len}}
+ if(!PS.length)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(PS,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(NS,3));
+ g.setAttribute('aR',new THREE.Float32BufferAttribute(AR,4));g.setAttribute('aK',new THREE.Float32BufferAttribute(AK,3));const me=new THREE.Mesh(g,G.roadMat());me.receiveShadow=true;scene.add(me);return me};
 G.buildArea=(A,d,key)=>{const{cx,cz}=A;const SY=G.surfY;const NB=d.b.length;A.raw=d;
  const info=new Array(NB);let nv=0,ni=0;
  for(let bi=0;bi<NB;bi++){const b=d.b[bi];const h=b[0]/2,n=b[1]&4095,cat=b[1]>>12;const pts=[];for(let i=0;i<n;i++)pts.push(new THREE.Vector2(cx+b[2+i*2]/2,cz+b[3+i*2]/2));
@@ -1791,7 +1807,7 @@ G.buildArea=(A,d,key)=>{const{cx,cz}=A;const SY=G.surfY;const NB=d.b.length;A.ra
   const nn=new Float32Array(P2.length);for(let i=1;i<nn.length;i+=3)nn[i]=1;g.setAttribute('normal',new THREE.BufferAttribute(nn,3));
   const me=new THREE.Mesh(g,groundMat(-2));me.receiveShadow=true;scene.add(me);const cd=new Float32Array(C2),cnn=new Float32Array(CN);swaps.push(()=>{ca.array.set(night?cnn:cd);ca.needsUpdate=true})}
  try{A.road27=G.roadNet(d,cx,cz,SY,key)}catch(e){console.warn('road27',e);ribbons(d.r,t=>RW[t],t=>RCG[t]||RCG[6],t=>G.linA(t<=4||t>=14?[.56,.43,.22]:t===8||t>=10?[.3,.24,.17]:[.22,.21,.22]),()=>.6);}
- ribbons(d.rl,()=>3.2,t=>G.linA(t?[.35,.33,.36]:[.45,.43,.45]),()=>G.linA([.32,.3,.34]),t=>t?7:.22);
+ try{A.rail27=G.railNet(d,cx,cz,SY)}catch(e){console.warn('rail27',e);ribbons(d.rl,()=>3.2,t=>G.linA(t?[.35,.33,.36]:[.45,.43,.45]),()=>G.linA([.32,.3,.34]),t=>t?7:.22)}
  /* 가게·편의점 점 */
  {for(const p of d.p){const[x,z,cat]=p;A.pois.push({x,z,cat,n:p[3],ko:p[4],en:p[5],sub:p[6],oh:p[7],lat:p[8],lon:p[9],f0:p[10]==null?undefined:p[10],f1:p[11]==null?undefined:p[11],kr:p[12]||''})}
   A.points=[];for(const ck2 of['f','s','c','t']){const idx=A.pois.map((p,i)=>pk(p)===ck2?i:-1).filter(i=>i>=0);const PP=[];for(const i of idx){const p=A.pois[i];PP.push(p.x,SY(p.x,p.z)+3,p.z)}const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(PP,3));const pts=new THREE.Points(gg,new THREE.PointsMaterial({size:ck2==='c'?6:5,sizeAttenuation:false,color:PCM[ck2],transparent:true,opacity:.9}));pts.userData={area:A,idx,ck:ck2};pts.visible=false;scene.add(pts);A.points.push(pts)}}
@@ -2971,7 +2987,7 @@ void main(){
   let INR=null;if(T.IN){const RW2=null;const quad2=(ax,az,bx,bz,hw)=>{const dx=bx-ax,dz=bz-az,L=Math.hypot(dx,dz)||1;const nx=-dz/L*hw,nz=dx/L*hw;const ya=groundY(ax,az)+.035,yb=groundY(bx,bz)+.035;const v=MKP.length/3;MKP.push(ax+nx,ya,az+nz,bx+nx,yb,bz+nz,bx-nx,yb,bz-nz,ax-nx,ya,az-nz);MKI.push(v,v+1,v+2,v,v+2,v+3)};if(!T.inDone){INR=placeInfra(T,I,signs,rect,text,MKP,MKI,quad2);T.inR=INR;T.inDone=1}else{INR=placeInfra(Object.assign({},T,{IN:{P:T.IN.P.filter(p=>!INO[p[0]]),L:[]}}),I,signs,rect,text,MKP,MKI,quad2)}}
   const OL=placeObjs(T,I,signs,rect,text);
   {const os=W.sf.get(k);if(os){scene.remove(os);os.geometry.dispose();W.sf.delete(k)}let sm=null;try{sm=surfOverlay(T)}catch(e){console.warn('sf',e)}if(sm){scene.add(sm);W.sf.set(k,sm)}}
-  {const op=W.pk.get(k);if(op){scene.remove(op);op.geometry.dispose();W.pk.delete(k)}let pm=null;try{pm=placeParking(T,I,signs,rect,text,MKP,MKI)}catch(e){console.warn('pk',e)}if(pm){scene.add(pm);W.pk.set(k,pm)}}
+  {const op=W.pk.get(k);if(op){scene.remove(op);op.traverse(o=>{if(o.geometry&&!o.isInstancedMesh)o.geometry.dispose()});W.pk.delete(k)}let pm=null;try{pm=placeParking(T,I,signs,rect,text,MKP,MKI)}catch(e){console.warn('pk',e)}if(pm){scene.add(pm);W.pk.set(k,pm)}}
   {const old=W.mk.get(k);if(old){scene.remove(old);old.geometry.dispose();W.mk.delete(k)}if(MKI.length){const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.Float32BufferAttribute(MKP,3));g2.setIndex(MKI);g2.computeBoundingSphere();const mm=new THREE.Mesh(g2,MKM);mm.renderOrder=1;scene.add(mm);W.mk.set(k,mm)}}
   {const ow=W.wl.get(k);if(ow){scene.remove(ow);ow.geometry.dispose();W.wl.delete(k)}const wm=buildWalls(T);if(wm){scene.add(wm);W.wl.set(k,wm)}}
   W.stat[k]={ok:nOK,no:nNo,signs:signs.length,q:nq,obj:OL.n,st:nST,inf:INR?INR.n:0};let BC=null;try{BC=buildBalc(T,I,k)}catch(e){console.warn('balc',e)}W.stat[k].bc=BC?BC.userData.balc:0;if(!nq&&!OL.n&&!(INR&&INR.n)&&!BC)return;if(gDirty){gTex.needsUpdate=true;gDirty=false}
@@ -2984,7 +3000,7 @@ void main(){
 
  /* v32 실제 길 바닥 재질 덮개: OSM surface가 돌 포장·돌계단·자갈·흙인 길(산넨자카·니넨자카·하나미코지 남쪽·이시베코지·절 참배길 등)을 그 재질로 */
  function surfOverlay(T){if(!T.SF||!T.SF.length)return null;const PS=[],NS=[],AR=[],AK=[];
-  for(const q of T.SF){const P=q.P,n=P.length/2;if(n<2)continue;const t=q.stp?20:q.c==='st'?18:q.c==='gr'?19:12;const hw=Math.max(.8,Math.min(8,q.wd/2));let u=0;
+  for(const q of T.SF){const P=q.P,n=P.length/2;if(n<2)continue;const t=q.stp?20:q.c==='st'?18:q.c==='gr'?19:q.c==='wd'?21:12;const hw=Math.max(.8,Math.min(8,q.wd/2));let u=0;
    const M=[];for(let i=0;i<n;i++){let ax=0,az=0;for(const s of[i-1,i]){if(s<0||s>=n-1)continue;const dx=P[s*2+2]-P[s*2],dz=P[s*2+3]-P[s*2+1],l=Math.hypot(dx,dz)||1;ax+=-dz/l;az+=dx/l}const l=Math.hypot(ax,az)||1;M.push([ax/l,az/l])}
    for(let i=0;i<n-1;i++){const ax=P[i*2],az=P[i*2+1],bx=P[i*2+2],bz=P[i*2+3];const len=Math.hypot(bx-ax,bz-az);if(len<.05)continue;const m=Math.max(1,Math.ceil(len/10));
     for(let s=0;s<m;s++){const f0=s/m,f1=(s+1)/m;const pt=(f,off)=>{const mx=M[i][0]+(M[i+1][0]-M[i][0])*f,mz=M[i][1]+(M[i+1][1]-M[i][1])*f;const x=ax+(bx-ax)*f+mx*off,z=az+(bz-az)*f+mz*off;return[x,groundY(x,z)+.004,z]};
@@ -2996,8 +3012,10 @@ void main(){
  /* v30 실제 주차장(바닥 아스팔트 + 'P' 간판·이름) · 주차칸 흰 선(실제 칸 모양 그대로) · 자전거 주차장(블록 바닥 + 駐輪場 간판) · 보행 광장(석재 타일) — 모두 OSM(Overture 경유) 실제 도형 */
  function placeParking(T,I,signs,rect,text,MKP,MKI){if(!T.PK||!T.PK.length)return null;const PS=[],NS=[],AR=[],AK=[];
   const lq=(ax,az,bx,bz,hw)=>{const dx=bx-ax,dz=bz-az,L=Math.hypot(dx,dz)||1;const nx=-dz/L*hw,nz=dx/L*hw;const ya=groundY(ax,az)+.035,yb=groundY(bx,bz)+.035;const v=MKP.length/3;MKP.push(ax+nx,ya,az+nz,bx+nx,yb,bz+nz,bx-nx,yb,bz-nz,ax-nx,ya,az-nz);MKI.push(v,v+1,v+2,v,v+2,v+3)};
-  let nS=0;
+  let nS=0;const BK=[];
   for(const q of T.PK){const P=q.P,n=P.length/2;if(n<3)continue;
+   if(q.c==='bp'&&BK.length<500){/* v32 자전거 주차장 칸에 자전거 줄(가장 긴 변 따라 0.62m 간격, 2.1m 줄 간격, 약 75%만 채움) */let li=0,ll=0;for(let i=0;i<n;i++){const j=(i+1)%n;const L=Math.hypot(P[j*2]-P[i*2],P[j*2+1]-P[i*2+1]);if(L>ll){ll=L;li=i}}const j=(li+1)%n;const ux=(P[j*2]-P[li*2])/ll,uz=(P[j*2+1]-P[li*2+1])/ll;let nx=-uz,nz=ux;let cx=0,cz=0;for(let i=0;i<n;i++){cx+=P[i*2];cz+=P[i*2+1]}cx/=n;cz/=n;if((cx-P[li*2])*nx+(cz-P[li*2+1])*nz<0){nx=-nx;nz=-nz}
+    const pts=[];for(let i=0;i<n;i++)pts.push(P[i*2],P[i*2+1]);for(let r=0;r<6;r++){const off=1.1+r*2.1;for(let s=.4;s<ll-.3;s+=.62){const x=P[li*2]+ux*s+nx*off,z=P[li*2+1]+uz*s+nz*off;if(!pipF(pts,x,z)||!pipF(pts,x+nx*.8,z+nz*.8)||!pipF(pts,x-nx*.8,z-nz*.8))continue;if(hsh(q.nm+r+'_'+s.toFixed(1))<.25)continue;BK.push([x,groundY(x,z),z,Math.atan2(nx,nz)]);if(BK.length>=500)break}}}
    if(q.c==='ps'){for(let i=0;i<n;i++){const j=(i+1)%n;lq(P[i*2],P[i*2+1],P[j*2],P[j*2+1],.05)}continue}
    const t=q.c==='pl'?8:q.c==='bp'?9:7;const pts=[];for(let i=0;i<n;i++)pts.push(new THREE.Vector2(P[i*2],P[i*2+1]));let tri;try{tri=THREE.ShapeUtils.triangulateShape(pts,[])}catch(e){continue}
    for(const tr of tri){const a=pts[tr[0]],b=pts[tr[1]],c=pts[tr[2]];const cr=(b.y-a.y)*(c.x-a.x)-(b.x-a.x)*(c.y-a.y);const o=cr>0?[a,b,c]:[a,c,b];for(const p of o){PS.push(p.x,groundY(p.x,p.y)-.006,p.y);NS.push(0,1,0);AR.push(p.x,p.y,1,t);AK.push(0,100,0)}}
@@ -3011,8 +3029,11 @@ void main(){
     if(nm){const wn=Math.min(1.6,Math.max(.96,tw(nm,.17)+.18));rect(F,-wn/2,wn/2,g+2.0,g+2.32,0,'#ffffff',si);text(F,nm,-Math.min(tw(nm,.17),wn-.1)/2,g+2.07,.17,.006,'#1f2a3a',si,wn-.1)}}
    else{const lab='駐輪場';const wl=tw(lab,.22)+.24;rect(F,-wl/2,wl/2,g+2.5,g+2.95,0,'#e9eef2',si);text(F,lab,-tw(lab,.22)/2,g+2.6,.22,.006,'#1f4fa3',si,wl)}}
    nS++}
-  if(!PS.length)return null;const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(PS,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(NS,3));
-  geo.setAttribute('aR',new THREE.Float32BufferAttribute(AR,4));geo.setAttribute('aK',new THREE.Float32BufferAttribute(AK,3));geo.computeBoundingSphere();const me=new THREE.Mesh(geo,GFX.roadMat());me.receiveShadow=true;return me}
+  if(!PS.length)return null;const grp=new THREE.Group();const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(PS,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(NS,3));
+  geo.setAttribute('aR',new THREE.Float32BufferAttribute(AR,4));geo.setAttribute('aK',new THREE.Float32BufferAttribute(AK,3));geo.computeBoundingSphere();const me=new THREE.Mesh(geo,GFX.roadMat());me.receiveShadow=true;grp.add(me);
+  if(BK.length){const G=objGeo();const im=new THREE.InstancedMesh(G.bike,G.M.bike,BK.length);const m4=new THREE.Matrix4(),q4=new THREE.Quaternion(),e3=new THREE.Euler(),v=new THREE.Vector3(),one=new THREE.Vector3(1,1,1),cc=new THREE.Color();const BC=['#c9ccd0','#2a2c30','#e8e6e0','#b8342e','#2f5a9a','#d9c9a6','#6b6f74','#3f6b4a'];
+   BK.forEach(([x,y,z,yw],i)=>{e3.set(0,yw,0);q4.setFromEuler(e3);v.set(x,y,z);m4.compose(v,q4,one);im.setMatrixAt(i,m4);im.setColorAt(i,cc.set(BC[Math.floor(hsh(x.toFixed(1)+z.toFixed(1))*BC.length)%BC.length]))});im.instanceMatrix.needsUpdate=true;im.instanceColor.needsUpdate=true;im.computeBoundingSphere();im.castShadow=true;grp.add(im)}
+  return grp}
 
  /* v28 맨션 발코니·외부 복도(입체) — PLATEAU 용도가 '아파트·맨션'·'1층 가게+맨션'인 건물만, PLATEAU 지상 층수만큼.
     햇빛 쪽(남·동·서) 긴 벽 = 발코니(바닥판·난간·세대 칸막이·실외기), 반대쪽 긴 벽 = 외부 복도(콘크리트 난간). 일본 맨션의 일반 구조 */
