@@ -1883,18 +1883,61 @@ const bareMat=new THREE.MeshLambertMaterial({color:0xffffff,side:THREE.DoubleSid
  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vTP;').replace('#include <alphatest_fragment>','{/* v21 겨울 나무: 잔가지처럼 가늘고 성기게(덩어리 무늬 대신) */vec3 q=vTP*17.0;float n=fract(sin(dot(floor(q),vec3(12.9898,78.233,37.719)))*43758.5453);float n2=fract(sin(dot(floor(q*2.7+1.3),vec3(39.3,11.1,57.7)))*24634.6345);float n3=fract(sin(dot(floor(vTP*5.0),vec3(7.1,3.3,9.7)))*9631.7);if(n*.5+n2*.3+n3*.2<.66)discard;diffuseColor.rgb*=vec3(.55,.5,.47);}\n#include <alphatest_fragment>')};bareMat.customProgramCacheKey=()=>'bare2';treeMat.onBeforeCompile=sh=>{fogify(sh)};treeMat.customProgramCacheKey=()=>'tree2';
 function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function pip(x,z,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i],b=pts[j];if(((a[1]>z)!==(b[1]>z))&&(x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0]))c=!c}return c}
-G.trees=(A,d,key)=>{const R=rng(key.length*977+d.b.length);const cap=MOB?1600:2600;const list=[];let area=0;const polys=[];
+/* ---------- v29 나무: 덩어리 공·갈색 점구름 대신 실제 나무 모양(엇갈린 판 3장 + 캔버스로 그린 가지·잎 무늬).
+   1월이라 낙엽수는 맨가지(줄기→굵은 가지→잔가지), 상록 활엽수(녹나무 등)는 잎 덩어리, 교토는 소나무 비율 높게. 그림자도 잎·가지 모양대로 ---------- */
+const TREE29=(()=>{const TW=256,TH=320;
+ const atlas=(painters)=>{const cv=document.createElement('canvas');cv.width=TW*4;cv.height=TH;const x=cv.getContext('2d');painters.forEach((p,i)=>{x.save();x.beginPath();x.rect(i*TW,0,TW,TH);x.clip();p(x,i*TW,i*7+3);x.restore()});
+  const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;tx.wrapS=tx.wrapT=THREE.ClampToEdgeWrapping;return tx};
+ const bare=(spread,len0)=>(x,ox,seed)=>{const R=rng(seed*131+17);x.lineCap='round';const cx=ox+TW/2,cy=TH*.40,rx=TW*.46,ry=TH*.37;
+  const wob=[];for(let i=0;i<16;i++)wob.push(.80+R()*.32);const wb=a=>{const f=((a/6.283)%1+1)%1*16,i=Math.floor(f),t=f-i;return wob[i%16]*(1-t)+wob[(i+1)%16]*t};
+  const room=(px,py,a)=>{const ka=Math.atan2(-(py-cy)/ry,(px-cx)/rx);const k=wb(ka);const dx=Math.cos(a)/(rx*k),dy=-Math.sin(a)/(ry*k),ox2=(px-cx)/(rx*k),oy2=(py-cy)/(ry*k);const A=dx*dx+dy*dy,B=2*(ox2*dx+oy2*dy),C=ox2*ox2+oy2*oy2-1;const D=B*B-4*A*C;if(D<0)return 0;return Math.max(0,(-B+Math.sqrt(D))/(2*A))};
+  const br=(px,py,ang,len,wid,d)=>{const rm=room(px,py,ang);if(rm<(d>3?7:2))return;const L=Math.min(len,rm*(d<2?.5:.66));if(L<1.5)return;const qx=px+Math.cos(ang)*L,qy=py-Math.sin(ang)*L;const t=Math.min(1,d/8);
+   x.strokeStyle=`rgba(${Math.round(76+t*52)},${Math.round(68+t*50)},${Math.round(61+t*46)},${d>6?.8:1})`;x.lineWidth=Math.max(.55,wid);x.beginPath();x.moveTo(px,py);x.quadraticCurveTo((px+qx)/2+(R()-.5)*L*.2,(py+qy)/2+(R()-.5)*L*.2,qx,qy);x.stroke();
+   if(d>=10||wid<.4)return;const n=d<2?3:2+(R()<.3?1:0);const sp=spread*(d<3?1:.85);
+   for(let i=0;i<n;i++){const a=ang+(i-(n-1)/2)*sp*(.75+R()*.5)+(R()-.5)*.3+(Math.PI/2-ang)*.06;br(qx,qy,a,len*(.74+R()*.12),wid*.62,d+1)}};
+  const ty=TH*(.70+R()*.05);x.strokeStyle='#4d443c';x.lineWidth=TW*.05;x.beginPath();x.moveTo(cx,TH);x.quadraticCurveTo(cx+(R()-.5)*10,(TH+ty)/2,cx+(R()-.5)*6,ty);x.stroke();
+  const n0=2+(R()<.6?1:0);for(let i=0;i<n0;i++)br(cx,ty,Math.PI/2+(i-(n0-1)/2)*spread*1.15+(R()-.5)*.2,TH*len0,TW*.027,1);
+  for(let i=0;i<1100;i++){const a=R()*6.283,rr=Math.sqrt(R());const kk=wb(a)*.92;const px=cx+Math.cos(a)*rx*rr*kk,py=cy-Math.sin(a)*ry*rr*kk;const l=2+R()*5,an=R()*6.283;x.strokeStyle=`rgba(132,121,110,${.25+R()*.3})`;x.lineWidth=.6;x.beginPath();x.moveTo(px,py);x.lineTo(px+Math.cos(an)*l,py+Math.sin(an)*l);x.stroke()}};
+ const ever=(dark)=>(x,ox,seed)=>{const R=rng(seed*97+5);const cx=ox+TW/2,cy=TH*.40,rx=TW*.46,ry=TH*.35;
+  x.strokeStyle='#4b3d31';x.lineCap='round';x.lineWidth=TW*.06;x.beginPath();x.moveTo(cx,TH);x.lineTo(cx+(R()-.5)*8,TH*.5);x.stroke();
+  x.lineWidth=TW*.025;for(let i=0;i<4;i++){x.beginPath();x.moveTo(cx,TH*(.55+R()*.08));x.lineTo(cx+(R()-.5)*rx*1.2,cy+(R()-.3)*ry*.8);x.stroke()}
+  const cl=[];for(let i=0;i<70;i++){const a=R()*6.283,rr=Math.pow(R(),.6);cl.push([cx+Math.cos(a)*rx*rr*.82,cy+Math.sin(a)*ry*rr*.82,TW*(.10+R()*.09)])}cl.sort((a,b)=>a[1]-b[1]);
+  for(const[px,py,r]of cl){const top=1-(py-(cy-ry))/(2*ry);for(let k=0;k<70;k++){const a=R()*6.283,rr=Math.sqrt(R())*r;const lx=px+Math.cos(a)*rr,ly=py+Math.sin(a)*rr*.85;const up=(py-ly)/r;
+    const l=Math.max(0,Math.min(1,.25+top*.45+up*.35+(R()-.5)*.3));const g0=dark?[30,48,26]:[38,58,30],g1=dark?[72,96,52]:[96,122,62];x.fillStyle=`rgb(${Math.round(g0[0]+(g1[0]-g0[0])*l)},${Math.round(g0[1]+(g1[1]-g0[1])*l)},${Math.round(g0[2]+(g1[2]-g0[2])*l)})`;
+    x.beginPath();x.ellipse(lx,ly,2.2+R()*2.6,1.6+R()*1.8,R()*3.14,0,6.283);x.fill()}}};
+ const pine=(x,ox,seed)=>{const R=rng(seed*53+9);const cx=ox+TW/2;let tx=cx,ty=TH;x.lineCap='round';x.strokeStyle='#4a3a2e';x.lineWidth=TW*.05;x.beginPath();x.moveTo(tx,ty);
+  const pts=[];for(let i=1;i<=6;i++){tx+=(R()-.5)*TW*.12;ty-=TH*.14;pts.push([tx,ty]);x.lineTo(tx,ty)}x.stroke();
+  const pads=[];for(let i=1;i<pts.length;i++){if(R()<.25&&i<pts.length-1)continue;const[px,py]=pts[i];const side=R()<.5?-1:1;const len=TW*(.12+R()*.22);const ex=px+side*len,ey=py+(R()-.6)*TH*.05;x.lineWidth=TW*.022;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo((px+ex)/2,py-6,ex,ey);x.stroke();pads.push([ex,ey,TW*(.13+R()*.12)])}
+  pads.push([pts[pts.length-1][0],pts[pts.length-1][1]-6,TW*.16]);
+  for(const[px,py,r]of pads)for(let k=0;k<420;k++){const a=R()*6.283,rr=Math.sqrt(R());const lx=px+Math.cos(a)*r*rr,ly=py+Math.sin(a)*r*.38*rr-r*.08;const up=(py-ly)/(r*.4);const l=Math.max(0,Math.min(1,.3+up*.4+(R()-.5)*.35));
+   x.strokeStyle=`rgb(${Math.round(28+30*l)},${Math.round(44+40*l)},${Math.round(26+22*l)})`;x.lineWidth=1.1;const an=-1.2+R()*2.4;x.beginPath();x.moveTo(lx,ly);x.lineTo(lx+Math.cos(an)*3.5,ly-Math.abs(Math.sin(an))*3.5);x.stroke()}};
+ const texB=atlas([bare(.55,.30),bare(.42,.34),bare(.68,.27),bare(.50,.32)]),texG=atlas([ever(false),ever(true),pine,pine]);
+ /* 판 3장(0·60·120도), 앞뒤 따로(뒷면도 같은 둥근 법선 → 수관이 입체처럼 밝고 어둡게) */
+ const geo=(()=>{const P=[],N=[],UV=[],I=[];for(let k=0;k<3;k++){const th=k*Math.PI/3,c=Math.cos(th),s=Math.sin(th);const base=P.length/3;
+   for(const[u,v]of[[0,0],[1,0],[1,1],[0,1]]){const lx=u-.5;P.push(lx*c,v,-lx*s);const nx=lx*c*1.6,ny=(v-.42)*1.1+.45,nz=-lx*s*1.6;const l=Math.hypot(nx,ny,nz)||1;N.push(nx/l,ny/l,nz/l);UV.push(u,v)}
+   I.push(base,base+1,base+2,base,base+2,base+3,base,base+2,base+1,base,base+3,base+2)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));g.setIndex(I);return g})();
+ const mat=(tex,key)=>{const m=new THREE.MeshLambertMaterial({map:tex,alphaTest:.5,side:THREE.FrontSide});
+  m.onBeforeCompile=sh=>{fogify(sh);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float aVar;').replace('#include <uv_vertex>','#include <uv_vertex>\nvMapUv.x=(vMapUv.x+aVar)*0.25;');
+   sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+{vec2 dx=dFdx(vMapUv*vec2(${TW*4}.0,${TH}.0)),dy=dFdy(vMapUv*vec2(${TW*4}.0,${TH}.0));float lod=0.5*log2(max(max(dot(dx,dx),dot(dy,dy)),1e-6));diffuseColor.a=min(1.0,diffuseColor.a*(1.0+max(lod,0.0)*0.42));}`)};
+  m.customProgramCacheKey=()=>key;return m};
+ return{geo,matB:mat(texB,'tree29b'),matG:mat(texG,'tree29g')}})();
+
+G.TREE29=TREE29;G.trees=(A,d,key)=>{const R=rng(key.length*977+d.b.length);const cap=MOB?1600:2600;const list=[];let area=0;const polys=[];
  for(const g of d.g){if(g[0]!==2)continue;const n=g[1],pts=[];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let i=0;i<n;i++){const x=A.cx+g[2+i*2]/2,z=A.cz+g[3+i*2]/2;pts.push([x,z]);x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}
   let s=0;for(let i=0,j=n-1;i<n;j=i++)s+=(pts[j][0]+pts[i][0])*(pts[j][1]-pts[i][1]);s=Math.abs(s/2);if(s<300)continue;area+=s;polys.push({pts,x0,x1,z0,z1,s})}
  if(!polys.length)return;const dens=Math.min(1/230,cap/area);
  for(const p of polys){let want=Math.round(p.s*dens);let tries=want*4;while(want>0&&tries-->0){const x=p.x0+R()*(p.x1-p.x0),z=p.z0+R()*(p.z1-p.z0);if(!pip(x,z,p.pts))continue;list.push(x,z);want--}}
- const N=list.length/2;if(!N)return;const im=new THREE.InstancedMesh(treeGeo,treeMat,N);const mx=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),ps=new THREE.Vector3(),cl=new THREE.Color(),up=new THREE.Vector3(0,1,0);
- const tr=new THREE.InstancedMesh(trunkGeo,trunkMat,N);const bare=new THREE.InstancedMesh(treeGeo,bareMat,N);let nb=0,ne=0;
- for(let i=0;i<N;i++){const x=list[i*2],z=list[i*2+1],r=2.4+R()*2.6,h=r*(1.1+R()*.5);const gy=G.surfY(x,z);const lift=1.6+r*.35;ps.set(x,gy+lift,z);q.setFromAxisAngle(up,R()*6.28);sc.set(r,h,r);mx.compose(ps,q,sc);
-  const k=R();const isBare=R()<.32;/* 1월: 상록수는 짙은 초록 잎, 낙엽수는 잎 없는 가지 */
-  if(isBare){bare.setMatrixAt(nb,mx);cl.setRGB(.36+k*.06,.31+k*.05,.26+k*.04,THREE.SRGBColorSpace);bare.setColorAt(nb,cl);nb++}else{im.setMatrixAt(ne,mx);cl.setRGB(.15+k*.08,.25+k*.09,.13+k*.05,THREE.SRGBColorSpace);im.setColorAt(ne,cl);ne++}
-  ps.set(x,gy,z);sc.set(r*.22,lift+h*(isBare?.8:.5),r*.22);mx.compose(ps,q,sc);tr.setMatrixAt(i,mx)}
- im.count=ne;bare.count=nb;im.castShadow=true;im.receiveShadow=true;bare.castShadow=true;tr.castShadow=true;scene.add(im);scene.add(bare);scene.add(tr)};
+ const N=list.length/2;if(!N)return;const kyo=/higashiyama|kyotost|inari/.test(key);
+ const gB=TREE29.geo.clone(),gG=TREE29.geo.clone();const vB=new Float32Array(N),vG=new Float32Array(N);const mB=new THREE.InstancedMesh(gB,TREE29.matB,N),mG=new THREE.InstancedMesh(gG,TREE29.matG,N);let nb=0,ng=0;
+ const mx=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),ps=new THREE.Vector3(),cl=new THREE.Color(),up=new THREE.Vector3(0,1,0);
+ for(let i=0;i<N;i++){const x=list[i*2],z=list[i*2+1];const r=2.3+R()*2.7;const gy=G.surfY(x,z);const u=R();const bareP=.36,pineP=kyo?.30:.12;const kind=u<bareP?0:u<bareP+pineP?2:1;
+  const W=2*r*(kind===2?.95:1),H=W*1.25*(kind===0?1.08:1);ps.set(x,gy-.05,z);q.setFromAxisAngle(up,R()*6.28);sc.set(W,H,W);mx.compose(ps,q,sc);const t=.88+R()*.2;
+  if(kind===0){mB.setMatrixAt(nb,mx);vB[nb]=Math.floor(R()*4);cl.setRGB(t,t*.98,t*.96);mB.setColorAt(nb,cl);nb++}
+  else{mG.setMatrixAt(ng,mx);vG[ng]=kind===2?2+Math.floor(R()*2):Math.floor(R()*2);cl.setRGB(t*.97,t,t*.95);mG.setColorAt(ng,cl);ng++}}
+ gB.setAttribute('aVar',new THREE.InstancedBufferAttribute(vB,1));gG.setAttribute('aVar',new THREE.InstancedBufferAttribute(vG,1));
+ mB.count=nb;mG.count=ng;for(const m of[mB,mG]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;m.castShadow=true;m.receiveShadow=true;m.computeBoundingSphere();scene.add(m)}};
 /* ---------- 시가지 자동 채우기(같은 외벽 디자인) ---------- */
 const boxGeo=(()=>{const g=new THREE.BoxGeometry(1,1,1);g.translate(0,.5,0);return g})();
 let cityMat=null;const cityMeshes=[];
@@ -3150,7 +3193,7 @@ void main(){
    if(!o.f&&o.tries<8){o.tries++;o.f=lmFoot(x,z,L.snap)}
    if(!o.g&&(o.f||o.tries>=8)){const f=o.f||{x,z,ang:0};const g=L.mk();g.position.set(f.x,groundY(f.x,f.z),f.z);g.rotation.y=-f.ang;g.userData.lm=L.k;g.traverse(m=>{m.userData.lm=L.k});LMG.add(g);o.g=g;o.cx=f.x;o.cz=f.z;kick()}
    if(o.g)lmHide(o.cx,o.cz,L.hide)}
-  /* 예전 단순 기호(상자·원뿔) 랜드마크는 실제 모양이 생기면 숨김 */const OLD={tsuten:'TSU',daibutsu:'TDJ',castle:'CASTLE'};const built=new Set();for(const k in OLD)if(lmDone[k]&&lmDone[k].g)built.add(OLD[k]);if(skyDone)built.add('SKY');for(const g of window.__LMOLD||[]){const v=!built.has(g.userData.key);if(g.visible!==v){g.visible=v;kick()}}}
+  /* 예전 단순 기호(상자·원뿔) 랜드마크는 실제 모양이 생기면 숨김 */const OLD={tsuten:'TSU',daibutsu:'TDJ',castle:'CASTLE'};const built=new Set();for(const k in OLD)if(lmDone[k]&&lmDone[k].g)built.add(OLD[k]);if(skyDone)built.add('SKY');for(const g of window.__LMOLD||[]){/* v29 지도용 큰 기호(실제 크기 아님)는 1인칭에서 숨김 — USJ 파란 공 등 */const v=!built.has(g.userData.key)&&!window.__FPON;if(g.visible!==v){g.visible=v;kick()}}}
  W.lmDone=lmDone;W.lmErr='';setInterval(()=>{try{lmTick()}catch(e){W.lmErr=String(e&&e.stack||e).slice(0,300)}},1500);
  /* ===== v22 오사카성 천수각 · 우메다 스카이빌딩 공중정원 — 실제 모양 ===== */
  function mkCastle(){const g=new THREE.Group();const stn=lmMat(0x77726a,{roughness:.95}),wht=lmMat(0xa8a49c,{roughness:.95}),grn=lmMat(0x4a8a74,{roughness:.55,metalness:.25}),au=new THREE.MeshStandardMaterial({color:0xd8b04a,metalness:.85,roughness:.28,emissive:0x2a1d00,emissiveIntensity:.5}),blk=lmMat(0x1c1c1f,{roughness:.5}),win=lmMat(0x2a2b2e,{roughness:.6});
