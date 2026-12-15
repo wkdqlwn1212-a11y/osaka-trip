@@ -3596,9 +3596,13 @@ void main(){
   for(let n=st;n>=1;n--)F.push({n,y0:B.g+(n-1)*fh,y1:B.g+n*fh,items:[]});for(let n=1;n<=sb;n++)F.push({n:-n,y0:null,y1:null,items:[]});const unk=[];
   for(const it of B.items){if(it.flUnk){unk.push(it);continue}const n=it.fl||1;let f=F.find(q=>q.n===n);if(!f){f={n,y0:n>0?B.g+(n-1)*fh:null,y1:n>0?B.g+n*fh:null,items:[]};F.push(f)}f.items.push(it)}
   F.sort((a,b)=>b.n-a.n);B.F=F;B.unk=unk;
-  let nm=pb&&pb.nm?pb.nm:(B.far&&B.far.nm)||'';if(!nm&&B.kind==='a'){const bm=B.A.raw.bm;const e=bm&&bm[B.bi];if(e&&e[0])nm=e[0]}if(!nm){const c=new Map();for(const it of B.items)if(it.bn)c.set(it.bn,(c.get(it.bn)||0)+1);let bc=0;for(const[k,v]of c)if(v>bc){bc=v;nm=k}}B.nm=nm;
+  let nm=pb&&pb.nm?pb.nm:(B.far&&B.far.nm)||'';if(!nm&&B.kind==='a'){const bm=B.A.raw.bm;const e=bm&&bm[B.bi];if(e&&e[0])nm=e[0]}const badBn=s=>/(筋|通り?|丁目|町|街|商店街|横丁)$|suji$|dori$|d[oō]ri\b|chome|street|avenue|arcade/i.test(String(s).trim());
+  const spread=s=>{let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const[k,T]of W.tiles){if(!T||!T.S)continue;for(const it of T.S){if(it.bn!==s)continue;x0=Math.min(x0,it.x);x1=Math.max(x1,it.x);z0=Math.min(z0,it.z);z1=Math.max(z1,it.z)}}return Math.max(x1-x0,z1-z0)};
+  /* 실제 건물(PLATEAU)에 이름이 없으면 같은 자리 OSM 건물 이름(예: 大丸心斎橋店 本館) */if(!nm&&B.kind==='p'){for(const A of loaded){if(!A.raw||!A.raw.bm||A.minx==null||B.cx<A.minx-5||B.cx>A.maxx+5||B.cz<A.minz-5||B.cz>A.maxz+5)continue;let bi=-1;try{bi=GFX.bAt(A,B.cx,B.cz,3)}catch(_){}if(bi>=0){const e=A.raw.bm[bi];if(e&&e[0]&&!badBn(e[0])){nm=e[0];break}}}}
+  /* 건물 안에 백화점·쇼핑몰 자체가 장소로 있으면 그 이름(+본관·남관 같은 동 이름) */if(!nm){const an=B.items.find(it=>/department|mall|shopping_cent/.test(it.cat||''));if(an){nm=an.ja;const gb=B.items.find(it=>it.bn&&/^(main|south|north|east|west|new)\s*(building|wing)|^annex|本館|南館|北館|新館|別館|東館|西館/i.test(it.bn));if(gb&&!nm.includes(gb.bn)&&!/館|Building|Wing/i.test(nm))nm+=' '+gb.bn.replace(/^Main Building$/i,'본관').replace(/^South (Building|Wing)$/i,'남관').replace(/^North (Building|Wing)$/i,'북관').replace(/^Annex$/i,'별관')}}
+  if(!nm){const c=new Map();for(const it of B.items)if(it.bn&&!badBn(it.bn))c.set(it.bn,(c.get(it.bn)||0)+1);let bc=0;for(const[k,v]of c)if(v>bc&&spread(k)<Math.max(220,B.r*3)){bc=v;nm=k}}B.nm=nm;
   /* v35 큰 건물: 주소에 같은 건물 이름이 적힌 가게는 옆 동(같은 건물의 다른 조각)에 찍혀 있어도 이 건물로 모음 */
-  if(nm&&nm.length>=2){const nk=s=>String(s||'').toLowerCase().replace(/[\s　・\-‐－()（）]/g,'');const k0=nk(nm);const have=new Set(B.items);const R2=Math.max(80,B.r+90);let add=0;
+  if(nm&&nm.length>=2&&!badBn(nm)&&spread(nm)<Math.max(260,B.r*3.2)){const nk=s=>String(s||'').toLowerCase().replace(/[\s　・\-‐－()（）]/g,'');const k0=nk(nm);const have=new Set(B.items);const R2=Math.max(80,B.r+90);let add=0;
    for(const[k,T]of W.tiles){if(!T||!T.S)continue;for(const it of T.S){if(have.has(it)||!it.bn)continue;if(Math.abs(it.x-B.cx)>R2||Math.abs(it.z-B.cz)>R2)continue;const kb=nk(it.bn);if(!(kb===k0||(k0.length>=3&&(kb.includes(k0)||k0.includes(kb)))))continue;have.add(it);B.items.push(it);add++;
     if(it.flUnk){unk.push(it);continue}const n=it.fl||1;let f=F.find(q=>q.n===n);if(!f){f={n,y0:n>0?B.g+(n-1)*(B.ht/Math.max(1,F.filter(q=>q.n>0).length)):null,y1:null,items:[]};if(f.y0!=null)f.y1=f.y0+B.ht/Math.max(1,F.filter(q=>q.n>0).length);F.push(f)}f.items.push(it)}}
    if(add){F.sort((a,b)=>b.n-a.n);B.addN=add}}}
@@ -3643,7 +3647,7 @@ body.app.shsheet #bpad{bottom:calc(var(--shV,110px) + 64px)}body.app.shsheet #bs
   const acts=`<div><button class="way" data-way="1">➕ 나만의 경유지로 넣기</button>${window.__nearOf?'<button class="way g" data-near="1">🔎 이 근처 가게·식당</button>':''}</div>`;
   pan.innerHTML=`<div class="h"><b>🏢 ${esc(nm)}</b>${B.kind==='l'&&LMI[B.lm]?'<button class="x" data-lmi="1" aria-label="자세히">ⓘ</button>':''}<button class="x" aria-label="닫기">✕</button></div><div class="m">${esc(meta)}${B.items.length&&B.kind!=='l'?` · 가게 ${B.items.length}곳`:''}</div>${rows}${acts}<div class="t">${tip}</div>`;
   const on=pan.querySelector('.r.on');if(on){const t=on.offsetTop-pan.clientHeight*.4;pan.scrollTop=Math.max(0,t)}}
- function sel(B,lv,fi){SEL.on=true;SEL.B=B;SEL.busy=0;fillB(B);ensureData(B);SEL.lv=lv||0;SEL.fi=fi!=null?fi:Math.max(0,B.F.findIndex(f=>f.n===1));SEL.shops=(B.F[SEL.fi]||{}).items||[];SEL.si=0;window.__BSELK=true;ui();applyU();render()}
+ function sel(B,lv,fi){try{if(document.body.classList.contains('shsheet')&&window.__sheet&&__sheet.state!=='peek')__sheet.snapTo('peek')}catch(_){}SEL.on=true;SEL.B=B;SEL.busy=0;fillB(B);ensureData(B);SEL.lv=lv||0;SEL.fi=fi!=null?fi:Math.max(0,B.F.findIndex(f=>f.n===1));SEL.shops=(B.F[SEL.fi]||{}).items||[];SEL.si=0;window.__BSELK=true;ui();applyU();render()}
  function off(){SEL.on=false;SEL.B=null;window.__BSELK=false;applyU();render()}
  /* 옆 건물: 지금 보는 방향 기준 왼쪽·오른쪽·앞·뒤로 가장 가까운 건물 */
  function neighbor(dir){const B=SEL.B;if(!B)return null;const fw=new THREE.Vector3();cam.getWorldDirection(fw);let fx=fw.x,fz=fw.z;const l=Math.hypot(fx,fz)||1;fx/=l;fz/=l;const rx=-fz,rz=fx;
