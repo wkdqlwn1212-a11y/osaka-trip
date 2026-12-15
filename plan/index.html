@@ -1526,7 +1526,7 @@ void main(){vec3 d=normalize(vD);float h=d.y;
   cl=mix(cl,cl*vec3(.25,.27,.33)+sL(vec3(0.22,0.15,0.11))*0.6,uNight);
   c=mix(c,cl,cov*(uEnvM>0.5?0.5:0.92));c=mix(c,uSunCol*0.9+uZen*0.2,ci*(1.0-uNight)*(uEnvM>0.5?0.0:1.0));}
  /* v21 환경조명용 하늘(그늘에 비치는 빛)은 채도를 낮춤 — 그늘진 길바닥·벽이 파랗게 보이던 원인 */
- if(uEnvM>0.5){float lum=dot(c,vec3(0.299,0.587,0.114));c=mix(vec3(lum),c,0.28);}
+ if(uEnvM>0.5){float lum=dot(c,vec3(0.299,0.587,0.114));c=mix(vec3(lum),c,0.12)*1.12;}/* v30 그늘이 남색으로 보이던 것 → 거의 중성 회색 하늘빛 */
  gl_FragColor=vec4(c,1.0);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
@@ -1671,7 +1671,7 @@ function roadMat27(){const m=new THREE.MeshLambertMaterial({polygonOffset:true,p
    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*uNightE*vNightPool*vec3(1.25,1.05,.85);')
    .replace('void main() {','float vNightPool=0.0;\nvoid main() {')};
  m.customProgramCacheKey=()=>'road27';return m}
-let RMAT27=null;G.RLIFT=RLIFT;
+let RMAT27=null;G.RLIFT=RLIFT;G.roadMat=()=>RMAT27||(RMAT27=roadMat27());
 G.roadNet=(d,cx,cz,SY,key)=>{if(!RMAT27)RMAT27=roadMat27();
  const CAR=t=>(t>=1&&t<=8)||(t>=14&&t<=17);const NM=new Map();const L=[];
  for(let li=0;li<d.r.length;li++){const r=d.r[li],t=r[0],n=r[1];const W=t===8?Math.max(RW[t]||0,10):RW[t];/* 보행자 거리는 건물 사이 전체가 포장이라 넓게(건물 밑은 안 보임) */if(!W||n<2)continue;const P=[];for(let i=0;i<n;i++)P.push([cx+r[2+i*2]/2,cz+r[3+i*2]/2,r[2+i*2]+','+r[3+i*2]]);
@@ -2164,7 +2164,7 @@ G.update=(now,camD)=>{const dt=Math.min(.1,(now-(tPrev||now))/1000);tPrev=now;{l
  U.uSunGlow.value.copy(A.sun).multiplyScalar(.5*Math.max(0,1-Math.abs(alt/RAD)/25)*(1-nAmt));
  scene.fog.color.copy(A.fog);scene.background.copy(A.fog);renderer.setClearColor(A.fog,1);
  const dens=(window.__FPON?3.1e-4:1.5/(camD*9+7000))*(1-.55*nAmt);/* v27 1인칭: 겨울 대기의 옅은 연무로 먼 건물이 흐려져 깊이감 */U.uFogDens.value=dens;scene.fog.near=0;scene.fog.far=3/dens;
- hemi.color.copy(A.hs);hemi.groundColor.copy(A.hg);hemi.intensity=A.hi*PI*.75;
+ hemi.color.copy(A.hs);hemi.groundColor.copy(A.hg);hemi.intensity=A.hi*PI*.92;
  const up=alt>-.035;const L=up?sunW:moonW;sun.color.copy(up?A.sun:new THREE.Color('#8fa4d6'));sun.intensity=(up?A.si:.12*nAmt)*PI*.75;
  for(const m of bmats)m.envMapIntensity=A.env;detMat.envMapIntensity=A.env*.8;
  renderer.toneMappingExposure=A.ex;
@@ -2789,7 +2789,7 @@ void main(){
   const I=L.inst;mk(G.body,M.body,I.vm,true);mk(G.front,M.front,I.vm);mk(G.pole,M.metal,I.park);mk(G.pole,M.metal,I.tpole);mk(G.pbox,M.pbox,I.park);mk(G.bike,M.bike,I.bike,true);mk(G.term,M.term,I.term);mk(G.stone,M.stone,I.stone);mk(G.hok,M.wood,I.hok);mk(G.plinth,M.stone,I.art);mk(G.blob,M.bronze,I.art);
   mk(G.board,M.term,I.board);mk(G.bpanel,M.bpanel,I.board);mk(G.bface,M.bface,I.board);mk(G.lamp,M.lamp,I.lamp);mk(G.booth,M.glass,I.booth);mk(G.broof,M.green,I.booth)}
  const AWM=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85,side:THREE.DoubleSide});
- W.mk=new Map();W.wl=new Map();const MKM=new THREE.MeshLambertMaterial({color:0xe9e9e4,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6});
+ W.mk=new Map();W.wl=new Map();W.pk=new Map();const MKM=new THREE.MeshLambertMaterial({color:0xe9e9e4,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6});
  /* v27 길 바닥이 거리에 따라 살짝 올라가므로(먼 곳 깜빡임 방지) 표시선도 똑같이 */MKM.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.y+='+(GFX.RLIFT||'0.0')+';')};MKM.customProgramCacheKey=()=>'mk27';
  const lantM=new THREE.MeshStandardMaterial({color:0xd42a1c,emissive:0xff4a26,emissiveIntensity:.55,roughness:.6});
  mat.onBeforeCompile=sh=>{try{GFX.fogify(sh)}catch(e){}sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>','#ifdef USE_MAP\n diffuseColor.a*=texture2D(map,vMapUv).r;\n#endif')};mat.customProgramCacheKey=()=>'wsg1';
@@ -2866,9 +2866,10 @@ void main(){
   let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const s of S.length?S:PB){x0=Math.min(x0,s.x);x1=Math.max(x1,s.x);z0=Math.min(z0,s.z);z1=Math.max(z1,s.z)}
   /* v25 실제 길 이름·횡단보도(OSM via Overture) */let RD={R:[],X:[]};try{const r=await fetch('../rd/'+k+'.json');if(r.ok){const rd=await r.json();const C=P=>{const o=[];for(let i=0;i<P.length;i+=2){const[x,z]=cv(P[i],P[i+1]);o.push(x,z)}return o};RD.R=(rd.R||[]).map(q=>({c:q[0],nm:q[1],en:q[2],ko:q[3],wd:q[4],fl:q[5],P:C(q[6])}));RD.X=(rd.X||[]).map(C)}}catch(e){}
   /* v26 길·건물 사이 실제 물건 */let IN=null;try{const r=await fetch('../in/'+k+'.json');if(r.ok){const d2=await r.json();IN={P:(d2.P||[]).map(p=>{const[x,z]=cv(p[1],p[2]);return[p[0],x,z,p[3]]}),L:(d2.L||[]).map(([c,P])=>{const o=[];for(let i=0;i<P.length;i+=2){const[x,z]=cv(P[i],P[i+1]);o.push(x,z)}return[c,o]})}}}catch(e){}
-  W.tiles.set(k,{S,O,PB,RD,IN,bb:[x0,x1,z0,z1],built:null})}
+  /* v30 실제 주차장·주차칸·자전거 주차장·광장(OSM via Overture) */let PK=[];try{const r=await fetch('../pk/'+k+'.json');if(r.ok){const d3=await r.json();PK=(d3.P||[]).map(([c,nm,P])=>{const o=[];for(let i=0;i<P.length;i+=2){const[x,z]=cv(P[i],P[i+1]);o.push(x,z)}return{c,nm,P:o}})}}catch(e){}
+  W.tiles.set(k,{S,O,PB,RD,IN,PK,bb:[x0,x1,z0,z1],built:null})}
  function needPT(T){/* 이 구역에 걸친 실제 건물 조각이 아직 안 들어왔으면 기다리기 */const PT=window.__PT;if(!PT||!PT.ready||!PT.ready())return'';const idx=PT.idx||null;return''}
- function build(k){const T=W.tiles.get(k);if(!T||(!T.S.length&&!(T.O&&T.O.length)&&!(T.PB&&T.PB.length)&&!(T.RD&&(T.RD.R.length||T.RD.X.length))&&!T.IN))return;const I=ptIndex();const sig=W.ptSig;if(T.built===sig)return;T.built=sig;try{applyPB(T,I)}catch(e){}
+ function build(k){const T=W.tiles.get(k);if(!T||(!T.S.length&&!(T.O&&T.O.length)&&!(T.PB&&T.PB.length)&&!(T.RD&&(T.RD.R.length||T.RD.X.length))&&!T.IN&&!(T.PK&&T.PK.length)))return;const I=ptIndex();const sig=W.ptSig;if(T.built===sig)return;T.built=sig;try{applyPB(T,I)}catch(e){}
   const old=W.meshes.get(k);if(old){scene.remove(old);old.traverse(o=>{if(o.geometry)o.geometry.dispose()});W.meshes.delete(k)}
   /* 가게 → 건물 벽 */const byEdge=new Map();let nOK=0,nNo=0;
   for(const it of T.S){const B=bldOf(I,it.x,it.z);if(!B){nNo++;continue}const E=edgesOf(I,B);if(!E.length){nNo++;continue}const e=pickEdge(E,it.x,it.z);if(!e){nNo++;continue}
@@ -2956,6 +2957,7 @@ void main(){
    for(const X of T.RD.X){/* 횡단보도: 길 방향과 나란한 흰 줄, 0.45m 간격 */for(let i=0;i+3<X.length;i+=2){const ax=X[i],az=X[i+1],bx=X[i+2],bz=X[i+3];const L=Math.hypot(bx-ax,bz-az);if(L<2||L>40)continue;const ux=(bx-ax)/L,uz=(bz-az)/L;for(let s=.3;s+.45<=L;s+=.9){const cx=ax+ux*(s+.225),cz=az+uz*(s+.225);quad(cx-uz*2,cz+ux*2,cx+uz*2,cz-ux*2,.225)}}}}
   let INR=null;if(T.IN){const RW2=null;const quad2=(ax,az,bx,bz,hw)=>{const dx=bx-ax,dz=bz-az,L=Math.hypot(dx,dz)||1;const nx=-dz/L*hw,nz=dx/L*hw;const ya=groundY(ax,az)+.035,yb=groundY(bx,bz)+.035;const v=MKP.length/3;MKP.push(ax+nx,ya,az+nz,bx+nx,yb,bz+nz,bx-nx,yb,bz-nz,ax-nx,ya,az-nz);MKI.push(v,v+1,v+2,v,v+2,v+3)};if(!T.inDone){INR=placeInfra(T,I,signs,rect,text,MKP,MKI,quad2);T.inR=INR;T.inDone=1}else{INR=placeInfra(Object.assign({},T,{IN:{P:T.IN.P.filter(p=>!INO[p[0]]),L:[]}}),I,signs,rect,text,MKP,MKI,quad2)}}
   const OL=placeObjs(T,I,signs,rect,text);
+  {const op=W.pk.get(k);if(op){scene.remove(op);op.geometry.dispose();W.pk.delete(k)}let pm=null;try{pm=placeParking(T,I,signs,rect,text,MKP,MKI)}catch(e){console.warn('pk',e)}if(pm){scene.add(pm);W.pk.set(k,pm)}}
   {const old=W.mk.get(k);if(old){scene.remove(old);old.geometry.dispose();W.mk.delete(k)}if(MKI.length){const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.Float32BufferAttribute(MKP,3));g2.setIndex(MKI);g2.computeBoundingSphere();const mm=new THREE.Mesh(g2,MKM);mm.renderOrder=1;scene.add(mm);W.mk.set(k,mm)}}
   {const ow=W.wl.get(k);if(ow){scene.remove(ow);ow.geometry.dispose();W.wl.delete(k)}const wm=buildWalls(T);if(wm){scene.add(wm);W.wl.set(k,wm)}}
   W.stat[k]={ok:nOK,no:nNo,signs:signs.length,q:nq,obj:OL.n,st:nST,inf:INR?INR.n:0};let BC=null;try{BC=buildBalc(T,I)}catch(e){console.warn('balc',e)}W.stat[k].bc=BC?BC.userData.balc:0;if(!nq&&!OL.n&&!(INR&&INR.n)&&!BC)return;if(gDirty){gTex.needsUpdate=true;gDirty=false}
@@ -2965,6 +2967,27 @@ void main(){
   if(nfr){const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(FP,3));sg.setAttribute('aUV',new THREE.Float32BufferAttribute(FUV,2));sg.setAttribute('aBox',new THREE.Float32BufferAttribute(FBX,4));sg.setAttribute('aFr',new THREE.Float32BufferAttribute(FFR,4));sg.setAttribute('aOH',new THREE.Float32BufferAttribute(FOH,4));sg.setAttribute('aMs',new THREE.Float32BufferAttribute(FMS,3));sg.setIndex(FIX);sg.computeBoundingSphere();const sm=new THREE.Mesh(sg,SFM);sm.userData={signs,qs:FQ};m.add(sm)}
   if(AWI.length){const ag=new THREE.BufferGeometry();ag.setAttribute('position',new THREE.Float32BufferAttribute(AWP,3));ag.setAttribute('color',new THREE.Float32BufferAttribute(AWC,3));ag.setIndex(AWI);ag.computeVertexNormals();m.add(new THREE.Mesh(ag,AWM))}
   addObjs(m,OL);addInfra(m,INR);if(BC)m.add(BC);W.stat[k].fr=nfr;scene.add(m);W.meshes.set(k,m);kick()}
+
+ /* v30 실제 주차장(바닥 아스팔트 + 'P' 간판·이름) · 주차칸 흰 선(실제 칸 모양 그대로) · 자전거 주차장(블록 바닥 + 駐輪場 간판) · 보행 광장(석재 타일) — 모두 OSM(Overture 경유) 실제 도형 */
+ function placeParking(T,I,signs,rect,text,MKP,MKI){if(!T.PK||!T.PK.length)return null;const PS=[],NS=[],AR=[],AK=[];
+  const lq=(ax,az,bx,bz,hw)=>{const dx=bx-ax,dz=bz-az,L=Math.hypot(dx,dz)||1;const nx=-dz/L*hw,nz=dx/L*hw;const ya=groundY(ax,az)+.035,yb=groundY(bx,bz)+.035;const v=MKP.length/3;MKP.push(ax+nx,ya,az+nz,bx+nx,yb,bz+nz,bx-nx,yb,bz-nz,ax-nx,ya,az-nz);MKI.push(v,v+1,v+2,v,v+2,v+3)};
+  let nS=0;
+  for(const q of T.PK){const P=q.P,n=P.length/2;if(n<3)continue;
+   if(q.c==='ps'){for(let i=0;i<n;i++){const j=(i+1)%n;lq(P[i*2],P[i*2+1],P[j*2],P[j*2+1],.05)}continue}
+   const t=q.c==='pl'?8:q.c==='bp'?9:7;const pts=[];for(let i=0;i<n;i++)pts.push(new THREE.Vector2(P[i*2],P[i*2+1]));let tri;try{tri=THREE.ShapeUtils.triangulateShape(pts,[])}catch(e){continue}
+   for(const tr of tri){const a=pts[tr[0]],b=pts[tr[1]],c=pts[tr[2]];const cr=(b.y-a.y)*(c.x-a.x)-(b.x-a.x)*(c.y-a.y);const o=cr>0?[a,b,c]:[a,c,b];for(const p of o){PS.push(p.x,groundY(p.x,p.y)-.006,p.y);NS.push(0,1,0);AR.push(p.x,p.y,1,t);AK.push(0,100,0)}}
+   if(q.c==='pl'||nS>=40)continue;
+   /* 간판: 길에 가장 가까운 변의 가운데, 길 쪽을 보게 */let be=null;for(let i=0;i<n;i++){const j=(i+1)%n;const mx=(P[i*2]+P[j*2])/2,mz=(P[i*2+1]+P[j*2+1])/2;const L=Math.hypot(P[j*2]-P[i*2],P[j*2+1]-P[i*2+1]);if(L<2.5)continue;const nr=nearRoad(T,mx,mz,30);const d=nr?nr.d:40;if(!be||d<be.d)be={i,j,mx,mz,d,L}}
+   if(!be)continue;let ex=P[be.j*2]-P[be.i*2],ez=P[be.j*2+1]-P[be.i*2+1];const el=Math.hypot(ex,ez)||1;ex/=el;ez/=el;let nx=ez,nz=-ex;let cx=0,cz=0;for(let i=0;i<n;i++){cx+=P[i*2];cz+=P[i*2+1]}cx/=n;cz/=n;if((be.mx-cx)*nx+(be.mz-cz)*nz<0){nx=-nx;nz=-nz}
+   const px=be.mx-nx*.35,pz=be.mz-nz*.35;if(solidAt(I,px,pz))continue;const g=groundY(px,pz);const si=signs.length;const cat=q.c==='bp'?'bicycle_parking':q.c==='mp'?'motorcycle_parking':'parking';signs.push({ja:q.nm||(q.c==='bp'?'駐輪場':'駐車場'),ko:'',cat,x:px,z:pz,fl:1,inf:1});
+   const nm=q.nm?cleanJa(q.nm).slice(0,12):'';for(const sg of[1,-1]){const F={mx:px,mz:pz,rx:nz*sg,rz:-nx*sg,nx:nx*sg,nz:nz*sg};
+   rect(F,-.05,.05,g,g+3.3,-.03,'#7d848a',si);
+   if(q.c==='pk'||q.c==='mp'){rect(F,-.48,.48,g+2.34,g+3.3,0,'#1f4fa3',si);rect(F,-.44,.44,g+2.38,g+3.26,.004,'#2a5db8',si);text(F,'P',-.22,g+2.46,.72,.01,'#ffffff',si,.8);
+    if(nm){const wn=Math.min(1.6,Math.max(.96,tw(nm,.17)+.18));rect(F,-wn/2,wn/2,g+2.0,g+2.32,0,'#ffffff',si);text(F,nm,-Math.min(tw(nm,.17),wn-.1)/2,g+2.07,.17,.006,'#1f2a3a',si,wn-.1)}}
+   else{const lab='駐輪場';const wl=tw(lab,.22)+.24;rect(F,-wl/2,wl/2,g+2.5,g+2.95,0,'#e9eef2',si);text(F,lab,-tw(lab,.22)/2,g+2.6,.22,.006,'#1f4fa3',si,wl)}}
+   nS++}
+  if(!PS.length)return null;const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(PS,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(NS,3));
+  geo.setAttribute('aR',new THREE.Float32BufferAttribute(AR,4));geo.setAttribute('aK',new THREE.Float32BufferAttribute(AK,3));geo.computeBoundingSphere();const me=new THREE.Mesh(geo,GFX.roadMat());me.receiveShadow=true;return me}
 
  /* v28 맨션 발코니·외부 복도(입체) — PLATEAU 용도가 '아파트·맨션'·'1층 가게+맨션'인 건물만, PLATEAU 지상 층수만큼.
     햇빛 쪽(남·동·서) 긴 벽 = 발코니(바닥판·난간·세대 칸막이·실외기), 반대쪽 긴 벽 = 외부 복도(콘크리트 난간). 일본 맨션의 일반 구조 */
@@ -3332,8 +3355,8 @@ void main(){
  setInterval(()=>{try{whereTick()}catch(e){}},800);
  /* ===== v26 길과 건물 사이의 실제 물건(OSM via Overture base/infrastructure): 신호등 1,646 · 횡단보도 지점 4,364 · 우체통 · 버스 정류장 · 가로등 · 벤치 · 볼라드 · 소화전 · 자판기 · 담장·울타리·생울타리·옹벽·가드레일 ===== */
  const INO={vending_machine:'vending_machine',information:'information',toilets:'toilets',bicycle_rental:'bicycle_rental',bicycle_parking:'bicycle_parking',artwork:'artwork'};
- const INLAB={traffic_signals:['🚦','신호등'],post_box:['📮','우체통(빨간 우체통)'],bus_stop:['🚏','버스 정류장'],street_lamp:['💡','가로등'],bench:['🪑','벤치'],bollard:['⬛','볼라드(차량 막이)'],fire_hydrant:['🧯','소화전'],power_pole:['⚡','전봇대'],waste_basket:['🗑','쓰레기통'],drinking_water:['🚰','음수대'],street_cabinet:['🔲','배전함'],stop:['🛑','일시정지(止まれ) 표지'],atm:['🏧','ATM'],viewpoint:['👀','전망 지점'],fountain:['⛲','분수']};
- const INNOTE={post_box:'우편 엽서는 여기 넣으면 돼요(국제 엽서 가능, 우표 필요).',traffic_signals:'일본 신호의 초록불은 파란빛에 가까워요(青信号).',bus_stop:'일본 버스는 보통 뒷문으로 타고 앞문으로 내리며 요금은 내릴 때 내요(노선마다 다름).',stop:'"止まれ"는 일시정지 — 보행자도 차가 멈추는지 확인하세요.',waste_basket:'일본은 길에 쓰레기통이 드물어요. 여기서 버리세요.'};
+ const INLAB={parking:['🅿️','주차장'],bicycle_parking:['🚲','자전거 주차장(駐輪場)'],motorcycle_parking:['🛵','오토바이 주차장'],traffic_signals:['🚦','신호등'],post_box:['📮','우체통(빨간 우체통)'],bus_stop:['🚏','버스 정류장'],street_lamp:['💡','가로등'],bench:['🪑','벤치'],bollard:['⬛','볼라드(차량 막이)'],fire_hydrant:['🧯','소화전'],power_pole:['⚡','전봇대'],waste_basket:['🗑','쓰레기통'],drinking_water:['🚰','음수대'],street_cabinet:['🔲','배전함'],stop:['🛑','일시정지(止まれ) 표지'],atm:['🏧','ATM'],viewpoint:['👀','전망 지점'],fountain:['⛲','분수']};
+ const INNOTE={parking:'지도(OSM)에 실제로 있는 주차장 자리예요. 일본 동네 주차장은 대부분 무인 코인 파킹(시간 요금, 입구 간판에 요금 표시).',bicycle_parking:'일본은 아무 데나 세운 자전거를 시가 수거해 가요. 자전거는 駐輪場에 세우세요.',post_box:'우편 엽서는 여기 넣으면 돼요(국제 엽서 가능, 우표 필요).',traffic_signals:'일본 신호의 초록불은 파란빛에 가까워요(青信号).',bus_stop:'일본 버스는 보통 뒷문으로 타고 앞문으로 내리며 요금은 내릴 때 내요(노선마다 다름).',stop:'"止まれ"는 일시정지 — 보행자도 차가 멈추는지 확인하세요.',waste_basket:'일본은 길에 쓰레기통이 드물어요. 여기서 버리세요.'};
  let IG=null;function inGeo(){if(IG)return IG;const mk=(w,h,d,y)=>{const g=new THREE.BoxGeometry(w,h,d);g.translate(0,y,0);return g};const cyl=(r,h,y,s)=>{const g=new THREE.CylinderGeometry(r,r,h,s||8);g.translate(0,y,0);return g};
   const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.3},o||{}));
   IG={pole:cyl(.09,5.2,2.6,8),head:mk(1.25,.38,.3,5.0),lampG:(()=>{const g=new THREE.CircleGeometry(.13,12);g.translate(-.4,5.0,.16);return g})(),lampY:(()=>{const g=new THREE.CircleGeometry(.13,12);g.translate(0,5.0,.16);return g})(),lampR:(()=>{const g=new THREE.CircleGeometry(.13,12);g.translate(.4,5.0,.16);return g})(),
