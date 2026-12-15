@@ -4827,11 +4827,11 @@ const PT=(()=>{const R={idx:null,live:new Map(),busy:0,last:0,pend:new Map(),on:
  vec3 opp=mix(vec3(.36,.34,.31),vec3(.52,.50,.46),fract(sd*17.3+bi*.13))*mix(1.0,.3,uNightE);/* 길 건너 건물이 비침 */
  vec3 env=ry>0.0?mix(opp,sky,smoothstep(.30,.75,ry)):mix(opp*.8,uGround*.45,smoothstep(0.0,-.3,ry));
  float cosT=clamp(dot(-V,Nw),0.0,1.0);float fres=.05+.95*pow(1.0-cosT,5.0);
- float wsel=fract(sd*4.9+bi*.37+fl*.61);
+ /* v32 창 안쪽 상태를 방 단위(2~3칸)로 묶고 건물마다 주된 모습을 두어 바코드처럼 보이던 것 해소 */float rmw=2.0+floor(fract(sd*3.3)*2.0);float wsel=fract(sd*4.9+floor(bi/rmw)*.37+fl*.61);
  /* v25 창 안쪽: 검은 구멍 대신 실제 생활감(커튼·블라인드·형광등) — 용도별 */
  vec3 cur=mix(vec3(.80,.76,.68),vec3(.88,.86,.82),fract(wsel*7.3));vec3 blind=vec3(.62,.64,.66)*(.9+.1*step(.5,fract(fy*fh/.07)));
- vec3 inside=wsel<.14?vec3(.06,.065,.07):wsel<.6?cur:wsel<.82?vec3(.30,.29,.27):vec3(.62,.58,.50);
- if(office||inst)inside=wsel<.12?vec3(.08,.09,.10):wsel<.7?blind:vec3(.58,.62,.66);
+ vec3 inside=wsel<.08?vec3(.10,.105,.11):wsel<.72?cur:wsel<.86?vec3(.34,.33,.31):vec3(.62,.58,.50);
+ if(office||inst)inside=wsel<.06?vec3(.10,.11,.12):wsel<.86?blind*(.95+.1*fract(fl*.37+sd)):vec3(.58,.62,.66);
  if(hotelB)inside=wsel<.2?vec3(.07,.07,.08):cur*.95;
  if(commB)inside=wsel<.15?vec3(.10,.10,.11):vec3(.66,.64,.60);
  if(curtain)inside=mix(vec3(.09,.10,.10),vec3(.16,.18,.18),fract(sd*9.1));
@@ -4927,7 +4927,7 @@ const PT=(()=>{const R={idx:null,live:new Map(),busy:0,last:0,pend:new Map(),on:
    sh.uniforms.uHor=GFX.U.uHor;sh.uniforms.uZen=GFX.U.uZen;sh.uniforms.uGround=GFX.U.uGround;sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uNightE;uniform vec3 uHor;uniform vec3 uZen;uniform vec3 uGround;varying float vBase;varying float vSeed;varying vec2 vInfo;varying vec4 vTint;varying vec3 vWP;varying vec3 vWN;')
     .replace('#include <map_fragment>','#include <map_fragment>\n'+FACADE)
     .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.0,.82,.55)*ng*.9+refl;');};
-  m.customProgramCacheKey=()=>'ptf31'+(map?1:0);return m}
+  m.customProgramCacheKey=()=>'ptf32'+(map?1:0);return m}
  const untex=facadeMat(null);
  const areaOf=k=>loaded.find(a=>a.key===k);
  /* OSM 상자 건물 숨기기(실제 건물이 들어온 자리) — 불러온 실제 건물을 내리면 되돌림 */
