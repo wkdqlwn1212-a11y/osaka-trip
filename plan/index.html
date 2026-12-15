@@ -1461,7 +1461,7 @@ function facadeMat(o){o=o||{};const m=new THREE.MeshStandardMaterial({vertexColo
  if(o.inst)m.defines={CITYI:1};
  m.onBeforeCompile=sh=>{fogify(sh);Object.assign(sh.uniforms,{uFac:{value:FAC.alb},uNrm:{value:FAC.nrm},uTile:{value:uTileV},uNight:U.uNight,uLit:U.uLit,uWinE:U.uWinE,uDbg:U.uDbg,uMute:U.uMute,uSelMode:U.uSelMode,uSelKind:U.uSelKind,uSelBid:U.uSelBid,uSelT:U.uSelT,uSelPos:U.uSelPos,uSelF:U.uSelF});
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+FAC_V).replace('#include <project_vertex>',FAC_V2);
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uMute;\n'+FAC_FP).replace('#include <color_fragment>','#include <color_fragment>\n'+FAC_F+"\nfloat hlK=smoothstep(0.42,0.52,vsat);float muK=uMute*(1.0-hlK);\nfloat gLm=dot(diffuseColor.rgb,vec3(0.299,0.587,0.114));\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.80+0.16*gLm),muK*0.9);\nfEm*=1.0-0.82*muK;\ndiffuseColor.rgb=mix(diffuseColor.rgb,vc*0.95,uMute*hlK*0.55);\nfEm+=vc*uMute*hlK*(0.06+0.40*uNight);\n/* v34 건물 고르기(OSM 건물) */if(uSelMode>.5&&uSelKind>1.5&&abs(vBid-uSelBid)<.5&&distance(vWP.xz,uSelPos.xy)<uSelPos.z){vec3 hb=vec3(.12,.55,1.0);if(uSelMode<1.5){diffuseColor.rgb=mix(diffuseColor.rgb,hb,.62+.22*uSelT);fEm+=hb*(.16+.4*uSelT);}else{bool inF=vWP.y>=uSelF.x&&vWP.y<uSelF.y;vec3 ha=vec3(1.0,.62,.05);if(inF){diffuseColor.rgb=mix(diffuseColor.rgb,ha,.74+.2*uSelT);fEm+=ha*(.22+.45*uSelT);}else{diffuseColor.rgb=mix(diffuseColor.rgb,hb,.36);fEm+=hb*.05;}}}\n")
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uMute;\n'+FAC_FP).replace('#include <color_fragment>','#include <color_fragment>\n'+FAC_F+"\nfloat hlK=smoothstep(0.42,0.52,vsat);float muK=uMute*(1.0-hlK);\nfloat gLm=dot(diffuseColor.rgb,vec3(0.299,0.587,0.114));\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(gLm)*1.04,muK*0.22);\nfEm*=1.0-0.15*muK;\ndiffuseColor.rgb=mix(diffuseColor.rgb,vc*0.95,uMute*hlK*0.55);\nfEm+=vc*uMute*hlK*(0.06+0.40*uNight);\n/* v34 건물 고르기(OSM 건물) */if(uSelMode>.5&&uSelKind>1.5&&abs(vBid-uSelBid)<.5&&distance(vWP.xz,uSelPos.xy)<uSelPos.z){vec3 hb=vec3(.12,.55,1.0);if(uSelMode<1.5){diffuseColor.rgb=mix(diffuseColor.rgb,hb,.62+.22*uSelT);fEm+=hb*(.16+.4*uSelT);}else{bool inF=vWP.y>=uSelF.x&&vWP.y<uSelF.y;vec3 ha=vec3(1.0,.62,.05);if(inF){diffuseColor.rgb=mix(diffuseColor.rgb,ha,.74+.2*uSelT);fEm+=ha*(.22+.45*uSelT);}else{diffuseColor.rgb=mix(diffuseColor.rgb,hb,.36);fEm+=hb*.05;}}}\n")
    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(mix(mix(roughnessFactor,0.07,glassM),0.42,signM),0.38,isMet);')
    .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(mix(metalnessFactor,0.5,glassM),0.6,isMet);')
    .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize((viewMatrix*vec4(nWd,0.0)).xyz);')
@@ -1897,7 +1897,7 @@ G.details=(A,d,key,info)=>{const SY=G.surfY;const rnd=rng(key.length*131+d.b.len
   mkInst(cylG,detMat,cans,(it,i,im)=>{Q.identity();V.set(it[0],it[1],it[2]);Sc.set(.32,1,.32);M4.compose(V,Q,Sc);im.setMatrixAt(i,M4);CL.set('#9da3a8');im.setColorAt(i,CL)},'pole',false);
   if(W.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(W,3));const ls=new THREE.LineSegments(g,wireMat);ls.renderOrder=2;scene.add(ls);DET.wire.push(ls)}}
  A.detN={roof:boxes.length+cyls.length,sign:signs.length,awn:awns.length}};
-let detVis={};const DK=MOB?.62:1;G.detLOD=camD=>{const want={roof:camD<2400*DK,sign:camD<1800*DK,awn:camD<1300*DK,pole:camD<1100*DK,wire:camD<650*DK};if(U.uMute.value>.5)for(const k in want)want[k]=false;for(const k in want){if(detVis[k]===want[k])continue;detVis[k]=want[k];for(const o of DET[k])o.visible=want[k]}};
+let detVis={};const DK=MOB?.62:1;G.detLOD=camD=>{const want={roof:camD<2400*DK,sign:camD<1800*DK,awn:camD<1300*DK,pole:camD<1100*DK,wire:camD<650*DK};for(const k in want){if(detVis[k]===want[k])continue;detVis[k]=want[k];for(const o of DET[k])o.visible=want[k]}};
 G.setMute=v=>{U.uMute.value=v;detVis={};kk()};
 /* ---------- 나무(공원 안, 인스턴스) ---------- */
 const treeGeo=(()=>{/* v20: 각진 덩어리 대신 울퉁불퉁한 둥근 수관 */const g=new THREE.IcosahedronGeometry(1,MOB?1:2);const p=g.attributes.position;const v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const n=Math.sin(v.x*5.1+v.y*3.7)*Math.cos(v.z*4.3-v.y*2.9)*.5+Math.sin(v.x*11.3-v.z*9.7)*.25;v.multiplyScalar(.9+.16*n);if(v.y<-.4)v.y=-.4+(v.y+.4)*.5;p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();g.translate(0,1,0);return g})();
@@ -3089,12 +3089,19 @@ void main(){
   let did=0;for(const k of want){const T=W.tiles.get(k);if(!T||did)continue;ptIndex();if(T.built===null||(T.built!==W.ptSig&&!ptBusy)){try{build(k)}catch(e){console.warn('간판',e)}did++}}
   for(const[k,m]of W.meshes){const on=want.has(k);m.visible=on;if(!on&&W.meshes.size>6){scene.remove(m);m.traverse(o=>{if(o.geometry)o.geometry.dispose()});W.meshes.delete(k);const T=W.tiles.get(k);if(T)T.built=null}}}
  setInterval(()=>{try{tick()}catch(e){}},400);
+ /* v35 PLATEAU 용도(공장·맨션·사무실·주택…)를 멀리서부터 미리 입힘 — 가까이 가서 간판 자료가 올 때 외벽이 바뀌지 않게 */
+ const PBD=new Set();let pbBusy=0;W.pbd=PBD;
+ function pbTick(){if(!W.idx)return;let x,z,alt;try{[x,z,alt]=centerXZ()}catch(e){return}if(alt>3400||pbBusy>1)return;const[lon,lat]=toLL(x,z);const reg=regOf(lat,lon);const[lo0,la0]=REG[reg];const kx=111320*Math.cos(la0*Math.PI/180);const wx=(lon-lo0)*kx,wz=-(lat-la0)*110950;const TS=W.idx.tile,R=window.__FPON?520:Math.min(1500,Math.max(650,alt*.8));
+  const ks=[];for(let i=Math.floor((wx-R)/TS);i<=Math.floor((wx+R)/TS);i++)for(let j=Math.floor((wz-R)/TS);j<=Math.floor((wz+R)/TS);j++){const k=reg+'_'+i+'_'+j;if(W.set.has(k)&&!PBD.has(k))ks.push([k,Math.hypot((i+.5)*TS-wx,(j+.5)*TS-wz)])}
+  ks.sort((a,b)=>a[1]-b[1]);for(const[k]of ks.slice(0,2)){PBD.add(k);pbBusy++;fetch('../pb/'+k+'.json').then(r=>r.ok?r.json():null).then(pb=>{if(!pb)return;const cv=(px,pz)=>toXZ(la0-pz/110950,lo0+px/kx);const PB=(pb.B||[]).map(q=>{const[x2,z2]=cv(q[0],q[1]);return{x:x2,z:z2,uc:q[2],st:q[3],nm:q[4],h:q[5],sb:q[6],ch:q[7]}});try{applyPB({PB},ptIndex())}catch(e){}}).catch(()=>{}).finally(()=>{pbBusy--})}}
+ setInterval(()=>{try{pbTick()}catch(e){}},900);
  /* 간판 누르기 → 무엇을 파는 가게인지 */
  const ray=new THREE.Raycaster();let down=null;addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY,e.timeStamp]},true);
  addEventListener('pointerup',e=>{/* v34 처리 지연(무거운 화면)과 상관없이 실제로 누른 시간으로 판단 */if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>8||e.timeStamp-down[2]>(e.pointerType==='touch'?560:1100))return;const cvs=e.target;if(!cvs||cvs.tagName!=='CANVAS')return;const rc=cvs.getBoundingClientRect();
   ray.setFromCamera(new THREE.Vector2((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1),cam);
   if(W.ib&&(W.ib.size||W.bd.size)){const hb=ray.intersectObjects([...W.ib.values(),...W.bd.values()],true)[0];if(hb&&hb.distance<120){let o=hb.object;while(o&&!o.userData.ib&&!o.userData.bd)o=o.parent;if(o){e.stopPropagation();if(o.userData.ib){const D=ibData()||[];const P=D.find(q=>q.k===o.userData.ib);if(P)lmCard(ibCardOf(P))}else{const L=o.userData.items||[];lmCard({t:'🏢 층별 안내',rows:L.map(it=>`<b>${it.fl<0?'B'+(-it.fl):(it.fl||1)+'F'}</b> ${esc(it.ko&&it.ko!==it.ja?it.ko:it.ja)} <span style="opacity:.7">${esc(it.ko&&it.ko!==it.ja?it.ja:'')} ${esc(KOC[it.cat]||'')}</span>${it.oh?' · 🕘 '+esc(it.oh):''}`),src:'OpenStreetMap(가게·층·영업시간)'})}return}}}
-  if(W.lmk&&W.lmk.children.length){const hl=ray.intersectObject(W.lmk,true)[0];if(hl&&hl.distance<900){let o=hl.object;while(o&&!o.userData.lm)o=o.parent;if(o&&LMI[o.userData.lm]){e.stopPropagation();lmCard(LMI[o.userData.lm]);return}}}
+  if(W.lmk&&W.lmk.children.length){const hl=ray.intersectObject(W.lmk,true)[0];if(hl){let o=hl.object;while(o&&!o.userData.lm)o=o.parent;const lk=o&&o.userData.lm;/* v35 층 자료가 있는 랜드마크(하루카스): 건물 고르기와 같게 — 색이 바뀌고 층별 안내 */if(lk&&LMF[lk]&&W.selLM&&hl.distance<6000){/* 앞에 간판·다른 건물이 있으면 그쪽 우선 */let occ=false;try{const ms=[...W.meshes.values()].filter(m=>m.visible);const hs=ray.intersectObjects(ms,true)[0];if(hs&&hs.distance<hl.distance)occ=true;if(!occ){const pb=pickB(ray);if(pb&&ray.ray.origin.distanceTo(pb.p)<hl.distance-2)occ=true}}catch(_){}
+   if(!occ){e.stopImmediatePropagation();W.selLM(lk,hl.point);return}}if(hl.distance<900&&lk&&LMI[lk]){e.stopPropagation();lmCard(LMI[lk]);return}}}
   if(W.fx&&W.fx.grp&&W.fx.grp.visible){const hf=ray.intersectObject(W.fx.grp,true)[0];if(hf&&hf.distance<400){let o=hf.object;while(o&&!o.userData.lm)o=o.parent;if(o&&LMI[o.userData.lm]){e.stopPropagation();lmCard(LMI[o.userData.lm]);return}}}
   const ms=[...W.meshes.values()].filter(m=>m.visible);const h=ray.intersectObjects(ms,true).find(x=>x.object.userData&&(x.object.userData.qs||x.object.userData.objs));
   if(!h||h.distance>140){/* v34 건물 고르기 */try{if(W.selTap&&W.selTap(ray,e)){e.stopImmediatePropagation()}}catch(err){console.warn('selTap',err)}return}
@@ -3272,6 +3279,77 @@ void main(){
   lmBox(g,8.4,1.0,8.4,0,0,0,stn);let y=1.0;for(let i=0;i<5;i++){const w=6.4-i*.38,h=i?4.6:5.4;lmBox(g,w,h,w,0,y,0,wd);for(const s of[-1,1]){lmBox(g,w*.62,h*.5,.06,0,y+h*.22,s*(w/2+.02),wl);lmBox(g,.06,h*.5,w*.62,s*(w/2+.02),y+h*.22,0,wl)}
    const ew=w+5.6-i*.45;lmBox(g,ew-.6,.45,ew-.6,0,y+h-.25,0,wd);lmFr(g,ew,ew,w*.72,w*.72,1.75,y+h+.15,rf);y+=h+1.6}
   lmCyl(g,.22,.32,12.6,y,8,br);for(let k=0;k<9;k++){const r=lmCyl(g,.95-k*.035,.95-k*.035,.12,y+2.2+k*.78,16,br)}const ho=new THREE.Mesh(new THREE.SphereGeometry(.45,12,8),br);ho.position.y=y+12.9;g.add(ho);return g}
+ 
+ /* ===== v35 아베노 하루카스(높이 300m) — 실제 바닥 모양(OSM 타워관·윙관) 위에 층 구성대로: 백화점(~16층 정원) → 오피스(~37층) → 호텔(~57층) → 58~60층 전망대(하늘정원 안뜰·통유리 회랑).
+    자료: OSM/Overture 바닥 모양·층수, rurubu 층 안내, 일본건설업연합회 BCS상 자료(3덩어리·트러스층 80·200·300m·서쪽 면과 고층부 10도 틀어짐), 호텔 19층 로비 약 100m·57층 ZK 약 270m, 23층 약 116m(한난대) ===== */
+ const HKD={"c":[1226.4,2642.7],"base":[[62.8,-5.2],[-15.3,-30.4],[-23.8,-25.2],[-40.9,53.3],[-7.9,61.0],[-5.5,52.6],[42.3,65.5]],"off":[[58.19,-5.43],[-0.43,-18.21],[-11.93,34.55],[46.69,47.33]],"hot":[[58.19,-5.43],[15.2,-14.8],[5.4,30.14],[48.39,39.52]],"cour":[[43.91,3.74],[24.37,-0.52],[19.68,20.97],[39.22,25.24]],"parts":[{"fl":2,"P":[[116.4,93.8],[125.2,96.2],[178.4,110.3],[216.8,127.5],[221.8,111.8],[228.2,92.0],[184.8,62.8],[180.5,60.3],[136.2,38.3],[130.3,54.5],[119.7,83.4],[117.3,90.7],[116.8,92.3]]},{"fl":2,"P":[[-5.5,52.6],[-7.9,61.0],[-2.9,62.3],[32.2,71.6],[36.8,72.8],[112.7,92.7],[113.8,89.5],[117.3,90.7],[119.7,83.4],[101.9,78.0],[100.5,82.4],[42.3,65.5]]},{"fl":9,"P":[[62.8,-5.2],[42.3,65.5],[100.5,82.4],[101.9,78.0],[119.7,83.4],[130.3,54.5],[136.2,38.3],[143.2,18.9],[137.0,16.9]]}]};
+ const HKF=[[-5,null,null],[-4,null,null],[-3,null,null],[-2,null,null],[-1,null,null],[1,0,6.5]];{let y=6.5;for(let n=2;n<=14;n++){HKF.push([n,y,y+5.04]);y+=5.04}HKF.push([15,72,80],[16,80,86],[17,86,92],[18,92,96],[19,96,102],[20,102,106]);y=106;for(let n=21;n<=36;n++){HKF.push([n,y,y+4.3]);y+=4.3}HKF.push([37,174.8,182]);y=182;for(let n=38;n<=55;n++){HKF.push([n,y,y+4.4]);y+=4.4}HKF.push([56,261.2,266],[57,266,272],[58,272,279],[59,279,285],[60,285,300])}
+ const HKT={'-2':['신선식품','あべの市場食堂(10~22시)'],'-1':['양과자·화과자·베이커리'],'1':['고급 부티크·액세서리'],'2':['화장품','전망대 당일권 판매(くつろぎの森)'],'3':['패션'],'4':['패션'],'5':['패션'],'6':['패션'],'7':['패션'],'8':['패션'],'9':['생활용품'],'10':['가구·인테리어'],'11':['시계·안경·보석'],'12':['식당가 하루카스 다이닝(11~23시)'],'13':['식당가 하루카스 다이닝'],'14':['식당가 하루카스 다이닝'],'15':['설비층(특고압 전기실) · 트러스층'],
+  '16':['하루카스 300 매표소·입구 → 60층 직행 엘리베이터','아베노 하루카스 미술관','바깥 정원(테라스)'],'17':['오피스 스카이 로비'],'18':['오피스'],'19':['호텔 프런트 로비(약 100m)','라이브 키친 COOKA','LOUNGE PLUS · BAR PLUS'],'20':['호텔'],'37':['설비층 · 트러스층'],'56':['설비층'],'57':['호텔 레스토랑 ZK(약 270m)'],'58':['하늘정원(天空庭園) — 지붕 없는 안뜰','카페'],'59':['기념품점','화장실'],'60':['천상회랑(天上回廊) — 바닥부터 천장까지 통유리 360°','서쪽 유리 바닥 구간']};
+ for(let n=21;n<=36;n++)HKT[n]=[n===23?'오피스 · 한난대 아베노 하루카스 캠퍼스(북동쪽)':'오피스'];for(let n=38;n<=55;n++)HKT[n]=['오사카 메리어트 미야코 호텔 객실'];
+ const HK_SRC='rurubu 층 안내 · aumo(백화점 층별, 바뀔 수 있음) · 일본건설업연합회 · GLTJP · 앱 장소 조사(하루카스 300 공식)';
+ Object.assign(LMI,{harukas:{t:'🏙 아베노 하루카스 · 하루카스 300 전망대',rows:['높이 300m · 지상 60층·지하 5층 · 2014년 3월 완공(다케나카 공무점, 외관 감수 세자르 펠리)','58~60층 「하루카스 300」: 60층 천상회랑(사방 통유리), 59층 기념품점, 58층 하늘정원(지붕 없는 안뜰)·카페','입구·매표소 16층 → 60층 직행 엘리베이터 · 9:00~22:00(최종 입장 21:30) · 성인 2,200엔(웹 사전 구매 1,980엔)','지하2~14층 긴테쓰 백화점(12~14층 식당가) · 16층 미술관 · 17·18·21~36층 오피스 · 19·20·38~55·57층 메리어트 미야코 호텔','3덩어리(백화점·오피스·호텔)를 쌓아 위로 갈수록 좁아지고, 설비·트러스층(15·37·56층)이 띠처럼 보여요','1월 해 지는 시각 약 17:10 — 16:30쯤 올라가면 노을과 야경을 둘 다 봐요'],src:HK_SRC}});
+ const LMF={harukas:{nm:'아베노 하루카스',meta:'지상 60층 · 지하 5층 · 300m · 덴노지역 바로 위',F:HKF,T:HKT}};W.LMF=LMF;
+ const HKV=`varying vec3 vHW;varying vec3 vHN;attribute float aZone;varying float vZone;`;
+ const HKFRAG=`
+ vec3 N=normalize(vHN);float wall=1.0-step(.6,abs(N.y));
+ vec2 tg=normalize(vec2(-N.z,N.x)+1e-6);float u=dot(vHW.xz,tg);float y=vHW.y-uHG;
+ float fh,y0;if(vZone>.5){fh=4.6;y0=0.0;}else if(y<6.5){fh=6.5;y0=0.0;}else if(y<72.0){fh=5.04;y0=6.5;}else if(y<80.0){fh=8.0;y0=72.0;}else if(y<106.0){fh=5.2;y0=80.0;}else if(y<174.8){fh=4.3;y0=106.0;}else if(y<182.0){fh=7.2;y0=174.8;}else if(y<261.2){fh=4.4;y0=182.0;}else if(y<272.0){fh=5.4;y0=261.2;}else{fh=6.5;y0=272.0;}
+ float fy=fract((y-y0)/fh);float fl=floor((y-y0)/fh)+y0;
+ float bay=vZone>.5?3.0:1.5;float bx=u/bay;float fx=fract(bx);float bi=floor(bx);
+ vec2 fw=max(fwidth(vec2(u,y)),vec2(1e-4));float aa=fw.x/bay*1.3,aay=fw.y/fh*1.3;
+ float mw=vZone>.5?.06:.075;float mull=1.0-smoothstep(mw-aa,mw+aa,min(fx,1.0-fx));mull=mix(mull,mw*2.0,smoothstep(.12,.45,aa));
+ float sw=vZone>.5?.30:(y>272.0?.06:.16);float slab=1.0-smoothstep(sw-aay,sw+aay,fy);slab=mix(slab,sw,smoothstep(.12,.45,aay));
+ float mech=(vZone<.5&&((y>72.0&&y<80.0)||(y>174.8&&y<182.0)||(y>261.2&&y<266.0)))?1.0:0.0;
+ vec3 glass=vZone>.5?vec3(.38,.42,.45):y>272.0?vec3(.50,.60,.67):y>182.0?vec3(.34,.42,.49):y>80.0?vec3(.31,.39,.46):vec3(.34,.40,.45);
+ vec3 c=mix(glass,vec3(.66,.69,.71),slab);c=mix(c,vec3(.86,.88,.89),mull);
+ float lv=step(.5,fract(y*1.6));vec3 mc=mix(vec3(.40,.43,.46),vec3(.60,.63,.66),lv);c=mix(c,mc,mech);
+ if(y<4.2&&vZone<1.5){c=mix(c,vec3(.30,.34,.37),.35);}
+ float gl=(1.0-mull)*(1.0-slab)*(1.0-mech)*wall;
+ if(wall>.5)diffuseColor.rgb=c;
+ float hs=fract(sin(dot(vec2(bi,fl*1.7+vZone*31.0),vec2(12.9898,78.233)))*43758.5453);
+ float litP=y>272.0?1.0:(y>182.0&&y<261.2)?.58:(y<80.0||vZone>.5)?.9:.42;float on=step(hs,litP);on=mix(on,litP,smoothstep(.2,.6,aa));
+ vec3 wc=y>272.0?vec3(1.0,.96,.88):(y>182.0&&y<261.2)?vec3(1.0,.76,.48):vec3(.86,.92,1.0);
+ vec3 hEm=wc*gl*on*uNight*(y>272.0?1.5:(y<80.0||vZone>.5)?1.1:.75);
+ float hGl=gl;
+ if(uSelMode>.5&&uSelKind>2.5&&distance(vHW.xz,uSelPos.xy)<uSelPos.z){vec3 hb=vec3(.12,.55,1.0);if(uSelMode<1.5){diffuseColor.rgb=mix(diffuseColor.rgb,hb,.62+.22*uSelT);hEm+=hb*(.16+.4*uSelT);}else{bool inF=vHW.y>=uSelF.x&&vHW.y<uSelF.y;vec3 ha=vec3(1.0,.62,.05);if(inF){diffuseColor.rgb=mix(diffuseColor.rgb,ha,.74+.2*uSelT);hEm+=ha*(.22+.45*uSelT);}else{diffuseColor.rgb=mix(diffuseColor.rgb,hb,.36);hEm+=hb*.05;}}}
+ `;
+ let hkMatC=null;function hkMat(){if(hkMatC)return hkMatC;const U=GFX.U;const m=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.35,metalness:.35,envMapIntensity:1.0});
+  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{uHG:m.userData.uHG,uNight:U.uNight,uSelMode:U.uSelMode,uSelKind:U.uSelKind,uSelT:U.uSelT,uSelPos:U.uSelPos,uSelF:U.uSelF});
+   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+HKV).replace('#include <project_vertex>','#include <project_vertex>\nvHW=(modelMatrix*vec4(transformed,1.0)).xyz;vHN=normalize(mat3(modelMatrix)*objectNormal);vZone=aZone;');
+   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vHW;varying vec3 vHN;varying float vZone;uniform float uHG,uNight,uSelMode,uSelKind,uSelT;uniform vec3 uSelPos,uSelF;')
+    .replace('#include <color_fragment>','#include <color_fragment>\n'+HKFRAG)
+    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(.55,.08,hGl);')
+    .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(.2,.42,hGl);')
+    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=hEm;')};
+  m.userData.uHG={value:0};m.customProgramCacheKey=()=>'hk35';hkMatC=m;return m}
+ function hkPrism(L,P,y0,y1,zone,inner){/* 다각형 기둥 벽(평평한 면) — inner면 안뜰 쪽을 향함 */const n=P.length;let sa=0;for(let i=0,j=n-1;i<n;j=i++)sa+=(P[j][0]+P[i][0])*(P[j][1]-P[i][1]);const ori=(sa>0?-1:1)*(inner?-1:1);
+  for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n];const dx=b[0]-a[0],dz=b[1]-a[1];const l=Math.hypot(dx,dz)||1;let nx=dz/l*ori,nz=-dx/l*ori;
+   const q=[[a[0],y0,a[1]],[b[0],y0,b[1]],[b[0],y1,b[1]],[a[0],y1,a[1]]];/* 삼각형 방향을 법선에 맞춤 */const t1=[q[0],q[1],q[2]],t2=[q[0],q[2],q[3]];
+   for(const t of[t1,t2]){const ux=t[1][0]-t[0][0],uy=t[1][1]-t[0][1],uz=t[1][2]-t[0][2],vx=t[2][0]-t[0][0],vy=t[2][1]-t[0][1],vz=t[2][2]-t[0][2];const cx=uy*vz-uz*vy,cz=ux*vy-uy*vx;if(cx*nx+cz*nz<0){const s=t[1];t[1]=t[2];t[2]=s}for(const p of t){L.p.push(p[0],p[1],p[2]);L.n.push(nx,0,nz);L.z.push(zone)}}}}
+ function hkCap(L,P,y,holes,down){const c=P.map(p=>new THREE.Vector2(p[0],p[1]));const hs=(holes||[]).map(h=>h.map(p=>new THREE.Vector2(p[0],p[1])));const tri=THREE.ShapeUtils.triangulateShape(c,hs);const all=c.concat(...hs);
+  for(const t of tri){let a=all[t[0]],b=all[t[1]],d=all[t[2]];const ny=(b.x-a.x)*(d.y-a.y)-(d.x-a.x)*(b.y-a.y);/* 위를 보게(아래면 반대) */if((ny>0)!==!!down){const s=b;b=d;d=s}for(const p of[a,b,d]){L.p.push(p.x,y,p.y);L.n.push(0,down?-1:1,0);L.z.push(0)}}}
+ function hkGeo(L){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(L.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(L.n,3));g.setAttribute('aZone',new THREE.Float32BufferAttribute(L.z,1));g.computeBoundingSphere();return g}
+ function mkHarukas(){const g=new THREE.Group();const D=HKD;const Wl={p:[],n:[],z:[]},Rf={p:[],n:[],z:[]},Gd={p:[],n:[],z:[]},Dk={p:[],n:[],z:[]};
+  hkPrism(Wl,D.base,-1,80,0);hkCap(Rf,D.base,80);
+  hkPrism(Wl,D.off,80,182,0);hkCap(Rf,D.off,182);
+  hkPrism(Wl,D.hot,182,272,0);
+  hkPrism(Wl,D.hot,272,300,0);hkPrism(Wl,D.cour,272,300,0,true);hkCap(Rf,D.hot,300,[D.cour]);hkCap(Dk,D.cour,272.6);
+  for(const p of D.parts){const h=Math.max(6,p.fl*4.6);hkPrism(Wl,p.P,-1,h,1);hkCap(Rf,p.P,h)}
+  /* 16층 바깥 정원(백화점 지붕 서·남쪽) — 오피스 덩어리 밖 띠에 심은 줄 */{const P=D.base,O=D.off;const cxo=O.reduce((s,p)=>s+p[0],0)/4,czo=O.reduce((s,p)=>s+p[1],0)/4;
+   for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];const l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<12)continue;const mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2;if(Math.hypot(mx-cxo,mz-czo)<26)continue;
+    const ux=(b[0]-a[0])/l,uz=(b[1]-a[1])/l;let nx=-uz,nz=ux;if((cxo-mx)*nx+(czo-mz)*nz<0){nx=-nx;nz=-nz}const w=3.2,o=2.2;
+    const q=[[a[0]+ux*3+nx*o,a[1]+uz*3+nz*o],[b[0]-ux*3+nx*o,b[1]-uz*3+nz*o],[b[0]-ux*3+nx*(o+w),b[1]-uz*3+nz*(o+w)],[a[0]+ux*3+nx*(o+w),a[1]+uz*3+nz*(o+w)]];hkPrism(Gd,q,80,80.9,0);hkCap(Gd,q,80.9)}}
+  const wm=hkMat();const walls=new THREE.Mesh(hkGeo(Wl),wm);walls.castShadow=true;walls.receiveShadow=true;g.add(walls);
+  const rm=lmMat(0x8c9095,{roughness:.9,flatShading:false});const roofs=new THREE.Mesh(hkGeo(Rf),rm);roofs.receiveShadow=true;g.add(roofs);
+  const gm=lmMat(0x4f7a3e,{roughness:.95,flatShading:false});const gd=new THREE.Mesh(hkGeo(Gd),gm);g.add(gd);
+  const dm=lmMat(0x9a7b5a,{roughness:.8,flatShading:false});const dk=new THREE.Mesh(hkGeo(Dk),dm);g.add(dk);
+  /* 하늘정원(58층) 안뜰: 나무 데크 + 화단 + 가장자리 유리 난간 */{const C=D.cour;const cx=C.reduce((s,p)=>s+p[0],0)/4,cz=C.reduce((s,p)=>s+p[1],0)/4;const ax=C[0][0]-C[1][0],az=C[0][1]-C[1][1];const ang=Math.atan2(az,ax);
+   for(const[dx,dz]of[[-6,-5],[6,-5],[-6,5],[6,5],[0,0]]){const m=new THREE.Mesh(new THREE.BoxGeometry(3.4,.8,3.4),gm);const c=Math.cos(ang),s=Math.sin(ang);m.position.set(cx+dx*c-dz*s,273,cz+dx*s+dz*c);m.rotation.y=-ang;g.add(m)}}
+  /* 꼭대기 가장자리 난간(엣지 더 하루카스 길) */{const P=D.hot;const rl=lmMat(0xd9dde0,{roughness:.4,metalness:.6});for(let i=0;i<4;i++){const a=P[i],b=P[(i+1)%4];const l=Math.hypot(b[0]-a[0],b[1]-a[1]);const m=new THREE.Mesh(new THREE.BoxGeometry(l,1.1,.12),rl);m.position.set((a[0]+b[0])/2,300.55,(a[1]+b[1])/2);m.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);g.add(m)}}
+  g.userData.hkMat=wm;g.onBeforeRender=()=>{};walls.onBeforeRender=()=>{wm.userData.uHG.value=g.position.y};return g}
+
+ LMK.push({k:'harukas',xz:[1226.4,2642.7],nofoot:1,hidePoly:[[1343.7,2733.4],[1342.8,2736.5],[1351.7,2738.9],[1404.8,2753.1],[1443.2,2770.2],[1454.7,2734.7],[1411.2,2705.5],[1406.9,2703.0],[1362.6,2681.0],[1369.6,2661.7],[1363.4,2659.7],[1289.2,2637.5],[1285.3,2636.3],[1236.4,2620.4],[1232.8,2619.2],[1228.9,2618.0],[1211.1,2612.3],[1208.2,2614.2],[1204.6,2616.7],[1203.3,2617.5],[1202.6,2617.5],[1200.1,2628.0],[1185.5,2696.0],[1218.5,2703.7],[1223.5,2705.0],[1258.6,2714.3],[1263.2,2715.5],[1339.1,2735.5],[1340.2,2732.2]],mk:()=>mkHarukas()});
  const LMG=new THREE.Group();scene.add(LMG);W.lmk=LMG;const lmDone={};
  function lmFoot(x,z,r){/* 실제 건물(PLATEAU) 바닥 모양에서 중심·방향 찾기 */const PT=window.__PT;let best=null,bd=1e9;if(PT&&PT.live)for(const[id,T]of PT.live){if(!T.b||!T.mesh)continue;const bb=T.e.bb;if(x<bb[0]-60||x>bb[1]+60||z<bb[2]-60||z>bb[3]+60)continue;for(const b of T.b){const d=Math.hypot(b[2]-x,b[3]-z);if(d<r&&d<bd&&b[6]&&b[6].length>=6){bd=d;best=b}}}
   if(!best)return null;const h=best[6];let L=0,ang=0;for(let i=0;i<h.length/2;i++){const j=(i+1)%(h.length/2);const dx=h[j*2]-h[i*2],dz=h[j*2+1]-h[i*2+1];const l=Math.hypot(dx,dz);if(l>L){L=l;ang=Math.atan2(dz,dx)}}return{x:best[2],z:best[3],ang}}
@@ -3280,12 +3358,17 @@ void main(){
    A.raw.b.forEach((b,bi)=>{if(A._lmh&&A._lmh.has(bi))return;const n=b[1]&4095;if(!n)return;let cx=0,cz=0;for(let j=0;j<n;j++){cx+=A.cx+b[2+j*2]/2;cz+=A.cz+b[3+j*2]/2}cx/=n;cz/=n;if(Math.hypot(cx-x,cz-z)>=r)return;const s=A.bv[bi],c=A.bpp&&A.bpp[bi]?3*n+2:2*n+2;if(s==null||s+c>P.count)return;
     const x0=P.array[s*3],y0=P.array[s*3+1]-500,z0=P.array[s*3+2];for(let i=s;i<s+c;i++){P.array[i*3]=x0;P.array[i*3+1]=y0;P.array[i*3+2]=z0}ch=true;(A._lmh||(A._lmh=new Set())).add(bi);const rv=A.rv&&A.rv.get(bi);if(rv&&A.roofMesh){const RP=A.roofMesh.geometry.attributes.position;for(let i=rv[0];i<rv[0]+rv[1];i++)RP.array[i*3+1]=-9000;RP.needsUpdate=true}});if(ch)P.needsUpdate=true}
   if(!keepXB)try{const XB=window.__XBG||{};for(const k in XB){const o=XB[k];if(!o||!o.isObject3D)continue;const bx=new THREE.Box3().setFromObject(o);const c=bx.getCenter(new THREE.Vector3());if(Math.hypot(c.x-x,c.z-z)<r)o.visible=false}}catch(e){}}
- function lmTick(){let cx,cz;try{[cx,cz]=centerXZ()}catch(e){return}for(const L of LMK){const[x,z]=toXZ(L.ll[0],L.ll[1]);const d=Math.hypot(cx-x,cz-z);if(d>4500)continue;let o=lmDone[L.k];
-   if(!o){const f=lmFoot(x,z,L.snap);o=lmDone[L.k]={g:null,tries:0,f};}
+ /* v35 바닥 모양(다각형) 안에 중심이 있는 OSM 건물 숨기기 — 하루카스 전체 외곽(타워관+윙관)을 300m 한 덩어리로 세우던 상자 */
+ function lmHidePoly(Pl){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const[x,z]of Pl){x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}const inP=(x,z)=>{let c=false;for(let i=0,j=Pl.length-1;i<Pl.length;j=i++){const xi=Pl[i][0],zi=Pl[i][1],xj=Pl[j][0],zj=Pl[j][1];if(((zi>z)!==(zj>z))&&(x<(xj-xi)*(z-zi)/(zj-zi)+xi))c=!c}return c};
+  for(const A of loaded){if(!A.raw||!A.raw.b||!A.bg||A.bv==null)continue;if(A.maxx!=null&&(A.maxx<x0||A.minx>x1||A.maxz<z0||A.minz>z1))continue;const P=A.bg.attributes.position;let ch=false;
+   A.raw.b.forEach((b,bi)=>{if(A._lmh&&A._lmh.has(bi))return;const n=b[1]&4095;if(!n)return;let cx=0,cz=0;for(let j=0;j<n;j++){cx+=A.cx+b[2+j*2]/2;cz+=A.cz+b[3+j*2]/2}cx/=n;cz/=n;if(cx<x0||cx>x1||cz<z0||cz>z1||!inP(cx,cz))return;const s=A.bv[bi],c=A.bpp&&A.bpp[bi]?3*n+2:2*n+2;if(s==null||s+c>P.count)return;
+    const xa=P.array[s*3],ya=P.array[s*3+1]-500,za=P.array[s*3+2];for(let i=s;i<s+c;i++){P.array[i*3]=xa;P.array[i*3+1]=ya;P.array[i*3+2]=za}ch=true;(A._lmh||(A._lmh=new Set())).add(bi);const rv=A.rv&&A.rv.get(bi);if(rv&&A.roofMesh){const RP=A.roofMesh.geometry.attributes.position;for(let i=rv[0];i<rv[0]+rv[1];i++)RP.array[i*3+1]=-9000;RP.needsUpdate=true}});if(ch)P.needsUpdate=true}}
+ function lmTick(){let cx,cz;try{[cx,cz]=centerXZ()}catch(e){return}for(const L of LMK){const[x,z]=L.xz||toXZ(L.ll[0],L.ll[1]);const d=Math.hypot(cx-x,cz-z);if(d>4500&&!L.xz)continue;let o=lmDone[L.k];
+   if(!o){const f=L.nofoot?{x,z,ang:0}:lmFoot(x,z,L.snap);o=lmDone[L.k]={g:null,tries:0,f};}
    if(!o.f&&o.tries<8){o.tries++;o.f=lmFoot(x,z,L.snap)}
    if(!o.g&&(o.f||o.tries>=8)){const f=o.f||{x,z,ang:0};const g=L.mk();g.position.set(f.x,groundY(f.x,f.z),f.z);g.rotation.y=-f.ang;g.userData.lm=L.k;g.traverse(m=>{m.userData.lm=L.k});LMG.add(g);o.g=g;o.cx=f.x;o.cz=f.z;kick()}
-   if(o.g)lmHide(o.cx,o.cz,L.hide)}
-  /* 예전 단순 기호(상자·원뿔) 랜드마크는 실제 모양이 생기면 숨김 */const OLD={tsuten:'TSU',daibutsu:'TDJ',castle:'CASTLE'};const built=new Set();for(const k in OLD)if(lmDone[k]&&lmDone[k].g)built.add(OLD[k]);if(skyDone)built.add('SKY');for(const g of window.__LMOLD||[]){/* v29 지도용 큰 기호(실제 크기 아님)는 1인칭에서 숨김 — USJ 파란 공 등 */const v=!built.has(g.userData.key)&&!window.__FPON;if(g.visible!==v){g.visible=v;kick()}}}
+   if(o.g){if(L.hidePoly)lmHidePoly(L.hidePoly);else lmHide(o.cx,o.cz,L.hide)}}
+  /* 예전 단순 기호(상자·원뿔) 랜드마크는 실제 모양이 생기면 숨김 */const OLD={tsuten:'TSU',daibutsu:'TDJ',castle:'CASTLE',harukas:'HARUKAS'};const built=new Set();for(const k in OLD)if(lmDone[k]&&lmDone[k].g)built.add(OLD[k]);if(skyDone)built.add('SKY');for(const g of window.__LMOLD||[]){/* v29 지도용 큰 기호(실제 크기 아님)는 1인칭에서 숨김 — USJ 파란 공 등 */const v=!built.has(g.userData.key)&&!window.__FPON;if(g.visible!==v){g.visible=v;kick()}}}
  W.lmDone=lmDone;W.lmErr='';setInterval(()=>{try{lmTick()}catch(e){W.lmErr=String(e&&e.stack||e).slice(0,300)}},1500);
  /* ===== v22 오사카성 천수각 · 우메다 스카이빌딩 공중정원 — 실제 모양 ===== */
  function mkCastle(){const g=new THREE.Group();const stn=lmMat(0x77726a,{roughness:.95}),wht=lmMat(0xa8a49c,{roughness:.95}),grn=lmMat(0x4a8a74,{roughness:.55,metalness:.25}),au=new THREE.MeshStandardMaterial({color:0xd8b04a,metalness:.85,roughness:.28,emissive:0x2a1d00,emissiveIntensity:.5}),blk=lmMat(0x1c1c1f,{roughness:.5}),win=lmMat(0x2a2b2e,{roughness:.6});
@@ -3471,15 +3554,18 @@ void main(){
  const isHidA=(A,bi)=>{const P=A.bg&&A.bg.attributes.position;if(!P||A.bv==null)return false;const s=A.bv[bi],a=P.array;return a[s*3]===a[s*3+3]&&a[s*3+1]===a[s*3+4]&&a[s*3+2]===a[s*3+5]};
  const flN=n=>n<0?'B'+(-n):n+'F';
  function bFromPT(id,i){const PT=window.__PT;const T=PT&&PT.live.get(id);const b=T&&T.b&&T.b[i];if(!b||!b[6])return null;const h=b[6];let r=0;for(let k=0;k<h.length;k+=2)r=Math.max(r,Math.hypot(h[k]-b[2],h[k+1]-b[3]));
-  return{kind:'p',key:'p'+id+'_'+i,cx:b[2],cz:b[3],g:groundY(b[2],b[3]),ht:b[5]||8,hull:h,r,seed:bSeed(b[2],b[3]),pbB:b}}
+  return{kind:'p',key:'p'+id+'_'+i,cx:b[2],cz:b[3],g:groundY(b[2],b[3]),ht:b[5]||8,hull:h,r,seed:T.sdq?T.sdq[i]/65535:bSeed(b[2],b[3]),pbB:b,far:PT.farB?PT.farB(id,i):null}}
+ function bFromFar(id,i){const PT=window.__PT;const f=PT&&PT.farB&&PT.farB(id,i);if(!f)return null;const h=f.hull;let r=0;for(let k=0;k<h.length;k+=2)r=Math.max(r,Math.hypot(h[k]-f.cx,h[k+1]-f.cz));return{kind:'p',key:'p'+id+'_'+i,cx:f.cx,cz:f.cz,g:groundY(f.cx,f.cz),ht:f.ht||8,hull:h,r,seed:f.seed,pbB:null,far:f}}
  function bFromA(A,bi){const b=A.raw&&A.raw.b&&A.raw.b[bi];if(!b)return null;const n=b[1]&4095;const h=[];let cx=0,cz=0;for(let i=0;i<n;i++){const x=A.cx+b[2+i*2]/2,z=A.cz+b[3+i*2]/2;h.push(x,z);cx+=x/n;cz+=z/n}let r=0;for(let k=0;k<h.length;k+=2)r=Math.max(r,Math.hypot(h[k]-cx,h[k+1]-cz));
   return{kind:'a',key:'a'+A.key+'_'+bi,A,bi,cx,cz,g:A.bgc?A.bgc[bi]:groundY(cx,cz),ht:A.bh?A.bh[bi]:9,hull:h,r}}
  /* 화면을 누른 곳의 건물(실제 건물 PLATEAU 우선, 없으면 OSM) */
  function pickB(ray){const PT=window.__PT;const objs=[],info=new Map();
   if(PT&&PT.live)for(const[id,T]of PT.live)if(T.mesh&&T.mesh.visible){objs.push(T.mesh);info.set(T.mesh,{T,id})}
+  if(PT&&PT.farMeshes)for(const F of PT.farMeshes()){objs.push(F.mesh);info.set(F.mesh,{F})}
   for(const A of loaded){if(A.bmesh&&A.bmesh.visible){objs.push(A.bmesh);info.set(A.bmesh,{A})}if(A.roofMesh&&A.roofMesh.visible){objs.push(A.roofMesh);info.set(A.roofMesh,{A,roof:1})}}
   ray.far=6000;let hs=[];try{hs=ray.intersectObjects(objs,false)}catch(e){}ray.far=Infinity;
   for(const h of hs){const m=info.get(h.object);if(!m||h.faceIndex==null)continue;const g=h.object.geometry;const vi=g.index?g.index.array[h.faceIndex*3]:h.faceIndex*3;
+   if(m.F){const L=m.F.b;let lo=0,hi=L.length-1,f=-1;while(lo<=hi){const md=(lo+hi)>>1;if(L[md][0]<=vi){f=md;lo=md+1}else hi=md-1}while(f>0&&L[f][1]===0)f--;if(f<0||vi>=L[f][0]+L[f][1])continue;const B=bFromFar(m.F.q.id,f);if(B)return{B,p:h.point};continue}
    if(m.T){const L=m.T.b;if(!L)continue;let lo=0,hi=L.length-1,f=-1;while(lo<=hi){const md=(lo+hi)>>1;if(L[md][0]<=vi){f=md;lo=md+1}else hi=md-1}
     if(f<0||vi>=L[f][0]+L[f][1]){f=L.findIndex(b=>vi>=b[0]&&vi<b[0]+b[1])}if(f<0)continue;const B=bFromPT(m.id,f);if(B)return{B,p:h.point}}
    else{const A=m.A;let bi=-1;if(m.roof){if(A.rv)for(const[k,v]of A.rv)if(vi>=v[0]&&vi<v[0]+v[1]){bi=k;break}}else{const bv=A.bv;let lo=0,hi=bv.length-1;while(lo<=hi){const md=(lo+hi)>>1;if(bv[md]<=vi){bi=md;lo=md+1}else hi=md-1}}
@@ -3488,19 +3574,20 @@ void main(){
  /* PLATEAU 속성·가게(층별) 모으기 — 건물이 있는 칸 자료를 아직 안 받았으면 받고 다시 그림 */
  function tileKeysNear(x,z){const[lon,lat]=toLL(x,z);const reg=regOf(lat,lon);const[lo0,la0]=REG[reg];const kx=111320*Math.cos(la0*Math.PI/180);const TS=W.idx.tile;const wx=(lon-lo0)*kx,wz=-(lat-la0)*110950;const out=[];
   for(let i=Math.floor((wx-60)/TS);i<=Math.floor((wx+60)/TS);i++)for(let j=Math.floor((wz-60)/TS);j<=Math.floor((wz+60)/TS);j++){const k=reg+'_'+i+'_'+j;if(W.set.has(k))out.push([k,reg])}return out}
- function ensureData(B){const ks=tileKeysNear(B.cx,B.cz);let wait=0;for(const[k,reg]of ks){if(!W.tiles.has(k)){wait++;loadTile(k,reg)}else if(W.tiles.get(k)===null)wait++}
+ function ensureData(B){if(B.kind==='l')return;const ks=tileKeysNear(B.cx,B.cz);let wait=0;for(const[k,reg]of ks){if(!W.tiles.has(k)){wait++;loadTile(k,reg)}else if(W.tiles.get(k)===null)wait++}
   if(wait&&SEL.busy<40){SEL.busy++;setTimeout(()=>{if(SEL.on&&SEL.B&&SEL.B.key===B.key){fillB(B);render()}},700)}}
  function pbOfB(B){if(B.pbB&&B.pbB.pb)return B.pbB.pb;for(const[k,T]of W.tiles){if(!T||!T.PB)continue;for(const p of T.PB){if(Math.abs(p.x-B.cx)>B.r+4||Math.abs(p.z-B.cz)>B.r+4)continue;if(pipF(B.hull,p.x,p.z))return p}}return null}
  function itemsOfB(B){const out=[];const I=ptIndex();const seen=new Set();for(const[k,T]of W.tiles){if(!T||!T.S)continue;for(const it of T.S){if(Math.abs(it.x-B.cx)>B.r+14||Math.abs(it.z-B.cz)>B.r+14)continue;if(seen.has(it))continue;const q=bldOf(I,it.x,it.z);if(q&&q.key===B.key){seen.add(it);out.push(it)}}}return out}
- function fillB(B){B.pb=pbOfB(B);B.items=itemsOfB(B);const pb=B.pb;const st=Math.max(1,(pb&&pb.st)||NF(B.ht)),sb=(pb&&pb.sb)||0;const fh=B.ht/st;const F=[];
+ function fillL(B){const D=LMF[B.lm];const F=[];for(const[n,a,b]of D.F)F.push({n,y0:a==null?null:B.g+a,y1:b==null?null:B.g+b,items:(D.T[n]||[]).map(t=>({ko:t,ja:'',cat:'',lmRow:1}))});F.sort((p,q)=>q.n-p.n);B.F=F;B.unk=[];B.items=[].concat(...F.map(f=>f.items));B.pb=null;B.nm=D.nm;B.meta=D.meta}
+ function fillB(B){if(B.kind==='l'){fillL(B);return}B.pb=pbOfB(B);B.items=itemsOfB(B);const pb=B.pb;const st=Math.max(1,(pb&&pb.st)||(B.far&&B.far.st)||NF(B.ht)),sb=(pb&&pb.sb)||0;const fh=B.ht/st;const F=[];
   for(let n=st;n>=1;n--)F.push({n,y0:B.g+(n-1)*fh,y1:B.g+n*fh,items:[]});for(let n=1;n<=sb;n++)F.push({n:-n,y0:null,y1:null,items:[]});const unk=[];
   for(const it of B.items){if(it.flUnk){unk.push(it);continue}const n=it.fl||1;let f=F.find(q=>q.n===n);if(!f){f={n,y0:n>0?B.g+(n-1)*fh:null,y1:n>0?B.g+n*fh:null,items:[]};F.push(f)}f.items.push(it)}
   F.sort((a,b)=>b.n-a.n);B.F=F;B.unk=unk;
-  let nm=pb&&pb.nm?pb.nm:'';if(!nm&&B.kind==='a'){const bm=B.A.raw.bm;const e=bm&&bm[B.bi];if(e&&e[0])nm=e[0]}if(!nm){const c=new Map();for(const it of B.items)if(it.bn)c.set(it.bn,(c.get(it.bn)||0)+1);let bc=0;for(const[k,v]of c)if(v>bc){bc=v;nm=k}}B.nm=nm}
+  let nm=pb&&pb.nm?pb.nm:(B.far&&B.far.nm)||'';if(!nm&&B.kind==='a'){const bm=B.A.raw.bm;const e=bm&&bm[B.bi];if(e&&e[0])nm=e[0]}if(!nm){const c=new Map();for(const it of B.items)if(it.bn)c.set(it.bn,(c.get(it.bn)||0)+1);let bc=0;for(const[k,v]of c)if(v>bc){bc=v;nm=k}}B.nm=nm}
  /* 강조(셰이더 유니폼) + '핑' */
  let pingRaf=0;function ping(){SEL.t0=performance.now();if(pingRaf)return;const st=()=>{const t=(performance.now()-SEL.t0)/700;GU.uSelT.value=t<1?Math.pow(1-t,1.6):0;kick();if(t<1&&SEL.on)pingRaf=requestAnimationFrame(st);else{pingRaf=0;GU.uSelT.value=0;kick()}};pingRaf=requestAnimationFrame(st)}
  function applyU(){const B=SEL.B;if(!SEL.on||!B){GU.uSelMode.value=0;if(SEL.mk)SEL.mk.visible=false;kick();return}
-  GU.uSelKind.value=B.kind==='p'?1:2;GU.uSelSeed.value=B.seed||0;GU.uSelBid.value=B.bi!=null?B.bi:-9;GU.uSelPos.value.set(B.cx,B.cz,B.r+1.5);
+  GU.uSelKind.value=B.kind==='p'?1:B.kind==='l'?3:2;GU.uSelSeed.value=B.seed||0;GU.uSelBid.value=B.bi!=null?B.bi:-9;GU.uSelPos.value.set(B.cx,B.cz,B.r+1.5);
   const f=SEL.lv>=1?B.F[SEL.fi]:null;if(SEL.lv===0){GU.uSelMode.value=1}else{GU.uSelMode.value=2;if(f&&f.y0!=null)GU.uSelF.value.set(f.y0,f.y1,0);else GU.uSelF.value.set(-1e5,-1e5,0)}
   /* 가게 자리 표시(아래 화살표 + 기둥) */if(!SEL.mk){const g=new THREE.Group();const m=new THREE.MeshBasicMaterial({color:0xffb21e,depthTest:false,transparent:true,opacity:.95});const c=new THREE.Mesh(new THREE.ConeGeometry(.55,1.1,16),m);c.rotation.x=Math.PI;c.position.y=.55;const r=new THREE.Mesh(new THREE.TorusGeometry(.8,.09,8,28),m);r.rotation.x=Math.PI/2;r.position.y=-.2;g.add(c,r);g.renderOrder=40;c.renderOrder=40;r.renderOrder=40;scene.add(g);SEL.mk=g}
   const it=SEL.lv===2?SEL.shops[SEL.si]:null;if(it){const p=it.at||[it.x,it.z];const y=f&&f.y0!=null?(f.y0+f.y1)/2+1.6:B.g+3.2;SEL.mk.position.set(p[0],y,p[1]);SEL.mk.visible=true}else SEL.mk.visible=false;ping();kick()}
@@ -3516,22 +3603,24 @@ body.bsel-on #fpui .fpcard,body.bsel-on #ibnear{display:none!important}`;documen
   pad.innerHTML='<i></i><button data-k="up" aria-label="위">▲</button><button class="bk" data-k="back">뒤로</button><button data-k="left" aria-label="왼쪽">◀</button><button class="ok" data-k="ok">확인</button><button data-k="right" aria-label="오른쪽">▶</button><i></i><button data-k="down" aria-label="아래">▼</button><i></i>';host.appendChild(pad);
   const stopE=e=>e.stopPropagation();for(const ev of['pointerdown','pointerup','click'])pad.addEventListener(ev,stopE),pan.addEventListener(ev,stopE);
   pad.addEventListener('click',e=>{const b=e.target.closest('button');if(b)keyAct(b.dataset.k)});
-  pan.addEventListener('click',e=>{if(e.target.closest('.x')){off();return}const s=e.target.closest('[data-si]');if(s){SEL.lv=2;SEL.si=+s.dataset.si;applyU();render();return}const r=e.target.closest('[data-fi]');if(r){SEL.fi=+r.dataset.fi;SEL.lv=1;SEL.shops=(SEL.B.F[SEL.fi]||{}).items||[];SEL.si=0;applyU();render();return}const u=e.target.closest('[data-unk]');if(u){const it=SEL.B.unk[+u.dataset.unk];if(it)card(it)}})}
+  pan.addEventListener('click',e=>{if(e.target.closest('[data-lmi]')){const B=SEL.B;if(B&&LMI[B.lm])lmCard(LMI[B.lm]);return}if(e.target.closest('.x')){off();return}const s=e.target.closest('[data-si]');if(s){SEL.lv=2;SEL.si=+s.dataset.si;applyU();render();return}const r=e.target.closest('[data-fi]');if(r){SEL.fi=+r.dataset.fi;SEL.lv=1;SEL.shops=(SEL.B.F[SEL.fi]||{}).items||[];SEL.si=0;applyU();render();return}const u=e.target.closest('[data-unk]');if(u){const it=SEL.B.unk[+u.dataset.unk];if(it)card(it)}})}
  function render(){if(!pan)return;const B=SEL.B;if(!SEL.on||!B){pan.hidden=true;pad.hidden=true;document.body.classList.remove('bsel-on');return}pan.hidden=false;pad.hidden=false;document.body.classList.add('bsel-on');
-  const pb=B.pb;const meta=[pb?UKO[pb.uc]||'':'',pb&&pb.st?'지상 '+pb.st+'층':'약 '+NF(B.ht)+'층',pb&&pb.sb?'지하 '+pb.sb+'층':'',pb&&pb.ch?'📍'+pb.ch:''].filter(Boolean).join(' · ');
+  const pb=B.pb;const meta=B.kind==='l'?B.meta:[pb?UKO[pb.uc]||'':'',pb&&pb.st?'지상 '+pb.st+'층':'약 '+NF(B.ht)+'층',pb&&pb.sb?'지하 '+pb.sb+'층':'',pb&&pb.ch?'📍'+pb.ch:''].filter(Boolean).join(' · ');
   const nm=B.nm||(pb?UKO[pb.uc]:'')||'건물';const sh=(it)=>esc(it.ko&&it.ko!==it.ja?it.ko:it.ja)+(KOC[it.cat]?` <span style="opacity:.7">${esc(KOC[it.cat])}</span>`:'');
   let rows='';const F=B.F;let emptyRun=[];const flush=()=>{if(!emptyRun.length)return;const a=emptyRun[0],b=emptyRun[emptyRun.length-1];rows+=`<div class="r e" data-fi="${a.i}"><span class="n">${a.n===b.n?flN(a.n):flN(b.n)+'~'+flN(a.n)}</span><span class="i">가게 자료 없음</span></div>`;emptyRun=[]};
   F.forEach((f,i)=>{const on=SEL.lv>=1&&i===SEL.fi;if(!f.items.length&&!on){emptyRun.push({i,n:f.n});return}flush();
    rows+=`<div class="r${on?' on':''}${f.items.length?'':' e'}" data-fi="${i}"><span class="n">${flN(f.n)}</span><span class="i">${f.items.length?f.items.slice(0,on?99:4).map((it,k)=>on?`<span class="s${SEL.lv===2&&k===SEL.si?' on':''}" data-si="${k}">${sh(it)}</span>`:sh(it)).join(on?'':' · ')+(!on&&f.items.length>4?` 외 ${f.items.length-4}`:''):'가게 자료 없음'}</span></div>`});flush();
   if(B.unk.length)rows+=`<div class="r e"><span class="n">층?</span><span class="i">${B.unk.slice(0,8).map((it,k)=>`<span class="s" data-unk="${k}">${sh(it)}</span>`).join('')}</span></div>`;
   const tip=SEL.lv===0?'◀▶▲▼ 옆 건물 · 확인 = 층 고르기':SEL.lv===1?'▲▼ 위·아래 층 · 확인 = 이 층 가게 · 뒤로 = 건물':'◀▶ 이 층 다른 가게 · 확인 = 가게 자세히 · 뒤로 = 층';
-  pan.innerHTML=`<div class="h"><b>🏢 ${esc(nm)}</b><button class="x" aria-label="닫기">✕</button></div><div class="m">${esc(meta)}${B.items.length?` · 가게 ${B.items.length}곳`:''}</div>${rows}<div class="t">${tip}</div>`;
-  const on=pan.querySelector('.r.on');if(on)on.scrollIntoView({block:'nearest'})}
+  pan.innerHTML=`<div class="h"><b>🏢 ${esc(nm)}</b>${B.kind==='l'&&LMI[B.lm]?'<button class="x" data-lmi="1" aria-label="자세히">ⓘ</button>':''}<button class="x" aria-label="닫기">✕</button></div><div class="m">${esc(meta)}${B.items.length&&B.kind!=='l'?` · 가게 ${B.items.length}곳`:''}</div>${rows}<div class="t">${tip}</div>`;
+  const on=pan.querySelector('.r.on');if(on){const t=on.offsetTop-pan.clientHeight*.4;pan.scrollTop=Math.max(0,t)}}
  function sel(B,lv,fi){SEL.on=true;SEL.B=B;SEL.busy=0;fillB(B);ensureData(B);SEL.lv=lv||0;SEL.fi=fi!=null?fi:Math.max(0,B.F.findIndex(f=>f.n===1));SEL.shops=(B.F[SEL.fi]||{}).items||[];SEL.si=0;window.__BSELK=true;ui();applyU();render()}
  function off(){SEL.on=false;SEL.B=null;window.__BSELK=false;applyU();render()}
  /* 옆 건물: 지금 보는 방향 기준 왼쪽·오른쪽·앞·뒤로 가장 가까운 건물 */
  function neighbor(dir){const B=SEL.B;if(!B)return null;const fw=new THREE.Vector3();cam.getWorldDirection(fw);let fx=fw.x,fz=fw.z;const l=Math.hypot(fx,fz)||1;fx/=l;fz/=l;const rx=-fz,rz=fx;
   const dv=dir==='left'?[-rx,-rz]:dir==='right'?[rx,rz]:dir==='up'?[fx,fz]:[-fx,-fz];let best=null,bs=1e9;const consider=(cx,cz,mk)=>{const vx=cx-B.cx,vz=cz-B.cz,d=Math.hypot(vx,vz);if(d<2||d>220)return;const c=(vx*dv[0]+vz*dv[1])/d;if(c<.42)return;const s=d*Math.pow(2.2-c,2);if(s<bs){bs=s;best=mk}};
+  for(const lk in LMF){const o=lmDone[lk];if(o&&o.g&&B.key!=='l'+lk)consider(o.cx,o.cz,()=>bFromL(lk))}
+  try{const PT=window.__PT;if(PT&&PT.farNear)for(const[id,i,mx,mz]of PT.farNear(B.cx,B.cz,220)){const k='p'+id+'_'+i;if(k===B.key)continue;const L=PT.live.get(id);if(L&&L.mesh)continue;consider(mx,mz,()=>bFromFar(id,i))}}catch(_){}
   const I=ptIndex();if(I){const seen=new Set();for(const recs of I.grid.values())for(const r of recs){if(seen.has(r.key)||r.key===B.key)continue;seen.add(r.key);if(Math.abs(r.cx-B.cx)>220||Math.abs(r.cz-B.cz)>220)continue;consider(r.cx,r.cz,()=>{const ix=r.key.lastIndexOf('_');return bFromPT(r.key.slice(1,ix),+r.key.slice(ix+1))})}}
   for(const A of loaded){if(!A.raw||!A.bbx||B.cx<A.minx-230||B.cx>A.maxx+230||B.cz<A.minz-230||B.cz>A.maxz+230)continue;const bb=A.bbx,n=A.raw.b.length;for(let bi=0;bi<n;bi++){const o=bi*4;const x=(bb[o]+bb[o+1])/2,z=(bb[o+2]+bb[o+3])/2;if(Math.abs(x-B.cx)>220||Math.abs(z-B.cz)>220)continue;if('a'+A.key+'_'+bi===B.key||isHidA(A,bi))continue;consider(x,z,()=>bFromA(A,bi))}}
   return best?best():null}
@@ -3543,7 +3632,7 @@ body.bsel-on #fpui .fpcard,body.bsel-on #ibnear{display:none!important}`;documen
   if(SEL.lv===1){if(k==='up'||k==='down'){const ni=SEL.fi+(k==='up'?-1:1);if(ni>=0&&ni<B.F.length){SEL.fi=ni;SEL.shops=B.F[ni].items;SEL.si=0}applyU();render();return true}
    if(k==='ok'){if(SEL.shops.length){SEL.lv=2;SEL.si=0;applyU();render()}else ping();return true}
    const nb=neighbor(k);if(nb){sel(nb,0);follow(nb)}return true}
-  if(SEL.lv===2){if(k==='ok'){const it=SEL.shops[SEL.si];if(it)card(it);return true}const dlt=(k==='right'||k==='down')?1:-1;const n=SEL.shops.length;if(n){SEL.si=(SEL.si+dlt+n)%n}applyU();render();return true}
+  if(SEL.lv===2){if(k==='ok'){const it=SEL.shops[SEL.si];if(it){if(it.lmRow&&B.kind==='l'&&LMI[B.lm])lmCard(LMI[B.lm]);else card(it)}return true}const dlt=(k==='right'||k==='down')?1:-1;const n=SEL.shops.length;if(n){SEL.si=(SEL.si+dlt+n)%n}applyU();render();return true}
   return false}
  addEventListener('keydown',e=>{if(!SEL.on)return;if(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))return;const m={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Enter:'ok',Escape:'back',Backspace:'back'}[e.key];if(!m)return;e.preventDefault();e.stopImmediatePropagation();keyAct(m)},true);
  /* 누르기(공중·1인칭): 건물 → 고르기, 고른 건물을 또 누르면 누른 높이의 층 */
@@ -3553,8 +3642,14 @@ body.bsel-on #fpui .fpcard,body.bsel-on #ibnear{display:none!important}`;documen
  /* 간판(가게)을 누르면: 그 건물·층·가게까지 한 번에 */
  W.selShop=it=>{try{const I=ptIndex();const q=bldOf(I,it.x,it.z);if(!q)return;let B=null;if(q.key[0]==='p'){const ix=q.key.lastIndexOf('_');B=bFromPT(q.key.slice(1,ix),+q.key.slice(ix+1))}else{const ix=q.key.lastIndexOf('_');const A=loaded.find(a=>a.key===q.key.slice(1,ix));if(A)B=bFromA(A,+q.key.slice(ix+1))}if(!B)return;
   sel(B,0);const fi=B.F.findIndex(f=>f.items.includes(it));if(fi>=0){SEL.lv=2;SEL.fi=fi;SEL.shops=B.F[fi].items;SEL.si=Math.max(0,SEL.shops.indexOf(it))}else if(B.unk.includes(it)){SEL.lv=0}applyU();render()}catch(e){console.warn('selShop',e)}};
+ function bFromL(k){const o=lmDone[k];if(!o||!o.g)return null;let r=60;if(k==='harukas'){r=0;for(const[x,z]of HKD.base)r=Math.max(r,Math.hypot(x,z))}return{kind:'l',key:'l'+k,lm:k,cx:o.cx,cz:o.cz,g:o.g.position.y,ht:300,hull:null,r}}
+ W.selLM=(k,p)=>{const B=bFromL(k);if(!B)return false;if(SEL.on&&SEL.B&&SEL.B.key===B.key&&p){const S=SEL.B;const i=S.F.findIndex(f=>f.y0!=null&&p.y>=f.y0-.05&&p.y<f.y1+.05);if(i>=0){SEL.lv=1;SEL.fi=i;SEL.shops=S.F[i].items;SEL.si=0;applyU();render();return true}}sel(B,0);return true};
+ /* 1인칭 정면 카드: 하루카스 안을 보고 있으면 실제 층 구성 */
+ window.__LMFP=(x,z,d)=>{const L=LMK.find(q=>q.k==='harukas');const o=lmDone.harukas;if(!L||!o||!o.g)return null;const Pl=L.hidePoly;let c=false;for(let i=0,j=Pl.length-1;i<Pl.length;j=i++){const xi=Pl[i][0],zi=Pl[i][1],xj=Pl[j][0],zj=Pl[j][1];if(((zi>z)!==(zj>z))&&(x<(xj-xi)*(z-zi)/(zj-zi)+xi))c=!c}if(!c)return null;
+  const R=[['58~60F','🔭 하루카스 300 전망대 — 60층 통유리 회랑 · 58층 하늘정원(지붕 없는 안뜰)'],['57F','🍽 호텔 레스토랑 ZK(약 270m)'],['38~55F','🛏 오사카 메리어트 미야코 호텔 객실'],['21~36F','🏢 오피스'],['19·20F','🛎 호텔 프런트 로비(약 100m) · COOKA'],['16F','🎫 전망대 매표소·입구(60층 직행) · 미술관 · 바깥 정원'],['12~14F','🍜 식당가 하루카스 다이닝'],['B2~11F','🛍 긴테쓰 백화점(B1 과자·빵 · B2 식품)']];
+  return `<div class="fph"><b>🏢 아베노 하루카스 · 300m 60층</b><span>${Math.round(d)}m 앞</span></div><ol class="fpl">${R.map(r=>`<li><b>${r[0]}</b>${esc(r[1])}</li>`).join('')}</ol><div class="note">건물을 누르면 층별로 골라 볼 수 있어요</div>`};
  W.sel=SEL;W.selOff=off;W.selKey=keyAct;
- W.tapAt=(fx,fy)=>{const c=document.querySelector('#fig canvas');const r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2(fx*2-1,-(fy*2-1)),cam);const ms=[...W.meshes.values()].filter(m=>m.visible);const h=r.intersectObjects(ms,true).find(x=>x.object.userData&&x.object.userData.qs);if(h&&h.distance<140){const U2=h.object.userData;const it=U2.signs[U2.qs[Math.floor(h.faceIndex/2)]];if(it&&!it.inf&&!it.obj&&!it.street){W.selShop(it);return 'shop '+it.ja}}return W.selTap(r,{})};/* 시험용 */
+ W.tapAt=(fx,fy)=>{const c=document.querySelector('#fig canvas');const r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2(fx*2-1,-(fy*2-1)),cam);if(W.lmk&&W.lmk.children.length){const hl=r.intersectObject(W.lmk,true)[0];if(hl){let o=hl.object;while(o&&!o.userData.lm)o=o.parent;const lk=o&&o.userData.lm;if(lk&&LMF[lk]){W.selLM(lk,hl.point);return 'lm '+lk}}}const ms=[...W.meshes.values()].filter(m=>m.visible);const h=r.intersectObjects(ms,true).find(x=>x.object.userData&&x.object.userData.qs);if(h&&h.distance<140){const U2=h.object.userData;const it=U2.signs[U2.qs[Math.floor(h.faceIndex/2)]];if(it&&!it.inf&&!it.obj&&!it.street){W.selShop(it);return 'shop '+it.ja}}return W.selTap(r,{})};/* 시험용 */
  window.__SG=W;window.__CAMR=()=>cam;window.__SCN=()=>scene;return W})();
 
 
@@ -4811,7 +4906,7 @@ const FPX=(()=>{const F={on:false,x:0,z:0,yaw:0,pitch:-.04,ly:0,lp:0,eye:1.6,mi:
  /* ---- 정면 건물 층별 안내 + 주변 건물 이름표 ---- */
  function scan(){const yaw=F.yaw+F.ly,pit=F.pitch+F.lp;const sy=Math.sin(yaw),cy=Math.cos(yaw),cp=Math.cos(pit);const y0=groundY(F.x,F.z)+F.eye;
   let foc=null;for(let t=3;t<=150;t+=2){const qx=F.x+sy*t*cp,qz=F.z+cy*t*cp,qy=y0+Math.sin(pit)*t;if(qy<groundY(qx,qz)-.5)break;const h=inB(qx,qz);if(h){const[A,bi]=h;if(qy<=A.bgc[bi]+A.bh[bi]+1.5){foc={A,bi,d:t};break}}}
-  if(foc){if(!F.foc||F.foc.A!==foc.A||F.foc.bi!==foc.bi){F.foc=foc;}F.foc.d=foc.d;const h=GFX.fpCard(foc.A,foc.bi,foc.d);if(card.dataset.h!==h){card.dataset.h=h;card.innerHTML=h}card.hidden=false}
+  if(foc){if(!F.foc||F.foc.A!==foc.A||F.foc.bi!==foc.bi){F.foc=foc;}F.foc.d=foc.d;const h=(window.__LMFP&&__LMFP(F.x+sy*foc.d*cp,F.z+cy*foc.d*cp,foc.d))||GFX.fpCard(foc.A,foc.bi,foc.d);if(card.dataset.h!==h){card.dataset.h=h;card.innerHTML=h}card.hidden=false}
   else{if(F.foc){F.foc=null;GFX.clearFloors(true)}card.hidden=true}
   const cand=[];for(const A of loaded){if(!A.raw||!A.raw.b.length||F.x<A.minx-90||F.x>A.maxx+90||F.z<A.minz-90||F.z>A.maxz+90)continue;
    for(const[bi,d]of GFX.bNear(A,F.x,F.z,75)){if(foc&&foc.A===A&&foc.bi===bi)continue;const o=bi*4,bb=A.bbx;const ax=(bb[o]+bb[o+1])/2-F.x,az=(bb[o+2]+bb[o+3])/2-F.z,L=Math.hypot(ax,az)||1;if((ax*sy+az*cy)/L<.5)continue;
@@ -5080,17 +5175,52 @@ const PT=(()=>{const R={idx:null,live:new Map(),busy:0,last:0,pend:new Map(),on:
    geo.setIndex(new THREE.BufferAttribute(H.big?new Uint32Array(ind):new Uint16Array(ind),1));let st=0;for(const g of H.g){geo.addGroup(st,g[0],g[1]?1:0);st+=g[0]}geo.computeVertexNormals();geo.computeBoundingSphere();
    let mats=[untex,untex];if(H.tex){try{T.tex=await texOf(e.id);mats=[untex,facadeMat(T.tex)]}catch(_){}}
    if(!R.live.has(e.id)){geo.dispose();if(T.tex)T.tex.dispose();return}
-   const m=new THREE.Mesh(geo,mats);m.castShadow=true;m.receiveShadow=true;m.renderOrder=0;scene.add(m);T.mesh=m;T.hide=H.hide||{};T.b=H.b;
+   const m=new THREE.Mesh(geo,mats);m.castShadow=true;m.receiveShadow=true;m.renderOrder=0;scene.add(m);T.mesh=m;T.hide=H.hide||{};T.b=H.b;try{pfApply(T);const F=PF.built.get(e.id);if(F)F.mesh.visible=false}catch(_){}
    try{GFX.hideCityCells(H.cells||[]);GFX.setCov(H.cells||[])}catch(_){}applyHide(T);try{window.__PTTILE&&window.__PTTILE(T)}catch(_){}R.n++;kick()}
   catch(err){R.fail++;T.dead=true}finally{R.busy--}}
- function drop(id){const T=R.live.get(id);if(!T)return;R.live.delete(id);if(T.arcG){scene.remove(T.arcG);T.arcG.traverse(o=>{if(o.geometry)o.geometry.dispose()});T.arcG=null}if(T.mesh){scene.remove(T.mesh);T.mesh.geometry.dispose();const ms=T.mesh.material;for(const m of ms)if(m!==untex)m.dispose()}if(T.tex)T.tex.dispose();for(const u of T.undo)u();T.undo=[];kick()}
+ function drop(id){const T=R.live.get(id);if(!T)return;R.live.delete(id);if(T.arcG){scene.remove(T.arcG);T.arcG.traverse(o=>{if(o.geometry)o.geometry.dispose()});T.arcG=null}if(T.mesh){scene.remove(T.mesh);T.mesh.geometry.dispose();const ms=T.mesh.material;for(const m of ms)if(m!==untex)m.dispose()}if(T.tex)T.tex.dispose();for(const u of T.undo)u();T.undo=[];try{const F=PF.built.get(id);if(F)pfHide(F)}catch(_){}kick()}
+
+ /* ===== v35 멀리서도 실제 건물(PLATEAU) 그대로 보이게: 가벼운 바닥 모양+높이+용도(far.txt, 7만 1천 채). 자세한 조각이 오기 전에도 같은 색·창·용도라서 확대해도 건물이 바뀌지 않음 ===== */
+ const PF={H:null,ab:null,st:0,t:new Map(),built:new Map(),last:0,err:''};R.PF=PF;
+ setTimeout(async()=>{try{const t=await (await fetch('data/pt/far.txt')).text();const bs=atob(t.trim());const raw=new Uint8Array(bs.length);for(let i=0;i<bs.length;i++)raw[i]=bs.charCodeAt(i);const ab=await gunzip(raw);const dv=new DataView(ab);const hl=dv.getUint32(4,true);const H=JSON.parse(new TextDecoder().decode(new Uint8Array(ab,8,hl)));let st=8+hl;while(st%4)st++;PF.ab=ab;PF.st=st;for(const q of H.t)PF.t.set(q.id,q);PF.H=H;for(const T of R.live.values())if(T.mesh)pfApply(T);kick()}catch(e){PF.err=String(e)}},900);
+ function pfArr(q){if(q.A)return q.A;const ab=PF.ab,nb=q.nb;let p=PF.st+q.o;const hh=new Uint16Array(ab,p,nb);p+=nb*2;const sd=new Uint16Array(ab,p,nb);p+=nb*2;const np=new Uint8Array(ab,p,nb);p+=nb;const cl=new Uint8Array(ab,p,nb);p+=nb;const fs=new Uint8Array(ab,p,nb);p+=nb;if(p%2)p++;const pts=new Int16Array(ab,p,q.np*2);
+  /* 건물마다 바닥 모양(절대 좌표) */const H=[];let pi=0;const cx=q.c[0],cz=q.c[1];for(let i=0;i<nb;i++){const n=np[i];const h=new Float64Array(n*2);let px=0,pz=0;for(let k=0;k<n;k++){px+=pts[(pi+k)*2];pz+=pts[(pi+k)*2+1];h[k*2]=cx+px/4;h[k*2+1]=cz+pz/4}pi+=n;H.push(h)}
+  return q.A={hh,sd,np,cl,fs,H}}
+ /* 자세한 조각(실제 타일)에도 같은 씨앗·용도를 넣어 색·창이 똑같게 */
+ function pfApply(T){const q=PF.t.get(T.e.id);if(!q||!T.mesh||!T.b||T.pfOk)return;const A=pfArr(q);const g=T.mesh.geometry;const S=g.attributes.aSeed,I=g.attributes.aInfo;if(!S||!I)return;const kyo=T.e.w==='kyo'?1:0;T.sdq=A.sd;
+  for(let bi=0;bi<T.b.length&&bi<q.nb;bi++){const b=T.b[bi];const sd=A.sd[bi]/65535,c=A.cl[bi];for(let v=b[0];v<b[0]+b[1];v++){S.array[v]=sd;const y=I.array[v*2+1];const cur=Math.floor(y/2+.01);I.array[v*2+1]=kyo+2*(cur||c)}}S.needsUpdate=true;I.needsUpdate=true;T.pfOk=true}
+ function pfBuild(q){const A=pfArr(q);const nb=q.nb;const kyo=q.w==='kyo'?1:0;let nv=0;for(let i=0;i<nb;i++){const n=A.np[i];if(n>=3)nv+=n*6+(n-2)*3}
+  const pos=new Float32Array(nv*3),aB=new Float32Array(nv),aS=new Float32Array(nv),aI=new Float32Array(nv*2),aT=new Float32Array(nv*4);const B=[];let v=0;
+  for(let i=0;i<nb;i++){const n=A.np[i],h=A.H[i];if(n<3){B.push([v,0]);continue}let mx=0,mz=0;for(let k=0;k<n;k++){mx+=h[k*2];mz+=h[k*2+1]}mx/=n;mz/=n;const g=groundY(mx,mz),ht=A.hh[i]/10,top=g+ht,sd=A.sd[i]/65535,c=A.cl[i],v0=v;
+   let sa=0;for(let k=0;k<n;k++){const j=(k+1)%n;sa+=h[k*2]*h[j*2+1]-h[j*2]*h[k*2+1]}const ccw=sa>0;
+   const put=(x,y,z)=>{pos[v*3]=x;pos[v*3+1]=y;pos[v*3+2]=z;aB[v]=g;aS[v]=sd;aI[v*2]=ht;aI[v*2+1]=kyo+2*c;v++};
+   for(let k=0;k<n;k++){const j=(k+1)%n;const ax=h[k*2],az=h[k*2+1],bx=h[j*2],bz=h[j*2+1];const y0=g-.6;
+    if(ccw){put(ax,y0,az);put(bx,top,bz);put(bx,y0,bz);put(ax,y0,az);put(ax,top,az);put(bx,top,bz)}else{put(ax,y0,az);put(bx,y0,bz);put(bx,top,bz);put(ax,y0,az);put(bx,top,bz);put(ax,top,az)}}
+   for(let k=1;k<n-1;k++){if(ccw){put(h[0],top,h[1]);put(h[(k+1)*2],top,h[(k+1)*2+1]);put(h[k*2],top,h[k*2+1])}else{put(h[0],top,h[1]);put(h[k*2],top,h[k*2+1]);put(h[(k+1)*2],top,h[(k+1)*2+1])}}
+   B.push([v0,v-v0])}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('aBase',new THREE.BufferAttribute(aB,1));geo.setAttribute('aSeed',new THREE.BufferAttribute(aS,1));geo.setAttribute('aInfo',new THREE.BufferAttribute(aI,2));const tA=new THREE.BufferAttribute(aT,4);geo.setAttribute('aTint',tA);geo.computeVertexNormals();geo.computeBoundingSphere();
+  const m=new THREE.Mesh(geo,untex);m.castShadow=true;m.receiveShadow=true;m.renderOrder=0;m.userData.ptf=q.id;scene.add(m);
+  const F={e:{id:q.id,w:q.w},q,b:B,tA,map:[],mesh:m,undo:[],done:new Set()};try{GFX.hideCityCells(q.cells||[]);GFX.setCov(q.cells||[])}catch(_){}PF.built.set(q.id,F);pfHide(F);return F}
+ /* 이 칸의 OSM 상자 건물 숨기기(자세한 조각이 와 있으면 그쪽이 이미 숨겼으니 건너뜀) */
+ function pfHide(F){const id=F.q.id;const L=R.live.get(id);if(L&&L.mesh)return;for(const k of Object.keys(F.q.hide||{})){if(F.done.has(k))continue;const A=areaOf(k);if(!A||!A.bg)continue;F.done.add(k);for(const e of F.q.hide[k]){const bi=e[0];if(A._lmh&&A._lmh.has(bi))continue;const u=hideB(A,bi,e[1]);if(u){F.undo.push([A,bi,u]);if(e[2]>=0)F.map.push([A,bi,e[2]])}}}}
+ function pfDrop(id){const F=PF.built.get(id);if(!F)return;PF.built.delete(id);scene.remove(F.mesh);F.mesh.geometry.dispose();for(let i=F.undo.length-1;i>=0;i--){const[A,bi,u]=F.undo[i];if(A._lmh&&A._lmh.has(bi))continue;u()}F.undo=[];kick()}
+ PF.tick=(x,z)=>{if(!PF.H)return;const RF=MOBI?2300:3400;let nb=0;
+  for(const q of PF.t.values()){const L=R.live.get(q.id);const d=dist({bb:pfBB(q)},x,z);const F=PF.built.get(q.id);
+   if(F){const full=!!(L&&L.mesh);if(F.mesh.visible===full){F.mesh.visible=!full;kick()}if(!full){pfHide(F);syncTint(F)}if(d>RF*2.1&&!L)pfDrop(q.id);continue}
+   if(d<=RF&&nb<2&&!(L&&L.mesh)){pfBuild(q);nb++;kick()}}};
+ function pfBB(q){if(q.bb)return q.bb;if(R.idx){const e=R.idx.tiles.find(t=>t.id===q.id);if(e&&e.bb)return q.bb=e.bb}const A=pfArr(q);let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const h of A.H)for(let k=0;k<h.length;k+=2){x0=Math.min(x0,h[k]);x1=Math.max(x1,h[k]);z0=Math.min(z0,h[k+1]);z1=Math.max(z1,h[k+1])}return q.bb=[x0,x1,z0,z1]}
+ /* 건물 고르기용: 멀리 보이는(가벼운) 건물 정보 */
+ R.farB=(id,i)=>{const q=PF.t.get(id);if(!q)return null;const A=pfArr(q);const h=A.H[i];if(!h||h.length<6)return null;let mx=0,mz=0;const n=h.length/2;for(let k=0;k<n;k++){mx+=h[k*2]/n;mz+=h[k*2+1]/n}return{cx:mx,cz:mz,ht:A.hh[i]/10,hull:Array.from(h),seed:A.sd[i]/65535,cls:A.cl[i],st:A.fs[i],nm:(q.nm&&q.nm[i])||''}};
+ R.farMeshes=()=>[...PF.built.values()].filter(F=>F.mesh.visible).map(F=>F);
+
+ R.farNear=(x,z,r)=>{const out=[];for(const F of PF.built.values()){if(!F.mesh.visible)continue;const q=F.q;const bb=pfBB(q);if(x<bb[0]-r||x>bb[1]+r||z<bb[2]-r||z>bb[3]+r)continue;const A=pfArr(q);for(let i=0;i<q.nb;i++){const h=A.H[i];if(!h||h.length<6)continue;let mx=0,mz=0;const n=h.length/2;for(let k=0;k<n;k++){mx+=h[k*2]/n;mz+=h[k*2+1]/n}if(Math.abs(mx-x)<r&&Math.abs(mz-z)<r)out.push([q.id,i,mx,mz])}}return out};
  const pip=(h,x,z)=>{let c=false;const n=h.length/2;for(let i=0,j=n-1;i<n;j=i++){const xi=h[i*2],zi=h[i*2+1],xj=h[j*2],zj=h[j*2+1];if(((zi>z)!==(zj>z))&&(x<(xj-xi)*(z-zi)/(zj-zi)+xi))c=!c}return c};
  R.inside=(x,z,pad)=>{pad=pad||0;for(const T of R.live.values()){if(!T.b||!T.mesh)continue;const bb=T.e.bb;if(x<bb[0]-5||x>bb[1]+5||z<bb[2]-5||z>bb[3]+5)continue;if(!T.grid){T.grid=new Map();T.b.forEach((b,i)=>{const h=b[6];if(!h||h.length<6)return;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let k=0;k<h.length;k+=2){x0=Math.min(x0,h[k]);x1=Math.max(x1,h[k]);z0=Math.min(z0,h[k+1]);z1=Math.max(z1,h[k+1])}b.bx=[x0,x1,z0,z1];for(let gx=Math.floor(x0/25);gx<=Math.floor(x1/25);gx++)for(let gz=Math.floor(z0/25);gz<=Math.floor(z1/25);gz++){const k=gx+','+gz;let L=T.grid.get(k);if(!L)T.grid.set(k,L=[]);L.push(i)}})}
    const L=T.grid.get(Math.floor(x/25)+','+Math.floor(z/25));if(!L)continue;for(const i of L){const b=T.b[i];if(b.arc)continue;const q=b.bx;if(x<q[0]-pad||x>q[1]+pad||z<q[2]-pad||z>q[3]+pad)continue;if(pip(b[6],x,z))return b;if(pad){for(const[ox,oz]of[[pad,0],[-pad,0],[0,pad],[0,-pad]])if(pip(b[6],x+ox,z+oz))return b}}}return null};
  const dist=(e,x,z)=>Math.hypot(Math.max(e.bb[0]-x,0,x-e.bb[1]),Math.max(e.bb[2]-z,0,z-e.bb[3]));
  R.tick=now=>{if(!R.idx||!R.on||now-R.last<400)return;R.last=now;let x,z,D;
   if(window.__FPON&&window.__FPX){x=__FPX.x;z=__FPX.z;D=560}else{const camD=cam.position.distanceTo(ctl.target);/* v20: 멀리 빼면 실제 건물을 다 지웠다가 확대하면 다시 불러 모양·색이 바뀌었음 → 멀리선 그대로 둠 */if(camD>2600){D=-2}else{D=Math.max(MOBI?600:900,Math.min(1400,camD*.9))};x=ctl.target.x;z=ctl.target.z}
-  for(const T of R.live.values()){if(T.mesh&&T.done.size<Object.keys(T.hide).length)applyHide(T);if(T.mesh)syncTint(T)}
+  for(const T of R.live.values()){if(T.mesh&&T.done.size<Object.keys(T.hide).length)applyHide(T);if(T.mesh)syncTint(T)}try{PF.tick(x,z)}catch(e){PF.err=String(e&&e.stack||e).slice(0,300)}
   if(window.__FPON&&window.__FPX&&__FPX.eye>-1&&!__FPX.follow&&R.inside(__FPX.x,__FPX.z,.6)){const sp=__FPX.openSpot(__FPX.x,__FPX.z,__FPX.yaw);__FPX.x=sp[0];__FPX.z=sp[1];kick()}
   if(window.__FPON&&window.__FPX&&__FPX.fresh&&__FPX.bestYaw){const F=__FPX;if(performance.now()-F.fresh>25000)F.fresh=0;else{const has=[...R.live.values()].some(T=>T.mesh&&T.e.bb&&F.x>T.e.bb[0]&&F.x<T.e.bb[1]&&F.z>T.e.bb[2]&&F.z<T.e.bb[3]);if(has){const sx=Math.sin(F.yaw),cz=Math.cos(F.yaw);let d=0;while(d<8&&!R.inside(F.x+sx*(d+1),F.z+cz*(d+1),0))d++;if(d<8){F.yaw=F.bestYaw(F.x,F.z,F.yaw);kick()}F.fresh=0}}}
   const MAX=MOBI?14:22;if(D===-2)return;
