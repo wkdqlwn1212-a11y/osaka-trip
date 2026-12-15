@@ -1517,6 +1517,8 @@ void main(){vec3 d=normalize(vD);float h=d.y;
  c+=uSunCol*smoothstep(0.99955,0.9998,s)*mix(12.0,1.5,uEnvM)*(1.0-uNight);
  if(uNight>0.01&&uEnvM<0.5){vec3 p=floor(d*420.0);float n=h21(p.xy+p.z*7.13);c+=vec3(smoothstep(0.9968,1.0,n))*uNight*1.2*smoothstep(0.04,0.3,h);
   c+=sL(vec3(0.20,0.15,0.12))*uNight*(1.0-smoothstep(0.0,0.25,h));}
+ /* v21 환경조명용 하늘(그늘에 비치는 빛)은 채도를 낮춤 — 그늘진 길바닥·벽이 파랗게 보이던 원인 */
+ if(uEnvM>0.5){float lum=dot(c,vec3(0.299,0.587,0.114));c=mix(vec3(lum),c,0.28);}
  gl_FragColor=vec4(c,1.0);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
@@ -2917,6 +2919,7 @@ void main(){
   scene.add(grp);T.arcG=grp;W.arcN=(W.arcN||0)+arcs.length;kick()};
  W.fx=FXG;W.buildFX=buildFX;W.scn=()=>scene;W.dbgFace=(x,z)=>{const I=ptIndex();const B=bldOf(I,x,z);if(!B)return 'no bld';const E=edgesOf(I,B);return B.key+' ht '+B.ht.toFixed(1)+' poly '+B.poly.length+' edges '+E.map(e=>[e.nx.toFixed(2),e.nz.toFixed(2),(e.u1-e.u0).toFixed(1),e.mx.toFixed(0),e.mz.toFixed(0)].join('/')).join(' ')};
  W.look=look;W.KOC=KOC;W.cleanJa=cleanJa;W.build=build;
+ W.dbgHit=(sx,sy)=>{const rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2(sx,sy),cam);const hs=rc.intersectObjects(scene.children,true).slice(0,6);return hs.map(h=>{const m=Array.isArray(h.object.material)?h.object.material[0]:h.object.material;let k='';try{k=m&&m.customProgramCacheKey?m.customProgramCacheKey():''}catch(e){}let vc='';try{const ca=h.object.geometry.attributes.color;if(ca&&h.face){const i=h.face.a;vc=[ca.getX(i),ca.getY(i),ca.getZ(i)].map(v=>v.toFixed(3)).join(',')}}catch(e){}let ud='';try{ud=Object.keys(h.object.userData||{}).join(',')}catch(e){}return[h.distance.toFixed(1),h.object.type,h.object.name||'',m&&m.type,k,m&&m.color?m.color.getHexString():'',vc,ud,h.object.geometry.attributes.position.count,h.object.parent===scene?'scene':(h.object.parent&&h.object.parent.type)].join('|')})};
  window.__SG=W;window.__CAMR=()=>cam;return W})();
 
 
