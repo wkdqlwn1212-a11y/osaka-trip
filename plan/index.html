@@ -2815,8 +2815,9 @@ void main(){
  const bCache=new Map();
  function bldOf(I,x,z){/* 가게 점이 속한(또는 가장 가까운) 건물 → {key,poly:[[x,z]],g,ht} */
   if(I&&ptCovers(I,x,z)){let best=null,bd=1e9;for(const b of ptNear(I,x,z,9)){const n=b.h.length/2;if(pipF(b.h,x,z)){best=b;bd=0;break}for(let i=0;i<n;i++){const j=(i+1)%n;const ax=b.h[i*2],az=b.h[i*2+1],bx=b.h[j*2],bz=b.h[j*2+1];const ex=bx-ax,ez=bz-az,L2=ex*ex+ez*ez||1;let t=((x-ax)*ex+(z-az)*ez)/L2;t=Math.max(0,Math.min(1,t));const d=Math.hypot(ax+ex*t-x,az+ez*t-z);if(d<bd){bd=d;best=b}}}
-   if(!best||bd>9)return null;let o=bCache.get(best.key);if(!o){const poly=[];for(let k=0;k<best.h.length;k+=2)poly.push([best.h[k],best.h[k+1]]);o={key:best.key,poly,g:groundY(best.cx,best.cz),ht:best.ht};bCache.set(best.key,o)}return o}
-  for(const A of loaded){if(!A.raw||!A.raw.b||!A.raw.b.length||x<A.minx-10||x>A.maxx+10||z<A.minz-10||z>A.maxz+10)continue;let bi=GFX.bAt(A,x,z,0);if(bi<0){const L=GFX.bNear(A,x,z,8).sort((a,b)=>a[1]-b[1]);if(L.length)bi=L[0][0]}if(bi<0)continue;
+   if(best&&bd<=9){let o=bCache.get(best.key);if(!o){const poly=[];for(let k=0;k<best.h.length;k+=2)poly.push([best.h[k],best.h[k+1]]);o={key:best.key,poly,g:groundY(best.cx,best.cz),ht:best.ht};bCache.set(best.key,o)}return o}/* v31 PLATEAU 조각 범위 안이어도 입체가 없는 곳(구 경계 밖 등)은 OSM 건물로 */}
+  const isHid=(A,bi)=>{const P=A.bg&&A.bg.attributes.position;if(!P||A.bv==null)return false;const s=A.bv[bi],a=P.array;return a[s*3]===a[s*3+3]&&a[s*3+1]===a[s*3+4]&&a[s*3+2]===a[s*3+5]};
+  for(const A of loaded){if(!A.raw||!A.raw.b||!A.raw.b.length||x<A.minx-10||x>A.maxx+10||z<A.minz-10||z>A.maxz+10)continue;let bi=GFX.bAt(A,x,z,0);if(bi<0){const L=GFX.bNear(A,x,z,8).sort((a,b)=>a[1]-b[1]);if(L.length)bi=L[0][0]}if(bi<0||isHid(A,bi))continue;
    const key='a'+A.key+'_'+bi;let o=bCache.get(key);if(!o){const b=A.raw.b[bi],n=b[1]&4095;const poly=[];for(let i=0;i<n;i++)poly.push([A.cx+b[2+i*2]/2,A.cz+b[3+i*2]/2]);o={key,poly,g:A.bgc?A.bgc[bi]:groundY(poly[0][0],poly[0][1]),ht:A.bh?A.bh[bi]:9};bCache.set(key,o)}return o}
   return null}
  /* 건물 벽(모서리)마다: 바깥쪽 방향 + 길 쪽으로 드러난 구간 */
@@ -2946,6 +2947,11 @@ void main(){
     R2.forEach((R,r)=>{const yc=yb+r*(rh+.12)+rh/2;const pos=place(R,e.u0,u1,sc);
      R.forEach((s,i)=>{const si=signs.length;signs.push(s.it);s.it.at=[e.mx+e.rx*(pos[i]+s.w*sc/2)+e.nx*.6,e.mz+e.rz*(pos[i]+s.w*sc/2)+e.nz*.6];drawSign(e,s,pos[i],yc,sc,si);if(band===1&&NOREN.test(s.it.cat)&&s.w*sc>.9)noren(e,pos[i]+s.w*sc/2,g,s,si)})});
     yMin=yb+nr*(rh+.12)+.1}}
+  /* v31 건물 벽 주소판(PLATEAU 町丁目, 실제 값): 길에 가장 가까운 벽 왼쪽 끝 2.2m 높이 — 지금 어느 동네인지 거리에서 바로 */
+  if(T.PB&&T.PB.length&&I){const done=[];let nAd=0;for(const p of T.PB){if(!p.ch||nAd>=70)continue;if(done.some(d=>d[2]===p.ch&&Math.hypot(d[0]-p.x,d[1]-p.z)<22))continue;const B=bldOf(I,p.x,p.z);if(!B)continue;const E=edgesOf(I,B);if(!E.length)continue;
+    let be=null,bd=1e9;for(const e of E){const mx=e.mx+e.rx*(e.u0+e.u1)/2,mz=e.mz+e.rz*(e.u0+e.u1)/2;const nr=nearRoad(T,mx,mz,25);const d=nr?nr.d:30;if(d<bd){bd=d;be=e}}if(!be||bd>20)continue;
+    const u=be.u0+.45;const g=B.g;const lab=String(p.ch).slice(0,10);const wl=tw(lab,.13)+.14;const si=signs.length;signs.push({ja:p.ch,ko:'',cat:'address',x:be.mx+be.rx*u,z:be.mz+be.rz*u,fl:1,inf:1});
+    rect(be,u,u+wl,g+2.08,g+2.32,.03,'#24508f',si);text(be,lab,u+.07,g+2.13,.13,.036,'#ffffff',si,wl-.1);done.push([p.x,p.z,p.ch]);nAd++}}
   /* v25 길 이름 표지판(파란 판, 실제 이름 — 일본어 + 영어/한국어) · 큰길 가운데 점선 · 횡단보도 줄무늬 */let nST=0;const MKP=[],MKI=[];
   if(T.RD){const RW={motorway:22,trunk:20,primary:16,secondary:12,tertiary:9,residential:6,living_street:5,unclassified:6,service:4,pedestrian:6};
    const quad=(ax,az,bx,bz,hw)=>{const dx=bx-ax,dz=bz-az,L=Math.hypot(dx,dz)||1;const nx=-dz/L*hw,nz=dx/L*hw;const ya=groundY(ax,az)+.035,yb=groundY(bx,bz)+.035;const v=MKP.length/3;MKP.push(ax+nx,ya,az+nz,bx+nx,yb,bz+nz,bx-nx,yb,bz-nz,ax-nx,ya,az-nz);MKI.push(v,v+1,v+2,v,v+2,v+3)};
@@ -2960,7 +2966,7 @@ void main(){
   {const op=W.pk.get(k);if(op){scene.remove(op);op.geometry.dispose();W.pk.delete(k)}let pm=null;try{pm=placeParking(T,I,signs,rect,text,MKP,MKI)}catch(e){console.warn('pk',e)}if(pm){scene.add(pm);W.pk.set(k,pm)}}
   {const old=W.mk.get(k);if(old){scene.remove(old);old.geometry.dispose();W.mk.delete(k)}if(MKI.length){const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.Float32BufferAttribute(MKP,3));g2.setIndex(MKI);g2.computeBoundingSphere();const mm=new THREE.Mesh(g2,MKM);mm.renderOrder=1;scene.add(mm);W.mk.set(k,mm)}}
   {const ow=W.wl.get(k);if(ow){scene.remove(ow);ow.geometry.dispose();W.wl.delete(k)}const wm=buildWalls(T);if(wm){scene.add(wm);W.wl.set(k,wm)}}
-  W.stat[k]={ok:nOK,no:nNo,signs:signs.length,q:nq,obj:OL.n,st:nST,inf:INR?INR.n:0};let BC=null;try{BC=buildBalc(T,I)}catch(e){console.warn('balc',e)}W.stat[k].bc=BC?BC.userData.balc:0;if(!nq&&!OL.n&&!(INR&&INR.n)&&!BC)return;if(gDirty){gTex.needsUpdate=true;gDirty=false}
+  W.stat[k]={ok:nOK,no:nNo,signs:signs.length,q:nq,obj:OL.n,st:nST,inf:INR?INR.n:0};let BC=null;try{BC=buildBalc(T,I,k)}catch(e){console.warn('balc',e)}W.stat[k].bc=BC?BC.userData.balc:0;if(!nq&&!OL.n&&!(INR&&INR.n)&&!BC)return;if(gDirty){gTex.needsUpdate=true;gDirty=false}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));geo.setAttribute('color',new THREE.Float32BufferAttribute(CO,3));geo.setIndex(IX);geo.computeBoundingSphere();
   const m=new THREE.Mesh(geo,mat);m.userData={signs,qs:QS};m.renderOrder=3;
   if(lant.length){const lg=new THREE.CylinderGeometry(.21,.21,.62,12);const im=new THREE.InstancedMesh(lg,lantM,lant.length);const m4=new THREE.Matrix4();lant.forEach(([x,y,z],i)=>{m4.makeTranslation(x,y,z);im.setMatrixAt(i,m4)});im.instanceMatrix.needsUpdate=true;m.add(im)}
@@ -2992,7 +2998,24 @@ void main(){
  /* v28 맨션 발코니·외부 복도(입체) — PLATEAU 용도가 '아파트·맨션'·'1층 가게+맨션'인 건물만, PLATEAU 지상 층수만큼.
     햇빛 쪽(남·동·서) 긴 벽 = 발코니(바닥판·난간·세대 칸막이·실외기), 반대쪽 긴 벽 = 외부 복도(콘크리트 난간). 일본 맨션의 일반 구조 */
  const BXG=new THREE.BoxGeometry(1,1,1);const BCM=new THREE.MeshLambertMaterial({color:0xffffff});
- function buildBalc(T,I){if(!T.PB||!T.PB.length||!I)return null;const L=[];const seen=new Set();
+ const keyOfXZ=(x,z)=>{const[lon,lat]=toLL(x,z);const reg=regOf(lat,lon);const[lo0,la0]=REG[reg];const kx=111320*Math.cos(la0*Math.PI/180);const TS=W.idx.tile;return reg+'_'+Math.floor((lon-lo0)*kx/TS)+'_'+Math.floor(-(lat-la0)*110950/TS)};
+ /* v31 옥상(지붕 위): 평지붕 건물(3층 이상)에 난간 벽(파라펫)·계단/승강기 탑실·물탱크(철제 다리 위)·실외기 — 일본 중층 건물의 일반 구조. 스카이라인이 상자처럼 보이던 것 해소 */
+ function roofs(I,k,L){const PT=window.__PT;if(!PT||!PT.live)return;const seen=new Set();let nb=0;
+  for(const recs of I.grid.values())for(const r of recs){if(seen.has(r.key))continue;seen.add(r.key);if(r.ht<9)continue;if(keyOfXZ(r.cx,r.cz)!==k)continue;
+   const ix=r.key.lastIndexOf('_');const PTT=PT.live.get(r.key.slice(1,ix));const b=PTT&&PTT.b&&PTT.b[+r.key.slice(ix+1)];if(!b||b.arc||b.lmh)continue;const uc=b.pb?b.pb.uc:-1;if(uc===5||uc===9)continue;
+   const h=r.h,n=h.length/2;let A=0;for(let i=0;i<n;i++){const j=(i+1)%n;A+=h[i*2]*h[j*2+1]-h[j*2]*h[i*2+1]}A=Math.abs(A)/2;if(A<60)continue;
+   const g=groundY(r.cx,r.cz),y=g+r.ht;const hs=hsh(r.key);const cc=[.76+hs*.06,.75+hs*.05,.72+hs*.04];
+   for(let i=0;i<n;i++){const j=(i+1)%n;const ax=h[i*2],az=h[i*2+1],bx=h[j*2],bz=h[j*2+1];const ex=bx-ax,ez=bz-az,el=Math.hypot(ex,ez);if(el<1)continue;const ux=ex/el,uz=ez/el;let nx=uz,nz=-ux;const mx=(ax+bx)/2,mz=(az+bz)/2;if(pipF(h,mx+nx*.3,mz+nz*.3)){nx=-nx;nz=-nz}
+    const cx2=mx-nx*.11,cz2=mz-nz*.11;L.push([cx2,y+.45,cz2,Math.atan2(-uz,ux),el+.2,.9,.22,...cc]);L.push([cx2,y+.92,cz2,Math.atan2(-uz,ux),el+.24,.06,.28,.55,.56,.57])}
+   /* 탑실·물탱크·실외기: 건물 안쪽(네 모서리가 지붕 안일 때만) */const sA=Math.sqrt(A);const inside=(x,z,hx,hz,yaw)=>{const c=Math.cos(yaw),s=Math.sin(yaw);for(const[a,bq]of[[-hx,-hz],[hx,-hz],[hx,hz],[-hx,hz]]){const px=x+a*c+bq*s,pz=z-a*s+bq*c;if(!pipF(h,px,pz))return false}return true};
+   let ex0=h[2]-h[0],ez0=h[3]-h[1];const yaw=Math.atan2(-ez0,ex0);const R=()=>{const v=hsh(r.key+(nb++));return v};
+   const pw=Math.max(3,Math.min(7,sA*.25)),pd=Math.max(2.5,Math.min(5,sA*.2));for(let t=0;t<4;t++){const ox=(R()-.5)*sA*.4,oz=(R()-.5)*sA*.4;const c=Math.cos(yaw),s=Math.sin(yaw);const px=r.cx+ox*c+oz*s,pz=r.cz-ox*s+oz*c;
+    if(inside(px,pz,pw/2+.6,pd/2+.6,yaw)){L.push([px,y+1.5,pz,yaw,pw,3.0,pd,...cc]);L.push([px,y+3.05,pz,yaw,pw+.2,.12,pd+.2,.5,.51,.52]);break}}
+   if(r.ht<48&&hs<.55){for(let t=0;t<4;t++){const ox=(R()-.5)*sA*.5,oz=(R()-.5)*sA*.5;const c=Math.cos(yaw),s=Math.sin(yaw);const px=r.cx+ox*c+oz*s,pz=r.cz-ox*s+oz*c;
+    if(inside(px,pz,1.5,1.3,yaw)){L.push([px,y+1.0,pz,yaw,2.4,.12,2.0,.40,.42,.44]);for(const[a,bq]of[[-1.1,-.9],[1.1,-.9],[1.1,.9],[-1.1,.9]])L.push([px+a*c+bq*s,y+.5,pz-a*s+bq*c,yaw,.1,1.0,.1,.40,.42,.44]);L.push([px,y+1.95,pz,yaw,2.2,1.7,1.8,.84,.82,.76]);break}}}
+   if(hs>.3){const na=2+Math.floor(hs*5);for(let t=0;t<na;t++){const ox=(R()-.5)*sA*.6,oz=(R()-.5)*sA*.6;const c=Math.cos(yaw),s=Math.sin(yaw);const px=r.cx+ox*c+oz*s,pz=r.cz-ox*s+oz*c;if(inside(px,pz,.5,.25,yaw))L.push([px,y+.36,pz,yaw,.9,.7,.34,.86,.86,.84])}}
+   if(L.length>30000)break}}
+ function buildBalc(T,I,k){if(!I)return null;const L=[];const seen=new Set();try{roofs(I,k,L)}catch(e){console.warn('roof',e)}if(!T.PB||!T.PB.length){return L.length?mkInst(L):null}
   for(const p of T.PB){const uc=p.uc;if(uc!==6&&uc!==8)continue;const B=bldOf(I,p.x,p.z);if(!B||!B.key||seen.has(B.key)||!B.key.startsWith('p'))continue;seen.add(B.key);
    const ht=B.ht||0;const g0=uc===8?4.2:0,fh=2.95;const cap=uc===8?1+Math.floor((ht-g0-.9)/fh):1+Math.floor((ht-.9)/fh);const nf=Math.min(p.st||cap,cap);if(nf<2)continue;
    const E=edgesOf(I,B).filter(e=>e.u1-e.u0>=4.5);if(!E.length)continue;
@@ -3009,7 +3032,8 @@ void main(){
      if(!kind){for(let q=1;q<nU;q++){const c=at(u0+uw*q,D/2);L.push([c[0],y+1.31,c[1],yaw,.05,2.3,D,.90,.90,.88])}
       for(let q=0;q<nU;q++){if(hsh(B.key+'|'+f+'|'+q)<.2)continue;const ua=u0+uw*q+.7;const a=at(ua,.43);L.push([a[0],y+.46,a[1],yaw,.78,.58,.27,.88,.88,.86]);const gq=at(ua+.08,.57);L.push([gq[0],y+.46,gq[1],yaw,.40,.40,.02,.28,.29,.30])}}}}
    if(L.length>24000)break}
-  if(!L.length)return null;const im=new THREE.InstancedMesh(BXG,BCM,L.length);const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e3=new THREE.Euler(),v=new THREE.Vector3(),sc=new THREE.Vector3(),cc=new THREE.Color();
+  return L.length?mkInst(L):null}
+ function mkInst(L){const im=new THREE.InstancedMesh(BXG,BCM,L.length);const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e3=new THREE.Euler(),v=new THREE.Vector3(),sc=new THREE.Vector3(),cc=new THREE.Color();
   L.forEach((o,i)=>{e3.set(0,o[3],0);q.setFromEuler(e3);v.set(o[0],o[1],o[2]);sc.set(o[4],o[5],o[6]);m4.compose(v,q,sc);im.setMatrixAt(i,m4);im.setColorAt(i,cc.setRGB(o[7],o[8],o[9],THREE.SRGBColorSpace))});
   im.instanceMatrix.needsUpdate=true;im.instanceColor.needsUpdate=true;im.computeBoundingSphere();im.castShadow=true;im.receiveShadow=true;im.userData.balc=L.length;return im}
  function centerXZ(){if(window.__FPON&&window.__FPX){const F=window.__FPX;return[F.x,F.z,F.eye||1.6]}const d=new THREE.Vector3();cam.getWorldDirection(d);const p=cam.position;const gy=groundY(p.x,p.z);if(d.y<-.05){const t=Math.min(900,(p.y-gy)/-d.y);return[p.x+d.x*t,p.z+d.z*t,p.y-gy]}return[p.x+d.x*120,p.z+d.z*120,p.y-gy]}
@@ -3339,11 +3363,17 @@ void main(){
  /* v25 PLATEAU 실제 건물 용도로 모든 건물 외벽 스타일 결정 + 카드·안내판에 실제 정보 */
  const UCLS=[0,1,2,3,2,4,5,6,6,4,7,7,7,7,7,7,7,7];
  const UKO=['용도 미상','업무시설(사무실)','상업시설','숙박시설(호텔)','상업 복합시설','주택','아파트·맨션','1층 가게+주택','1층 가게+맨션','작업장 겸용 주택','관공서','학교·병원·복지시설','운수·창고','공장','농림어업 시설','공급 처리 시설','방위 시설','기타'];W.UKO=UKO;
- function applyPB(T,I){if(!T.PB||!T.PB.length||!I)return;const PT=window.__PT;if(!PT||!PT.live)return;const touched=new Set();
-  for(const p of T.PB){const B=bldOf(I,p.x,p.z);if(!B||!B.key)continue;const ix=B.key.lastIndexOf('_');const PTT=PT.live.get(B.key.slice(1,ix));if(!PTT||!PTT.b||!PTT.mesh)continue;const b=PTT.b[+B.key.slice(ix+1)];if(!b)continue;
+ function applyPB(T,I){if(!T.PB||!T.PB.length)return;const PT=window.__PT||{live:new Map()};const touched=new Set();
+  const aTouched=new Set();
+  for(const p of T.PB){const B=bldOf(I,p.x,p.z);if(!B||!B.key)continue;if(B.key[0]==='a'){try{if(styleArea(B.key,p))aTouched.add(B.key.slice(1,B.key.lastIndexOf('_')))}catch(e){}continue}const ix=B.key.lastIndexOf('_');const PTT=PT.live.get(B.key.slice(1,ix));if(!PTT||!PTT.b||!PTT.mesh)continue;const b=PTT.b[+B.key.slice(ix+1)];if(!b)continue;
    if(b.pb&&b.pb!==p&&(b.pb.st||0)>=(p.st||0))continue;b.pb=p;const cls=UCLS[p.uc]||0;const A=PTT.mesh.geometry.attributes.aInfo;if(!A)continue;
    for(let v=b[0];v<b[0]+b[1];v++){const y=A.getY(v);const ny=(Math.round(y)%2)+2*cls;if(y!==ny)A.setY(v,ny)}touched.add(A)}
-  for(const A of touched)A.needsUpdate=true;if(touched.size)kick()}
+  for(const A of touched)A.needsUpdate=true;for(const ak of aTouched){const A=loaded.find(q=>q.key===ak);if(A&&A.aSty)A.aSty.needsUpdate=true}if(touched.size||aTouched.size)kick()}
+ /* v31 PLATEAU 실제 용도로 OSM 건물(PLATEAU 입체가 없는 곳, 예: 숙소 주변)의 외벽도 바꿈: 공장·창고=골함석+셔터, 작업장 겸용 주택=타일 외벽+1층 셔터, 맨션=난간·복도, 업무·상업·공공=사무실 창 */
+ function styleArea(key,p){const ix=key.lastIndexOf('_');const ak=key.slice(1,ix),bi=+key.slice(ix+1);const A=loaded.find(q=>q.key===ak);if(!A||!A.aSty||!A.bsty)return false;const S=A.bsty[bi];if(!S||S.u===12||S.u===18||S.u===11)return false;
+  const uc=p.uc,h=hsh(key);const pk=a=>a[Math.floor(h*a.length)%a.length];let u=S.u,g=S.g;
+  if(uc===12||uc===13){u=17;g=14}else if(uc===9){u=10;g=14}else if(uc===6){u=pk([4,5,6])}else if(uc===8){u=pk([4,5]);g=pk([13,14])}else if(uc===7){u=pk([9,10]);g=pk([13,14])}else if(uc===5){u=pk([9,10])}else if(uc===1||uc===10||uc===11){u=pk([0,1,3])}else if(uc===2||uc===4||uc===3){u=pk([0,3,1]);if(!g)g=13}else return false;
+  if(u===S.u&&g===S.g)return false;S.u=u;S.g=g;const a=A.aSty.array;const v=A.bv[bi],n=A.raw.b[bi][1]&4095,cnt=A.bpp[bi]?3*n+2:2*n+2;for(let i=0;i<cnt;i++){a[(v+i)*3]=u;a[(v+i)*3+1]=g}return true}
  W.pbAt=(x,z)=>{const I=ptIndex();if(!I)return null;const B=bldOf(I,x,z);if(!B||!B.key)return null;const ix=B.key.lastIndexOf('_');const PTT=window.__PT.live.get(B.key.slice(1,ix));const b=PTT&&PTT.b&&PTT.b[+B.key.slice(ix+1)];return b&&b.pb?b.pb:null};
  W.pbLine=p=>p?`🏢 ${UKO[p.uc]||'건물'}${p.st?` · 지상 ${p.st}층`:''}${p.sb?` · 지하 ${p.sb}층`:''}${p.nm?` · ${p.nm}`:''}${p.ch?` · 📍${p.ch}`:''}`:'';
 
@@ -3355,8 +3385,8 @@ void main(){
  setInterval(()=>{try{whereTick()}catch(e){}},800);
  /* ===== v26 길과 건물 사이의 실제 물건(OSM via Overture base/infrastructure): 신호등 1,646 · 횡단보도 지점 4,364 · 우체통 · 버스 정류장 · 가로등 · 벤치 · 볼라드 · 소화전 · 자판기 · 담장·울타리·생울타리·옹벽·가드레일 ===== */
  const INO={vending_machine:'vending_machine',information:'information',toilets:'toilets',bicycle_rental:'bicycle_rental',bicycle_parking:'bicycle_parking',artwork:'artwork'};
- const INLAB={parking:['🅿️','주차장'],bicycle_parking:['🚲','자전거 주차장(駐輪場)'],motorcycle_parking:['🛵','오토바이 주차장'],traffic_signals:['🚦','신호등'],post_box:['📮','우체통(빨간 우체통)'],bus_stop:['🚏','버스 정류장'],street_lamp:['💡','가로등'],bench:['🪑','벤치'],bollard:['⬛','볼라드(차량 막이)'],fire_hydrant:['🧯','소화전'],power_pole:['⚡','전봇대'],waste_basket:['🗑','쓰레기통'],drinking_water:['🚰','음수대'],street_cabinet:['🔲','배전함'],stop:['🛑','일시정지(止まれ) 표지'],atm:['🏧','ATM'],viewpoint:['👀','전망 지점'],fountain:['⛲','분수']};
- const INNOTE={parking:'지도(OSM)에 실제로 있는 주차장 자리예요. 일본 동네 주차장은 대부분 무인 코인 파킹(시간 요금, 입구 간판에 요금 표시).',bicycle_parking:'일본은 아무 데나 세운 자전거를 시가 수거해 가요. 자전거는 駐輪場에 세우세요.',post_box:'우편 엽서는 여기 넣으면 돼요(국제 엽서 가능, 우표 필요).',traffic_signals:'일본 신호의 초록불은 파란빛에 가까워요(青信号).',bus_stop:'일본 버스는 보통 뒷문으로 타고 앞문으로 내리며 요금은 내릴 때 내요(노선마다 다름).',stop:'"止まれ"는 일시정지 — 보행자도 차가 멈추는지 확인하세요.',waste_basket:'일본은 길에 쓰레기통이 드물어요. 여기서 버리세요.'};
+ const INLAB={address:['📍','동네 주소(町丁目)'],parking:['🅿️','주차장'],bicycle_parking:['🚲','자전거 주차장(駐輪場)'],motorcycle_parking:['🛵','오토바이 주차장'],traffic_signals:['🚦','신호등'],post_box:['📮','우체통(빨간 우체통)'],bus_stop:['🚏','버스 정류장'],street_lamp:['💡','가로등'],bench:['🪑','벤치'],bollard:['⬛','볼라드(차량 막이)'],fire_hydrant:['🧯','소화전'],power_pole:['⚡','전봇대'],waste_basket:['🗑','쓰레기통'],drinking_water:['🚰','음수대'],street_cabinet:['🔲','배전함'],stop:['🛑','일시정지(止まれ) 표지'],atm:['🏧','ATM'],viewpoint:['👀','전망 지점'],fountain:['⛲','분수']};
+ const INNOTE={address:'PLATEAU 건물 자료의 실제 동네 이름이에요. 일본 주소는 동네(町)·丁目·번지 순서라, 지도 앱에 이 이름을 넣으면 이 근처가 나와요.',parking:'지도(OSM)에 실제로 있는 주차장 자리예요. 일본 동네 주차장은 대부분 무인 코인 파킹(시간 요금, 입구 간판에 요금 표시).',bicycle_parking:'일본은 아무 데나 세운 자전거를 시가 수거해 가요. 자전거는 駐輪場에 세우세요.',post_box:'우편 엽서는 여기 넣으면 돼요(국제 엽서 가능, 우표 필요).',traffic_signals:'일본 신호의 초록불은 파란빛에 가까워요(青信号).',bus_stop:'일본 버스는 보통 뒷문으로 타고 앞문으로 내리며 요금은 내릴 때 내요(노선마다 다름).',stop:'"止まれ"는 일시정지 — 보행자도 차가 멈추는지 확인하세요.',waste_basket:'일본은 길에 쓰레기통이 드물어요. 여기서 버리세요.'};
  let IG=null;function inGeo(){if(IG)return IG;const mk=(w,h,d,y)=>{const g=new THREE.BoxGeometry(w,h,d);g.translate(0,y,0);return g};const cyl=(r,h,y,s)=>{const g=new THREE.CylinderGeometry(r,r,h,s||8);g.translate(0,y,0);return g};
   const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.3},o||{}));
   IG={pole:cyl(.09,5.2,2.6,8),head:mk(1.25,.38,.3,5.0),lampG:(()=>{const g=new THREE.CircleGeometry(.13,12);g.translate(-.4,5.0,.16);return g})(),lampY:(()=>{const g=new THREE.CircleGeometry(.13,12);g.translate(0,5.0,.16);return g})(),lampR:(()=>{const g=new THREE.CircleGeometry(.13,12);g.translate(.4,5.0,.16);return g})(),
