@@ -5902,7 +5902,13 @@ requestAnimationFrame(frame);
     {k:'money',h:'🍊 IJOOZ 생오렌지주스 자판기 1컵 350엔(오렌지 4개, 45초)',n:'2023년 사진 — 지금 값은 다를 수 있음'},
     {k:'warn',h:'⚠ 즈보라야(복어 요리)는 2020년 9월 폐점 — 지도에 남아 있어도 없음'},
     {k:'do',h:'🦀 카니도라쿠 게 간판·🎡 관람차·글리코 사인은 3D에서 눌러 보면 위치·정보가 나와요'}],
-   src:'Commons 사진(CC, 2023·2026) · 언론 보도(2020)'}
+   src:'Commons 사진(CC, 2023·2026) · 언론 보도(2020)'},
+  {re:/점심: 청수사 아래/,title:'점심 고르기 (타베로그)',
+   go:s=>[{k:'do',h:'<a class="way g" style="text-decoration:none" target="_blank" rel="noopener" href="https://tabelog.com/kyoto/A2601/A260301/26001729/">🍴 유키야 기요미즈 깃세이안</a> 수타 소바·오야코동 · 산넨자카 · 11:00~17:00 · 월 휴무'},{k:'do',h:'<a class="way g" style="text-decoration:none" target="_blank" rel="noopener" href="https://tabelog.com/rstLst/?sk=阿古屋茶屋">🍴 아코야차야(절임반찬·오차즈케 뷔페)</a> 가볍게 · 산넨자카'},{k:'do',h:'<a class="way g" style="text-decoration:none" target="_blank" rel="noopener" href="https://tabelog.com/rstLst/?sk=清水寺 ランチ">🍴 청수사 주변 점심 검색</a> <a class="way g" style="text-decoration:none" target="_blank" rel="noopener" href="https://tabelog.com/matome/25786/">📋 타베로그 정리: 청수사 주변 싼 점심</a>'},{k:'warn',h:'⚠ 오카베야(두부 코스)는 뺐어요 · 평점은 링크에서 직접 보기'}],
+   src:'타베로그 링크만(평점 복사 안 함) · 유키야 영업시간: 여행 블로그(2026-06)'},
+  {re:/저녁: 난바에서/,title:'난바 저녁 고르기 (타베로그)',
+   go:s=>[{k:'do',h:'<a class="way g" style="text-decoration:none" target="_blank" rel="noopener" href="https://tabelog.com/rstLst/?sk=なんば お好み焼き">🍴 오코노미야키</a> <a class="way g" style="text-decoration:none" target="_blank" rel="noopener" href="https://tabelog.com/rstLst/?sk=なんば 串カツ">🍴 쿠시카쓰</a>'},{k:'do',h:'<a class="way g" style="text-decoration:none" target="_blank" rel="noopener" href="https://tabelog.com/rstLst/?sk=なんば うどん">🍴 우동</a> <a class="way g" style="text-decoration:none" target="_blank" rel="noopener" href="https://tabelog.com/rstLst/?sk=なんば ラーメン">🍴 라멘</a> <a class="way g" style="text-decoration:none" target="_blank" rel="noopener" href="https://tabelog.com/rstLst/?sk=なんば 焼肉">🍴 야키니쿠</a>'},{k:'do',h:'<a class="way g" style="text-decoration:none" target="_blank" rel="noopener" href="https://tabelog.com/rstLst/?sk=なんば 和食 予約">🍴 4명 앉기 좋은 곳(테이블·예약)</a>'},{k:'warn',h:'⚠ 금요일 밤 20시대 → 줄 긴 곳은 피하고, 예약되는 곳은 오후에 미리 넣기'}],
+   src:'타베로그 검색 링크(평점 복사 안 함)'},
  ];
  window.__factx=(s,d)=>{const t=(s.ti||'')+' '+(s.d||'');const r=R.find(x=>x.re.test(t));if(!r)return'';let L=[];try{L=r.go(s)}catch(e){return''}
   return `<div class="mx"><div class="mxh">🎯 ${r.title}</div><div class="mxl">${L.map((x,i)=>`<div class="mxi mx-${x.k}"><span class="mxn">${i+1}</span><div class="mxt">${x.h}${x.n?`<small>${x.n}</small>`:''}</div></div>`).join('')}</div><div class="mxs">확인한 곳: ${r.src}</div></div>`};
