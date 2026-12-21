@@ -2215,7 +2215,12 @@ G.update=(now,camD)=>{const dt=Math.min(.1,(now-(tPrev||now))/1000);tPrev=now;{l
 G.busy=()=>{if(!clkShown)return true;return Math.abs(clkT.min-clkShown.min)>.6||playing||Math.abs(vWant-vOff)>.5};
 /* ---------- 그리기 + 자동 화질 ---------- */
 let frames=[],lastR=0,coolT=0,failTier=-1,failAt=0;
-let mvWas=false,mvPR=0;G.render=(now,camD)=>{G.update(now,camD);
+/* v38 작은 부품(실외기·발코니·옥상 설비 같은 상자 묶음)은 멀어서 1~2픽셀보다 작게 보일 때만 그리기를 쉼 — 건물·길·간판은 그대로, 다가가면 바로 다시 그림 */
+let lodL=[],lodT=0,lodC=0;const LODV=new THREE.Vector3();
+function lodTick(now){if(now-lodT<220)return;lodT=now;if(now-lodC>2500){lodC=now;const L=[];scene.traverse(o=>{if(!o.isInstancedMesh||o.count<40)return;const g=o.geometry;const per=(g.index?g.index.count:g.attributes.position.count)/3;if(per>48)return;if(!o.boundingSphere)o.computeBoundingSphere();L.push(o)});for(const o of lodL)if(!L.includes(o)&&o.userData.lodOff){o.layers.set(0);o.userData.lodOff=0}lodL=L}
+ const K=(window.__FPON?420:(COARSE?560:820))*(cam.fov?Math.tan(Math.PI/180*32)/Math.tan(Math.PI/180*cam.fov/2):1);
+ for(const o of lodL){const bs=o.boundingSphere;if(!bs)continue;LODV.copy(bs.center).applyMatrix4(o.matrixWorld);const d=cam.position.distanceTo(LODV)-bs.radius;const off=d>K;if(off!==!!o.userData.lodOff){o.userData.lodOff=off?1:0;if(off){o.layers.set(7)}else o.layers.set(0)}}}
+let mvWas=false,mvPR=0;G.render=(now,camD)=>{G.update(now,camD);lodTick(now);
  /* v37 움직이는 동안(끌기·확대·휠)만 그림자 다시 그리기·후처리를 쉬어서 렉을 줄이고, 멈추면 바로 원래 화질로 */
  const mv=!!(window.__gest||(window.__busyUI&&window.__busyUI()));if(mv!==mvWas){renderer.shadowMap.autoUpdate=!mv;if(mv){mvPR=renderer.getPixelRatio();renderer.setPixelRatio(Math.max(.6,mvPR*.7))}else{renderer.shadowMap.needsUpdate=true;if(mvPR)renderer.setPixelRatio(mvPR);mvPR=0}mvWas=mv}
  if(lastR&&now-lastR<70){frames.push(now-lastR);if(frames.length>40)frames.shift()}lastR=now;
