@@ -11,8 +11,9 @@ cp $D/tmp/* /tmp/
 xz -dkc $D/big/g_os_.pkl.xz > /home/claude/v42/g_os_.pkl
 xz -dkc $D/big/g_ky_.pkl.xz > /home/claude/v42/g_ky_.pkl
 xz -dkc $D/big/poi44.pkl.xz > /tmp/poi44.pkl
+xz -dkc $D/big/hl_b.pkl.xz > /tmp/hl_b.pkl
 xz -dkc $D/big/index_v41.html.xz > /tmp/index_v41.html
 [ -d /home/claude/osaka-trip/.git ] || git clone https://github.com/wkdqlwn1212-a11y/osaka-trip /home/claude/osaka-trip
 git -C /home/claude/osaka-trip worktree list | grep -q /tmp/syncwt || { git -C /home/claude/osaka-trip fetch -q origin sync:refs/remotes/origin/sync; git -C /home/claude/osaka-trip worktree add -f --detach /tmp/syncwt origin/sync; }
-python3 -c "import playwright" 2>/dev/null || pip install -q --break-system-packages playwright pillow numpy
+python3 -c "import playwright" 2>/dev/null || pip install -q --break-system-packages playwright pillow numpy shapely icalendar
 echo 다 풀었어요. 확인: bash /tmp/bld.sh
