@@ -1,0 +1,251 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//osaka-trip//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:오사카 가족여행
+BEGIN:VEVENT
+UID:osk5-1205@osaka-trip
+DTSTAMP:20261223T000000Z
+DTSTART:20270105T030500Z
+DTEND:20270105T032000Z
+SUMMARY:세종터미널에 도착하기
+DESCRIPTION:12시 20분에 청주공항 가는 버스(BRT B3)가 떠요. 
+ 여권 4개\, 입국 QR 4장.\nhttps://wkdqlwn1212-a11y.github.io/osaka-
+ trip/plan/map2d.html#now
+URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:세종터미널에 도착하기
+TRIGGER:-PT90M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:세종터미널에 도착하기
+TRIGGER:-PT25M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:osk5-1410@osaka-trip
+DTSTAMP:20261223T000000Z
+DTSTART:20270105T051000Z
+DTEND:20270105T054000Z
+SUMMARY:탑승구 앞으로 가기
+DESCRIPTION:14시 40분 비행기예요. 고베공항에 16시 10분에 
+ 내려요.\nhttps://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.htm
+ l#now
+URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:탑승구 앞으로 가기
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:osk5-1715@osaka-trip
+DTSTAMP:20261223T000000Z
+DTSTART:20270105T081500Z
+DTEND:20270105T082600Z
+SUMMARY:고베공항 버스 줄 서기
+DESCRIPTION:17시 26분 신사이바시 가는 버스. 놓치면 18시 45
+ 분이에요.\nhttps://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.
+ html#now
+URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:고베공항 버스 줄 서기
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:osk6-0915@osaka-trip
+DTSTAMP:20261223T000000Z
+DTSTART:20270106T001500Z
+DTEND:20270106T003200Z
+SUMMARY:숙소에서 나가기 (유니버설)
+DESCRIPTION:9시 32분 이마미야역 3번 승강장. USJ 표와 패스 
+ QR\, 여권.\nhttps://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.h
+ tml#now
+URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:숙소에서 나가기 (유니버설)
+TRIGGER:-PT45M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:숙소에서 나가기 (유니버설)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:osk6-1215@osaka-trip
+DTSTAMP:20261223T000000Z
+DTSTART:20270106T031500Z
+DTEND:20270106T032500Z
+SUMMARY:플라잉 다이너소어 패스
+DESCRIPTION:12시 25분 패스예요.\nhttps://wkdqlwn1212-a11y.github.io
+ /osaka-trip/plan/map2d.html#now
+URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:플라잉 다이너소어 패스
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:osk6-1336@osaka-trip
+DTSTAMP:20261223T000000Z
+DTSTART:20270106T043600Z
+DTEND:20270106T045000Z
+SUMMARY:닌텐도 월드로 걸어가기
+DESCRIPTION:13시 45분까지 토관 앞. 마리오 카트 패스는 13
+ 시 50분이에요.\nhttps://wkdqlwn1212-a11y.github.io/osaka-trip/plan/
+ map2d.html#now
+URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:닌텐도 월드로 걸어가기
+TRIGGER:-PT6M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:osk6-1420@osaka-trip
+DTSTAMP:20261223T000000Z
+DTSTART:20270106T052000Z
+DTEND:20270106T055000Z
+SUMMARY:동키콩 패스
+DESCRIPTION:14시 50분까지 들어가요.\nhttps://wkdqlwn1212-a11y.git
+ hub.io/osaka-trip/plan/map2d.html#now
+URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:동키콩 패스
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:osk6-1520@osaka-trip
+DTSTAMP:20261223T000000Z
+DTSTART:20270106T062000Z
+DTEND:20270106T065000Z
+SUMMARY:해리포터 패스
+DESCRIPTION:끝나면 쓰리 브룸스틱스에서 늦은 점심.\nhttps:
+ //wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:해리포터 패스
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:osk7-0925@osaka-trip
+DTSTAMP:20261223T000000Z
+DTSTART:20270107T002500Z
+DTEND:20270107T003700Z
+SUMMARY:숙소에서 나가기 (오사카성)
+DESCRIPTION:9시 37분 이마미야역 4번 승강장. 여권 4개(면세
+ ).\nhttps://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:숙소에서 나가기 (오사카성)
+TRIGGER:-PT45M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:숙소에서 나가기 (오사카성)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:osk8-1020@osaka-trip
+DTSTAMP:20261223T000000Z
+DTSTART:20270108T012000Z
+DTEND:20270108T013200Z
+SUMMARY:숙소에서 나가기 (교토)
+DESCRIPTION:10시 32분 이마미야역 3번 승강장. 두꺼운 양말\
+ , 현금 1만 엔.\nhttps://wkdqlwn1212-a11y.github.io/osaka-trip/plan/m
+ ap2d.html#now
+URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:숙소에서 나가기 (교토)
+TRIGGER:-PT45M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:숙소에서 나가기 (교토)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:osk8-2150@osaka-trip
+DTSTAMP:20261223T000000Z
+DTSTART:20270108T125000Z
+DTEND:20270108T131000Z
+SUMMARY:내일 아침 택시 2대 예약하기
+DESCRIPTION:앱 GO에서 1월 9일 6시 55분\, 2대. 캐리어도 다 
+ 싸요.\nhttps://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#n
+ ow
+URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 아침 택시 2대 예약하기
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:osk9-0655@osaka-trip
+DTSTAMP:20261223T000000Z
+DTSTART:20270108T215500Z
+DTEND:20270108T221000Z
+SUMMARY:택시 2대 타기
+DESCRIPTION:신이마미야역 남쪽 입구로 가요. 7시까지 안 
+ 오면 이마미야역까지 걸어가요.\nhttps://wkdqlwn1212-a11y.git
+ hub.io/osaka-trip/plan/map2d.html#now
+URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:택시 2대 타기
+TRIGGER:-PT55M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:택시 2대 타기
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:osk9-0732@osaka-trip
+DTSTAMP:20261223T000000Z
+DTSTART:20270108T223200Z
+DTEND:20270108T231000Z
+SUMMARY:라피트 타기
+DESCRIPTION:난카이 신이마미야역 3번 승강장. 놓치면 7시 5
+ 4분 공항급행.\nhttps://wkdqlwn1212-a11y.github.io/osaka-trip/plan/m
+ ap2d.html#now
+URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:라피트 타기
+TRIGGER:-PT12M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:osk9-1020@osaka-trip
+DTSTAMP:20261223T000000Z
+DTSTART:20270109T012000Z
+DTEND:20270109T020000Z
+SUMMARY:탑승구로 가기
+DESCRIPTION:11시 비행기예요. 청주에 12시 45분에 내려요.\nh
+ ttps://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:탑승구로 가기
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
