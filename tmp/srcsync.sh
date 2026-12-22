@@ -6,5 +6,5 @@ find $D/v42 -mindepth 1 -delete
 tar -C $S --exclude=./ov --exclude=__pycache__ --exclude=./web_v42_bak --exclude='./g_*.pkl' --exclude='*.log' -cf - . | tar -C $D/v42 -xf -
 pk(){ [ -f "$1" ] || return 0; if [ ! -f "$2" ] || [ "$1" -nt "$2" ];then xz -T0 -6 -c "$1" > "$2";fi; }
 pk $S/g_os_.pkl $D/big/g_os_.pkl.xz;pk $S/g_ky_.pkl $D/big/g_ky_.pkl.xz;pk /tmp/poi44.pkl $D/big/poi44.pkl.xz;pk /tmp/index_v41.html $D/big/index_v41.html.xz;pk /tmp/hl_b_s.pkl $D/big/hl_b.pkl.xz
-for f in pipe.sh bld.sh still.py dbg5.py dump1.py lv1.py lvall.py lvgps.py lvask.py lvgap.py lvwr.py lvtx.py lvwx.py lvmonkey.py navall.py mont.py mont2.py srcsync.sh;do if [ -f /tmp/$f ];then cp /tmp/$f $D/tmp/;fi;done
+for f in pipe.sh bld.sh still.py dbg5.py dump1.py lv1.py lvall.py lvgps.py lvask.py lvgap.py lvwr.py lvtx.py lvwx.py lvmonkey.py lvoff.py navall.py mont.py mont2.py srcsync.sh;do if [ -f /tmp/$f ];then cp /tmp/$f $D/tmp/;fi;done
 cp /home/claude/zn/chk.py $D/zn/
