@@ -83,13 +83,14 @@ UID:osk6-1215@osaka-trip
 DTSTAMP:20261223T000000Z
 DTSTART:20270106T031500Z
 DTEND:20270106T032500Z
-SUMMARY:플라잉 다이너소어 패스
-DESCRIPTION:12시 25분 패스예요.\nhttps://wkdqlwn1212-a11y.github.io
- /osaka-trip/plan/map2d.html#now
+SUMMARY:플라잉 다이너소어 타러 가기
+DESCRIPTION:계획한 시각이에요. 패스에 적힌 시각이 다르
+ 면 그 시각에 맞춰요.\nhttps://wkdqlwn1212-a11y.github.io/osaka-t
+ rip/plan/map2d.html#now
 URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:플라잉 다이너소어 패스
+DESCRIPTION:플라잉 다이너소어 타러 가기
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
@@ -129,13 +130,15 @@ UID:osk6-1520@osaka-trip
 DTSTAMP:20261223T000000Z
 DTSTART:20270106T062000Z
 DTEND:20270106T065000Z
-SUMMARY:해리포터 패스
-DESCRIPTION:끝나면 쓰리 브룸스틱스에서 늦은 점심.\nhttps:
- //wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+SUMMARY:해리포터로 가기
+DESCRIPTION:계획한 시각이에요. 패스에 적힌 시각이 다르
+ 면 그 시각에 맞춰요. 끝나면 쓰리 브룸스틱스에서 늦
+ 은 점심.\nhttps://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.ht
+ ml#now
 URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:해리포터 패스
+DESCRIPTION:해리포터로 가기
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
