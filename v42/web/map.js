@@ -58,7 +58,7 @@ const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,out3=k=>1-Math.pow(1-k,3);
 function done(){const B=job.B;Object.assign(B,job.v,{ok:1});if(B===nx){[bk,nx]=[nx,bk];LAY=1;fade=(nx.ok||sb.use)&&!ges&&!vel?performance.now():0;if(hop){V.x=hop.x;V.z=hop.z;V.s=hop.s;hop=null}}else if(B===fx)[far,fx]=[fx,far];job=null}
 function tick(now){raf=0;
  if(an){if(an.wait){if(!job||job.B!==fx||now-an.wait>260){an.wait=0;an.t=now}}
-  if(!an.wait){const k=Math.max(0,Math.min(1,(now-an.t)/an.d)),p=an.f(an.lin?k:ease(k));V.x=p[0];V.z=p[1];V.s=p[2];if(k>=1){const cb=an.cb;an=null;settle();cb&&cb()}}req()}
+  if(!an.wait){const k=Math.max(0,Math.min(1,(now-an.t)/an.d)),p=(()=>{try{return an.f(an.lin?k:ease(k))}catch(e){return null}})();if(!p){an=null;req();return}V.x=p[0];V.z=p[1];V.s=p[2];if(k>=1){const cb=an.cb;an=null;settle();cb&&cb()}}req()}
  if(vel){V.x-=vel.x/V.s;V.z-=vel.z/V.s;vel.x*=.93;vel.z*=.93;if(Math.hypot(vel.x,vel.z)<.25){vel=null;settle()}req()}
  if(GPS&&GPS.t1){const k=Math.max(0,Math.min(1,(now-GPS.t1)/900)),e=ease(k);GPS.x=GPS.fx+(GPS.tx-GPS.fx)*e;GPS.z=GPS.fz+(GPS.tz-GPS.fz)*e;if(k>=1)GPS.t1=0;req()}
  /* 뒤에서 새 그림 준비 */

@@ -117,6 +117,18 @@ X['dec']={k:{a:b for a,b in (X['dec'].get(k) or {}).items() if a not in('d1din',
 for k in 'ABC':X['park'].setdefault(k,{});X['park'][k]['d1']=[]
 X['park']['A']['d3']=[];X['park']['A']['d4']=[]
 json.dump(DEC,open('/home/claude/v42/dec43.json','w'),ensure_ascii=False)
+# 전철 시각: 이마미야역은 낮에 15분마다 한 대뿐이라 열차에 맞춰 나가요 (평일 시각표, 2026-10-03 개정분을 12/23에 확인)
+TT=dict(d2_t1=dict(d='니시쿠조·오사카 방면 승강장. 4정거장이에요. 9시 32분 열차예요. 놓치면 9시 47분이에요.'),
+ d3_go=dict(d='9시 25분 출발. 9시 37분 열차를 타요. 여권을 꼭 챙겨요(쇼핑 면세).',lockT=565),
+ d3_t1=dict(d='덴노지·쓰루하시 방면. 갈아타지 않아요. 9시 37분 열차예요. 놓치면 9시 49분이에요.',lock=True,lockT=577),
+ d4_out=dict(ti='아침 먹고 10:20 출발',lockT=620,t0='10:20'),
+ d4_t1=dict(d='니시쿠조·오사카 방면. 7정거장이에요. 10시 32분 열차예요. 놓치면 10시 47분이에요.',lock=True,lockT=632),
+ d4_t2=dict(d='전광판에서 "新快速"을 찾아요. 11시 열차예요. 15분마다 와요. 29분 가요.',lock=True,lockT=660),
+ d4_t3=dict(d='종점까지 앉아서 가요. 19시 1분, 놓치면 19시 13분이에요.'))
+for q in N.values():
+  for d in q['days']:
+    for s in d:
+      if s.get('gid') in TT:s.update(TT[s['gid']])
 json.dump(dict(N=N,X=X),open('/home/claude/v42/plans43.json','w'),ensure_ascii=False)
 f=lambda m:f'{int(m//60):02}:{int(m%60):02}'
 for k in 'A':
