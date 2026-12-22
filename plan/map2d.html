@@ -191,6 +191,7 @@ details.fd{border-bottom:1px solid var(--line)}details.fd>summary{list-style:non
 .nb{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 2px}.nb>b{width:100%;font-size:14px;color:var(--sub)}.nb button{min-height:42px;padding:0 13px;border-radius:21px;background:#fff;border:1px solid var(--line);font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:6px}.nb .i{width:18px;height:18px}
 
 .kb summary small{display:block;font-size:14px;font-weight:500;color:var(--sub);line-height:1.4;margin-top:1px}.kb{border-top:1px solid var(--line)}
+.txr{padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}.txr p{margin:1px 0 0;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -324,7 +325,7 @@ function tick(now){raf=0;
  if(job){const t0=performance.now();let r,n=0;do{r=job.it.next()}while(!r.done&&++n<(mv?7:26)&&performance.now()-t0<(mv?7:22));PR.drawImage(job.B.c,0,0,1,1,0,0,1,1);if(r.done){done();
    if(!an&&!ges&&(!far.ok||Math.abs(V.x-far.x)*V.s>W*1.1||Math.abs(V.z-far.z)*V.s>H*1.1||V.s/far.s>7||V.s/far.s<2)){const s=V.s/3.4,v={x:V.x,z:V.z,s,w:Math.ceil(W*1.1),h:Math.ceil(H*1.1)};job={v,it:paint(fx,v.x,v.z,s,v.w,v.h,1),B:fx}}}req()}
  else if(!mv&&MN&&MN.k!==mk0&&BASE){mk0=MN.k;const v={x:MN.x,z:MN.z,s:MN.s,w:MN.w,h:MN.h};job={v,it:paint(mb,v.x,v.z,v.s,v.w,v.h,1),B:mb};req()}
- if(LAY&&!ges&&!vel&&(!an||an.lin&&now-lat>900)){LAY=0;lay()}
+ if(LAY&&!ges&&!vel&&(!an||an.lin&&now-lat>900)){LAY=0;mini();lay()}
  g.setTransform(1,0,0,1,0,0);g.fillStyle=C.land;g.fillRect(0,0,cv.width,cv.height);
  const put=(B,a)=>{if(!B.ok)return;const k=V.s/B.s,w=B.c.width*k,h=B.c.height*k;g.globalAlpha=a;g.imageSmoothingEnabled=Math.abs(k-1)>1e-4;g.drawImage(B.c,cv.width/2+(B.x-V.x)*V.s*D-w/2,cv.height/2+(B.z-V.z)*V.s*D-h/2,w,h)};
  const fk=fade?Math.max(0,Math.min(1,(now-fade)/210)):1,al=B=>Math.max(0,Math.min(1,(V.s/B.s-.34)/.3));put(far,1);
@@ -383,10 +384,14 @@ function lay(){/* 겹치지 않게 이름표 놓기 */
  const txt=(x,z,t,sz,col,wt,o={})=>{const X0=X(x),Y0=Y(z);if(!IN(X0,Y0))return false;const S0=spr(t,sz,col,wt,o.halo===undefined?'#ffffffee':o.halo);const ox=o.dot?9:-S0.w/2,oy=o.dot?-S0.h/2:-S0.h/2+(o.dy||0);if(o.rot==null){if(hit(X0+ox,Y0+oy+3,S0.w,S0.h-6,1)){if(!o.dot||hit(X0-6,Y0-6,12,12,1))return false;out.push({x,z,d:o.dot,ref:o.ref});return true}}else{const w=S0.w*.5;const r=o.rot*Math.PI/180,cx=Math.abs(Math.cos(r))*w,cy=Math.abs(Math.sin(r))*w;for(let k=-1;k<=1;k+=.34)if(hit(X0+Math.cos(r)*w*k-4,Y0+Math.sin(r)*w*k-4,8,8))return false;for(let k=-1;k<=1;k+=.2)hit(X0+Math.cos(r)*w*k-5,Y0+Math.sin(r)*w*k-5,10,10,1)}
   if(o.dot)hit(X0-7,Y0-7,14,14,1);out.push({x,z,s:S0,ox,oy,rot:o.rot,d:o.dot,ref:o.ref,k:o.k});return true};
  const CS=clus();for(const c of CS){c.x+=W*.25;c.y+=H*.25}for(const c of CS)if(IN(c.x,c.y)){if(c.t)force(c.x-c.w/2-3,c.y-17,c.w+6,34);else force(c.x-14,c.y-14,28,28)}
+ const OB=['#mini.on','#cl','#fab'].map(q=>$(q)).filter(e=>e&&!e.hidden&&e.offsetWidth).map(e=>e.getBoundingClientRect());if(MOB2())OB.push({left:0,right:W,top:H-visH(),bottom:H});
+ /* 고른 곳 이름은 번호 · 단추 · 작은 지도와 가장 덜 겹치는 자리에 */
+ const ov=(l,t,r,b,L,T,R,B)=>Math.max(0,Math.min(r,R)-Math.max(l,L))*Math.max(0,Math.min(b,B)-Math.max(t,T));
+ const best=(c,w)=>{let m=1e9,o=null;[[18,-9],[-18-w,-9],[-w/2,19],[-w/2,-37],[14,9],[-14-w,9],[14,-27],[-14-w,-27]].forEach(([a,b],i)=>{const l=c.x+a,t=c.y+b,r=l+w,q=t+18;let k=i*5;for(const d of CS)if(d!==c)k+=ov(l,t,r,q,d.x-(d.t?d.w/2+2:15),d.y-15,d.x+(d.t?d.w/2+2:15),d.y+15);for(const e of OB)k+=ov(l-W*.25,t-H*.25,r-W*.25,q-H*.25,e.left-2,e.top-2,e.right+2,e.bottom+2);k+=18*Math.max(0,W*.25+4-l,r-W*1.25+4);if(k<m){m=k;o=[a,b]}});return o};
  const cells=(x,y,w,h)=>{const S=new Set;for(let i=Math.floor(x/cs);i<=Math.floor((x+w)/cs);i++)for(let j=Math.floor(y/cs);j<=Math.floor((y+h)/cs);j++)S.add(i*4096+j);return S};
  for(const c of CS){if(c.t)continue;const p=c.L[0],x=c.x,y=c.y;if(!IN(x,y)||!p.t||s<(p.min||.05))continue;const S0=spr(p.t,p.on?15:13.5,p.on?'#d6202f':'#1b2530',700),w=S0.w,ig=cells(x-14,y-14,28,28);
   /* 번호 옆 → 왼쪽 → 아래 → 위 순서로 빈자리에 이름 */
-  const at=[[15,-9],[-15-w,-9],[-w/2,14],[-w/2,-32]].find(([a,b])=>{const L=x+a,R=L+w;if(x>W*.25&&x<W*1.25&&(L<W*.25+2||R>W*1.25-(MOB2()?64:4)&&y<H*.25+340))return false;for(const k of cells(L,y+b,w,18))if(cell.has(k)&&!ig.has(k))return false;return true})||(p.on?[15,-9]:null);
+  const at=p.on?best(c,w):[[15,-9],[-15-w,-9],[-w/2,14],[-w/2,-32]].find(([a,b])=>{const L=x+a,R=L+w;if(x>W*.25&&x<W*1.25&&OB.some(r=>L-W*.25<r.right+2&&R-W*.25>r.left-2&&y+b-H*.25<r.bottom&&y+b+18-H*.25>r.top))return false;if(x>W*.25&&x<W*1.25&&(L<W*.25+2||R>W*1.25-(MOB2()?64:4)&&y<H*.25+340))return false;for(const k of cells(L,y+b,w,18))if(cell.has(k)&&!ig.has(k))return false;return true});
   if(at){force(x+at[0],y+at[1],w,18);out.push({x:p.x,z:p.z,s:S0,ox:at[0],oy:at[1]+9-S0.h/2})}}
  if(BASE){if(s<.09)for(const p of BASE.pl)if(p[3]===0||p[3]===1&&s>.03)txt(p[1],p[2],p[0],p[3]?12.5:15,p[3]?'#6a7480':'#3b4652',700);
   if(s>.14)for(const p of BASE.tn||[])txt(p[1],p[2],p[0],13,'#5b4a30',700,{ref:{n:p[0],ja:p[3],c:'t',x:p[1],z:p[2]}});
@@ -481,7 +486,7 @@ const yen=v=>Math.round(v/100)*100;
 const fare=(m,ky)=>{const[a,b,c]=ky?[900,500,255]:[1200,600,231];return b+Math.max(0,Math.ceil((m-a)/c))*100};
 const SKK='osk-2d-skip';let SKP=LS.g(SKK,{});const sk=(d,g)=>(SKP[d]||[]).includes(g);
 /* ---- 동네: 하루를 동네로 나눠 위쪽에 보여 줘요 ---- */
-const AK={U_GATE:'할리우드',U_4D:'할리우드',U_HD:'할리우드',U_SAIDO:'미니언 쪽',U_VC:'미니언 쪽',U_FLY:'쥬라기',U_NIN:'닌텐도',U_MK:'닌텐도',U_DK:'닌텐도',U_HP:'해리포터',U_GRA:'야간 쇼',U_JAWS:'죠스',U_GIFT:'정문 가게',TAKOPA:'역 앞'};
+const AK={U_GATE:'할리우드',U_4D:'할리우드',U_HD:'할리우드',U_PSG:'할리우드',U_VC:'미니언 쪽',U_FLY:'쥬라기',U_NIN:'닌텐도',U_MK:'닌텐도',U_DK:'닌텐도',U_HP:'해리포터',U_GRA:'야간 쇼',U_JAWS:'죠스',U_GIFT:'정문 가게',H551:'역 앞',LAW:'숙소'};
 const AZ=[['숙소',-809,1816,520],['오사카성',2500,-1950,1200],['상점가',135,-110,120],['아메리카무라',-180,-235,150],['오렌지스트리트',-430,-120,230],['신사이바시',70,-450,330],['도톤보리',230,150,270],['도톤보리',560,100,160],['난바',330,600,360],['신세카이',560,1950,420],['우메다',-300,-3600,800],['유니버설',-6050,430,900],['청수사',26040,-36030,330],['산넨자카',25690,-36370,270],['겐닌지',25130,-36640,330],['야사카 신사',25480,-37010,310],['기온',25130,-37000,360],['교토역',23720,-34930,600],['이나리',24950,-33000,900],['간사이공항',-23500,26100,3000],['고베공항',-25300,3300,3000]];
 const areaOf=(at,w)=>{if(AK[at])return AK[at];if(!w)return'';for(const z of AZ)if(Math.hypot(z[1]-w[0],z[2]-w[1])<z[3])return z[0];let b=null;for(const a of AREA){const d=Math.hypot(a[1]-w[0],a[2]-w[1]);if(d<1600&&(!b||d<b[0]))b=[d,a[0]]}return b?b[1]:''};
 /* ---- 시간 계산: 3D 앱과 같은 방식 ---- */
@@ -565,7 +570,7 @@ const inOf=q=>(Array.isArray(q.in)?q.in:q.in?[q.in]:[]).map(k=>G.in.find(x=>x.k=
 const tnL=t=>t?`<span class="tnl">${t.split('|').map(v=>{const h=v.endsWith('*');return`<i class="${h?'h':''}">${E(h?v.slice(0,-1):v)}</i>`}).join('')}</span>`:'';
 const lbl=v=>v.r?(v.t==='see'?'꼭 봐요':v.t==='go'?'':'들어가요'):'지나가요';
 const inRow=(v,i,fl)=>`<li class="${v.r?'':'ps'}"><span class="fn">${fl?E(v.f&&v.f!==''?v.f.replace(/^B(\d)$/,'지하 $1층').replace(/^(\d+)F$/,'$1층').replace(/^9-11F$/,'9~11층'):'·'):i+1}</span><span><b>${E(fl?v.n.replace(/^(지하 )?[\d~]+층( · (지하 )?[\d~]+층)?\s*/,'')||v.n:v.n)}</b>${lbl(v)?`<em>${lbl(v)}</em>`:''}${tnL(v.tn)}<p>${E(v.d)}</p></span></li>`;
-const inBox=(q,op)=>`<details class="fd il" ${op?'open':''}><summary><span>${E(q.n)}<small>${q.v.filter(v=>v.r&&v.t!=='go').length}곳은 꼭, 나머지는 지나가요</small></span></summary><div><p class="nt" style="margin:0 0 6px">${E(q.h)}</p><ul>${q.v.map((v,i)=>inRow(v,i,q.fl)).join('')}</ul><div class="bt"><button data-ins="${q.k}">${I('map')}지도에서 순서 보기</button></div></div></details>`;
+const inBox=(q,op)=>`<details class="fd il" ${op?'open':''}><summary><span>${E(q.n)}<small>${q.s?E(q.s):q.v.filter(v=>v.r&&v.t!=='go').length+'곳은 꼭, 나머지는 지나가요'}</small></span></summary><div><p class="nt" style="margin:0 0 6px">${E(q.h)}</p><ul>${q.v.map((v,i)=>inRow(v,i,q.fl)).join('')}</ul><div class="bt"><button data-ins="${q.k}">${I('map')}지도에서 순서 보기</button></div></div></details>`;
 function detail(a){const q=a.q,o=[];const T=turnsOf(a),IL=inOf(q);
  if(q.do)o.push(`<div class="sec"><ol class="do">${q.do.map(t=>`<li>${E(t)}</li>`).join('')}</ol></div>`);
  if(IL.length){const f=IL.find(x=>x.fl)||IL[0];o.push(`<div class="sec">${IL.map(x=>inBox(x,x===f&&x.v.length<11)).join('')}</div>`)}
@@ -670,6 +675,7 @@ const ckRow=t=>{const on=!!CK()[t.id];return`<button class="ck" data-ck="${t.id}
 function rHelp(){return`<h1 style="font-size:20px;margin:2px 0 6px">도움</h1><div id="off" class="off">${offIn()}</div>
 <details class="fd" ${txi>=0?'open':''}><summary>${I('taxi')}택시가 나을까, 전철이 나을까</summary><div><p class="nt" style="margin-top:0">4명 기준이에요. 누르면 지도에 길이 나와요. 막히면 200~500엔 더 나와요.</p>${G.tx.map((t,i)=>`<button class="rw" style="grid-template-columns:1fr" data-tx="${i}" ${i===txi?'aria-current="true"':''}><span><b>${E(t[0])}</b><span class="tag ${t[3]==='택시'?'w':''}">${t[3]}</span><p>택시 ${E(t[1])}</p><p>${E(t[2])}</p>${t[5]?`<p class="o">${E(t[5])}</p>`:''}</span></button>`).join('')}</div></details>
 <details class="fd"><summary>${I('say')}일본어로 말하기</summary><div>${G.say.map(s=>`<h3 class="gr" style="font-size:16px">${E(s[0])}</h3>${s[1].map(sayRow).join('')}`).join('')}</div></details>
+<details class="fd"><summary>${I('yen')}면세 하는 법</summary><div class="tx"><p class="nt" style="margin-top:0">${E(G.tax.h)}</p><div class="do">${G.tax.how.map(t=>`<li>${E(t)}</li>`).join('')}</div><h3 class="gr" style="font-size:16px">날짜별로</h3>${G.tax.by.map(t=>`<div class="txr"><b>${E(t[0])}</b><span class="tag ${t[1]==='돼요'?'':/안 돼요/.test(t[1])?'w':'z'}">${E(t[1])}</span><p>${E(t[2])}</p></div>`).join('')}<p class="nt">${E(G.tax.no)}</p></div></details>
 <details class="fd"><summary>${I('ride')}USJ 줄 시간</summary><div>${waitBars()}</div></details>
 <details class="fd"><summary>${I('phone')}급할 때 전화</summary><div>${G.sos.map(s=>`<div class="ln" style="grid-template-columns:1fr auto"><span>${E(s[0])}</span><a href="tel:${s[1]}" style="font-weight:700;font-size:17px;color:var(--walk)">${s[1]}</a></div>`).join('')}${hotelBtn()}</div></details>
 <details class="fd" open><summary>${I('ok')}준비할 것</summary><div>${G.todo.map(ckRow).join('')}<p class="nt">체크는 이 기기의 3D 앱과 이어져요.</p></div></details>
