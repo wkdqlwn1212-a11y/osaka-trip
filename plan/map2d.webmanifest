@@ -1,0 +1,1 @@
+{"name": "오사카 여행 지도", "short_name": "오사카 지도", "start_url": "map2d.html", "scope": "./", "display": "standalone", "background_color": "#f4f1ea", "theme_color": "#ffffff", "icons": [{"src": "img/map-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any"}, {"src": "img/map-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
