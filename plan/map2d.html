@@ -755,7 +755,7 @@ addEventListener('resize',()=>{SP.clear();size();setSnap(snap,1);render();if(DY&
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#big').hidden)$('#big').hidden=true;else untip()}});
 const ZN={osaka:[-900,-900,900,800],kyoto:[24800,-37400,26150,-35900],doton:[-60,60,460,330],sns:[-120,-620,320,20],amemura:[-300,-420,60,20],horie:[-700,-300,-280,30],namba:[-80,300,620,1100],denden:[300,700,800,1700],kiyo:[25450,-36600,26200,-35900],gion:[24850,-37400,25800,-36450],castle:[2000,-2300,3300,-1500],usj:[-6480,80,-5650,760]};
 /* ---- 시작 ---- */
-const J=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});
+const J=(u,n=0)=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()}).catch(e=>{if(n>2)throw e;return new Promise(r=>setTimeout(r,600*(n+1))).then(()=>J(u,n+1))});
 async function boot(){size();setSnap('peek');
  J('data/m2/base.json').then(b=>{have=new Set(b.tiles);haveM=new Set(b.mid);for(const k of['sea','mt'])b[k]=mkC(b[k],1,0,0,1e9);for(const k of['w','pk','tm'])b[k]=mkC(b[k],1,0,0,2500);for(const k of['r0','r1','l','u','run','tax'])b[k]=mkC(b[k],0,0,0,2500);BASE=b;dirty();offCount()}).catch(()=>say('지도를 받지 못했어요. 인터넷을 확인하고 새로 열어 주세요.'));
  try{[G,RT,TU,PS,HB0]=await Promise.all([J('data/guide.json'),J('data/routes.json'),J('data/turns.json'),J('data/plans.json'),J('data/hl.json').catch(()=>null)])}catch(e){$('#ct').hidden=false;$('#ct').innerHTML='<p>일정을 받지 못했어요. 인터넷을 확인하고 새로 열어 주세요.</p>';return}

@@ -2634,7 +2634,8 @@ function size(){const w=fig.clientWidth,h=fig.clientHeight;renderer.setSize(w,h,
 new ResizeObserver(size).observe(fig);size();
 /* 데이터 9개 파일을 한꺼번에 받기 */
 const prog={got:0};const EST=7.2e6;
-async function fetchJ(u){const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);if(!r.body)return r.json();const rd=r.body.getReader();const ch=[];let g=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);g+=value.length;prog.got+=value.length;ldb.style.width=Math.min(96,prog.got/EST*96)+'%';ldt.textContent=`지도 데이터 ${Math.round(prog.got/1024).toLocaleString()} KB 받는 중…`}const all=new Uint8Array(g);let o=0;for(const c of ch){all.set(c,o);o+=c.length}return JSON.parse(new TextDecoder().decode(all))}
+async function fetchJ(u,n=0){try{return await fetchJ0(u)}catch(e){if(n>2)throw e;await new Promise(r=>setTimeout(r,700*(n+1)*(n+1)));return fetchJ(u,n+1)}}
+async function fetchJ0(u){const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);if(!r.body)return r.json();const rd=r.body.getReader();const ch=[];let g=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);g+=value.length;prog.got+=value.length;ldb.style.width=Math.min(96,prog.got/EST*96)+'%';ldt.textContent=`지도 데이터 ${Math.round(prog.got/1024).toLocaleString()} KB 받는 중…`}const all=new Uint8Array(g);let o=0;for(const c of ch){all.set(c,o);o+=c.length}return JSON.parse(new TextDecoder().decode(all))}
 const AREAS=[['hotel','숙소 주변'],['namba','난바'],['castle','오사카성'],['umeda','우메다'],['usj','USJ'],['nara','나라'],['kix','간사이공항'],['ukb','고베공항'],['higashiyama','교토 히가시야마'],['kyotost','교토역'],['inari','후시미 이나리']];
 const CITYP=fetchJ('data/city.json').catch(()=>null);const CRIP=fetch('data/cr_index.json').then(r=>r.ok?r.json():null).catch(()=>null);
 /* v42: 가게 이름 바른 한글 읽기 · 단계별 안내 · 길 안내 문장 */
