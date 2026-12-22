@@ -1,0 +1,129 @@
+# v45: 1/5 저녁 소울(짐 먼저), 1/7 저녁 크루즈 → 호젠지 → 히데조 → 메가돈키(센니치마에)
+import json,copy
+R=json.load(open('/home/claude/v42/routes_raw.json'));L=R['legs'];pl=json.load(open('/home/claude/v42/pl3.json'))
+D=json.load(open('/home/claude/v42/plans42.json'));N=D['N'];X=D['X']
+def lm(l):
+  a=L[l];return a.get('min') or (a['len']/70 if a['m']=='walk' else a['len']/300+5 if a['m']=='bus' else a['len']/(1000 if a['len']>10000 else 500)+4)
+def S(g,ti,d,at,legs=(),dw=0,tags=(),m='walk',lock=None,arr=None,**k):
+  for l in legs:assert l in L,l
+  o=dict(ti=ti,d=d,at=at,m=m,legs=list(legs),dw=dw,tags=list(tags),lock=lock is not None,gid=g,**k)
+  if lock is not None:o['lockT']=lock
+  if arr is not None:o['lock']=True;o['lockT']=round(arr-sum(lm(l) for l in legs))
+  return o
+def fin(a,first=None):
+  pv=first
+  for s in a:
+    s['t0']=None;s['pa0']=pv;s['legs0']=list(s['legs']);s['dw0']=round(s['dw'])
+    if s['at']:pv=s['at']
+  return a
+H=lambda h,m=0:h*60+m
+D1=lambda:fin([
+S('d1c_eat','저녁: 나카고 별저 (초밥 · 회)','정류장에서 걸어서 2분이에요. 1층이라 짐을 든 채 바로 들어가요. 꽉 찼거나 쉬면 1분 옆 이마이야(닭꼬치 3.47)로 가요.','NAKAGO',['v_sns_nakago'],75,['예약 없이','타베로그 3.47'],meal='1인 약 ¥6,000~8,000',oh='Mo-Su 17:00-22:30',rest='가게 화장실'),
+S('d1c_tx','택시 2대 → 숙소','짐이 4개라 2대로 나눠 타요. 주소 화면을 보여 주세요.','HOTEL',['v_nakago_naga_tx','vt_naga_tx_hotel'],0,['택시 1대 약 ¥1,700 × 2대'],'bus'),
+S('d1_in','체크인 · 짐 풀기','방 비밀번호로 들어가요. 짐만 두고 로손에 다녀와요.','HOTEL',[],15,['셀프 체크인'],rest='숙소'),
+S('d1_cv','로손에서 장보기 (15분)','내일 아침거리, 간식, 빠뜨린 물건을 사요.','LAW',['v_hotel_law'],15,['24시간'],rest='로손 화장실'),
+S('d1_slp','로손 → 숙소','걸어서 2분이에요. 내일은 9시 15분에 나가요.','HOTEL',['v_law_hotel'],0,[],rest='숙소')],'SNS')
+d1=copy.deepcopy(N['A']['days'][0][:4])+D1()
+# 1/6: 점심 파크사이드 그릴, 저녁은 551 만두와 로손 도시락을 사서 숙소에서
+for k in 'ABC':
+  q=N[k]['days'][1];i=next(i for i,s in enumerate(q) if s['gid']=='d2_lun')
+  q[i:i+1]=fin([S('d2_lun','점심: 길거리 간식으로 가볍게','12시 줄을 피해요. 제대로 먹는 건 15시 20분 해리포터 식당이에요.','U_HD',[],25,['예약 없이'],meal='1인 약 ¥900~1,400',rest='할리우드 구역 화장실')],'U_HD')
+  q[i+1].update(d='무빙워크에 서서 쏘는 게임. 남들이 점심 먹는 시간에 타요.',legs=['v_u_hd_u_psg','v_u_psg_u_vc'],legs0=['v_u_hd_u_psg','v_u_psg_u_vc'],pa0='U_HD');assert q[i+1]['gid']=='d2_vc'
+  h=next(x for x in q if x['gid']=='d2_hp');h.update(ti='해리포터 · 늦은 점심 (쓰리 브룸스틱스)',d='패스로 먼저 타고, 나와서 해리포터 식당에서 제대로 먹어요. 15시대라 줄이 짧아요.',meal='1인 약 ¥2,600~3,500');h['dw']=h['dw0']=85
+  i=next(i for i,s in enumerate(q) if s['gid']=='d2_eat')
+  q[i:]=fin([
+S('d2_551','저녁: 551 돼지고기 만두 (포장)','USJ에서 역으로 가는 길에 있어요. 4개만 사서 숙소에서 먹어요.','H551',['v_u_gift_h551'],10,['4개 ¥1,000','포장만 돼요'],oh='Mo-Su 10:00-22:00'),
+S('d2_home','JR → 이마미야역','유메사키선을 타고 니시쿠조에서 환상선으로 갈아타요.','IMA',['v_h551_uci','sak_uci_nkj','loop_nkj_ima'],0,['JR 1인 약 ¥200'],'train'),
+S('d2_law','저녁: 로손 도시락 · 내일 아침거리','숙소에서 2분 거리예요. 내일 아침거리도 같이 사요.','LAW',['v_ima_law'],12,['24시간'],rest='로손 화장실'),
+S('d2_bed','숙소에서 저녁','551 만두와 로손 도시락을 펼쳐 놓고 먹어요.','HOTEL',['v_law_hotel'],60,[],meal='1인 약 ¥1,200~1,500',rest='숙소')],'U_GIFT')
+  for x in('H551','LAW'):N[k]['places'][x]=pl[x]
+  for x in('U_SAIDO','U_PSG','TAKOPA'):N[k]['places'].pop(x,None)
+old=N['A']['days'][2];cut=next(i for i,s in enumerate(old) if s['gid']=='d3_par');d3=copy.deepcopy(old[:cut])
+d3=[x for x in d3 if x['gid'] not in('d3_boat','d3_tx','d3_lun')]
+L_MEI=[
+S('d3_tx','택시 → 농림회관','정문(오테몬)으로 나가며 큰 돌과 망루를 봐요. 큰길에 택시 타는 곳이 있어요.','NORIN',['n_mira_ote','vt_ote_norin'],0,['택시 1대 약 ¥1,300'],'bus'),
+S('d3_nor','농림회관 (디자이너 편집숍)','1930년에 지은 건물이에요. 층마다 작은 편집숍이 있어요.','NORIN',[],20,['12:00~20:00쯤'],rest='건물 화장실'),
+S('d3_cdg','꼼데가르송 · 베이프','한 매장 안에 둘이 같이 있어요. 여기서만 파는 협업 옷을 봐요.','CDG',['v_norin_cdg'],12,['11:00~20:00']),
+S('d3_lun','점심: 후키누키 (장어덮밥)','쇼핑하러 가는 다이마루 본관 10층이에요. 1923년에 문을 연 장어집이에요. 줄이 길면 4분 옆 메이지켄(3.49)으로 가요.','DAI10',['v_cdg_dai10'],50,['예약 없이','타베로그 3.47','전석 금연'],meal='1인 약 ¥2,600~4,000',oh='Mo-Su 11:00-22:00',rest='다이마루 10층')]
+d3+=fin([
+S('d3_ish','도요토미 석벽관 (천수각 표로 무료)','땅속에 400년 묻혀 있던 진짜 도요토미 시대 돌담이에요. 천수각보다 훨씬 한산해요.','ISHI',['n_cas_ishi'],12,['천수각 표로 무료'],oh='Mo-Su 09:00-18:00'),
+S('d3_mir','미라이자 (기념품 · 표창 던지기)','천수각 앞 옛 군대 건물이에요. 오사카성 기념품은 여기서 한 번에 사요.','MIRAIZA',['n_ishi_mira'],28,['들어가기 무료'],oh='Mo-Su 09:00-17:30',rest='1층 화장실'),
+*L_MEI,
+S('d3_par','신사이바시 파르코 (쇼핑 1)','지하 1층 조던 → 1층 · 2층 옷 → 5층 · 6층 캐릭터. 부모님은 3층 케이크 카페.','PARCO',['v_dai10_parco'],70,['10:00~20:00','겨울 세일','면세는 가게마다'],rest='파르코 층마다'),
+S('d3_poke','다이마루 본관 (쇼핑 2)','9층 포켓몬센터 DX. 부모님은 7층 카페에서 쉬어요.','POKE_DX',['v_parco_poke_dx'],40,['10:00~20:00','면세는 9층 창구'],rest='다이마루 7층 카페'),
+S('d3_ar1','상점가 위쪽 (쇼핑 3 · 신발)','오니츠카 → 나이키 → 뉴발란스 → ABC마트. 끌리는 가게에 들어갈 15분이 들어 있어요.','ARCN',['v_poke_dx_arcn'],55,['11:00~21:00','지붕 있음']),
+S('d3_foot','빅스텝 3층 축구점 (쇼핑 4)','서일본에서 손꼽히게 큰 축구 전문점 키시스포. 지하 2층에 뽑기 가게도 있어요.','FOOT',['v_arcn_foot'],20,['11:00~20:00','면세 돼요','건너뛰어도 됨'],rest='빅스텝 화장실'),
+S('d3_lv','미도스지 명품 거리 (루이비통 건물)','상점가로 돌아가는 길에 건물만 보고 지나가요.','LV',['v_foot_lv'],5,['무료']),
+S('d3_arc','상점가 아래쪽 (쇼핑 5)','유니클로 · GU → 아디다스 → 아트모스 → 산리오. 끌리는 가게에 들어갈 15분이 들어 있어요.','ARCADE',['v_lv_arcade'],45,['11:00~20:00','지붕 있음']),
+S('d3_gli','에비스바시 다리 · 글리코','다리 위 사진. 1분 옆에 오니츠카 타이거 난바점이 있어요.','DOT',['v_arcade_dot'],15,['무료']),
+S('d3_kus','도톤보리 간식 (게구이 · 타코야키 · 꼬치튀김)','넷이 한 가지씩 사서 나눠 먹어요. 저녁이 한 시간 뒤라 조금만 먹어요.','DARUMA',['v_dot_daruma'],20,['건너뛰어도 됨'],meal='1인 약 ¥800',oh='Mo-Su 11:00-22:30'),
+S('d3_hoz','호젠지 요코초 (소원 비는 이끼 불상)','등이 켜진 골목. 불상에 물을 끼얹고 소원을 빌어요.','HOZENJI',['v_daruma_hozenji'],12,['무료']),
+S('d3_eat','저녁: 아바라야 (회 · 튀김 · 도미 조림)','회와 초밥에 몰아서 먹는 저녁이에요. 40석에 방도 있어요. 꽉 찼으면 2분 옆 히데조 3.63으로 가요.','ABARA',['v_hozenji_abara'],75,['예약 없이','타베로그 3.58'],meal='1인 약 ¥4,000~6,000',oh='Mo-Sa 16:00-23:00',rest='가게 화장실'),
+S('d3_don','메가 돈키호테 난바 센니치마에점','저녁 집에서 3분. 도톤보리점보다 한산해요. 과자 · 약을 한 번에 사요.','MEGA_N',['v_abara_mega_n'],35,['09:00~04:00','면세 ¥5,000부터']),
+S('d3_sev','세븐일레븐 난바 (내일 아침거리)','달걀 샌드위치, 해산물 김초밥, 간사이 한정 단팥죽을 사요. 6분이면 돼요.','SEV_N',['v_mega_n_sev'],6,['1/8 아침']),
+S('d3_fam','패밀리마트 난바 (푸딩 · 오사카 양말)','파미치키와 수플레 푸딩을 사고, 오사카에서만 파는 양말을 봐요.','FAM_N',['v_sev_fam'],6,['양말 600엔']),
+S('d3_home','택시 → 숙소','가게 앞 길에서 한 대. 14분이면 도착해요.','HOTEL',['vt_fam_n_hotel'],0,['택시 1대 약 ¥1,300'],'bus')],'CASTLE')
+for s in d3:
+  if s['gid']=='d3_cas':s['d']='엘리베이터는 5층까지. 계단으로 8층 전망대에 가서 내려오며 봐요.'
+N['A']['days'][2]=d3
+for k in 'ABC':
+  N[k]['days'][0]=copy.deepcopy(d1);N[k]['places']['NAKAGO']=pl['NAKAGO'];N[k]['names']['d1']='고베 도착 → 신사이바시 초밥 → 숙소'
+  [N[k]['places'].pop(x,None) for x in('HIZONO','NISHIYA','FUKU','AJINOYA','SOUL','IMAIYA')]
+q=N['A']['days'][3];i=next(i for i,s in enumerate(q) if s['gid']=='d4_eat');assert i==len(q)-2
+q[i:]=fin([
+S('d4_eat','저녁: 미쓰루 (와규 야키니쿠)','도톤보리에서 자리가 가장 많은 고깃집이에요. 193석이라 예약 없이 가요. 전석 금연이에요.','MITSURU',['v_nmb_mitsuru'],75,['예약 없이','타베로그 3.40'],meal='1인 약 ¥4,400~5,500',oh='Mo-Su 11:00-25:00',rest='가게 화장실'),
+S('d4_home','택시 → 숙소 · 짐 싸기','센니치마에 상점가를 4분 걸어 나와 큰길에서 한 대 잡아요. 캐리어를 오늘 다 싸 둬요.','HOTEL',['v_mitsuru_tx','vt_mitsuru_hotel'],0,['택시 1대 약 ¥1,600'],'bus')],'NMB')
+for s in q:
+  if s['gid']=='d4_t4':s['d']='미도스지선 3정거장. 북쪽 개찰구로 나가 도톤보리 쪽으로 걸어요.'
+# 예약 없이 · 줄 없이: 점심은 니넨자카 끝 교토 비스트로, 간식은 가기젠 고다이지점
+ix=lambda g:next(i for i,s in enumerate(q) if s['gid']==g)
+a=ix('d4_lun');assert [x['gid'] for x in q[a:a+3]]==['d4_lun','d4_kas','d4_nin']
+nin=q[a+2];nin.update(legs=['k8_kumonocha_ninen'],legs0=['k8_kumonocha_ninen'],pa0='KUMONOCHA',d='돌계단 골목이에요. 계단 옆 가사기야(단팥죽 3.62)는 자리가 보일 때만 들어가요.');nin['dw']=nin['dw0']=15
+q[a:a+3]=[nin]+fin([S('d4_lun','점심: 교토 비스트로 (스테이크 · 햄버거)','니넨자카 끝, 파크 하얏트 호텔 1층이에요. 120석이라 예약 없이 앉아요.','KBIS',['k8_ninen_kbis'],50,['예약 없이','타베로그 3.44'],meal='1인 약 ¥3,000~4,400',oh='Mo-Su 11:30-20:00',rest='호텔 화장실')],'NINEN')
+q[ix('d4_tow')].update(legs=['k8_kbis_yasakat'],legs0=['k8_kbis_yasakat'],pa0='KBIS')
+i=ix('d4_ish');q[i:i]=fin([S('d4_kag','간식: 가기젠 고다이지점 (칡국수 · 단팥죽)','300년 된 과자집이에요. 늘 줄 서는 본점보다 한산해서 앉아서 쉬기 좋아요.','KAGI',['k8_yasui_kagi'],30,['예약 없이','타베로그 3.54','전석 금연'],meal='1인 약 ¥1,000~1,500',oh='Th-Tu 10:00-18:00',rest='가게 화장실')],'YASUI')
+q[ix('d4_ish')].update(legs=['k8_kagi_ishibe'],legs0=['k8_kagi_ishibe'],pa0='KAGI')
+for g_,m_ in(('d4_ysk',15),('d4_han',10),('d4_ebi',15),('d4_shi',10),('d4_gsj',10)):
+  x=q[ix(g_)];x['dw']=x['dw0']=m_
+use={s['at'] for s in d3 if s.get('at')}
+for k in('HIDEZO','ABARA','DAI10','NEWB','MEGA_N','SEV_N','FAM_N','PARCO','DARUMA','ISHI','MIRAIZA','ARCN','LV','NORIN','CDG','FOOT'):N['A']['places'][k]=pl[k]
+for k in('LODGE','KOSHI','CRUISE','BIGSTEP','ORANGE','SANKAKU','USAMI','IMAI','MEIJI'):N['A']['places'].pop(k,None)
+for k in('MEGA_D',):
+  if not any(s.get('at')==k for d in N['A']['days'] for s in d):N['A']['places'].pop(k,None)
+# 고르기
+alt3b=fin([
+S('d3b_eat','저녁: 스시 히데조 (초밥 · 참치 · 회)','한 줄로 앉는 22석이에요. 모둠회와 참치부터 시켜요.','HIDEZO',['v_hozenji_hidezo'],65,['예약 없이','타베로그 3.63'],meal='1인 약 ¥3,000~4,000',oh='Th-Tu 16:00-23:00',rest='가게 화장실'),
+S('d3_don','메가 돈키호테 난바 센니치마에점','저녁 집에서 2분. 과자 · 약을 한 번에 사요. 새벽 4시까지 열어요.','MEGA_N',['v_hidezo_mega_n'],35,['09:00~04:00','면세 ¥5,000부터']),
+S('d3_sev','세븐일레븐 난바 (내일 아침거리)','달걀 샌드위치, 해산물 김초밥, 간사이 한정 단팥죽을 사요. 6분이면 돼요.','SEV_N',['v_mega_n_sev'],6,['1/8 아침']),
+S('d3_fam','패밀리마트 난바 (푸딩 · 오사카 양말)','파미치키와 수플레 푸딩을 사고, 오사카에서만 파는 양말을 봐요.','FAM_N',['v_sev_fam'],6,['양말 600엔']),
+S('d3_home','택시 → 숙소','가게 앞 길에서 한 대. 14분이면 도착해요.','HOTEL',['vt_fam_n_hotel'],0,['택시 1대 약 ¥1,300'],'bus')],'HOZENJI')
+P3=['저녁: 아바라야','메가 돈키호테 난바','세븐일레븐 난바','패밀리마트 난바','택시 → 숙소']
+PAR=next(x for x in d3 if x['gid']=='d3_par')
+altT=fin([
+S('d3b_lun','점심: 뉴베이브 (돈까스)','농림회관에서 3분이에요. 2층이고 19석이에요. 목요일은 20시까지 쉬지 않고 열어요.','NEWB',['v_norin_newb'],45,['예약 없이','타베로그 3.60','전석 금연'],meal='1인 약 ¥2,000~3,000',oh='Mo-Tu,Th-Su 11:00-20:00',rest='가게 화장실'),
+S('d3_cdg','꼼데가르송 · 베이프','한 매장 안에 둘이 같이 있어요. 여기서만 파는 협업 옷을 봐요.','CDG',['v_newb_cdg'],12,['11:00~20:00']),
+S('d3_par',PAR['ti'],PAR['d'],'PARCO',['v_cdg_parco'],70,PAR['tags'],rest='파르코 층마다')],'NORIN')
+DEC=[{"id":"d3lun","day":"d3","q":"1/7 점심, 장어로 할까 돈까스로 할까?","why":"둘 다 걷는 길에 있고 예약 없이 가요. 누르면 뒤 시간까지 다시 계산해요.","opts":[
+ {"k":"a","nm":"후키누키 (장어덮밥)","rec":1,"fx":["1인 2,600엔부터","50석","타베로그 3.47"],"sum":"쇼핑하러 가는 다이마루 10층이라 더 걷지 않아요. 밥 위에 구운 장어를 올린 덮밥이에요.","ops":[]},
+ {"k":"b","nm":"뉴베이브 (돈까스)","fx":["1인 2천 엔대","19석","타베로그 3.60"],"sum":"농림회관에서 3분이에요. 점수는 더 높지만 자리가 적어 기다릴 수 있어요. 안심 정식이 2,420엔이에요.","ops":[{"park":{"ti":["꼼데가르송","점심: 후키누키","신사이바시 파르코"]}},{"ins":{"after":["농림회관 (디자이너"],"steps":altT}}]}]},
+ {"id":"d3din","day":"d3","q":"1/7 저녁, 어느 초밥집으로 갈까?","why":"두 집은 걸어서 2분 거리예요. 한 집이 꽉 찼으면 다른 집으로 가요.","opts":[
+ {"k":"a","nm":"아바라야 (회 · 튀김 · 도미 조림)","rec":1,"fx":["1인 4~6천 엔","40석 · 방 있음","타베로그 3.58"],"sum":"회 모둠, 튀김, 도미 조림, 고등어 초밥을 시켜 나눠 먹어요. 전석 금연이고 카드가 돼요.","ops":[]},
+ {"k":"b","nm":"스시 히데조 (초밥 · 회)","fx":["1인 3천 엔대","22석","타베로그 3.63"],"sum":"점수는 조금 더 높지만 한 줄로 앉는 22석이라 넷이 못 앉을 수 있어요. 모둠회와 참치부터 시켜요.","ops":[{"park":{"ti":P3}},{"ins":{"after":["호젠지 요코초"],"steps":alt3b}}]}]}]
+for k in('MITSURU','KBIS','KAGI'):N['A']['places'][k]=pl[k]
+for k in('AKOYA','TSUJIRI'):N['A']['places'].pop(k,None)
+for q in N.values():
+  q['places']={k:v for k,v in q['places'].items() if v};q['places']['NMB']=[28,335,'난바역 북쪽 개찰구']
+X['dec']={k:{a:b for a,b in (X['dec'].get(k) or {}).items() if a not in('d1din','d4din','d3lun')} for k in 'ABC'};X['dec']['A'].update(d3din='a',d3lun='a')
+for k in 'ABC':X['park'].setdefault(k,{});X['park'][k]['d1']=[]
+X['park']['A']['d3']=[];X['park']['A']['d4']=[]
+json.dump(DEC,open('/home/claude/v42/dec43.json','w'),ensure_ascii=False)
+json.dump(dict(N=N,X=X),open('/home/claude/v42/plans43.json','w'),ensure_ascii=False)
+f=lambda m:f'{int(m//60):02}:{int(m%60):02}'
+for k in 'A':
+  for i in(0,1,2,3):
+    pr=None;w=0
+    for s in N[k]['days'][i]:
+      tr=sum(lm(l) for l in s.get('legs') or [] if l in L);w+=sum(L[l]['len'] for l in s.get('legs') or [] if l in L and L[l]['m']=='walk')
+      lk=s.get('lockT') if s.get('lock') else None;t=max(pr,lk) if pr is not None and lk is not None else lk if pr is None and lk is not None else pr if pr is not None else 480
+      print(k,i+1,f(t),'→',f(t+tr),'+%d'%round(s.get('dw') or 0),s['ti'][:32],('여유 %d'%(lk-pr) if lk is not None and pr is not None else ''),'!! 늦음' if pr is not None and lk is not None and pr>lk+1 else '');pr=t+tr+(s.get('dw') or 0)
+    print('   걷기',round(w/1000,1),'km')

@@ -1,0 +1,48 @@
+import re,glob,hashlib,json
+P='/home/claude/osaka-trip/plan/'
+TV=hashlib.md5(''.join(f.split('/')[-1]+hashlib.md5(open(f,'rb').read()).hexdigest() for f in sorted(glob.glob(P+'data/m2/*.json')) if not f.endswith('/base.json')).encode()).hexdigest()[:8]
+R=lambda f:open('/home/claude/v42/web/'+f).read()
+h=f'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>오사카 여행 지도</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="img/map-180.png">
+<link rel="manifest" href="map2d.webmanifest">
+<link rel="apple-touch-icon" href="img/map-180.png">
+<meta name="apple-mobile-web-app-title" content="오사카 지도">
+<link rel="preload" href="data/m2/base.json" as="fetch" crossorigin="anonymous">
+<style>
+{R('page.css')}</style>
+</head>
+<body>
+{R('icons.html')}
+<div id="map" role="application" aria-label="여행 지도"><canvas id="cv"></canvas></div>
+<div id="top"><div id="days" role="group" aria-label="날짜"><button data-all="1" aria-pressed="false"><b>전체</b>5일</button>{''.join(f'<button data-day="{i}" aria-pressed="false"><b>{a}</b>{b}</button>' for i,(a,b) in enumerate([('1/5','화'),('1/6','수'),('1/7','목'),('1/8','금'),('1/9','토')]))}</div><div id="ar" role="group" aria-label="동네" hidden></div></div>
+<button id="mini" aria-label="하루 전체 보기"><canvas></canvas></button>
+<button id="cl" hidden></button>
+<div id="fab"><button id="tbl" hidden>표</button><button id="gp" aria-label="내 위치" aria-pressed="false"><svg class="i"><use href="#i-gps"/></svg></button><button id="zi" aria-label="크게"><span style="font-size:24px;line-height:1">+</span></button><button id="zo" aria-label="작게"><span style="font-size:24px;line-height:1">−</span></button><a href="./" aria-label="3D 앱">3D</a></div>
+<button id="back" hidden><svg class="i"><use href="#i-follow"/></svg>일정 위치로</button>
+<div id="tip" hidden></div><div id="msg" role="status" hidden></div>
+<section id="sh" aria-label="일정과 안내"><div id="gr"><i></i></div><div id="nv" hidden></div><div id="pk"></div><div id="ct" hidden></div></section>
+<nav id="tb">{''.join(f'<button data-tab="{k}" aria-pressed="false"><svg class="i"><use href="#i-{i}"/></svg>{n}</button>' for k,i,n in [('now','now','안내'),('day','list','일정'),('place','food','장소'),('help','help','도움')])}</nav>
+<div id="big" hidden></div>
+<script>
+const TV='{TV}';
+{R('map.js')}
+{R('ui.js')}
+{R('live.js')}
+boot();
+</script>
+</body>
+</html>
+'''
+open(P+'map2d.html','w').write(h)
+V=hashlib.md5((h+''.join(hashlib.md5(open(P+'data/'+f,'rb').read()).hexdigest() for f in('hl.json','guide.json','turns.json','plans.json','routes.json','m2/base.json'))).encode()).hexdigest()[:8]
+open(P+'sw.js','w').write(R('sw.js').replace('__V__',V).replace('__TV__',TV))
+json.dump(dict(name='오사카 여행 지도',short_name='오사카 지도',start_url='map2d.html',scope='./',display='standalone',background_color='#f4f1ea',theme_color='#ffffff',icons=[dict(src=f'img/map-{n}.png',sizes=f'{n}x{n}',type='image/png',purpose='any') for n in(180,512)]),open(P+'map2d.webmanifest','w'),ensure_ascii=False)
+print('판',V,TV);print(len(h.encode())//1024,'KB')
