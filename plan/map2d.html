@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="img/map-180.png">
 <link rel="manifest" href="map2d.webmanifest">
 <link rel="apple-touch-icon" href="img/map-180.png">
 <meta name="apple-mobile-web-app-title" content="오사카 지도">
@@ -216,7 +217,7 @@ details.fd{border-bottom:1px solid var(--line)}details.fd>summary{list-style:non
 <nav id="tb"><button data-tab="now" aria-pressed="false"><svg class="i"><use href="#i-now"/></svg>지금</button><button data-tab="day" aria-pressed="false"><svg class="i"><use href="#i-list"/></svg>일정</button><button data-tab="place" aria-pressed="false"><svg class="i"><use href="#i-food"/></svg>장소</button><button data-tab="help" aria-pressed="false"><svg class="i"><use href="#i-help"/></svg>도움</button></nav>
 <div id="big" hidden></div>
 <script>
-const TV='5f045dfe';
+const TV='48991ebf';
 /* ===== 지도 엔진: 1km 타일(건물·길·가게)을 이어 그리고, 손가락으로 자유롭게 움직여요 ===== */
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const A64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',DV=new Uint8Array(128);for(let i=0;i<64;i++)DV[A64.charCodeAt(i)]=i;
@@ -323,8 +324,12 @@ function lay(){/* 겹치지 않게 이름표 놓기 */
  const X=(x)=>(x-V.x)*s+W*.75,Y=z=>(z-V.z)*s+H*.75,IN=(x,y)=>x>-40&&y>-20&&x<W*1.5&&y<H*1.5;
  const txt=(x,z,t,sz,col,wt,o={})=>{const X0=X(x),Y0=Y(z);if(!IN(X0,Y0))return false;const S0=spr(t,sz,col,wt,o.halo===undefined?'#ffffffee':o.halo);const ox=o.dot?9:-S0.w/2,oy=o.dot?-S0.h/2:-S0.h/2+(o.dy||0);if(o.rot==null){if(hit(X0+ox,Y0+oy+3,S0.w,S0.h-6,1)){if(!o.dot||hit(X0-6,Y0-6,12,12,1))return false;out.push({x,z,d:o.dot,ref:o.ref});return true}}else{const w=S0.w*.5;const r=o.rot*Math.PI/180,cx=Math.abs(Math.cos(r))*w,cy=Math.abs(Math.sin(r))*w;for(let k=-1;k<=1;k+=.34)if(hit(X0+Math.cos(r)*w*k-4,Y0+Math.sin(r)*w*k-4,8,8))return false;for(let k=-1;k<=1;k+=.2)hit(X0+Math.cos(r)*w*k-5,Y0+Math.sin(r)*w*k-5,10,10,1)}
   if(o.dot)hit(X0-7,Y0-7,14,14,1);out.push({x,z,s:S0,ox,oy,rot:o.rot,d:o.dot,ref:o.ref,k:o.k});return true};
- for(const p of CUR){const x=X(p.x),y=Y(p.z);if(IN(x,y))force(x-14,y-14,28,28)}
- for(const p of CUR){const x=X(p.x),y=Y(p.z);if(IN(x,y)){if(p.t&&s>=(p.min||.16)){const S0=spr(p.t,p.on?15:13.5,p.on?'#d6202f':'#1b2530',700);const r=hit(x+15,y-9,S0.w,18)?1:0;if(!r||p.on){force(x+15,y-9,S0.w,18);out.push({x:p.x,z:p.z,s:S0,ox:15,oy:-S0.h/2})}else if(!hit(x-15-S0.w,y-9,S0.w,18,1))out.push({x:p.x,z:p.z,s:S0,ox:-15-S0.w,oy:-S0.h/2})}}}
+ const CS=clus();for(const c of CS){c.x+=W*.25;c.y+=H*.25}for(const c of CS)if(IN(c.x,c.y)){if(c.t)force(c.x-c.w/2-3,c.y-17,c.w+6,34);else force(c.x-14,c.y-14,28,28)}
+ const cells=(x,y,w,h)=>{const S=new Set;for(let i=Math.floor(x/cs);i<=Math.floor((x+w)/cs);i++)for(let j=Math.floor(y/cs);j<=Math.floor((y+h)/cs);j++)S.add(i*4096+j);return S};
+ for(const c of CS){if(c.t)continue;const p=c.L[0],x=c.x,y=c.y;if(!IN(x,y)||!p.t||s<(p.min||.05))continue;const S0=spr(p.t,p.on?15:13.5,p.on?'#d6202f':'#1b2530',700),w=S0.w,ig=cells(x-14,y-14,28,28);
+  /* 번호 옆 → 왼쪽 → 아래 → 위 순서로 빈자리에 이름 */
+  const at=[[15,-9],[-15-w,-9],[-w/2,14],[-w/2,-32]].find(([a,b])=>{const L=x+a,R=L+w;if(x>W*.25&&x<W*1.25&&(L<W*.25+2||R>W*1.25-(MOB2()?64:4)&&y<H*.25+340))return false;for(const k of cells(L,y+b,w,18))if(cell.has(k)&&!ig.has(k))return false;return true})||(p.on?[15,-9]:null);
+  if(at){force(x+at[0],y+at[1],w,18);out.push({x:p.x,z:p.z,s:S0,ox:at[0],oy:at[1]+9-S0.h/2})}}
  if(BASE){if(s<.09)for(const p of BASE.pl)if(p[3]===0||p[3]===1&&s>.03)txt(p[1],p[2],p[0],p[3]?12.5:15,p[3]?'#6a7480':'#3b4652',700);
   if(s>.14)for(const p of BASE.tn||[])txt(p[1],p[2],p[0],13,'#5b4a30',700,{ref:{n:p[0],ja:p[3],c:'t',x:p[1],z:p[2]}});
   if(s>.035)for(const p of BASE.st){if(!p[3]&&s<.16)continue;txt(p[1],p[2],p[0]+(s>.3?'역':''),p[3]?13.5:12,'#23456b',700,{dy:p[3]&&s>.12?0:0,ref:{n:p[0]+'역',ja:p[4]+'駅',c:'S',x:p[1],z:p[2]}})}
@@ -345,6 +350,11 @@ function lay(){/* 겹치지 않게 이름표 놓기 */
  LB=out;req()}
 let FT=null,FS=null,ROUTES=[],GPS=null,DOTS=[];
 function pill(x,y,c,r=6){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(x,y,r-1.5,0,7);g.fillStyle=c;g.fill()}
+/* 겹치는 번호는 하나로 묶어요. 누르면 그 자리로 커져요 */
+const TW=new Map;function clus(){const o=[];for(const p of CUR.slice().sort((a,b)=>(b.on?1:0)-(a.on?1:0))){const x=sx(p.x),y=sy(p.z);const c=p.on?null:o.find(c=>!c.on&&Math.hypot(c.x-x,c.y-y)<27);if(c)c.L.push(p);else o.push({x,y,on:p.on,L:[p]})}
+ for(const c of o)if(c.L.length>1){const n0=c.L.map(p=>p.n);c.x=c.L.reduce((q,p)=>q+sx(p.x),0)/n0.length;c.y=c.L.reduce((q,p)=>q+sy(p.z),0)/n0.length;
+  if(n0.every(n=>typeof n==='number')){const ns=[...new Set(n0)].sort((a,b)=>a-b),R=[];for(const n of ns){const l=R[R.length-1];if(l&&n-l[1]<=1)l[1]=n;else R.push([n,n])}c.t=R.map(r=>r[0]===r[1]?''+r[0]:r[1]-r[0]===1?r[0]+'·'+r[1]:r[0]+'~'+r[1]).join(' · ');if(c.t.length>12)c.t=ns[0]+' 외 '+(ns.length-1)+'곳'}else c.t=n0.length+'곳';
+  let w=TW.get(c.t);if(!w){g.font=`800 13px ${FF}`;TW.set(c.t,w=Math.max(30,g.measureText(c.t).width+18))}c.w=w}return o}
 function over(now){g.setTransform(D,0,0,D,0,0);const s=V.s;
  /* 길 */
  for(const pass of[0,1])for(const r of ROUTES){if(!r.P){const P=r.P=new Path2D;r.p.forEach((q,i)=>i?P.lineTo(q[0],q[1]):P.moveTo(q[0],q[1]))}
@@ -359,7 +369,9 @@ function over(now){g.setTransform(D,0,0,D,0,0);const s=V.s;
  /* 꺾는 곳 */
  for(const d of DOTS){const x=sx(d.x),y=sy(d.z);if(x<-20||y<-20||x>W+20||y>H+20)continue;const r=d.on?14:8;g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(x,y,r-2,0,7);g.fillStyle=d.on?'#d6202f':'#1d5fd1';g.fill();if(d.on){g.fillStyle='#fff';g.font=`700 13px ${FF}`;g.textAlign='center';g.textBaseline='middle';g.fillText(d.n,x,y+.5)}}
  /* 일정 번호 */
- for(const p of CUR.slice().sort((a,b)=>(a.on?1:0)-(b.on?1:0))){const x=sx(p.x),y=sy(p.z);if(x<-30||y<-30||x>W+30||y>H+30)continue;const r=p.on?16:s<.2?9.5:12.5;g.beginPath();g.arc(x,y+1,r+2.5,0,7);g.fillStyle='#0003';g.fill();g.beginPath();g.arc(x,y,r+2,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=p.on?'#d6202f':p.c;g.fill();g.fillStyle='#fff';g.font=`800 ${p.on?15:s<.2?10:12.5}px ${FF}`;g.textAlign='center';g.textBaseline='middle';g.fillText(p.n,x,y+.5)}
+ const CS=clus();for(const pass of[0,1])for(const c of CS){if(!!c.on!==!!pass)continue;const x=c.x,y=c.y;if(x<-40||y<-30||x>W+40||y>H+30)continue;g.textAlign='center';g.textBaseline='middle';
+  if(c.t){const h=27,w=c.w;g.beginPath();g.roundRect(x-w/2-2.5,y-h/2-1.5,w+5,h+5,16);g.fillStyle='#0003';g.fill();g.beginPath();g.roundRect(x-w/2-2,y-h/2-2,w+4,h+4,16);g.fillStyle='#fff';g.fill();g.beginPath();g.roundRect(x-w/2,y-h/2,w,h,14);g.fillStyle='#1b2530';g.fill();g.fillStyle='#fff';g.font=`800 13px ${FF}`;g.fillText(c.t,x,y+.5);continue}
+  const p=c.L[0],r=p.on?16:12.5;g.beginPath();g.arc(x,y+1,r+2.5,0,7);g.fillStyle='#0003';g.fill();g.beginPath();g.arc(x,y,r+2,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=p.on?'#d6202f':p.c;g.fill();g.fillStyle='#fff';g.font=`800 ${p.on?15:12.5}px ${FF}`;g.fillText(p.n,x,y+.5)}
  if(PIN){const x=sx(PIN.x),y=sy(PIN.z);g.save();g.translate(x,y);g.fillStyle='#d6202f';g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-4,-9,-12,-13,-12,-22);g.arc(0,-22,12,Math.PI,0);g.bezierCurveTo(12,-13,4,-9,0,0);g.closePath();g.stroke();g.fill();g.fillStyle='#fff';g.beginPath();g.arc(0,-22,4.6,0,7);g.fill();g.restore()}
  if(GPS){const x=sx(GPS.x),y=sy(GPS.z),R=GPS.a*s;g.beginPath();g.arc(x,y,Math.min(R,400),0,7);g.fillStyle='#1d5fd11f';g.fill();if(GPS.h!=null){g.save();g.translate(x,y);g.rotate(GPS.h*Math.PI/180);g.fillStyle='#1d5fd188';g.beginPath();g.moveTo(-9,-8);g.lineTo(0,-26);g.lineTo(9,-8);g.fill();g.restore()}g.beginPath();g.arc(x,y,10,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(x,y,7,0,7);g.fillStyle='#1d5fd1';g.fill()}
  /* 축척 */
@@ -406,7 +418,7 @@ function marks(){ROUTES=[];CUR=[];DOTS=[];if(!DY)return;
  const L=DY[day].L;const seen=[];for(const a of L){for(const id of a.lg){const G0=RT.legs[id];ROUTES.push({p:G0.p,c:LC[lt(id)][3],w:lt(id)==='walk'?1:0,on:sel===a.i,dim:sel>=0&&sel!==a.i})}
   if(a.w&&a.no&&!a.skip){let x=a.w[0],z=a.w[1];if(seen.some(p=>Math.hypot(p[0]-x,p[1]-z)<14))x+=22;seen.push([x,z]);CUR.push({x,z,n:a.no,t:short(a),c:TYC[a.y][2],on:sel===a.i,f:()=>pick(a.i,1)})}}
  if(nav)nav.T.forEach((t,i)=>{if(t[1]!=='k')DOTS.push({x:t[3],z:t[4],n:i+1,on:i===nav.k})})}
-const short=a=>a.ti.replace(/^(점심|저녁|단팥죽)\s*:\s*/,'').replace(/\s*\(.*?\)/g,'').split(' · ')[0].slice(0,15);
+const short=a=>a.ti.replace(/^(점심|저녁|단팥죽)\s*:\s*/,'').replace(/\s*\(.*?\)/g,'').split(' · ')[0].split(' → ').pop().slice(0,18);
 const bbox=(L,p=0)=>L.reduce((b,q)=>[Math.min(b[0],q[0]-p),Math.min(b[1],q[1]-p),Math.max(b[2],q[0]+p),Math.max(b[3],q[1]+p)],[1e9,1e9,-1e9,-1e9]);
 function dayBox(){const P=DY[day].L.filter(a=>a.w&&a.no).map(a=>a.w);if(!P.length){const Q=DY[day].L.filter(a=>a.w).map(a=>a.w);for(const a of DY[day].L)for(const id of a.lg)Q.push(...RT.legs[id].p);return Q.length?bbox(Q,400):null}const m=k=>P.map(p=>p[k]).sort((a,b)=>a-b)[P.length>>1],cx=m(0),cz=m(1);return bbox(P.filter(p=>Math.hypot(p[0]-cx,p[1]-cz)<4200),70)}
 function goStep(o){const a=DY[day].L[sel];if(!a||!a.w)return;const w=a.lg.filter(id=>lt(id)==='walk'),P=[a.w];if(w.length&&!isGo(a))for(const p of RT.legs[w[w.length-1]].p)P.push(p);let b=bbox(P,45);if(b[2]-b[0]>1500||b[3]-b[1]>1500)b=bbox([a.w],180);fly(b,{max:2.6,...o})}
@@ -523,7 +535,7 @@ const fl=f=>f==null?'':f<0?`지하 ${-f}층`:`${f}층`;
 let TIP=null;function tip(r){TIP=r;PIN={x:r.x,z:r.z};const e=$('#tip');e.hidden=false;const lv=r.f!=null?(r.f1!=null&&r.f1!==r.f?fl(r.f)+'~'+fl(r.f1):fl(r.f)):'';e.innerHTML=`<button class="x" data-tipx="1" aria-label="닫기">${I('x')}</button><b>${E(r.n||'이름 없음')}</b><p>${[kd(r.c,r.k),lv,r.h?oh(r.h):''].filter(Boolean).map(E).join(' · ')}</p>${r.ja?`<p lang="ja">${E(r.ja)}</p>`:''}${r.o?`<p>${E(r.o)}</p>`:''}<div class="bt">${r.ja?`<button data-big="${E(r.ja)}" data-bs="${E(r.n)}">${I('say')}일본어로 크게</button>`:''}<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${ll([r.x,r.z])}&travelmode=walking">${I('out')}길찾기</a></div>`;const y=sy(r.z);if(MOB2()&&y>H-visH()-190){V.z+=(y-(H-visH()-230))/V.s;settle()}req()}
 function tipP(v){tip({n:v.n.replace(/^[①-⑳]\s*/,''),ja:v.ja,x:v.xz[0],z:v.xz[1],c:seg==='eat'?'f':'s',h:'',o:v.o?'시킬 것: '+v.o:v.t})}
 const untip=()=>{TIP=null;PIN=null;$('#tip').hidden=true;req()};
-function tap(px,py){let B=null;for(const p of CUR){const d=Math.hypot(sx(p.x)-px,sy(p.z)-py)-(p.on?6:4);if(d<24&&(!B||d<B[0]))B=[d,p]}if(B){B[1].f();return}
+function tap(px,py){let B=null;for(const c of clus()){const d=c.t?Math.max(0,Math.abs(c.x-px)-c.w/2)+Math.max(0,Math.abs(c.y-py)-14):Math.hypot(c.x-px,c.y-py)-(c.on?6:4);if(d<(c.t?12:24)&&(!B||d<B[0]))B=[d,c]}if(B){const c=B[1];if(c.t){hand();fly(bbox(c.L.map(p=>[p.x,p.z]),24),{max:3.2,min:V.s*1.7})}else c.L[0].f();return}
  for(const d of DOTS){if(Math.hypot(sx(d.x)-px,sy(d.z)-py)<22){nav.k=d.n-1;navGo();return}}
  let b=null;for(const l of LB){if(!l.ref)continue;const x=sx(l.x),y=sy(l.z);let d=Math.hypot(x-px,y-py);if(l.s&&l.rot==null&&px>x+l.ox-4&&px<x+l.ox+l.s.w+4&&py>y+l.oy-3&&py<y+l.oy+l.s.h+3)d=Math.min(d,5);if(d<22&&(!b||d<b[0]))b=[d,l.ref]}
  if(!b&&V.s>1.6){const x=V.x+(px-W/2)/V.s,z=V.z+(py-H/2)/V.s;for(const t of TL.values())if(t.st)for(const p of t.p){if('XVB'.includes(p[2]))continue;const d=Math.hypot(t.ox+p[0]-x,t.oz+p[1]-z)*V.s;if(d<20&&(!b||d<b[0]))b=[d,{n:p[3],ja:p[4],c:p[2],k:p[5],h:p[6],f:p[7],f1:p[8],x:t.ox+p[0],z:t.oz+p[1]}]}}
