@@ -6,7 +6,7 @@ import shapely
 XZ=lambda la,lo:((lo-135.5)*91553,-(la-34.67)*110950)
 X0,Z0,X1,Z1=-6560,60,-5560,900;C=2.0;NX=int((X1-X0)/C);NZ=int((Z1-Z0)/C)
 B=[];W=[];AR=[];seen=set()
-for f in glob.glob('/home/claude/v42/ov/os_*.gz'):
+for f in ['/home/claude/v42/usj_osm.json.gz']:  # 유니버설 둘레만 추린 OSM 자료
   for e in json.loads(gzip.open(f).read())['elements']:
     if e['type']!='way' or e['id'] in seen:continue
     b=e.get('bounds')
