@@ -154,7 +154,7 @@ function lay(){/* 겹치지 않게 이름표 놓기 */
     if(c==='t'){pr=2;mn=.9;if(a[5]==='historic'||a[5]==='information'){if(a[3].length>9)continue;pr=8;mn=3}}else if(c==='g'){pr=2.5;mn=.8}else if(c==='w'){pr=3;mn=1.3}else if(c==='T'){pr=2.2;mn=1.5}else if(c==='X'){pr=2.4;mn=1.7}else if(conv){pr=2.8;mn=1.6}else if(c==='C'){pr=2.3;mn=1.2}else if(c==='L'){pr=2.7;mn=1.8}else if(a[5]==='mall'||a[5]==='department_store'){pr=1;mn=.6}else if(c==='h'){pr=5;mn=1.6}else if(c==='V'||c==='B'){pr=6;mn=3}else if(c==='e'){pr=4.5;mn=1.8}else if(c==='b'||c==='p'||c==='i'){pr=4.6;mn=2}else if(c==='m'){pr=6;mn=2.6}else if(c==='s'){pr=5.5;mn=2.1}else if(c==='f'){pr=5.6;mn=2.1}
     if(FT&&FT(a)){pr=.5;mn=.2}if(s>=mn)L.push([pr,t.ox+a[0],t.oz+a[1],a[3],c,a[4],a,0])}}
   L.sort((a,b)=>a[0]-b[0]);let n=0;for(const a of L){const c=a[4];if(a[7]){txt(a[1],a[2],a[3],12.5,c==='w'?'#8a4a33':'#5b5348',700,{ref:{n:a[3],ja:a[5],c:'n',x:a[1],z:a[2],a:a[6]}})&&n++}
-    else{const col=KC[c]||'#5b6673';let nm=a[3];if(c==='X')nm=nm.length<5?nm+'번 출구':nm;if(c==='V')nm='';txt(a[1],a[2],nm||' ',12.5,col,600,{dot:c,ref:{n:c==='X'?nm:a[3],ja:a[5],c,x:a[1],z:a[2],k:a[6][5],h:a[6][6],f:a[6][7],f1:a[6][8]}})&&n++}
+    else{const col=KC[c]||'#5b6673';let nm=a[3];if(c==='X')nm=!nm.trim()?'출구':nm.length<5?nm+'번 출구':nm;if(c==='V')nm='';txt(a[1],a[2],nm||' ',12.5,col,600,{dot:c,ref:{n:c==='X'?nm:a[3],ja:a[5],c,x:a[1],z:a[2],k:a[6][5],h:a[6][6],f:a[6][7],f1:a[6][8]}})&&n++}
    if(n>(MOB?260:480))break}
   if(s>2.2)for(const t of ts)for(const p of t.s){const X0=X(t.ox+p[0]),Y0=Y(t.oz+p[1]);if(IN(X0,Y0)&&(p[2]===0||s>3||FS===p[2]))out.push({x:t.ox+p[0],z:t.oz+p[1],m:p[2]})}
   else if(FS!=null)for(const t of ts)for(const p of t.s)if(p[2]===FS)out.push({x:t.ox+p[0],z:t.oz+p[1],m:p[2]})}
