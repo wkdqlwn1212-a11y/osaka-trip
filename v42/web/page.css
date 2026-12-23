@@ -1,6 +1,7 @@
 :root{--ink:#1b2530;--sub:#4a5563;--line:#e6e2da;--bg:#fff;--soft:#f6f4ef;--walk:#1752b8;--taxi:#a8420c;--rail:#23456b;--bus:#75489a;--eat:#a9430f;--shop:#6c33a3;--see:#176a41;--ride:#b3247a;--go:#4a5562;--hot:#c01824;--vis:50vh;--sab:env(safe-area-inset-bottom,0px);--sabp:env(safe-area-inset-bottom,0px);--satp:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#f4f1ea;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#ct{word-break:keep-all;overflow-wrap:anywhere}#ct [lang=ja]{word-break:normal}
 /* 폰의 어두운 모드가 지도 색을 뒤집지 않게 */
 html{color-scheme:light only}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}

@@ -52,5 +52,5 @@ boot();
 open(P+'map2d.html','w').write(h)
 V=hashlib.md5((h+''.join(hashlib.md5(open(P+'data/'+f,'rb').read()).hexdigest() for f in('hl.json','guide.json','turns.json','plans.json','routes.json','m2/base.json'))).encode()).hexdigest()[:8]
 open(P+'sw.js','w').write(R('sw.js').replace('__V__',V).replace('__TV__',TV))
-json.dump(dict(name='오사카 여행 지도',short_name='오사카 지도',start_url='map2d.html',scope='./',display='standalone',background_color='#f4f1ea',theme_color='#ffffff',icons=[dict(src=f'img/map-{n}.png',sizes=f'{n}x{n}',type='image/png',purpose='any') for n in(180,512)]),open(P+'map2d.webmanifest','w'),ensure_ascii=False)
+json.dump(dict(name='오사카 여행 지도',short_name='오사카 지도',start_url='map2d.html',scope='./',display='standalone',background_color='#f4f1ea',theme_color='#ffffff',icons=[dict(src=f'img/map-{n}.png',sizes=f'{n}x{n}',type='image/png',purpose='any') for n in(180,512)],shortcuts=[dict(name=n,url='map2d.html#'+u,icons=[dict(src='img/map-180.png',sizes='180x180',type='image/png')]) for n,u in(('지금 안내','now'),('일본어로 말하기','help/say'),('화장실 찾기','wc'),('숙소 주소','help/home'))]),open(P+'map2d.webmanifest','w'),ensure_ascii=False)
 print('판',V,TV);print(len(h.encode())//1024,'KB')
