@@ -566,7 +566,7 @@ button.ith::after{content:"";width:7px;height:7px;border:solid #b3ab9d;border-wi
 <nav id="tb"><button data-tab="now" aria-pressed="false"><svg class="i"><use href="#i-now"/></svg>안내</button><button data-tab="day" aria-pressed="false"><svg class="i"><use href="#i-list"/></svg>일정</button><button data-tab="place" aria-pressed="false"><svg class="i"><use href="#i-find"/></svg>찾기</button><button data-tab="help" aria-pressed="false"><svg class="i"><use href="#i-help"/></svg>도움</button></nav>
 <div id="big" hidden></div>
 <script>
-const TV='2398ff44',AV='845d6d8d';
+const TV='2398ff44',AV='5c6a7260';
 /* ===== 지도 엔진: 1km 타일(건물·길·가게)을 이어 그리고, 손가락으로 자유롭게 움직여요 ===== */
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const A64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',DV=new Uint8Array(128);for(let i=0;i<64;i++)DV[A64.charCodeAt(i)]=i;
@@ -1399,7 +1399,7 @@ function sxGo(g,m){pgG=pgG===g&&!m?'':g;if(MOB2()&&snap==='peek')setSnap('half')
 /* ---- 그리기 ---- */
 /* 사진: 누르면 크게. 찍은 사람과 쓰는 조건을 귀퉁이에 */
 const phB=(f,h,n)=>{if(!f)return'';const[kk,cp]=f.split('|'),[k,y]=kk.split('@');return`<button class="phb" data-pz="${k}" data-pn="${E(n||'')}" data-pc="${E(cp||'')}" aria-label="${E(n||'사진')} 크게 보기" style="background-image:url(img/${k}.jpg)${y?`;background-position:50% ${y}%`:''}${h?`;height:${h}px`:''}">${cp?`<u>${E(cp)}</u>`:''}<i>${E(pcT(k))}</i></button>`};
-const pcT=k=>{const q=G.pcr[k];return q?`사진 ${q[0]}, ${pcL(q)}`:''},pcL=q=>q[4]?q[1]:`${LIC3[q[1]]||q[1]} ${q[2]}`;
+const pcT=k=>{const q=G.pcr[k];return q?`${/^그림 /.test(q[0])?'':'사진 '}${q[0]}, ${pcL(q)}`:''},pcL=q=>q[4]?q[1]:`${LIC3[q[1]]||q[1]} ${q[2]}`;
 const trR=a=>(G.tr[a.gid]||[]).map(t=>`<div class="tr" style="--c:${t.c}"><b>${E(t.f)} → ${E(t.t)}</b><p><b>${E(t.dir)}</b> · ${E(t.min)}${t.fare?' · '+E(t.fare):''}</p>${t.exit?`<p>내려서: ${E(t.exit)}</p>`:''}${t.tip?`<p>${E(t.tip)}</p>`:''}</div>`).join('');
 const sxR=(a,all)=>{const go=isGo(a),L=legLine(a).replace(/<button /g,'<span ').replace(/<\/button>/g,'</span>').replace(/<\/?u>/g,''),n=nowJ(),nw=n.d===a.di&&curI(n.d,n.m)===a.i,T=turnsOf(a),q=a.q,on=all||pgG===a.gid,B=[];
  if(a.skip)B.push(`<button data-unskip="${a.gid}">다시 넣기</button>`);else{if(T.length)B.push(`<button data-nav="${a.i}" data-nd="${a.di}">${I('walk')}길 안내</button>`);if(a.w||a.lg.length)B.push(`<button data-sxm="${a.gid}">${I('pin')}지도</button>`);if(a.w)B.push(`<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${ll(a.w)}&travelmode=${a.lg.some(id=>lt(id)==='walk')?'walking':'transit'}">${I('out')}구글</a>`)}
@@ -2254,7 +2254,7 @@ document.addEventListener('click',()=>{if(!SIM&&on3()&&!sn3.d){sn3.d=1;sn3()}},t
 document.addEventListener('click',e=>{const m=$('#dm');if(!m.hidden&&!e.target.closest('#dyb'))setTimeout(()=>m.hidden=true,0)},true);
 /* ===== 펼친 내용 ===== */
 const LIC3={by:'CC BY','by-sa':'CC BY-SA','by-nc':'CC BY-NC','by-nc-sa':'CC BY-NC-SA'};
-const pcr3=f=>{const q=G.pcr[f];return q?`<a target="_blank" rel="noopener" href="${E(q[3])}">사진 ${E(q[0])}, ${q[4]?'위키미디어 공용':'Flickr'}, ${pcL(q)}</a>`:''};
+const pcr3=f=>{const q=G.pcr[f];return q?`<a target="_blank" rel="noopener" href="${E(q[3])}">${/^그림 /.test(q[0])?'':'사진 '}${E(q[0])}, ${q[4]?'위키미디어 공용':'Flickr'}, ${pcL(q)}</a>`:''};
 const hero3=a=>{const L=G.pht[a.gid];return L?`<div class="h3p${L.length>1?' m':''}">${L.map(([f,t])=>`<figure><img src="img/${f}.jpg" alt="${E(t)}" loading="lazy"><figcaption><b>${E(t)}</b>${pcr3(f)}</figcaption></figure>`).join('')}</div>`:`<div class="h3s">${sign3(a)}</div>`};
 /* 말풍선: 누르면 크게, 스피커는 소리 */
 const say3=x=>`<button class="sp3" data-big="${E(x[1])}" data-bs="${E(x[0]+(x[2]?' · '+x[2]:''))}"><small>${E(x[0])}</small><b lang="ja">${E(x[1].split('<br>')[0])}</b>${x[2]?`<i>${E(x[2])}</i>`:''}</button>`;
