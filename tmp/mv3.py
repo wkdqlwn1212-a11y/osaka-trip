@@ -17,7 +17,7 @@ async def main():
     # 1) 집에서: 연습 + 제자리걸음 + 폰 돌리기
     await pg.goto('https://local/plan/map2d.html#sim3');await asyncio.sleep(2);await pg.evaluate(STEP);await pg.evaluate(CMP)
     await pg.locator('[data-lv=start]').first.click();await asyncio.sleep(2.2);S="()=>[LI.g,LI.ph,Math.round(LI.pr),SD.n,Math.round(N3.cam.h),HD==null?null:Math.round(HD),PP&&PP.key,SIM&&SIM.ft]"
-    print('출발',await pg.evaluate(S),await pg.evaluate('()=>[typeof DeviceMotionEvent,typeof DeviceOrientationEvent,typeof (window.DeviceMotionEvent||{}).requestPermission,isSecureContext]'));await pg.locator('[data-n3=foot]').click();await asyncio.sleep(.3)
+    print('출발',await pg.evaluate(S),await pg.evaluate('()=>[typeof DeviceMotionEvent,typeof DeviceOrientationEvent,typeof (window.DeviceMotionEvent||{}).requestPermission,isSecureContext]'));await pg.locator('[data-n3=foot]').first.click();await asyncio.sleep(.3)
     for h in(90,90,90):await pg.evaluate(f"cmpE({h})");await asyncio.sleep(.1)
     n=await pg.evaluate("stp(12)");await asyncio.sleep(.6);print('12걸음 뒤',await pg.evaluate(S))
     h0=(await pg.evaluate(S))[4]
