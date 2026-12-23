@@ -566,7 +566,7 @@ button.ith::after{content:"";width:7px;height:7px;border:solid #b3ab9d;border-wi
 <nav id="tb"><button data-tab="now" aria-pressed="false"><svg class="i"><use href="#i-now"/></svg>안내</button><button data-tab="day" aria-pressed="false"><svg class="i"><use href="#i-list"/></svg>일정</button><button data-tab="place" aria-pressed="false"><svg class="i"><use href="#i-find"/></svg>찾기</button><button data-tab="help" aria-pressed="false"><svg class="i"><use href="#i-help"/></svg>도움</button></nav>
 <div id="big" hidden></div>
 <script>
-const TV='2398ff44',AV='e18344cd';
+const TV='2398ff44',AV='845d6d8d';
 /* ===== 지도 엔진: 1km 타일(건물·길·가게)을 이어 그리고, 손가락으로 자유롭게 움직여요 ===== */
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const A64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',DV=new Uint8Array(128);for(let i=0;i<64;i++)DV[A64.charCodeAt(i)]=i;
@@ -1423,7 +1423,7 @@ const nbR=q=>{const W=['wc','cv','at','dk','lk','hp'],NM={wc:'화장실',cv:'편
 const nwP=d=>{const n=nowJ();if(n.d!==d)return null;if(LI&&!SIM&&LI.d===d&&LI.ph!=='pre'&&!LI.end){const a=lvA();if(a&&a.P)return a.P}return DY[d].P.find(q=>q.L.some(a=>a.i===curI(n.d,n.m)))||null};
 function nwSc(){const c=$('#ct'),e=c.querySelector('.plc.now,.dyg .now');if(!e)return;const s=e.closest('.dyx'),r=e.getBoundingClientRect(),b=c.getBoundingClientRect();if(r.bottom>b.bottom-70)c.scrollTop+=s?s.getBoundingClientRect().top-b.top:r.top-b.top-96}
 /* ---- 하루: 장소 카드 ---- */
-const thR=q=>q.p.ph?`<span class="th" style="background-image:url(img/${q.p.ph}.jpg)"></span>`:til3(q.m);
+const thR=q=>{if(!q.p.ph)return til3(q.m);const[k,y]=q.p.ph.split('|')[0].split('@');return`<span class="th" style="background-image:url(img/${k}.jpg)${y?`;background-position:50% ${y}%`:''}"></span>`};
 const pip=q=>`<i class="pip" aria-label="읽은 칸 ${tbL(q).filter(t=>rdH(q.k,t)).length}/${tbL(q).length}">${TBS.map(t=>tbH(q.p,t[0])?`<u style="--c:${t[2]}" class="${rdH(q.k,t[0])?'on':''}"></u>`:'').join('')}</i>`;
 const mvS=q=>{let w=0,m=0;const K=[];for(const b of q.rg?DY[q.d].L.slice(q.rg[0],q.rg[1]+1):q.L){if(b.skip)continue;for(const id of b.lg){const k=lt(id),x=mn(RT.legs[id]);if(k==='walk')w+=x;else{m+=x;if(!K.includes(LC[k][1]))K.push(LC[k][1])}}if(!isGo(b))break}return[m?`${K.join(' · ')} ${du(m)}`:'',w>=(m?3:1.5)?`걸어 ${du(w)}`:''].filter(Boolean).join(', ')},
  /* 앞 자리 이름: 줄마다 어디서 오는지 적어요 */mvF=q=>{const f=q.rg&&stB(q.d,q.rg[0],-1);return f?mpN(f):''};
