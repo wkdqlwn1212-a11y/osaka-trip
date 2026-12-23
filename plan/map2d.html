@@ -286,7 +286,7 @@ h2.ad{color:var(--c);border-top:2px solid var(--c);padding-top:10px;margin-top:2
 .up3 #w3,.up3 #nt3,.up3 #g3,.up3 #b3{display:none!important}
 .live #msg{top:calc(var(--plb) + 10px);max-width:min(78vw,420px)}
 .home #top{display:none}.home #sh{height:100%;border-radius:0}.home #gr{display:none}.home #ct{height:calc(var(--vis) - 60px - var(--sab));padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
-.live #gr{height:20px}.live #sh{height:calc(100% - 52px - env(safe-area-inset-top,0px))}.live #gr i{background:#c8d0da}
+.live #gr{height:20px;position:relative;z-index:6}.live #gr::before{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-6px}.live #sh{height:calc(100% - 52px - env(safe-area-inset-top,0px))}.live #gr i{background:#c8d0da}
 /* 하루 노선도 */
 #ln{position:fixed;left:0;right:0;top:0;z-index:4;padding-top:env(safe-area-inset-top,0px);display:flex;background:#fff;box-shadow:0 1px 0 #14213d1f,0 3px 12px #14213d14}
 #dyb{flex:none;height:46px;padding:0 24px 0 13px;font-weight:800;font-size:18px;color:var(--nk);position:relative;font-variant-numeric:tabular-nums;border-right:1px solid var(--nl)}#dyb small{font-size:13px;font-weight:700;color:var(--ns);margin-left:3px}#dyb::after{content:"";position:absolute;right:10px;top:18px;width:6px;height:6px;border:solid var(--ns);border-width:0 2px 2px 0;transform:rotate(45deg)}
@@ -1680,6 +1680,8 @@ function p3r(){const e=$('#p3'),L=cdL(),n=cdI(),K=cdL.k+'|'+(SIM?1:0);if(P3K!==K
 function to3(sm){const e=$('#p3'),i=VI??cdI(),c=e.children[i];if(!c||e.hidden)return;const x=c.offsetLeft-(e.clientWidth-c.offsetWidth)/2;if(Math.abs(e.scrollLeft-x)<2)return;P3U=0;e.scrollTo({left:x,behavior:sm&&!RM?'smooth':'instant'})}
 {const e=$('#p3');let t=0;for(const n of['touchstart','pointerdown','wheel'])e.addEventListener(n,()=>{P3U=1},{passive:true});e.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{if(!P3U||!on3()||!e.clientWidth)return;const w=e.children[1]?e.children[1].offsetLeft-e.children[0].offsetLeft:e.clientWidth,i=clp(Math.round((e.scrollLeft)/w),0,e.children.length-1),n=cdI(),v=i===n?null:i;if(v===VI)return;VI=v;OV3=0;p3r();pl3r();ln3();sc3();w3r()},90)},{passive:true});
  let y0=0,x0=0;e.addEventListener('touchstart',q=>{y0=q.touches[0].clientY;x0=q.touches[0].clientX},{passive:true});e.addEventListener('touchend',q=>{const t=q.changedTouches[0];if(y0-t.clientY>44&&Math.abs(t.clientX-x0)<56)up3s()},{passive:true})}
+/* 펼친 내용을 맨 위에서 아래로 당기면 다시 카드로 */
+{const e=$('#ct');let y0=0,x0=0,ok=0;e.addEventListener('touchstart',q=>{ok=on3()&&MOB2()&&e.scrollTop<=0&&q.touches.length===1;y0=q.touches[0].clientY;x0=q.touches[0].clientX},{passive:true});e.addEventListener('touchend',q=>{const t=q.changedTouches[0];if(ok&&t.clientY-y0>84&&Math.abs(t.clientX-x0)<60&&e.scrollTop<=0){ok=0;setSnap('peek');render()}},{passive:true})}
 const up3s=q=>{setSnap('full');render();$('#ct').scrollTop=0;if(q){const e=$(q);if(e)e.scrollIntoView({block:'start'})}};
 /* 표지판 그리기 */
 function pl3r(){const c=vc3(),[k,h]=asIf(c,()=>pl3(c)),e=$('#pl'),K=k+h;if(PLK===K)return;const k0=e.dataset.k,i0=e.dataset.i;PLK=K;e.className=k;e.innerHTML=h;e.dataset.k=k;if(i0!==String(c.i)||k0!==k){e.dataset.i=c.i;if(!RM){e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}}
