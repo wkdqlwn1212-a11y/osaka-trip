@@ -560,7 +560,7 @@ button.ith::after{content:"";width:7px;height:7px;border:solid #b3ab9d;border-wi
 <nav id="tb"><button data-tab="now" aria-pressed="false"><svg class="i"><use href="#i-now"/></svg>안내</button><button data-tab="day" aria-pressed="false"><svg class="i"><use href="#i-list"/></svg>일정</button><button data-tab="place" aria-pressed="false"><svg class="i"><use href="#i-find"/></svg>찾기</button><button data-tab="help" aria-pressed="false"><svg class="i"><use href="#i-help"/></svg>도움</button></nav>
 <div id="big" hidden></div>
 <script>
-const TV='2398ff44';
+const TV='2398ff44',AV='e9b9f231';
 /* ===== 지도 엔진: 1km 타일(건물·길·가게)을 이어 그리고, 손가락으로 자유롭게 움직여요 ===== */
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const A64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',DV=new Uint8Array(128);for(let i=0;i<64;i++)DV[A64.charCodeAt(i)]=i;
@@ -665,7 +665,7 @@ function boxV(b,o={}){const p=pad(),w=Math.max(60,W-p.l-p.r),h=Math.max(60,H-p.t
 const mdV=(x,z,s0,s1)=>({x,z,s:Math.exp(Math.log(s0)*.42+Math.log(s1)*.58),w:Math.ceil(W*1.25),h:Math.ceil(H*1.6)});
 /* 다음에 다가갈 화면을 멈춰 있는 동안 미리 그려 둬요 */
 function prep([x,z,s]){PQ=[];if(RM)return;tilesOK(x,z,s);const v={x,z,s,w:Math.ceil(W*MG),h:Math.ceil(H*MG)};pre.ok=0;if(s/V.s>9){md.ok=0;PQ.push({v:mdV(x,z,V.s,s),B:md,l:1})}PQ.push({v,B:pre})}
-function go([x1,z1,s],o={}){vel=null;const px=Math.hypot(x1-V.x,z1-V.z)*Math.min(V.s,s),zr=Math.abs(Math.log(s/V.s));if(px<3&&zr<.015)return;
+function go([x1,z1,s],o={}){if(!isFinite(x1+z1+s))return;/* 잘못된 자리로는 안 움직여요: 지도가 사라지지 않게 */if(!isFinite(V.x+V.z+V.s)){V.x=x1;V.z=z1;V.s=s;an=null;bk.ok=0}vel=null;const px=Math.hypot(x1-V.x,z1-V.z)*Math.min(V.s,s),zr=Math.abs(Math.log(s/V.s));if(px<3&&zr<.015)return;
  if(o.now||!bk.ok||matchMedia('(prefers-reduced-motion:reduce)').matches){V.x=x1;V.z=z1;V.s=s;an=null;hop=null;dirty();return}
  if(o.hop&&Math.hypot(x1-V.x,z1-V.z)>9000){an=null;hop={x:x1,z:z1,s};if(job&&job.B===nx)job=null;req();return}
  hop=null;tilesOK(x1,z1,s);if(bk.ok&&(!sb.use||V.s/bk.s>.5&&V.s/bk.s<2.2)){[sb,bk]=[bk,sb];sb.use=1;bk.ok=0;bk.use=0;fade=0;if(job&&job.B===nx)job=null}if(pre.ok&&Math.abs(pre.x-x1)<.01&&Math.abs(pre.z-z1)<.01&&Math.abs(pre.s/s-1)<1e-6){[bk,pre]=[pre,bk];pre.ok=0;bk.use=0}PQ=[];const P=path2(V.x,V.z,V.s,x1,z1,s);an={t:performance.now(),d:o.d||Math.max(460,Math.min(1250,P.S*600)),f:P.f,cb:o.cb,x1,z1,s1:s};
@@ -840,7 +840,7 @@ const AZ=[['숙소',-809,1816,520],['오사카성',2500,-1950,1200],['상점가'
 const areaOf=(at,w)=>{if(AK[at])return AK[at];if(!w)return'';for(const z of AZ)if(Math.hypot(z[1]-w[0],z[2]-w[1])<z[3])return z[0];let b=null;for(const a of AREA){const d=Math.hypot(a[1]-w[0],a[2]-w[1]);if(d<1600&&(!b||d<b[0]))b=[d,a[0]]}return b?b[1]:''};
 /* ---- 시간 계산: 3D 앱과 같은 방식 ---- */
 function build(){const p0=PS.plans[PS.cur]||PS.plans.A,p=typeof p0==='string'?JSON.parse(p0):p0,PL=p.places||{};
- DY=p.days.map((d,di)=>{let c=null,no=0,sk0=null;const L=d.map((a,i)=>{if(!a.gid)a={...a,gid:`x${di}_${i}`};const w=PL[a.at]||RT.S[a.at]||null,q=G.g[a.gid]||{};const lg=(a.legs||[]).filter(id=>RT.legs[id]);let tr=lg.reduce((s,id)=>s+mn(RT.legs[id]),0);const skip=a.gid&&sk(DD[di],a.gid);
+ DY=p.days.map((d,di)=>{let c=null,no=0,sk0=null;const L=d.map((a,i)=>{if(!a.gid)a={...a,gid:`x${di}_${i}`};const w0=PL[a.at]||RT.S[a.at]||null,w=w0?[w0[0],w0[1]]:null,q=G.g[a.gid]||{};/* 이름이 붙은 자리는 좌표 둘만 써요 */const lg=(a.legs||[]).filter(id=>RT.legs[id]);let tr=lg.reduce((s,id)=>s+mn(RT.legs[id]),0);const skip=a.gid&&sk(DD[di],a.gid);
    if(skip){if(!sk0)sk0=c;return{...a,q,w,lg,skip:1,st:c??480,ar:c??480,dw:0,di,i,y:q.y||ty(a)}}
    let st=a.lock&&a.lockT!=null?Math.max(a.lockT,c??0):c??480;const late=a.lock&&a.lockT!=null&&c!=null&&c>a.lockT+1?Math.round(c-a.lockT):0;c=st+tr+(a.dw||0);
    const y=q.y||ty(a);return{...a,q,w,lg,st,ar:st+tr,en:c,late,dw:a.dw||0,di,i,y,no:y==='go'||y==='bed'||!w?0:++no}});
@@ -1280,6 +1280,10 @@ async function boot(){setSnap('peek');size();
  fetch('https://raw.githubusercontent.com/wkdqlwn1212-a11y/osaka-trip/sync/state.json?t='+Date.now()).then(r=>r.json()).then(s=>{if((s.ts||0)>(PS.ts||0)){PS={cur:s.cur||'A',plans:JSON.parse(s.plans),ts:s.ts};LS.s('osk-2d-plans',PS);build();render();chips();if(follow&&tab==='day'&&!nav)goStep()}}).catch(()=>{});
  setInterval(()=>{if(tab==='now'&&!PV&&!LI&&!document.hidden)render()},30000);if(nowJ().d>=0&&LS.g('osk-loc'))locate(1)}
 if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js',{scope:'./map2d.html'}).catch(()=>{});
+/* 새로 고쳐 올린 것이 있으면 앱을 열 때, 앱으로 돌아올 때 저절로 바뀌어요. 길 안내 중이거나 글자를 치는 중이면 건드리지 않아요 */
+let upT=0;async function upCk(f){const n=Date.now();if(!f&&n-upT<15000||navigator.onLine===false||location.protocol!=='https:')return;upT=n;try{const t=await(await fetch('sw.js?c='+n,{cache:'no-store'})).text(),v=(/osk-2d-([0-9a-f]{8})'/.exec(t)||[])[1];if(!v||v===AV||sessionStorage.getItem('osk-up')===v)return;if(tab==='now'&&LI&&!SIM&&nowJ().d>=0||nav||/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||''))return;
+ const g=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration('./map2d.html');if(g){await g.update().catch(()=>{});const w=g.installing||g.waiting;if(w&&w.state!=='activated')await new Promise(r=>{w.addEventListener('statechange',()=>{if(w.state==='activated')r()});setTimeout(r,7000)})}sessionStorage.setItem('osk-up',v);location.reload()}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)upCk()});setTimeout(()=>upCk(1),2200);
 
 /* ===== 한 길로만: 날짜 → 장소 → 순서 · 볼 것 · 먹을 것 · 살 것 · 알아둘 것 ===== */
 const TBS=[['o','순서','var(--ink)','#1b2530'],['s','볼 것','var(--see)','#1f7a4d'],['e','먹을 것','var(--eat)','#c4501b'],['b','살 것','var(--shop)','#7a3fb0'],['t','알아둘 것','var(--walk)','#1d5fd1']],tbO=k=>TBS.find(t=>t[0]===k);
@@ -1587,8 +1591,7 @@ function foPlay(){if(FO.au){foStop();return}const R=foRows().filter(foHas);if(R.
 /* 맨 위에서는 전체를 보여 주고, 내리면 줄마다 따라가요. 장소 쪽은 앞 장소에서 오는 길부터 보여요 */
 function foTop(q,hp){foStop();foHi(null);const o=pgP&&tab==='day'&&pgT==='o'?foD('p|'+pgP):null,g=o&&(o.F.length||o.w)?o:null;if(!g){WR=null;WK=null}
  foFO(g||{L:[],w:null});Object.assign(FO,{k:'',top:VK,s:'',i:'',d:null,g:''});if(tab==='day'&&!pgP)sel=-1;if(INS)isel=-1;if(tab==='place')pv=null;untip();marks();foPin();foCap(g);
- /* 목록에서 방금 본 그 길이면 다시 걷지 않아요 */
- if(g){if(q||g.key!==FO.dn||!WR&&!WK)foCam(g,q||1,hp)}else if(tab==='day'&&!pgP){lvl=0;follow=true;fly(ALL?allBox():dayBox()||allBox(),{max:1.7,hop:hp});if(!ALL&&!RM){const L=foDL(day);if(L.length)wkGo(L,1,null,.5,1)}}else mpFly({all:1});lay()}
+ if(g)foCam(g,q||1,hp);else if(tab==='day'&&!pgP){lvl=0;follow=true;fly(ALL?allBox():dayBox()||allBox(),{max:1.7,hop:hp});if(!ALL&&!RM){const L=foDL(day);if(L.length)wkGo(L,1,null,.5,1)}}else mpFly({all:1});lay()}
 function foGo(f,hp){if(!DY||!spO())return;const c=$('#ct');if(c.scrollTop<18){if(f||FO.top!==VK||FO.k)foTop(0,hp);return}const e=foPick();if(!e){if(f)foTop(0,hp);return}if(!f&&VK+foK(e)===FO.k)return;foSet(e)}
 /* 줄이나 지도 번호를 눌렀을 때 */
 function foTap(k,y){const e=foQ(k);if(!e||!spO())return 0;foStop();clearTimeout(foAft.t);foSet(e);foHold(y??$('#ct').scrollTop);return 1}
