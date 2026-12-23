@@ -494,13 +494,13 @@ button.ith::after{content:"";width:7px;height:7px;border:solid #b3ab9d;border-wi
 .rw.nfr{grid-template-columns:28px minmax(0,1fr) auto;align-items:center;position:relative}.nfr>i{width:26px;height:26px;border-radius:50%;background:var(--walk);color:#fff;font-style:normal;font-weight:800;font-size:13.5px;display:grid;place-items:center}
 /* 지도 아래 한 줄: 어디서 어디로 · 걸리는 시간 */
 #cpt{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:4px 14px 5px 12px;min-height:44px;line-height:1.25}#cpt b{display:block;max-width:100%;font-size:14.5px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis}#cpt .cpr{display:flex;align-items:center;gap:4px;font-size:13.5px;color:var(--sub)}#cpt .cpr .i{width:15px;height:15px}#cpt small{font-size:13px;font-weight:600;color:var(--sub)}
-.plc .mvs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plc .mvs i{font-style:normal;color:var(--sub);font-weight:500}
+.plc .mvs{word-break:keep-all;text-wrap:balance}.plc .mvs i{font-style:normal;color:var(--sub);font-weight:500}
 .no{white-space:nowrap;word-break:keep-all;overflow-wrap:normal}
 
 /* 큰 화면에서도 어디서 어디로 가는지, 재생 단추를 지도 왼쪽 아래에 */
 @media(min-width:820px){#big.pz div{text-align:center}#cap{left:424px;right:86px;bottom:18px}#cap #cpg{display:none}#cap #cpp,#cap #cpt{min-height:46px}.fow .plc,.fow .sx,.fow .it,.fow .rw.kr,.fow .ir,.fow .dyx,.fow .st{position:relative}.fow .fo::before{content:"";position:absolute;left:-14px;top:6px;bottom:6px;width:5px;border-radius:0 4px 4px 0;background:var(--hot)}.fow #cl,.fow #mini{display:none!important}}
 
-.pcl{margin:18px 0 8px;border-top:1px solid var(--line)}.pcl summary{min-height:50px;display:flex;align-items:center;font-size:16.5px;font-weight:700;cursor:pointer}.pcl summary::after{content:"";width:7px;height:7px;margin-left:auto;margin-right:6px;border:solid #b3ab9d;border-width:0 2px 2px 0;transform:rotate(45deg)}.pcl[open] summary::after{transform:rotate(225deg)}.pcl div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 12px;align-items:center;padding:6px 0}.pcl span{width:64px;height:44px;border-radius:8px;background:#e9e4d9 center/cover}.pcl a{font-size:14px;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}
+.pcl{margin:18px 0 8px;border-top:1px solid var(--line)}.pcl summary{min-height:50px;display:flex;align-items:center;font-size:16.5px;font-weight:700;cursor:pointer}.pcl summary::after{content:"";width:7px;height:7px;margin-left:auto;margin-right:6px;border:solid #b3ab9d;border-width:0 2px 2px 0;transform:rotate(45deg)}.pcl[open] summary::after{transform:rotate(225deg)}.pcl div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 12px;align-items:center;padding:6px 0}.pcl span{width:64px;height:44px;border-radius:8px;background:#e9e4d9 center/cover}.pcl a{display:flex;align-items:center;min-height:44px;font-size:14px;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -566,7 +566,7 @@ button.ith::after{content:"";width:7px;height:7px;border:solid #b3ab9d;border-wi
 <nav id="tb"><button data-tab="now" aria-pressed="false"><svg class="i"><use href="#i-now"/></svg>안내</button><button data-tab="day" aria-pressed="false"><svg class="i"><use href="#i-list"/></svg>일정</button><button data-tab="place" aria-pressed="false"><svg class="i"><use href="#i-find"/></svg>찾기</button><button data-tab="help" aria-pressed="false"><svg class="i"><use href="#i-help"/></svg>도움</button></nav>
 <div id="big" hidden></div>
 <script>
-const TV='2398ff44',AV='532f5086';
+const TV='2398ff44',AV='da405168';
 /* ===== 지도 엔진: 1km 타일(건물·길·가게)을 이어 그리고, 손가락으로 자유롭게 움직여요 ===== */
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const A64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',DV=new Uint8Array(128);for(let i=0;i<64;i++)DV[A64.charCodeAt(i)]=i;
@@ -1425,7 +1425,7 @@ function nwSc(){const c=$('#ct'),e=c.querySelector('.plc.now,.dyg .now');if(!e)r
 /* ---- 하루: 장소 카드 ---- */
 const thR=q=>{if(!q.p.ph)return til3(q.m);const[k,y]=q.p.ph.split('|')[0].split('@');return`<span class="th" style="background-image:url(img/${k}.jpg)${y?`;background-position:50% ${y}%`:''}"></span>`};
 const pip=q=>`<i class="pip" aria-label="읽은 칸 ${tbL(q).filter(t=>rdH(q.k,t)).length}/${tbL(q).length}">${TBS.map(t=>tbH(q.p,t[0])?`<u style="--c:${t[2]}" class="${rdH(q.k,t[0])?'on':''}"></u>`:'').join('')}</i>`;
-const mvS=q=>{let w=0,m=0;const K=[];for(const b of q.rg?DY[q.d].L.slice(q.rg[0],q.rg[1]+1):q.L){if(b.skip)continue;for(const id of b.lg){const k=lt(id),x=mn(RT.legs[id]);if(k==='walk')w+=x;else{m+=x;if(!K.includes(LC[k][1]))K.push(LC[k][1])}}if(!isGo(b))break}return[m?`${K.join(' · ')} ${du(m)}`:'',w>=(m?3:1.5)?`걸어 ${du(w)}`:''].filter(Boolean).join(', ')},
+const mvS=q=>{let w=0,m=0;const K=[];for(const b of q.rg?DY[q.d].L.slice(q.rg[0],q.rg[1]+1):q.L){if(b.skip)continue;for(const id of b.lg){const k=lt(id),x=mn(RT.legs[id]);if(k==='walk')w+=x;else{m+=x;if(!K.includes(LC[k][1]))K.push(LC[k][1])}}if(!isGo(b))break}return[m?`${K.filter((k,i)=>!(k==='지하철'&&K.includes('전철'))).join(' · ')} ${du(m)}`:'',w>=(m?3:1.5)?`걸어 ${du(w)}`:''].filter(Boolean).join(', ')},
  /* 앞 자리 이름: 줄마다 어디서 오는지 적어요 */mvF=q=>{const f=q.rg&&stB(q.d,q.rg[0],-1);return f?mpN(f):''};
 const plC=q=>{const V=q.L.filter(a=>!a.skip&&(!isGo(a)||q.L.every(isGo))),N0=nwP(q.d),nw=N0===q,s=mvS(q),fr=s&&mvF(q);return`<button class="plc${q.off?' off':''}${nw?' now':N0&&DY[q.d].P.indexOf(q)<DY[q.d].P.indexOf(N0)?' past':''}" data-rt="p/${q.k}/o">${thR(q)}<span><b>${E(q.p.n)}${nw?'<i class="nwc">지금</i>':''}</b><small class="mvs">${q.off?'오늘은 뺐어요':s?(fr?`<i>${E(fr)}에서</i> `:'')+s:'&nbsp;'}</small><small class="ell">${V.length<2?V.map(a=>E(rawT(a))):V.map(a=>E(short(a))).join(' → ')}</small></span><em>${q.mu&&q.mu!==hm(q.t0)?`${hm(q.t0)}<b>${q.mu}</b>`:q.mu?`<b>${q.mu}</b>`:hm(q.t0)}${pip(q)}</em></button>`};
 const vwB=()=>`<div class="seg vw"><button data-vw="p" aria-pressed="${pgV==='p'}">${I('pin')}장소별</button><button data-vw="t" aria-pressed="${pgV==='t'}">${I('clock')}시간표</button></div>`;
