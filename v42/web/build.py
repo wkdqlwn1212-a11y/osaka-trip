@@ -32,6 +32,7 @@ h=f'''<!DOCTYPE html>
 <button id="cl" hidden></button>
 <div id="fab"><button id="tbl" hidden>표</button><button id="gp" aria-label="내 위치" aria-pressed="false"><svg class="i"><use href="#i-gps"/></svg></button><button id="zi" aria-label="크게"><span style="font-size:24px;line-height:1">+</span></button><button id="zo" aria-label="작게"><span style="font-size:24px;line-height:1">−</span></button><a href="./" aria-label="3D 앱">3D</a></div>
 <button id="back" hidden><svg class="i"><use href="#i-follow"/></svg>일정 위치로</button>
+<div id="hd" hidden></div><div id="cap" hidden><button id="cpp"></button><span id="cpt" hidden></span><button id="cpg" aria-label="내 위치"><svg class="i"><use href="#i-gps"/></svg></button></div>
 <div id="tip" hidden></div><div id="msg" role="status" hidden></div>
 <section id="sh" aria-label="일정과 안내"><div id="gr"><i></i></div><div id="ph" hidden></div><div id="nv" hidden></div><div id="pk"></div><div id="p3" hidden></div><div id="ct" hidden></div></section>
 <nav id="tb">{''.join(f'<button data-tab="{k}" aria-pressed="false"><svg class="i"><use href="#i-{i}"/></svg>{n}</button>' for k,i,n in [('now','now','안내'),('day','list','일정'),('place','find','찾기'),('help','help','도움')])}</nav>
@@ -41,6 +42,7 @@ const TV='{TV}';
 {R('map.js')}
 {R('ui.js')}
 {R('pg.js')}
+{R('sp.js')}
 {R('n3.js')}
 {R('live.js')}
 {R('ui3.js')}

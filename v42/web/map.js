@@ -9,7 +9,7 @@ const one=(s,c)=>s?mk(s,c)[0]:null;
 function mkC(str,close,pre,cls,cw=250){const a=dc(str),M=new Map;let i=0;while(i<a.length){const t=pre?a[i++]:0,n=a[i++],k=cls?cls(t):0;const key=k+'|'+Math.floor(a[i]/cw)+'|'+Math.floor(a[i+1]/cw);let c=M.get(key);if(!c)M.set(key,c={k,P:new Path2D,b:[1e9,1e9,-1e9,-1e9]});const P=c.P,b=c.b;let x=0,z=0;for(let j=0;j<n;j++){x+=a[i++];z+=a[i++];j?P.lineTo(x,z):P.moveTo(x,z);if(x<b[0])b[0]=x;if(z<b[1])b[1]=z;if(x>b[2])b[2]=x;if(z>b[3])b[3]=z}if(close)P.closePath()}return[...M.values()]}
 const C={sea:'#a9d2ec',land:'#f4f1ea',mt:'#d5e3c6',g:{1:'#bcd9ab',2:'#d2e7c3',3:'#efe8dc',4:'#d9d5cf',5:'#ece2d0'},w:'#a9d2ec',b:['#eae5dc','#f1e7d6','#ecdfd9','#e1e6ec','#e6e2ec','#ece8df'],bs:['#ddd6ca','#e4d8c2','#dfcfc8','#d2d9e1','#d8d3e2','#ddd7cb']};
 const cv=$('#cv'),g=cv.getContext('2d',{alpha:false});let W=1,H=1,D=1;
-const V={x:20,z:-100,s:.5},SMIN=.006,SMAX=11;
+const V={x:20,z:-100,s:.5},SMIN=.0026,SMAX=11;
 let BASE=null;const TL=new Map,MID=new Map;let have=new Set,haveM=new Set,q=[],busy=0;
 const MOB=matchMedia('(max-width:819px)').matches;
 function want(kind,k){const M=kind==='t'?TL:MID;let t=M.get(k);if(t){t.u=performance.now();return t}
@@ -33,6 +33,7 @@ function* paint(B,vx,vz,s,w,h,lite){const c=B.g,S=s*D;B.c.width=Math.round(w*D);
  const st=(L,col,m,px,cap)=>{if(!L)return;c.strokeStyle=col;c.lineWidth=Math.max(m,px/s)/uu;c.lineCap=cap||'round';c.lineJoin='round';for(const q of L)if(vis(q.b))c.stroke(q.P)};
  const fi=(L,col,r)=>{if(!L)return;c.fillStyle=col;for(const q of L)if(vis(q.b))c.fill(q.P,r||'nonzero')};
  c.setTransform(1,0,0,1,0,0);c.fillStyle=C.land;c.fillRect(0,0,B.c.width,B.c.height);if(!BASE)return;
+ {const x=BASE.ex;if(x&&(X0<x[0]||Z0<x[1]||X1>x[2]||Z1>x[3])){/* 자료 바깥도 땅과 바다로 채워요 */c.fillStyle=C.sea;c.fillRect(0,0,B.c.width,B.c.height);T(2);fi(BASE.ol,C.mt);T(1);c.fillStyle=C.land;c.fillRect(x[0],x[1],x[2]-x[0],x[3]-x[1])}}
  T(2);fi(BASE.mt,C.mt,'evenodd');fi(BASE.sea,C.sea,'evenodd');fi(BASE.pk,C.g[2]);fi(BASE.w,C.w,'evenodd');yield;
  const det=!lite&&s>=.17,ms=[],ts=[];
  if(s>=.045){for(let a=Math.floor(X0/8000);a<=Math.floor(X1/8000);a++)for(let b=Math.floor(Z0/8000);b<=Math.floor(Z1/8000);b++){const t=want('m',a+'_'+b);if(t&&t.st)ms.push(t)}}
@@ -55,7 +56,7 @@ function* paint(B,vx,vz,s,w,h,lite){const c=B.g,S=s*D;B.c.width=Math.round(w*D);
  T(2);st(BASE.l,'#8b919b',3,s>.25?2.6:1.3,'butt');if(s>.25){const d=3/Math.max(s,.5)*2;c.setLineDash([d,d]);st(BASE.l,'#f7f7f7',2,1.4,'butt');c.setLineDash([])}
  c.globalAlpha=det&&s>.6?.55:1;st(BASE.r0,'#d98f45',18,s>.05?3.6:1.5);st(BASE.r0,'#fbc27c',15,s>.05?2.4:.9);c.globalAlpha=1;if(s>.05)st(BASE.tax,'#d3d7dc',20,1,'butt');st(BASE.run,'#c9cdd3',50,2,'butt');if(s>.04){fi(BASE.tm,C.b[2]||'#e4d8c6');st(BASE.tm,'#c3b49a',1,1,'butt')}}
 const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,out3=k=>1-Math.pow(1-k,3);
-function done(){const B=job.B;Object.assign(B,job.v,{ok:1});if(B===nx){[bk,nx]=[nx,bk];LAY=1;fade=(nx.ok||sb.use)&&!ges&&!vel?performance.now():0;if(hop){V.x=hop.x;V.z=hop.z;V.s=hop.s;hop=null}}else if(B===fx)[far,fx]=[fx,far];job=null}
+function done(){const B=job.B;Object.assign(B,job.v,{ok:1,old:0});if(B===nx){[bk,nx]=[nx,bk];LAY=1;fade=(nx.ok||sb.use)&&!ges&&!vel?performance.now():0;if(hop){V.x=hop.x;V.z=hop.z;V.s=hop.s;hop=null}}else if(B===fx)[far,fx]=[fx,far];job=null}
 function tick(now){raf=0;if(on3()&&N3X&&N3.ok)return;
  if(an){if(an.wait){if(!job||job.B!==fx||now-an.wait>260){an.wait=0;an.t=now}}
   if(!an.wait){const k=Math.max(0,Math.min(1,(now-an.t)/an.d)),p=(()=>{try{return an.f(an.lin?k:ease(k))}catch(e){return null}})();if(!p){an=null;req();return}V.x=p[0];V.z=p[1];V.s=p[2];if(k>=1){const cb=an.cb;an=null;settle();cb&&cb()}}req()}
@@ -71,7 +72,7 @@ function tick(now){raf=0;if(on3()&&N3X&&N3.ok)return;
   if(!hop&&vel){v.x-=vel.x/V.s*8;v.z-=vel.z/V.s*8}
   job={v,it:paint(nx,v.x,v.z,v.s,v.w,v.h),B:nx}}
  if(job){const t0=performance.now();let r,n=0;do{r=job.it.next()}while(!r.done&&++n<(mv?7:26)&&performance.now()-t0<(mv?7:22));PR.drawImage(job.B.c,0,0,1,1,0,0,1,1);if(r.done){done();
-   if(!an&&!ges&&(!far.ok||Math.abs(V.x-far.x)*V.s>W*1.1||Math.abs(V.z-far.z)*V.s>H*1.1||V.s/far.s>7||V.s/far.s<2)){const s=V.s/3.4,v={x:V.x,z:V.z,s,w:Math.ceil(W*1.1),h:Math.ceil(H*1.1)};job={v,it:paint(fx,v.x,v.z,s,v.w,v.h,1),B:fx}}}req()}
+   if(!an&&!ges&&(!far.ok||far.old||Math.abs(V.x-far.x)*V.s>W*1.1||Math.abs(V.z-far.z)*V.s>H*1.1||V.s/far.s>7||V.s/far.s<2)){const s=V.s/3.4,v={x:V.x,z:V.z,s,w:Math.ceil(W*1.1),h:Math.ceil(H*1.1)};job={v,it:paint(fx,v.x,v.z,s,v.w,v.h,1),B:fx}}}req()}
  else if(!mv&&MN&&MN.k!==mk0&&BASE){mk0=MN.k;const v={x:MN.x,z:MN.z,s:MN.s,w:MN.w,h:MN.h};job={v,it:paint(mb,v.x,v.z,v.s,v.w,v.h,1),B:mb};req()}
  if(LAY&&!ges&&!vel&&(!an||an.lin&&now-lat>900)){LAY=0;mini();lay()}
  g.setTransform(1,0,0,1,0,0);g.fillStyle=C.land;g.fillRect(0,0,cv.width,cv.height);
@@ -79,13 +80,14 @@ function tick(now){raf=0;if(on3()&&N3X&&N3.ok)return;
  const fk=fade?Math.max(0,Math.min(1,(now-fade)/210)):1,al=B=>Math.max(0,Math.min(1,(V.s/B.s-.34)/.3));put(far,1);
  if(sb.use&&sb.ok){const q=[[sb,1],[bk,fk]].filter(v=>v[0].ok).sort((a,b)=>a[0].s-b[0].s);q.forEach((v,i)=>put(v[0],v[1]*(i||q.length<2?al(v[0]):1)));if(!an&&bk.ok&&fk>=1)sb.use=0}
  else if(fk<1){put(nx,1);put(bk,fk)}else put(bk,1);
- if(fade){if(fk>=1){fade=0;if(dt)req()}else req()}g.globalAlpha=1;
+ if(fade){if(fk>=1){fade=0;if(dt||hop||need)req()}else req()}g.globalAlpha=1;
  over(now);mini()}
 let raf=0,an=null,vel=null,ges=0;const req=()=>{if(!raf)raf=requestAnimationFrame(tick)};
 let stm=0;function settle(){clearTimeout(stm);stm=setTimeout(()=>{LAY=1;if(!(bk.ok&&bk.x===V.x&&bk.z===V.z&&bk.s===V.s))dirty();else req()},60)}
-function size(){W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,W*H>1.2e6?1.5:2);cv.width=Math.round(W*D);cv.height=Math.round(H*D);bk.ok=0;sb.use=0;far.ok=0;job=null;fade=0;dirty()}
+function size(){W=innerWidth;H=spH();cv.style.height=H+'px';D=Math.min(devicePixelRatio||1,W*H>1.2e6?1.5:2);cv.width=Math.round(W*D);cv.height=Math.round(H*D);bk.ok=0;sb.use=0;far.ok=0;job=null;fade=0;dirty()}
 /* ---- 보이는 곳(아래 판·옆 판에 안 가린 자리)에 맞춰 옮기기 ---- */
-const pad=()=>MOB2()?{l:14,r:66,t:TH+10,b:visH()+20+(TIP&&!$('#tip').hidden?$('#tip').offsetHeight:0)}:{l:424,r:70,t:TH+10,b:30};
+const shB=()=>H-innerHeight+visH();/* 아래 판이 지도판을 가린 높이 */
+const pad=()=>MOB2()?spO()?{l:22,r:22,t:sat()+74,b:shB()+58}:{l:14,r:66,t:TH+10,b:shB()+20+(TIP&&!$('#tip').hidden?$('#tip').offsetHeight:0)}:{l:424,r:70,t:TH+10,b:30};
 const MOB2=()=>innerWidth<820;
 /* 부드러운 확대·이동 (van Wijk): 먼 곳은 살짝 물러났다가 다가가요 */
 function path2(x0,z0,s0,x1,z1,s1){const r=1.25,r2=r*r,w0=W/s0,w1=W/s1,dx=x1-x0,dz=z1-z0,d2=dx*dx+dz*dz;if(d2<(w0*.002)**2){const S=Math.log(w1/w0)/r;return{S:Math.abs(S),f:t=>[x0+t*dx,z0+t*dz,W/(w0*Math.exp(r*t*S))]}}
@@ -132,14 +134,14 @@ function lay(){/* 겹치지 않게 이름표 놓기 */
  const txt=(x,z,t,sz,col,wt,o={})=>{const X0=X(x),Y0=Y(z);if(!IN(X0,Y0))return false;const S0=spr(t,sz,col,wt,o.halo===undefined?'#ffffffee':o.halo);const ox=o.dot?9:-S0.w/2,oy=o.dot?-S0.h/2:-S0.h/2+(o.dy||0);if(o.rot==null){if(hit(X0+ox,Y0+oy+3,S0.w,S0.h-6,1)){if(!o.dot||hit(X0-6,Y0-6,12,12,1))return false;out.push({x,z,d:o.dot,ref:o.ref});return true}}else{const w=S0.w*.5;const r=o.rot*Math.PI/180,cx=Math.abs(Math.cos(r))*w,cy=Math.abs(Math.sin(r))*w;for(let k=-1;k<=1;k+=.34)if(hit(X0+Math.cos(r)*w*k-4,Y0+Math.sin(r)*w*k-4,8,8))return false;for(let k=-1;k<=1;k+=.2)hit(X0+Math.cos(r)*w*k-5,Y0+Math.sin(r)*w*k-5,10,10,1)}
   if(o.dot)hit(X0-7,Y0-7,14,14,1);out.push({x,z,s:S0,ox,oy,rot:o.rot,d:o.dot,ref:o.ref,k:o.k});return true};
  const CS=clus();for(const c of CS){c.x+=W*.25;c.y+=H*.25}for(const c of CS)if(IN(c.x,c.y)){if(c.t)force(c.x-c.w/2-3,c.y-17,c.w+6,34);else force(c.x-14,c.y-14,28,28)}
- const OB=['#mini.on','#cl','#fab'].map(q=>$(q)).filter(e=>e&&!e.hidden&&e.offsetWidth).map(e=>e.getBoundingClientRect());if(MOB2())OB.push({left:0,right:W,top:H-visH(),bottom:H});
+ const OB=['#mini.on','#cl','#fab','#hd .phr>*','#cap>*'].flatMap(q=>[...document.querySelectorAll(q)]).filter(e=>!e.hidden&&e.offsetWidth).map(e=>e.getBoundingClientRect());if(MOB2())OB.push({left:0,right:W,top:H-shB(),bottom:H});
  /* 고른 곳 이름은 번호 · 단추 · 작은 지도와 가장 덜 겹치는 자리에 */
  const ov=(l,t,r,b,L,T,R,B)=>Math.max(0,Math.min(r,R)-Math.max(l,L))*Math.max(0,Math.min(b,B)-Math.max(t,T));
  const best=(c,w)=>{let m=1e9,o=null;[[18,-9],[-18-w,-9],[-w/2,19],[-w/2,-37],[14,9],[-14-w,9],[14,-27],[-14-w,-27]].forEach(([a,b],i)=>{const l=c.x+a,t=c.y+b,r=l+w,q=t+18;let k=i*5;for(const d of CS)if(d!==c)k+=ov(l,t,r,q,d.x-(d.t?d.w/2+2:15),d.y-15,d.x+(d.t?d.w/2+2:15),d.y+15);for(const e of OB)k+=ov(l-W*.25,t-H*.25,r-W*.25,q-H*.25,e.left-2,e.top-2,e.right+2,e.bottom+2);k+=18*Math.max(0,W*.25+4-l,r-W*1.25+4);if(k<m){m=k;o=[a,b]}});return o};
  const cells=(x,y,w,h)=>{const S=new Set;for(let i=Math.floor(x/cs);i<=Math.floor((x+w)/cs);i++)for(let j=Math.floor(y/cs);j<=Math.floor((y+h)/cs);j++)S.add(i*4096+j);return S};
  for(const c of CS){if(c.t)continue;const p=c.L[0],x=c.x,y=c.y;if(!IN(x,y)||!p.t||s<(p.min||.05))continue;const S0=spr(p.t,p.on?15:13.5,p.on?'#d6202f':p.sub===1?'#8f1a60':p.sub===2?'#5f2f8c':'#1b2530',700),w=S0.w,ig=cells(x-14,y-14,28,28);
   /* 번호 옆 → 왼쪽 → 아래 → 위 순서로 빈자리에 이름 */
-  const at=p.on?best(c,w):[[15,-9],[-15-w,-9],[-w/2,14],[-w/2,-32]].find(([a,b])=>{const L=x+a,R=L+w;if(x>W*.25&&x<W*1.25&&OB.some(r=>L-W*.25<r.right+2&&R-W*.25>r.left-2&&y+b-H*.25<r.bottom&&y+b+18-H*.25>r.top))return false;if(x>W*.25&&x<W*1.25&&(L<W*.25+2||R>W*1.25-(MOB2()?64:4)&&y<H*.25+340))return false;for(const k of cells(L,y+b,w,18))if(cell.has(k)&&!ig.has(k))return false;return true});
+  const at=p.on?best(c,w):[[15,-9],[-15-w,-9],[-w/2,14],[-w/2,-32]].find(([a,b])=>{const L=x+a,R=L+w;if(x>W*.25&&x<W*1.25&&OB.some(r=>L-W*.25<r.right+2&&R-W*.25>r.left-2&&y+b-H*.25<r.bottom&&y+b+18-H*.25>r.top))return false;if(x>W*.25&&x<W*1.25&&(L<W*.25+2||R>W*1.25-(MOB2()&&!spO()?64:4)&&y<H*.25+340))return false;for(const k of cells(L,y+b,w,18))if(cell.has(k)&&!ig.has(k))return false;return true});
   if(at){force(x+at[0],y+at[1],w,18);out.push({x:p.x,z:p.z,s:S0,ox:at[0],oy:at[1]+9-S0.h/2})}}
  if(BASE){if(s<.09)for(const p of BASE.pl)if(p[3]===0||p[3]===1&&s>.03)txt(p[1],p[2],p[0],p[3]?12.5:15,p[3]?'#6a7480':'#3b4652',700);
   if(s>.14)for(const p of BASE.tn||[])txt(p[1],p[2],p[0],13,'#5b4a30',700,{ref:{n:p[0],ja:p[3],c:'t',x:p[1],z:p[2]}});
@@ -215,9 +217,9 @@ function over(now){g.setTransform(D,0,0,D,0,0);const s=V.s;let more=0;const W2=(
  if(PIN){const x=sx(PIN.x),y=sy(PIN.z);g.save();g.translate(x,y);g.fillStyle='#d6202f';g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-4,-9,-12,-13,-12,-22);g.arc(0,-22,12,Math.PI,0);g.bezierCurveTo(12,-13,4,-9,0,0);g.closePath();g.stroke();g.fill();g.fillStyle='#fff';g.beginPath();g.arc(0,-22,4.6,0,7);g.fill();g.restore()}
  if(GPS&&GPS.x!=null){const x=sx(GPS.x),y=sy(GPS.z),R=GPS.a*s;g.beginPath();g.arc(x,y,Math.min(R,400),0,7);g.fillStyle='#1d5fd11f';g.fill();if(GPS.h!=null){g.save();g.translate(x,y);g.rotate(GPS.h*Math.PI/180);g.fillStyle='#1d5fd188';g.beginPath();g.moveTo(-9,-8);g.lineTo(0,-26);g.lineTo(9,-8);g.fill();g.restore()}g.beginPath();g.arc(x,y,10,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(x,y,7,0,7);g.fillStyle='#1d5fd1';g.fill()}
  /* 미리 걷기 점 */
- if(WK){const x=sx(WK.x),y=sy(WK.z);g.beginPath();g.arc(x,y+2,17,0,7);g.fillStyle='#0003';g.fill();g.beginPath();g.arc(x,y,16.5,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(x,y,13.5,0,7);g.fillStyle='#d6202f';g.fill();g.save();g.translate(x,y);g.rotate(WK.r);g.fillStyle='#fff';g.beginPath();g.moveTo(0,-8.5);g.lineTo(6,6);g.lineTo(0,2.6);g.lineTo(-6,6);g.closePath();g.fill();g.restore()}
+ if(WR&&wkStep(now))more=1;if(WK){const x=sx(WK.x),y=sy(WK.z);g.beginPath();g.arc(x,y+2,17,0,7);g.fillStyle='#0003';g.fill();g.beginPath();g.arc(x,y,16.5,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(x,y,WK.k?14.5:13.5,0,7);g.fillStyle=WK.k?LC[WK.k][3]:'#d6202f';g.fill();g.save();g.translate(x,y);if(WK.k){g.scale(.84,.84);g.translate(-12,-12);g.strokeStyle='#fff';g.lineWidth=2.3;g.lineCap='round';g.lineJoin='round';g.stroke(icP(LC[WK.k][0]))}else{g.rotate(WK.r);g.fillStyle='#fff';g.beginPath();g.moveTo(0,-8.5);g.lineTo(6,6);g.lineTo(0,2.6);g.lineTo(-6,6);g.closePath();g.fill()}g.restore()}
  /* 축척 */
- const m=[5000,2000,1000,500,200,100,50,20,10].find(v=>v*s<90)||10;const bx=W-16-m*s,by=MOB2()?H-visH()-14:H-18;if(!ges||1){g.strokeStyle='#ffffffcc';g.lineWidth=5;g.beginPath();g.moveTo(bx,by);g.lineTo(bx+m*s,by);g.stroke();g.strokeStyle='#39424d';g.lineWidth=2;g.beginPath();g.moveTo(bx,by-4);g.lineTo(bx,by);g.lineTo(bx+m*s,by);g.lineTo(bx+m*s,by-4);g.stroke();const S0=spr(m>=1000?m/1000+'km':m+'m',11.5,'#39424d',700);g.drawImage(S0.c,W-14-S0.w,by-S0.h-3,S0.w,S0.h)}if(more)req()}
+ const m=[5000,2000,1000,500,200,100,50,20,10].find(v=>v*s<90)||10;const bx=W-16-m*s,by=MOB2()?H-shB()-14:H-18;if(!spO()){g.strokeStyle='#ffffffcc';g.lineWidth=5;g.beginPath();g.moveTo(bx,by);g.lineTo(bx+m*s,by);g.stroke();g.strokeStyle='#39424d';g.lineWidth=2;g.beginPath();g.moveTo(bx,by-4);g.lineTo(bx,by);g.lineTo(bx+m*s,by);g.lineTo(bx+m*s,by-4);g.stroke();const S0=spr(m>=1000?m/1000+'km':m+'m',11.5,'#39424d',700);g.drawImage(S0.c,W-14-S0.w,by-S0.h-3,S0.w,S0.h)}if(more)req()}
 let PIN=null;
 /* ---- 작은 전체 지도: 크게 볼 때 하루 길 가운데 어디인지 보여 줘요 ---- */
 let mnv=null;function mini(){const e=$('#mini'),m=MN,sh=!!(m&&mb.ok&&mk0===m.k&&V.s>m.s0*1.6&&m.show());if(e.classList.contains('on')!==sh)e.classList.toggle('on',sh);if(!sh){mnv=null;return}

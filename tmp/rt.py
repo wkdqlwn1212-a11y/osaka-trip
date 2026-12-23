@@ -8,8 +8,8 @@ async def flow(pg,ok,tap,st,W):
   await tap('[data-pt="s"]');await asyncio.sleep(.3);await ok('볼 것 칸 (쌓이지 않음)',r='p/cas/s',n=2)
   await pg.evaluate("$('#ct').scrollTop=300");await tap('[data-io="0-8"]');await asyncio.sleep(.3)
   if W<820:
-    await tap('[data-iom]');await asyncio.sleep(.5);await ok('지도 열기',r='p/cas/s~',s='half',b='목록')
-    await pg.go_back();await asyncio.sleep(.4);await ok('폰 뒤로 = 목록',r='p/cas/s',s='full',n=2)
+    await tap('#hd [data-mp]');await asyncio.sleep(.5);await ok('지도 크게',r='p/cas/s~',s='peek',b='목록')
+    await pg.go_back();await asyncio.sleep(.4);await ok('폰 뒤로 = 목록',r='p/cas/s',s='half',n=2)
   await tap('.nx_');await asyncio.sleep(.3);await ok('다음 = 먹을 것',r='p/cas/e',n=2)
   await tap('.nx_');await asyncio.sleep(.2);await tap('.nx_');await asyncio.sleep(.2);await ok('다음 다음 = 알아둘 것',r='p/cas/t',n=2)
   await tap('.nx_');await asyncio.sleep(.3);await ok('다음 장소 = 농림회관',r='p/nor/o',n=2,b='전체')
@@ -39,7 +39,7 @@ async def flow(pg,ok,tap,st,W):
   await tap('.bkb');await asyncio.sleep(.4);await ok('화살표 = 시간표',r='day3/t')
   if W<820:
     await tap('[data-mp]');await asyncio.sleep(.6);await ok('하루 지도',s='peek')
-    await pg.go_back();await asyncio.sleep(.5);await ok('뒤로 = 시간표',r='day3/t',s='full')
+    await pg.go_back();await asyncio.sleep(.5);await ok('뒤로 = 시간표',r='day3/t',s='half')
   # 껐다 켜기
   await pg.evaluate("rtGo('p/kiy/s')");await asyncio.sleep(.3);await pg.goto('about:blank');await pg.goto('https://local/plan/map2d.html');await asyncio.sleep(1.5);await ok('껐다 켜면 보던 자리',r='p/kiy/s',n=3,b='1/8')
   await tap('.bkb');await asyncio.sleep(.5);await ok('화살표 = 1/8',r='day4',b='전체')
@@ -72,7 +72,7 @@ async def main():
       s=await st();e=[f'{k}: {s[k]!r} ≠ {v!r}' for k,v in w.items() if s[k]!=v]
       if e or L:bad+=1
       print('OK ' if not e and not L else 'NO ',name,'' if not e else e,L or '','' if not e else s);L.clear()
-    tap=lambda q:pg.locator(q).first.click(timeout=4000)
+    tap=lambda q:pg.locator(q+':visible').first.click(timeout=4000)
     if len(sys.argv)<=3:await pg.goto('https://local/plan/map2d.html');await asyncio.sleep(1.5)
     if len(sys.argv)<=3:await flow(pg,ok,tap,st,W)
     for h in (sys.argv[3].split() if len(sys.argv)>3 else []):

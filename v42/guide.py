@@ -744,6 +744,7 @@ W=[['마리오 카트',115,None,'오후'],['동키콩',155,None,'오후'],['할�
 o=dict(v=44,st=json.load(open('st44.json')),g=G,tr=TR,**{'in':I},eat=E,shop=H,out=OUT,ty=SHP.TY4,gem=SHP.GEM,meal=[dict(d=m[0],g=m[1],k=m[2],n=m[3],r=m[4],y=m[5],w=m[6],o=m[7],x=m[8],u=1 if m[2]=='간식' and any(m[1]==g_ for g_,_ in DUP) else 0) for m in SHP.MEAL],bk=[dict(q,g=q['g'].split()) for q in SHP.BK],pr=SHP.prod.P,ck=CKS,tx=X,cut=CUT,say=SAY,sos=SOS,hotel=HOTEL,wait=W,todo=TODO,tax=TAX)
 import live as LVM;LVM.out(G,o)
 import places as PLC;PLC.out(G,o)
+import fam as FAMM;FAMM.out(G,o)
 json.dump(o,open('/home/claude/osaka-trip/plan/data/guide.json','w'),ensure_ascii=False,separators=(',',':'))
 import os;print('guide.json',os.path.getsize('/home/claude/osaka-trip/plan/data/guide.json')//1024,'KB',len(G),'단계')
 N=json.load(open('/home/claude/v42/plans43.json'))['N'];gid={s['gid'] for q in N.values() for d in q['days'] for s in d if s.get('gid')};DE=json.load(open('/home/claude/v42/dec43.json'));gid|={x['gid'] for q in DE for a in q['opts'] for op in a.get('ops',[]) for x in (op.get('ins') or {}).get('steps',[]) if x.get('gid')};print('안내 없음',gid-set(G),'안 쓰임',set(G)-gid)
