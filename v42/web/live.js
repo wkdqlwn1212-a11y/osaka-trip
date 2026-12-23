@@ -135,7 +135,7 @@ function lvPs(a){const q=a.q,B=bkOf(a),M=mlI(a),IL=inOf(q),W=[['주의',q.warn],
  return[['bk','store','담을 것',B.reduce((t,b)=>t+b.v.filter(r=>!CK()[r[0]]).length,0)||B.length,()=>B.map(b=>`<h3 class="kh">${E(b.n)}</h3>${bkB(b)}`).join('')],
  ['eat','food','먹을 것',(q.eat||[]).length+a.F.length+(M.length&&!(q.eat||[]).length?1:0),()=>(q.eat?mn3(q.eat):'')+M.filter(m=>!q.eat).map(m=>`<div class="ln"><b>${m.k}</b><span>${E(m.n)}<br>${E(m.w)}</span></div>`).join('')+a.F.map(fdL2).join('')],
  ['shop','bag','살 것',sh?(sh.match(/<li/g)||[]).length:0,()=>sh],
- ['in','map','안쪽 순서',IL.reduce((t,x)=>t+x.v.length,0),()=>IL.map(x=>`<h3 class="kh">${E(x.n)}</h3><ul class="il">${x.v.map((v,i)=>inRow(v,i,x.fl)).join('')}</ul>`).join('')],
+ ['in','map','안쪽 순서',IL.reduce((t,x)=>t+x.v.length,0),()=>IL.map(x=>`<h3 class="kh">${E(x.n)}</h3><ul class="il">${x.v.map((v,i)=>inRow(v,i,x.fl)).join('')}</ul>`).join('')+ktB(a)],
  ['say','say','할 말',(q.say||[]).length,()=>(q.say||[]).map(say3).join('')],
  ['warn','clock','알아 두기',W.length,()=>W.map(x=>`<div class="ln"><b>${x[0]}</b><span>${E(x[1])}</span></div>`).join('')]].filter(p=>p[3])}
 function pnD(a,P){const has=k=>P.some(p=>p[0]===k)?k:'';if(LI.ph==='at'){const T=atDo(a),o=T[LI.k]&&T[LI.k][1];if(o&&o.p)return has(o.p);if(o&&(o.s||o.j||o.g))return'';return has('bk')||(a.y==='eat'?has('eat'):'')}const s=sgs(a)[LI.j];if(!s||s.k!=='walk'||sgs(a)[LI.j+1])return'';return has('bk')||(a.y==='eat'?has('eat'):a.F.length?has('eat'):'')}
