@@ -169,7 +169,7 @@ function pin3(a,o){const p=ph3(a);return{x:a.w[0],z:a.w[1],y:{d3_cas:52,d4_tow:4
 /* 장면 꾸미기: 길 · 핀 · 들어갈 건물 */
 function set3(c,a,s){const st=N3.st;let R=[],P=[],hl=null;st.sq=0;N3.orbit(0);const pl=b=>HB0&&b.w&&HB0.at[b.at]!=null?HB0.p[HB0.at[b.at]]:null;
  if(c.cur&&LI.tg){const q=lvMe()||a.w;if(q){const l=hyp(q,[LI.tg.x,LI.tg.z]);R.push({S:[[q[0],q[1],0],[LI.tg.x,LI.tg.z,l]],c:LI.tg.tx?'#f08a24':'#1b6bff',pr:0,on:1})}P.push({x:LI.tg.x,z:LI.tg.z,big:1,t:LI.tg.n,c:'#e0312b'})}
- else if(c.t==='pre'||c.t==='end'){for(const b of lvL()){for(const q of sgs(b))R.push(rib(q,q.k==='walk'?DC[LI.d]:CC3(q),{ch:0,see:0,w:null}));if(b.w&&b.no)P.push({x:b.w[0],z:b.w[1],n:b.no,t:'',c:DC[LI.d]})}}
+ else if(c.t==='pre'||c.t==='end'){for(const b of lvL()){for(const q of sgs(b))R.push(rib(q,q.k==='walk'?DC[LI.d]:CC3(q),{ch:0,see:0,w:null,th:1}));if(b.w&&b.no)P.push({x:b.w[0],z:b.w[1],n:b.no,t:'',c:DC[LI.d]})}}
  else if(c.t==='go'){const S=sgs(a);S.forEach((q,i)=>{if(i!==c.j)R.push(rib(q,q.k==='walk'?'#8fb4f5':CC3(q),{ch:0,see:0}))});R.push(rib(s,CC3(s),{pr:c.cur?LI.pr||0:0,on:1}));R.reverse();if(s.k==='walk'){st.sq=1;for(const t of s.T)if(t[1]!=='s'&&t[1]!=='e'&&t[1]!=='k')P.push({x:t[3],z:t[4],dot:1})}
   const nx=S[c.j+1];if(nx)P.push({x:nx.S[0][0],z:nx.S[0][1],big:1,t:nx.tr?nx.tr.f.replace(/ 승강장$/,''):'택시 타는 곳',c:'#f08a24'});else if(a.w){P.push(pin3(a));hl=pl(a)}else{const z=s.S[s.S.length-1];P.push({x:z[0],z:z[1],big:1,t:s.rj?s.rj.ko:dst(a),c:'#e0312b'})}if(s.k!=='walk'&&!(c.cur&&LI.b))P.unshift({x:s.S[0][0],z:s.S[0][1],big:1,t:s.tr?s.tr.f.replace(/ 승강장$/,''):'타는 곳',c:'#f08a24'})}
  else{hl=pl(a);if(a.w)P.push(pin3(a,/^d3_cas|d4_tow$/.test(a.gid)?{lab:1}:0));for(const v of spots(a))if(Math.hypot(v.x-a.w[0],v.z-a.w[1])<330)P.push({x:v.x,z:v.z,n:'',dot:v.n!==LI.spot,on:v.n===LI.spot,t:v.n,c:'#1f7a4d',v});for(const f of a.F)if(f.v.xz&&hyp(f.v.xz,a.w||f.v.xz)<330)P.push({x:f.v.xz[0],z:f.v.xz[1],n:f.c,c:F0,f})}
@@ -203,7 +203,7 @@ document.addEventListener('click',()=>{if(!SIM&&on3()&&!sn3.d){sn3.d=1;sn3()}},t
 document.addEventListener('click',e=>{const m=$('#dm');if(!m.hidden&&!e.target.closest('#dyb'))setTimeout(()=>m.hidden=true,0)},true);
 /* ===== 펼친 내용 ===== */
 const LIC3={by:'CC BY','by-sa':'CC BY-SA','by-nc':'CC BY-NC','by-nc-sa':'CC BY-NC-SA'};
-const pcr3=f=>{const q=G.pcr[f];return q?`<a target="_blank" rel="noopener" href="${E(q[3])}">사진 ${E(q[0])}, Flickr, ${LIC3[q[1]]||q[1]} ${q[2]}</a>`:''};
+const pcr3=f=>{const q=G.pcr[f];return q?`<a target="_blank" rel="noopener" href="${E(q[3])}">${/^그림 /.test(q[0])?'':'사진 '}${E(q[0])}, ${q[4]?'위키미디어 공용':'Flickr'}, ${pcL(q)}</a>`:''};
 const hero3=a=>{const L=G.pht[a.gid];return L?`<div class="h3p${L.length>1?' m':''}">${L.map(([f,t])=>`<figure><img src="img/${f}.jpg" alt="${E(t)}" loading="lazy"><figcaption><b>${E(t)}</b>${pcr3(f)}</figcaption></figure>`).join('')}</div>`:`<div class="h3s">${sign3(a)}</div>`};
 /* 말풍선: 누르면 크게, 스피커는 소리 */
 const say3=x=>`<button class="sp3" data-big="${E(x[1])}" data-bs="${E(x[0]+(x[2]?' · '+x[2]:''))}"><small>${E(x[0])}</small><b lang="ja">${E(x[1].split('<br>')[0])}</b>${x[2]?`<i>${E(x[2])}</i>`:''}</button>`;

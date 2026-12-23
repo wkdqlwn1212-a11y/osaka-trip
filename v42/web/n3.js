@@ -80,7 +80,7 @@ function ribbon(S){const P=[];for(const p of S)if(!P.length||Math.hypot(p[0]-P[P
  const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,f,gl.STATIC_DRAW);return{vb,n:Q.length*2,len:n0}}
 const hex=(c,a=1)=>[parseInt(c.slice(1,3),16)/255,parseInt(c.slice(3,5),16)/255,parseInt(c.slice(5,7),16)/255,a];
 function band(r,al,see){const u=PR.u;gl.useProgram(PR.p);at0();gl.uniformMatrix4fv(u.m,false,M);gl.bindBuffer(gl.ARRAY_BUFFER,r.b.vb);[['p',2,0],['n',2,8],['s',2,16]].forEach(([n,c,o_])=>{const a=PR.a(n);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,c,gl.FLOAT,false,24,o_)});
- const wd=r.w||(C.d>700?clp(C.d*.0105,9,70):clp(C.d*.0155,2,10)),c=hex(r.c),old=pal.lit?[.36,.42,.62,1]:[.66,.72,.77,1],pr=r.pr||0;gl.uniform1f(u.y,.35);const go=(w0,a,b,ch)=>{gl.uniform1f(u.wd,w0);gl.uniform4fv(u.col,a);gl.uniform4fv(u.old,b);gl.uniform3f(u.k,pr,ch,(t0/1000*clp(C.d*.075,8,600))%(ch||1));gl.uniform1f(u.al,al);gl.drawArrays(gl.TRIANGLE_STRIP,0,r.b.n)};
+ const wd=(r.w||(C.d>700?clp(C.d*.0105,9,70):clp(C.d*.0155,2,10)))*(r.th?.55:1),c=hex(r.c),old=pal.lit?[.36,.42,.62,1]:[.66,.72,.77,1],pr=r.pr||0;gl.uniform1f(u.y,.35);const go=(w0,a,b,ch)=>{gl.uniform1f(u.wd,w0);gl.uniform4fv(u.col,a);gl.uniform4fv(u.old,b);gl.uniform3f(u.k,pr,ch,(t0/1000*clp(C.d*.075,8,600))%(ch||1));gl.uniform1f(u.al,al);gl.drawArrays(gl.TRIANGLE_STRIP,0,r.b.n)};
  if(!see)go(wd*1.62,pal.lit?[.05,.08,.18,1]:[1,1,1,1],pal.lit?[.05,.08,.18,0]:[1,1,1,0],0);go(wd,c,see?[0,0,0,0]:old,r.ch===0?0:wd*7.4)}
 /* ---- 한 장 그리기 ---- */
 function draw(){cam();gl.viewport(0,0,cv.width,cv.height);const fc=pal.fog;gl.clearColor(fc[0],fc[1],fc[2],1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const uf=[C.d*3.4+260,C.d*8+1000];

@@ -1,0 +1,794 @@
+{
+"w_cas_aoya": {
+"f": "img/w_cas_aoya.jpg",
+"c": "Marcel Montes",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Aoyamon.JPG",
+"t": "Aoyamon.JPG"
+},
+"w_cas_can": {
+"f": "img/w_cas_can.jpg",
+"c": "KENPEI",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Cannon_in_Osaka_Castle.jpg",
+"t": "Cannon_in_Osaka_Castle.jpg"
+},
+"w_cas_kin": {
+"f": "img/w_cas_kin.jpg",
+"c": "Reggaeman",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Osaka_castle_Kanagura.JPG",
+"t": "Osaka_castle_Kanagura.JPG"
+},
+"w_cas_ote": {
+"f": "img/w_cas_ote.jpg",
+"c": "inoue-hiro",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:OsakaCastle-OotemonGate.jpg",
+"t": "OsakaCastle-OotemonGate.jpg"
+},
+"w_cas_ote3": {
+"f": "img/w_cas_ote3.jpg",
+"c": "Markus Leupold-Löwenthal",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:OsakaCastleOtemonGate.jpg",
+"t": "OsakaCastleOtemonGate.jpg"
+},
+"w_cas_tako": {
+"f": "img/w_cas_tako.jpg",
+"c": "Midori",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Batu_Gurita_Takoishi_2005-06-26.JPG",
+"t": "Batu_Gurita_Takoishi_2005-06-26.JPG"
+},
+"w_chi_mie": {
+"f": "img/w_chi_mie.jpg",
+"c": "掬茶",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Miei-d%C5%8D_(Chion-in)_20260922a.jpg",
+"t": "Miei-dō_(Chion-in)_20260922a.jpg"
+},
+"w_chi_mon": {
+"f": "img/w_chi_mon.jpg",
+"c": "663highland",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:170216_Chionin_Kyoto_Japan01.JPG",
+"t": "170216_Chionin_Kyoto_Japan01.JPG"
+},
+"w_chi_yoko": {
+"f": "img/w_chi_yoko.jpg",
+"c": "663highland",
+"l": "CC BY 2.5",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Chionin01n4272.jpg",
+"t": "Chionin01n4272.jpg"
+},
+"w_dot_ebi": {
+"f": "img/w_dot_ebi.jpg",
+"c": "Type specimen",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Osaka_Dotonbori_Ebisu_Bridge.jpg",
+"t": "Osaka_Dotonbori_Ebisu_Bridge.jpg"
+},
+"w_dot_ebi3": {
+"f": "img/w_dot_ebi3.jpg",
+"c": "Mc681",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Ebisubashi_Bridge_in_201408.JPG",
+"t": "Ebisubashi_Bridge_in_201408.JPG"
+},
+"w_dot_kani": {
+"f": "img/w_dot_kani.jpg",
+"c": "JKT-c",
+"l": "CC BY 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Kani-Douraku_-_Head_Store.jpg",
+"t": "Kani-Douraku_-_Head_Store.jpg"
+},
+"w_hana": {
+"f": "img/w_hana.jpg",
+"c": "xiquinhosilva",
+"l": "CC BY 2.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Hanamikoji-dori.jpg",
+"t": "Hanamikoji-dori.jpg"
+},
+"w_ken_cho": {
+"f": "img/w_ken_cho.jpg",
+"c": "＋－",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Kenninji_HojyoTeien.jpg",
+"t": "Kenninji_HojyoTeien.jpg"
+},
+"w_ken_dai": {
+"f": "img/w_ken_dai.jpg",
+"c": "663highland",
+"l": "CC BY 2.5",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Kenninji05s1920.jpg",
+"t": "Kenninji05s1920.jpg"
+},
+"w_ken_hatto": {
+"f": "img/w_ken_hatto.jpg",
+"c": "663highland",
+"l": "CC BY 2.5",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Kenninji_Kyoto06n4272.jpg",
+"t": "Kenninji_Kyoto06n4272.jpg"
+},
+"w_ken_san": {
+"f": "img/w_ken_san.jpg",
+"c": "663highland",
+"l": "CC BY 2.5",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Kenninji01s1920.jpg",
+"t": "Kenninji01s1920.jpg"
+},
+"w_kiy_dai": {
+"f": "img/w_kiy_dai.jpg",
+"c": "そらみみ",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Stage_of_Kiyomizudera_Temple_20131217-2.JPG",
+"t": "Stage_of_Kiyomizudera_Temple_20131217-2.JPG"
+},
+"w_kiy_ko": {
+"f": "img/w_kiy_ko.jpg",
+"c": "Kakidai",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,koyasu_no_tou.JPG",
+"t": "Kiyomizu-dera,koyasu_no_tou.JPG"
+},
+"w_kiy_nio": {
+"f": "img/w_kiy_nio.jpg",
+"c": "Akonnchiroll",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Kiyomizu_Temple_Niomon_Gate.jpg",
+"t": "Kiyomizu_Temple_Niomon_Gate.jpg"
+},
+"w_kiy_oku2": {
+"f": "img/w_kiy_oku2.jpg",
+"c": "Oilstreet",
+"l": "CC BY 2.5",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera_in_Kyoto-r.jpg",
+"t": "Kiyomizu-dera_in_Kyoto-r.jpg"
+},
+"w_kiy_oto": {
+"f": "img/w_kiy_oto.jpg",
+"c": "Fg2",
+"l": "퍼블릭 도메인",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Kiyomizu0800.jpg",
+"t": "Kiyomizu0800.jpg"
+},
+"w_koshin": {
+"f": "img/w_koshin.jpg",
+"c": "Basile Morin",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Multi-coloured_kukuri-zaru_talismans_at_Kongoji_Yasaka_K%C5%8Dshin-d%C5%8D_temple,_Kyoto,_Japan.jpg",
+"t": "Multi-coloured_kukuri-zaru_talismans_at_Kongoji_Yasaka_Kōshin-dō_temple,_Kyoto,_Japan.jpg"
+},
+"w_kyo_atr": {
+"f": "img/w_kyo_atr.jpg",
+"c": "掬茶",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Kyoto_Station_atrium_at_night_20260921a.jpg",
+"t": "Kyoto_Station_atrium_at_night_20260921a.jpg"
+},
+"w_kyo_tow": {
+"f": "img/w_kyo_tow.jpg",
+"c": "Zairon",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Kyoto_Kyoto_Station_Blick_auf_den_Kyoto_Tower_1.jpg",
+"t": "Kyoto_Kyoto_Station_Blick_auf_den_Kyoto_Tower_1.jpg"
+},
+"w_san_3": {
+"f": "img/w_san_3.jpg",
+"c": "Aporon999",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Sannenzaka-kyoto.JPG",
+"t": "Sannenzaka-kyoto.JPG"
+},
+"w_yas_ishi": {
+"f": "img/w_yas_ishi.jpg",
+"c": "KOKOKU-m1ne10",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:%E7%B8%81%E5%88%87%E3%82%8A%E7%B8%81%E7%B5%90%E3%81%B3%E7%A2%91_%E6%AD%A3%E9%9D%A2.jpg",
+"t": "縁切り縁結び碑_正面.jpg"
+},
+"w_ysk_hon": {
+"f": "img/w_ysk_hon.jpg",
+"c": "Moja",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Yasaka_jinja.jpg",
+"t": "Yasaka_jinja.jpg"
+},
+"w_ysk_minami": {
+"f": "img/w_ysk_minami.jpg",
+"c": "Yanajin33",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Yasaka_Shrine_-_Minami-r%C3%B4mon.jpg",
+"t": "Yasaka_Shrine_-_Minami-rômon.jpg"
+},
+"w_ysk_nishi": {
+"f": "img/w_ysk_nishi.jpg",
+"c": "Bgabel",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:JP-Kyoto-yasaka.JPG",
+"t": "JP-Kyoto-yasaka.JPG"
+},
+"w_ysk_ut": {
+"f": "img/w_ysk_ut.jpg",
+"c": "KENPEI",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Yasaka-jinja_utsukushigozensha.jpg",
+"t": "Yasaka-jinja_utsukushigozensha.jpg"
+},
+"w_san_tou": {
+"f": "img/w_san_tou.jpg",
+"c": "Sorasak boontohhgraphy",
+"l": "CC0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Kyoto,_Japan_(Unsplash_UIN-pFfJ7c).jpg",
+"t": "Kyoto,_Japan_(Unsplash_UIN-pFfJ7c).jpg"
+},
+"w_big": {
+"f": "img/w_big.jpg",
+"c": "Wpcpey",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Shinsai-bashi_BIG_STEP_2014.jpg",
+"t": "Shinsai-bashi_BIG_STEP_2014.jpg"
+},
+"w_cas_gb1": {
+"f": "img/w_cas_gb1.jpg",
+"c": "Sakai Yayoi",
+"l": "CC0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_and_Gokurakubashi_Bridge.jpg",
+"t": "Osaka_Castle_and_Gokurakubashi_Bridge.jpg"
+},
+"w_cas_hoko": {
+"f": "img/w_cas_hoko.jpg",
+"c": "Kakidai",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:H%C5%8Dkoku_Shrine_(Osaka).jpg",
+"t": "Hōkoku_Shrine_(Osaka).jpg"
+},
+"w_cas_koku": {
+"f": "img/w_cas_koku.jpg",
+"c": "Yanajin33",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_Kokuin%27ishi.jpg",
+"t": "Osaka_Castle_Kokuin'ishi.jpg"
+},
+"w_cas_sekiheki": {
+"f": "img/w_cas_sekiheki.jpg",
+"c": "掬茶",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_Toyotomi_Stone_Wall_Museum.jpg",
+"t": "Osaka_Castle_Toyotomi_Stone_Wall_Museum.jpg"
+},
+"w_cas_v8s": {
+"f": "img/w_cas_v8s.jpg",
+"c": "掬茶",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:View_to_the_south_from_Osaka_Castle_20250901.jpg",
+"t": "View_to_the_south_from_Osaka_Castle_20250901.jpg"
+},
+"w_dai_main": {
+"f": "img/w_dai_main.jpg",
+"c": "Tokumeigakarinoaoshima",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:DAIMARU_Shinsaibashi_Store_Main_Building.jpg",
+"t": "DAIMARU_Shinsaibashi_Store_Main_Building.jpg"
+},
+"w_dot_dou": {
+"f": "img/w_dot_dou.jpg",
+"c": "Aska27",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Doutonbori37.jpg",
+"t": "Doutonbori37.jpg"
+},
+"w_ebi_jin": {
+"f": "img/w_ebi_jin.jpg",
+"c": "Bittercup",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Kyoto_Ebisu_Shrine.jpg",
+"t": "Kyoto_Ebisu_Shrine.jpg"
+},
+"w_hoz_fudo": {
+"f": "img/w_hoz_fudo.jpg",
+"c": "＋－",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:%E6%B3%95%E5%96%84%E5%AF%BA_%E6%B0%B4%E6%8E%9B%E4%B8%8D%E5%8B%95.jpg",
+"t": "法善寺_水掛不動.jpg"
+},
+"w_kin_2": {
+"f": "img/w_kin_2.jpg",
+"c": "Daderot",
+"l": "CC0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Dotonbori,_Osaka_-_DSC05719.JPG",
+"t": "Dotonbori,_Osaka_-_DSC05719.JPG"
+},
+"w_kiy_p4": {
+"f": "img/w_kiy_p4.jpg",
+"c": "Steve Collis",
+"l": "CC BY 2.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Kiyomizu8_(3353198719).jpg",
+"t": "Kiyomizu8_(3353198719).jpg"
+},
+"w_kui_night": {
+"f": "img/w_kui_night.jpg",
+"c": "そらみみ",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Kuidaore_Taro_in_Dotombori_at_night.jpg",
+"t": "Kuidaore_Taro_in_Dotombori_at_night.jpg"
+},
+"w_maru": {
+"f": "img/w_maru.jpg",
+"c": "663highland",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:251213_Maruyama_Park_Kyoto_Japan09s3.jpg",
+"t": "251213_Maruyama_Park_Kyoto_Japan09s3.jpg"
+},
+"w_mido_shin": {
+"f": "img/w_mido_shin.jpg",
+"c": "Mc681",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Shimbashi_on_Mido-suji_in_201411_002.JPG",
+"t": "Shimbashi_on_Mido-suji_in_201411_002.JPG"
+},
+"w_ngk": {
+"f": "img/w_ngk.jpg",
+"c": "Miyuki Meinaka",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Namba_Grand_Kagetsu_Mar._2020.jpg",
+"t": "Namba_Grand_Kagetsu_Mar._2020.jpg"
+},
+"w_norin": {
+"f": "img/w_norin.jpg",
+"c": "妖精書士",
+"l": "CC0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Osaka_Norin_Hall_2023.jpg",
+"t": "Osaka_Norin_Hall_2023.jpg"
+},
+"w_parco": {
+"f": "img/w_parco.jpg",
+"c": "Tokumeigakarinoaoshima",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Shinsaibashi_PARCO_on_2nd_March_2021.jpg",
+"t": "Shinsaibashi_PARCO_on_2nd_March_2021.jpg"
+},
+"w_sankaku": {
+"f": "img/w_sankaku.jpg",
+"c": "W236",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:American-Village_-02-.jpg",
+"t": "American-Village_-02-.jpg"
+},
+"w_usj_4d": {
+"f": "img/w_usj_4d.jpg",
+"c": "Staka",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:USJ-4D_Cinema.jpg",
+"t": "USJ-4D_Cinema.jpg"
+},
+"w_usj_amity": {
+"f": "img/w_usj_amity.jpg",
+"c": "Jun Maegawa",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Amity_village_-_panoramio.jpg",
+"t": "Amity_village_-_panoramio.jpg"
+},
+"w_usj_dk": {
+"f": "img/w_usj_dk.jpg",
+"c": "Avatar5991",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Entrance_to_Donkey_Kong_Country.jpg",
+"t": "Entrance_to_Donkey_Kong_Country.jpg"
+},
+"w_usj_ent26": {
+"f": "img/w_usj_ent26.jpg",
+"c": "Sakai Yayoi",
+"l": "CC0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:USJ_Entrance_2026.jpg",
+"t": "USJ_Entrance_2026.jpg"
+},
+"w_usj_fly3": {
+"f": "img/w_usj_fly3.jpg",
+"c": "Christophe95",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:The_Flying_Dinosaur.jpg",
+"t": "The_Flying_Dinosaur.jpg"
+},
+"w_usj_globe": {
+"f": "img/w_usj_globe.jpg",
+"c": "Csiiiyu",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Universal_Studios_Japan_entrance.jpg",
+"t": "Universal_Studios_Japan_entrance.jpg"
+},
+"w_usj_hd": {
+"f": "img/w_usj_hd.jpg",
+"c": "Christophe95",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Hollywood_Dream_%E2%80%93_The_Ride.jpg",
+"t": "Hollywood_Dream_–_The_Ride.jpg"
+},
+"w_usj_hippo": {
+"f": "img/w_usj_hippo.jpg",
+"c": "Tombus20032000",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Flight_of_the_Hippogriff_USJ_2024.jpg",
+"t": "Flight_of_the_Hippogriff_USJ_2024.jpg"
+},
+"w_usj_holly": {
+"f": "img/w_usj_holly.jpg",
+"c": "Christophe95",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Hollywood_at_Universal_Studios_Japan.jpg",
+"t": "Hollywood_at_Universal_Studios_Japan.jpg"
+},
+"w_usj_jur": {
+"f": "img/w_usj_jur.jpg",
+"c": "Christophe95",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Jurassic_Park_The_Ride_(Universal_Studios_Japan).jpg",
+"t": "Jurassic_Park_The_Ride_(Universal_Studios_Japan).jpg"
+},
+"w_usj_mayhem": {
+"f": "img/w_usj_mayhem.jpg",
+"c": "Christophe95",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Despicable_Me_Minion_Mayhem_(Universal_Studios_Japan).jpg",
+"t": "Despicable_Me_Minion_Mayhem_(Universal_Studios_Japan).jpg"
+},
+"w_usj_mel": {
+"f": "img/w_usj_mel.jpg",
+"c": "さやなはら",
+"l": "CC0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Mel%E2%80%99s_Drive-In_Japan.jpg",
+"t": "Mel’s_Drive-In_Japan.jpg"
+},
+"w_usj_mpark": {
+"f": "img/w_usj_mpark.jpg",
+"c": "Christophe95",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Minion_Park_at_Universal_Studios_Japan.jpg",
+"t": "Minion_Park_at_Universal_Studios_Japan.jpg"
+},
+"w_usj_nin2": {
+"f": "img/w_usj_nin2.jpg",
+"c": "Jpatokal",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:USJ_Super_Nintendo_World_overview.jpg",
+"t": "USJ_Super_Nintendo_World_overview.jpg"
+},
+"w_usj_nin5": {
+"f": "img/w_usj_nin5.jpg",
+"c": "archive 2025 ark",
+"l": "CC0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Super_Nintendo_World_Entrance_5th_Anniversary_decoration_at_Universal_Studios_Japan.jpg",
+"t": "Super_Nintendo_World_Entrance_5th_Anniversary_decoration_at_Universal_Studios_Japan.jpg"
+},
+"w_usj_ny": {
+"f": "img/w_usj_ny.jpg",
+"c": "Jun Maegawa",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Newyork_Area_-_panoramio.jpg",
+"t": "Newyork_Area_-_panoramio.jpg"
+},
+"w_usj_oli": {
+"f": "img/w_usj_oli.jpg",
+"c": "Freddo",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:The_Wizarding_World_of_Harry_Potter_-_Ollivanders_USJ.JPG",
+"t": "The_Wizarding_World_of_Harry_Potter_-_Ollivanders_USJ.JPG"
+},
+"w_usj_yoshi": {
+"f": "img/w_usj_yoshi.jpg",
+"c": "高砂の浦",
+"l": "CC0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Yoshi%27s_Adventure_Super_Nintendo_World.jpg",
+"t": "Yoshi's_Adventure_Super_Nintendo_World.jpg"
+},
+"w_cjj_1": {
+"f": "img/w_cjj_1.jpg",
+"c": "Sonata",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Cheongju_airport_20090404.jpg",
+"t": "Cheongju_airport_20090404.jpg"
+},
+"w_hp_2": {
+"f": "img/w_hp_2.jpg",
+"c": "Freddo",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Harry_Potter_and_the_Forbidden_Journey2_USJ.JPG",
+"t": "Harry_Potter_and_the_Forbidden_Journey2_USJ.JPG"
+},
+"w_hp_night": {
+"f": "img/w_hp_night.jpg",
+"c": "Freddo",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Harry_Potter_and_the_Forbidden_Journey_by_night_USJ.JPG",
+"t": "Harry_Potter_and_the_Forbidden_Journey_by_night_USJ.JPG"
+},
+"w_hp_w10": {
+"f": "img/w_hp_w10.jpg",
+"c": "Freddo",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:The_Wizarding_World_of_Harry_Potter10_USJ.JPG",
+"t": "The_Wizarding_World_of_Harry_Potter10_USJ.JPG"
+},
+"w_ken_c2": {
+"f": "img/w_ken_c2.jpg",
+"c": "Hikomi Moneru",
+"l": "CC BY 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:The_Garden_of_%E3%80%87%E2%96%B3%E2%96%A1_Ken-nin-Ji_-_panoramio.jpg",
+"t": "The_Garden_of_〇△□_Ken-nin-Ji_-_panoramio.jpg"
+},
+"w_ken_fuji": {
+"f": "img/w_ken_fuji.jpg",
+"c": "그림 다와라야 소타쓰",
+"l": "퍼블릭 도메인",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Fujinraijin-tawaraya.jpg",
+"t": "Fujinraijin-tawaraya.jpg"
+},
+"w_kix_atr": {
+"f": "img/w_kix_atr.jpg",
+"c": "Fotointheworld",
+"l": "CC BY 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:KIX_Level_1_Arrival_Lobby_Atrium_2025.JPG",
+"t": "KIX_Level_1_Arrival_Lobby_Atrium_2025.JPG"
+},
+"w_kix_dep": {
+"f": "img/w_kix_dep.jpg",
+"c": "Fotointheworld",
+"l": "CC BY 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Kansai_Airport_Terminal_1_Departure_2025.JPG",
+"t": "Kansai_Airport_Terminal_1_Departure_2025.JPG"
+},
+"w_kix_duty": {
+"f": "img/w_kix_duty.jpg",
+"c": "Fotointheworld",
+"l": "CC BY 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:KIX_Duty_free_in_Kansai_Airport_Terminal_2025.JPG",
+"t": "KIX_Duty_free_in_Kansai_Airport_Terminal_2025.JPG"
+},
+"w_kix_gate": {
+"f": "img/w_kix_gate.jpg",
+"c": "Fotointheworld",
+"l": "CC BY 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Kansai_Airport_Terminal_1_Gate_20_2025.JPG",
+"t": "Kansai_Airport_Terminal_1_Gate_20_2025.JPG"
+},
+"w_kix_sta": {
+"f": "img/w_kix_sta.jpg",
+"c": "663highland",
+"l": "CC BY 2.5",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Kansai_Airport_Station02s3.jpg",
+"t": "Kansai_Airport_Station02s3.jpg"
+},
+"w_kiy_tik": {
+"f": "img/w_kiy_tik.jpg",
+"c": "bangdoll",
+"l": "CC BY-SA 2.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:%E6%8B%9D%E8%A6%B3%E5%88%B8_%E5%8F%97%E4%BB%98_(33287853805).jpg",
+"t": "拝観券_受付_(33287853805).jpg"
+},
+"w_kiy_zg2": {
+"f": "img/w_kiy_zg2.jpg",
+"c": "Cun Cun",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Zuigudo_Kiyomizu-Dera,_June_2019.jpg",
+"t": "Zuigudo_Kiyomizu-Dera,_June_2019.jpg"
+},
+"w_mk_1": {
+"f": "img/w_mk_1.jpg",
+"c": "Japanexperterna.se",
+"l": "CC BY-SA 2.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Mario_Kart_Koopa%27s_Challenge_(Universal_Studios_Japan)_1.jpg",
+"t": "Mario_Kart_Koopa's_Challenge_(Universal_Studios_Japan)_1.jpg"
+},
+"w_rap_tr": {
+"f": "img/w_rap_tr.jpg",
+"c": "日根野",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Nankai_50000_series_50002F.jpg",
+"t": "Nankai_50000_series_50002F.jpg"
+},
+"w_ukb_t": {
+"f": "img/w_ukb_t.jpg",
+"c": "663highland",
+"l": "CC BY 2.5",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Kobe_Airport06s5s3200.jpg",
+"t": "Kobe_Airport06s5s3200.jpg"
+},
+"w_cas_in24": {
+"f": "img/w_cas_in24.jpg",
+"c": "Zairon",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Osaka_Osaka-jo_Hauptturm_Innen_24.jpg",
+"t": "Osaka_Osaka-jo_Hauptturm_Innen_24.jpg"
+},
+"w_cas_st2": {
+"f": "img/w_cas_st2.jpg",
+"c": "Fg2",
+"l": "퍼블릭 도메인",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:HideyoriYodoJijinM0678.jpg",
+"t": "HideyoriYodoJijinM0678.jpg"
+},
+"w_chi_bud": {
+"f": "img/w_chi_bud.jpg",
+"c": "구사카베 긴베이, 뉴욕 공공도서관",
+"l": "퍼블릭 도메인",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Buddhist_Images_in_Great_Gate_Chionin,_at_Kioto_(3109861939).jpg",
+"t": "Buddhist_Images_in_Great_Gate_Chionin,_at_Kioto_(3109861939).jpg"
+},
+"w_dot_uki": {
+"f": "img/w_dot_uki.jpg",
+"c": "GoToVan",
+"l": "CC BY 2.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Doutonbori,_Osaka_(6798069879).jpg",
+"t": "Doutonbori,_Osaka_(6798069879).jpg"
+},
+"w_f_ara": {
+"f": "img/w_f_ara.jpg",
+"c": "Naokijp",
+"l": "CC BY-SA 4.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:2021_Sagano_Bamboo_forest_in_Arashiyama,_Kyoto,_Japan.jpg",
+"t": "2021_Sagano_Bamboo_forest_in_Arashiyama,_Kyoto,_Japan.jpg"
+},
+"w_f_haru": {
+"f": "img/w_f_haru.jpg",
+"c": "Oilstreet",
+"l": "CC BY 2.5",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Abeno_Harukas_Osaka_Japan01-r.jpg",
+"t": "Abeno_Harukas_Osaka_Japan01-r.jpg"
+},
+"w_f_kin": {
+"f": "img/w_f_kin.jpg",
+"c": "Kyoto-u",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Rokuonjikinkaku-winter_commons.jpg",
+"t": "Rokuonjikinkaku-winter_commons.jpg"
+},
+"w_f_ume": {
+"f": "img/w_f_ume.jpg",
+"c": "Inoue-hiro",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Umeda-skybuilding-day.jpg",
+"t": "Umeda-skybuilding-day.jpg"
+},
+"w_kuro1": {
+"f": "img/w_kuro1.jpg",
+"c": "ほっきー",
+"l": "CC0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:%E9%BB%92%E9%96%80%E5%B8%82%E5%A0%B4_2024(1).jpg",
+"t": "黒門市場_2024(1).jpg"
+},
+"w_shin_n": {
+"f": "img/w_shin_n.jpg",
+"c": "Dick Thomas Johnson",
+"l": "CC BY 2.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Shinsekai_and_Tsutenkaku_at_night_2019-04-12.jpg",
+"t": "Shinsekai_and_Tsutenkaku_at_night_2019-04-12.jpg"
+},
+"w_kix_chk": {
+"f": "img/w_kix_chk.jpg",
+"c": "Kirakirameister",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Kansai_International_Airport.jpg",
+"t": "Kansai_International_Airport.jpg"
+},
+"w_cas_g2": {
+"f": "img/w_cas_g2.jpg",
+"c": "Hanlu Cao",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_(224515369).jpeg",
+"t": "Osaka_Castle_(224515369).jpeg"
+},
+"w_ebi_f1": {
+"f": "img/w_ebi_f1.jpg",
+"c": "Mixtribe Photo",
+"l": "CC BY 2.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Imamiya_Ebisu_Festival,_Osaka_Prefecture;_January_2013_(01).jpg",
+"t": "Imamiya_Ebisu_Festival,_Osaka_Prefecture;_January_2013_(01).jpg"
+},
+"w_ebi_sasa": {
+"f": "img/w_ebi_sasa.jpg",
+"c": "Ogiyoshisan",
+"l": "CC BY-SA 3.0",
+"v": "",
+"u": "https://commons.wikimedia.org/wiki/File:Imamiyaebisu_Fukuzasa_DSCN8625_20100110.JPG",
+"t": "Imamiyaebisu_Fukuzasa_DSCN8625_20100110.JPG"
+}
+}

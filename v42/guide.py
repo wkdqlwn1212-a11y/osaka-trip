@@ -745,6 +745,7 @@ o=dict(v=44,st=json.load(open('st44.json')),g=G,tr=TR,**{'in':I},eat=E,shop=H,ou
 import live as LVM;LVM.out(G,o)
 import places as PLC;PLC.out(G,o)
 import fam as FAMM;FAMM.out(G,o)
+import pics as PIC;PIC.out(o)
 json.dump(o,open('/home/claude/osaka-trip/plan/data/guide.json','w'),ensure_ascii=False,separators=(',',':'))
 import os;print('guide.json',os.path.getsize('/home/claude/osaka-trip/plan/data/guide.json')//1024,'KB',len(G),'단계')
 N=json.load(open('/home/claude/v42/plans43.json'))['N'];gid={s['gid'] for q in N.values() for d in q['days'] for s in d if s.get('gid')};DE=json.load(open('/home/claude/v42/dec43.json'));gid|={x['gid'] for q in DE for a in q['opts'] for op in a.get('ops',[]) for x in (op.get('ins') or {}).get('steps',[]) if x.get('gid')};print('안내 없음',gid-set(G),'안 쓰임',set(G)-gid)

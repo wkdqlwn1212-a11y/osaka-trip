@@ -7,4 +7,4 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.al
 const late=(p,ms)=>new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error('늦음')),ms);p.then(v=>{clearTimeout(t);ok(v)},e=>{clearTimeout(t);no(e)})});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin||!u.pathname.startsWith(base))return;const p=u.pathname.slice(base.length);
  if(p.startsWith('data/m2/')&&p!=='data/m2/base.json'||/^img\/\w+\.jpg$/.test(p)){e.respondWith(caches.open(T).then(c=>c.match(p).then(h=>h||fetch(r).then(q=>{if(q.ok)c.put(p,q.clone());return q}))));return}
- if(SHELL.includes(p))e.respondWith(caches.open(C).then(c=>c.match(p).then(h=>{const n=fetch(r).then(q=>{if(q.ok)c.put(p,q.clone());return q});return h?late(n,3500).catch(()=>h):n})))});
+ if(SHELL.includes(p))e.respondWith(caches.open(C).then(c=>c.match(p).then(h=>{const n=fetch(new Request(u.href.split('#')[0],{cache:'no-cache'})).then(q=>{if(q.ok)c.put(p,q.clone());return q});return h?late(n,3500).catch(()=>h):n})))});

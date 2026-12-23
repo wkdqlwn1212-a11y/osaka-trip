@@ -8,6 +8,7 @@ mkdir -p /home/claude/v42 /home/claude/zn
 cp -r $D/v42/. /home/claude/v42/
 cp $D/zn/chk.py /home/claude/zn/
 cp $D/tmp/* /tmp/
+[ -d $D/ph ] && mkdir -p /tmp/ph/p /tmp/ph/ml /tmp/ph/cat && cp $D/ph/* /tmp/ph/
 xz -dkc $D/big/g_os_.pkl.xz > /home/claude/v42/g_os_.pkl
 xz -dkc $D/big/g_ky_.pkl.xz > /home/claude/v42/g_ky_.pkl
 xz -dkc $D/big/poi44.pkl.xz > /tmp/poi44.pkl
