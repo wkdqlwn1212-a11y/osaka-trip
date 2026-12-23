@@ -498,7 +498,7 @@ button.ith::after{content:"";width:7px;height:7px;border:solid #b3ab9d;border-wi
 .no{white-space:nowrap;word-break:keep-all;overflow-wrap:normal}
 
 /* 큰 화면에서도 어디서 어디로 가는지, 재생 단추를 지도 왼쪽 아래에 */
-@media(min-width:820px){#cap{left:424px;right:86px;bottom:18px}#cap #cpg{display:none}#cap #cpp,#cap #cpt{min-height:46px}.fow .plc,.fow .sx,.fow .it,.fow .rw.kr,.fow .ir,.fow .dyx,.fow .st{position:relative}.fow .fo::before{content:"";position:absolute;left:-14px;top:6px;bottom:6px;width:5px;border-radius:0 4px 4px 0;background:var(--hot)}.fow #cl,.fow #mini{display:none!important}}
+@media(min-width:820px){#big.pz div{text-align:center}#cap{left:424px;right:86px;bottom:18px}#cap #cpg{display:none}#cap #cpp,#cap #cpt{min-height:46px}.fow .plc,.fow .sx,.fow .it,.fow .rw.kr,.fow .ir,.fow .dyx,.fow .st{position:relative}.fow .fo::before{content:"";position:absolute;left:-14px;top:6px;bottom:6px;width:5px;border-radius:0 4px 4px 0;background:var(--hot)}.fow #cl,.fow #mini{display:none!important}}
 
 .pcl{margin:18px 0 8px;border-top:1px solid var(--line)}.pcl summary{min-height:50px;display:flex;align-items:center;font-size:16.5px;font-weight:700;cursor:pointer}.pcl summary::after{content:"";width:7px;height:7px;margin-left:auto;margin-right:6px;border:solid #b3ab9d;border-width:0 2px 2px 0;transform:rotate(45deg)}.pcl[open] summary::after{transform:rotate(225deg)}.pcl div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 12px;align-items:center;padding:6px 0}.pcl span{width:64px;height:44px;border-radius:8px;background:#e9e4d9 center/cover}.pcl a{font-size:14px;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}
 </style>
@@ -566,7 +566,7 @@ button.ith::after{content:"";width:7px;height:7px;border:solid #b3ab9d;border-wi
 <nav id="tb"><button data-tab="now" aria-pressed="false"><svg class="i"><use href="#i-now"/></svg>안내</button><button data-tab="day" aria-pressed="false"><svg class="i"><use href="#i-list"/></svg>일정</button><button data-tab="place" aria-pressed="false"><svg class="i"><use href="#i-find"/></svg>찾기</button><button data-tab="help" aria-pressed="false"><svg class="i"><use href="#i-help"/></svg>도움</button></nav>
 <div id="big" hidden></div>
 <script>
-const TV='2398ff44',AV='5c6a7260';
+const TV='2398ff44',AV='532f5086';
 /* ===== 지도 엔진: 1km 타일(건물·길·가게)을 이어 그리고, 손가락으로 자유롭게 움직여요 ===== */
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const A64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',DV=new Uint8Array(128);for(let i=0;i<64;i++)DV[A64.charCodeAt(i)]=i;
