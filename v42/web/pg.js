@@ -42,7 +42,7 @@ const rtIs=(a,b)=>rtK(a)===rtK(b)||a.endsWith('~')===b.endsWith('~')&&(/^p\//.te
 const chn=r=>{const c=[r];let p=r;while((p=rtPa(p)))c.unshift(p);const h=nowJ().d>=0?'now':'all';if(c[0]!==h)c.unshift(h);return['^',...c]};
 function hsGo(){if(HSP)return;const S=HSS,L=S.length,W=(k,f)=>{HSB[k]=S[k];history[f]({n:k,s:HSI},'',S[k]==='!'?location.hash||'#':S[k]==='^'?'#':'#'+S[k])};try{let k=0;while(k<L&&k<=HSN&&HSB[k]===S[k])k++;if(k<=HSN){if(k<L&&k===HSN){W(k,'replaceState');k++}else{const t=k<L?k:L-1;HSP=1;clearTimeout(HST);HST=setTimeout(()=>{if(HSP){HSP=0;HSB=HSS.slice();HSN=HSS.length-1;try{history.replaceState({n:HSN,s:HSI},'','#'+HSS[HSN])}catch(e){}}},800);history.go(t-HSN);return}}for(;k<L;k++){HSB.length=k;W(k,'pushState');HSN=k}}catch(e){}}
 function rtSync(){if(hsH)return;const r=rtOf(),b=r.replace('~','');TRT[navT()]=b;if(tab!=='now'&&rtSync.l!==b){rtSync.l=b;LS.s('osk-last',{r:b,t:Date.now()})}
- let S=HSS.filter(x=>x!=='!');if(hsU||S.length<2){hsU=0;S=chn(r)}else if(S[S.length-1]!==r){let i=S.length-1;while(i>=0&&!rtIs(S[i],r))i--;if(i<0)S.push(r);else{S.length=i+1;S[i]=r}}
+ let S=HSS.filter(x=>x!=='!');if(hsU||S.length<2){hsU=0;S=chn(r)}else if(S[S.length-1]!==r){/* 안내로 가거나 안내에서 나온 것은 새로 쌓아요: 뒤로 가면 방금 보던 곳 */const N=/^now/,lo=N.test(r)?S.length-2:N.test(S[S.length-1])?S.length:0;let i=S.length-1;while(i>=lo&&!rtIs(S[i],r))i--;if(i<lo||i<0)S.push(r);else{S.length=i+1;S[i]=r}}
  /* 옆으로 넘어갔으면 바로 위 화면도 거기에 맞춰요 */
  for(let i=S.length-1;i>0;i--){const c=S[i],u=S[i-1];if(c.endsWith('~')&&c!=='now~'&&rtIs(u,c.slice(0,-1)))S[i-1]=c.slice(0,-1);else if(/^p\//.test(c)&&/^day/.test(u)&&u[3]!==rtPa(c.replace('~',''))[3])S[i-1]=rtPa(c.replace('~',''))}
  if(S.join()===HSS.join())return;HSS=S;hsGo()}
@@ -58,7 +58,7 @@ const rtNo=r=>{const D0=/^day([1-5])-(\d+)$/.exec(r),x=D0&&DY[+D0[1]-1].L[+D0[2]
 function rtGo(r,o={}){const m=r.endsWith('~'),q=m?r.slice(0,-1):r;let[a,b,c]=q.split('/');hsB=o.back?1:0;if(o.up)hsU=1;if(DY&&!$('#big').hidden)$('#big').hidden=true;
  if(a==='now'||a==='live'){if(tab==='now'&&on3()&&MOB2()){setSnap(m?'full':'peek');render()}else{const y=o.back&&SC.now||0;hsH=1;try{setTab('now');if(m&&on3()&&MOB2())setSnap('full',1)}finally{hsH=0}render();if(y&&(m||!MOB2()))$('#ct').scrollTop=y}hsB=0;return true}
  if(/^sim[1-5]$/.test(a)){simStart(+a[3]-1);return true}
- const S0=MOB2()?m?'half':'full':snap,go=f=>{hsH=1;try{f()}finally{hsH=0}if(MOB2()&&snap!==S0&&!(S0==='half'&&snap==='peek')){setSnap(S0,1)}render();chips();hsB=0;return true};
+ const S0=MOB2()?m?/^(day|all|food|buy)/.test(a)?'peek':'half':'full':snap,go=f=>{hsH=1;const N0=tab==='now';try{f();if(MOB2()&&(N0||snap!==S0))setSnap(S0,1)}finally{hsH=0}render();chips();if(m&&MOB2()){if(tab==='day'&&!pgP){follow=true;goStep();const f=!ALL&&(DY[day].L.find(a=>a.no)||DY[day].L[0]);if(f)cardTo(f.i)}else setTimeout(mpFly,0)}hsB=0;return true};
  if(a==='p'&&plG(b))return go(()=>opP(b,c,o));
  if(a==='all'||a==='food'||a==='buy')return go(()=>{vf=a==='all'?'':a==='buy'?'s':'e';toAll({snap:m?'peek':'full'})});
  const D0=/^day([1-5])(?:-(\d+))?$/.exec(a);if(D0){if(D0[2]!=null){const x=DY[+D0[1]-1].L[+D0[2]];if(x)return rtGo(plR(x),{...o,g:x.gid})}return go(()=>{pgV=b==='t'?'t':'p';vf='';toDay(+D0[1]-1)})}

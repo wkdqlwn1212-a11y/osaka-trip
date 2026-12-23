@@ -140,7 +140,7 @@ function lvPs(a){const q=a.q,B=bkOf(a),M=mlI(a),IL=inOf(q),W=[['주의',q.warn],
  ['warn','clock','알아둘 것',W.length,()=>W.map(x=>`<div class="ln"><b>${x[0]}</b><span>${E(x[1])}</span></div>`).join('')]].filter(p=>p[3])}
 function pnD(a,P){const has=k=>P.some(p=>p[0]===k)?k:'';if(LI.ph==='at'){const T=atDo(a),o=T[LI.k]&&T[LI.k][1];if(o&&o.p)return has(o.p);if(o&&(o.s||o.j||o.g))return'';return has('bk')||(a.y==='eat'?has('eat'):'')}const s=sgs(a)[LI.j];if(!s||s.k!=='walk'||sgs(a)[LI.j+1])return'';return has('bk')||(a.y==='eat'?has('eat'):a.F.length?has('eat'):'')}
 /* 지금 장소의 볼 것 · 먹을 것 · 살 것 · 알아둘 것: 장소 쪽 한 자리로만 가요 */
-const stG=(a,t)=>{let b=0,m=1e9;if(a.w)(a.P.p.T[t]||[]).forEach((g,i)=>{for(const x of g.i||[])if(x.w){const d=Math.hypot(x.w[0]-a.w[0],x.w[1]-a.w[1]);if(d<m-4){m=d;b=i}}});return b};
+const stG=(a,t)=>{let b=0,m=1e9;if(t==='e'&&a.gid!=='d3_hoz')return 0;if(a.w)(a.P.p.T[t]||[]).forEach((g,i)=>{if(g.f)return;for(const x of g.i||[])if(x.w){const d=Math.hypot(x.w[0]-a.w[0],x.w[1]-a.w[1]);if(d<m-4){m=d;b=i}}});return b};
 const lvTb=a=>a.P?`<h2 class="s3h">${E(a.P.p.n)} 자세히</h2><div class="ltb">${TBS.slice(1).filter(t=>tbH(a.P.p,t[0])).map(([k,n,c])=>`<button data-rt="p/${a.P.k}/${k}" data-gi="${stG(a,k)}" style="--c:${c}"><b>${n}</b><small>${tbN(a.P.p,k)||'&nbsp;'}</small></button>`).join('')}</div>`:'';
 function lvPan(){const a=lvA();if(LI.end||LI.tg||LI.ph==='pre')return'';const P=lvPs(a),c=PN==null?pnD(a,P):PN,p=c&&c!=='warn'&&P.find(q=>q[0]===c),W=P.find(q=>q[0]==='warn');return`${p?`<h2 class="s3h">지금 ${p[2]}</h2><div class="lpb">${p[4]()}</div>`:''}${lvTb(a)}${W?`<h2 class="s3h">여기서는</h2>${W[4]()}`:''}`}
 /* ---- 먼저 말해 주는 것 ---- */

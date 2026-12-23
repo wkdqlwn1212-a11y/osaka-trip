@@ -18,7 +18,7 @@ async def main():
         else:await r.abort()
       await cx.route('**/*',rt);pg=await cx.new_page();pg.on('pageerror',lambda e:L.append('ERR '+str(e)[:300]+str(getattr(e,'stack',''))[:300]))
       print('go',h,flush=True);await pg.goto('https://local/plan/map2d.html#'+h,wait_until='commit');print('committed',flush=True);await asyncio.sleep(1.8)
-      s=await pg.evaluate("({r:rtOf(),s:snap,b:($('.bkb')||{}).innerText||'-',t:($('.phr h1')||{}).innerText||'-',nav:($('#tb [aria-pressed=true]')||{}).innerText,L:HSS.map(x=>x.r).join(' > ')})")
+      s=await pg.evaluate("({r:rtOf(),s:snap,b:($('.bkb')||{}).innerText||'-',t:($('.phr h1')||{}).innerText||'-',nav:($('#tb [aria-pressed=true]')||{}).innerText,L:HSS.join(' > ')})")
       print('  #'+h,'→',s['r'],s['s'],'|',s['t'].replace('\n',' / '),'| ‹',s['b'],'|',s['nav'],'|',s['L'],L or '',flush=True);await cx.close()
     await b.close()
 asyncio.run(main())

@@ -20,7 +20,7 @@ async def main():
     await cx.add_init_script("window.open=()=>null;navigator.share=undefined;try{delete window.SpeechRecognition;delete window.webkitSpeechRecognition}catch(e){}")
     pg=await cx.new_page();pg.on('pageerror',lambda e:L.append('ERR '+str(e)[:200]+' '+str(getattr(e,'stack',''))[:260]));await pg.goto('https://local/plan/map2d.html');await asyncio.sleep(1.8)
     PICK="""r=>{const vh=innerHeight,B=[...document.querySelectorAll('#ph button,#ct button,#tb button,#days button,#ar button,#tip button,#nv button,#pk button,#p3 button,#fab button,#cl')].filter(b=>{if(!b.offsetParent||b.disabled||b.dataset.save||b.dataset.off||b.dataset.ins||/^(claude|share|meet|mic|hear|pocket|voice)$/.test(b.dataset.lv||''))return 0;const q=b.getBoundingClientRect();return q.bottom>4&&q.top<vh-4&&q.width>2});if(!B.length)return'없음';const b=B[Math.floor(r*B.length)],t=(b.innerText||b.getAttribute('aria-label')||'').slice(0,18).replace(/\\n/g,' ');b.click();return t}"""
-    ST="""()=>{const c=$('#ct'),ph=$('#ph');return{h:decodeURIComponent(location.hash),tab,snap,t:ph.hidden?'':(ph.querySelector('h1')||{}).innerText||'',bk:ph.hidden?null:(ph.querySelector('.bkb')||{}).innerText||'',root:!ph.hidden&&!!hdI().root,big:!$('#big').hidden,nav:!!nav,n:HSN,len:HSS.length,sync:HSP?1:HSS.join()===HSB.slice(0,HSN+1).join()&&history.state&&history.state.n===HSN?1:0,of:c.hidden?0:c.scrollWidth-c.clientWidth,bad:c.hidden?'':(c.innerText.match(/.{0,20}(undefined|NaN|\\[object).{0,20}/)||[''])[0],top:c.hidden?0:Math.round(c.getBoundingClientRect().top),pb:ph.hidden?0:Math.round(ph.getBoundingClientRect().bottom),nod:document.body.classList.contains('nod'),dv:!!$('#days').offsetParent}}"""
+    ST="""()=>{const c=$('#ct'),ph=$('#ph');return{h:decodeURIComponent(location.hash),tab,snap,t:ph.hidden?'':(ph.querySelector('h1')||{}).innerText||'',bk:ph.hidden?null:(ph.querySelector('.bkb')||{}).innerText||'',root:!ph.hidden&&!!hdI().root,big:!$('#big').hidden,nav:!!nav,n:HSN,len:HSS.length,sync:HSP?1:HSS.join()===HSB.slice(0,HSN+1).join()&&history.state&&history.state.n===HSN?1:0,of:c.hidden?0:c.scrollWidth-c.clientWidth,bad:c.hidden?'':(c.innerText.match(/.{0,20}(undefined|NaN|\\[object).{0,20}/)||[''])[0],top:c.hidden?0:Math.round(c.getBoundingClientRect().top),pb:ph.hidden?0:Math.round(ph.getBoundingClientRect().bottom),nod:document.body.classList.contains('nod'),vok:innerWidth>=820||Math.abs(vh-SN[snap]())<4,hid:c.hidden&&snap!=='peek',dv:!!$('#days').offsetParent}}"""
     for i in range(N):
       r=random.random()
       try:
@@ -39,6 +39,7 @@ async def main():
         if not s['sync']:
           await asyncio.sleep(.3);s=await pg.evaluate(ST)
           if not s['sync']:bad.append(('기록 어긋남',s['h'],await pg.evaluate('JSON.stringify([HSS,HSB,HSN,history.state])'),lg[-4:]))
+        if not s['vok'] or s['hid']:bad.append(('높이 어긋남',s['h'],s['snap'],s['vok'],s['hid'],lg[-4:]))
         if s['bad']:bad.append(('글',s['bad'],s['h'],lg[-3:]))
         if s['t'] and not s['root'] and not s['bk']:bad.append(('돌아갈 곳 없음',s['h'],s['t'],lg[-4:]))
         if W<820 and s['dv'] and s['nod']:bad.append(('날짜 줄',s['h']))

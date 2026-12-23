@@ -15,6 +15,7 @@ async def main():
         u=r.request.url.split('?')[0].split('#')[0]
         if 'raw.github' in u:await r.fulfill(status=200,headers={'Access-Control-Allow-Origin':'*'},body=SEED)
         elif u.startswith('https://local/plan/'):
+          if os.environ.get('SLOW') and '/m2/' in u:await asyncio.sleep(float(os.environ['SLOW']))
           try:await r.fulfill(path=R+u[19:],content_type='text/html' if u.endswith('html') else None)
           except Exception as e:L.append('404 '+u);await r.abort()
         else:await r.abort()
