@@ -1227,7 +1227,7 @@ const rtIs=(a,b)=>rtK(a)===rtK(b)||a.endsWith('~')===b.endsWith('~')&&(/^p\//.te
 const chn=r=>{const c=[r];let p=r;while((p=rtPa(p)))c.unshift(p);const h=nowJ().d>=0?'now':'all';if(c[0]!==h)c.unshift(h);return['^',...c]};
 function hsGo(){if(HSP)return;const S=HSS,L=S.length,W=(k,f)=>{HSB[k]=S[k];history[f]({n:k,s:HSI},'',S[k]==='!'?location.hash||'#':S[k]==='^'?'#':'#'+S[k])};try{let k=0;while(k<L&&k<=HSN&&HSB[k]===S[k])k++;if(k<=HSN){if(k<L&&k===HSN){W(k,'replaceState');k++}else{const t=k<L?k:L-1;HSP=1;clearTimeout(HST);HST=setTimeout(()=>{if(HSP){HSP=0;HSB=HSS.slice();HSN=HSS.length-1;try{history.replaceState({n:HSN,s:HSI},'','#'+HSS[HSN])}catch(e){}}},800);history.go(t-HSN);return}}for(;k<L;k++){HSB.length=k;W(k,'pushState');HSN=k}}catch(e){}}
 function rtSync(){if(hsH)return;const r=rtOf(),b=r.replace('~','');TRT[navT()]=b;if(tab!=='now'&&rtSync.l!==b){rtSync.l=b;LS.s('osk-last',{r:b,t:Date.now()})}
- let S=HSS.filter(x=>x!=='!');if(hsU||S.length<2){hsU=0;S=chn(r)}else if(S[S.length-1]!==r){let i=S.length-1;while(i>=0&&!rtIs(S[i],r))i--;if(i<0)S.push(r);else{S.length=i+1;S[i]=r}}
+ let S=HSS.filter(x=>x!=='!');if(hsU||S.length<2){hsU=0;S=chn(r)}else if(S[S.length-1]!==r){/* 안내로 가거나 안내에서 나온 것은 새로 쌓아요: 뒤로 가면 방금 보던 곳 */const N=/^now/,lo=N.test(r)?S.length-2:N.test(S[S.length-1])?S.length:0;let i=S.length-1;while(i>=lo&&!rtIs(S[i],r))i--;if(i<lo||i<0)S.push(r);else{S.length=i+1;S[i]=r}}
  /* 옆으로 넘어갔으면 바로 위 화면도 거기에 맞춰요 */
  for(let i=S.length-1;i>0;i--){const c=S[i],u=S[i-1];if(c.endsWith('~')&&c!=='now~'&&rtIs(u,c.slice(0,-1)))S[i-1]=c.slice(0,-1);else if(/^p\//.test(c)&&/^day/.test(u)&&u[3]!==rtPa(c.replace('~',''))[3])S[i-1]=rtPa(c.replace('~',''))}
  if(S.join()===HSS.join())return;HSS=S;hsGo()}
@@ -1243,7 +1243,7 @@ const rtNo=r=>{const D0=/^day([1-5])-(\d+)$/.exec(r),x=D0&&DY[+D0[1]-1].L[+D0[2]
 function rtGo(r,o={}){const m=r.endsWith('~'),q=m?r.slice(0,-1):r;let[a,b,c]=q.split('/');hsB=o.back?1:0;if(o.up)hsU=1;if(DY&&!$('#big').hidden)$('#big').hidden=true;
  if(a==='now'||a==='live'){if(tab==='now'&&on3()&&MOB2()){setSnap(m?'full':'peek');render()}else{const y=o.back&&SC.now||0;hsH=1;try{setTab('now');if(m&&on3()&&MOB2())setSnap('full',1)}finally{hsH=0}render();if(y&&(m||!MOB2()))$('#ct').scrollTop=y}hsB=0;return true}
  if(/^sim[1-5]$/.test(a)){simStart(+a[3]-1);return true}
- const S0=MOB2()?m?'half':'full':snap,go=f=>{hsH=1;try{f()}finally{hsH=0}if(MOB2()&&snap!==S0&&!(S0==='half'&&snap==='peek')){setSnap(S0,1)}render();chips();hsB=0;return true};
+ const S0=MOB2()?m?/^(day|all|food|buy)/.test(a)?'peek':'half':'full':snap,go=f=>{hsH=1;const N0=tab==='now';try{f();if(MOB2()&&(N0||snap!==S0))setSnap(S0,1)}finally{hsH=0}render();chips();if(m&&MOB2()){if(tab==='day'&&!pgP){follow=true;goStep();const f=!ALL&&(DY[day].L.find(a=>a.no)||DY[day].L[0]);if(f)cardTo(f.i)}else setTimeout(mpFly,0)}hsB=0;return true};
  if(a==='p'&&plG(b))return go(()=>opP(b,c,o));
  if(a==='all'||a==='food'||a==='buy')return go(()=>{vf=a==='all'?'':a==='buy'?'s':'e';toAll({snap:m?'peek':'full'})});
  const D0=/^day([1-5])(?:-(\d+))?$/.exec(a);if(D0){if(D0[2]!=null){const x=DY[+D0[1]-1].L[+D0[2]];if(x)return rtGo(plR(x),{...o,g:x.gid})}return go(()=>{pgV=b==='t'?'t':'p';vf='';toDay(+D0[1]-1)})}
@@ -1516,6 +1516,8 @@ return{get ok(){return ok},get cam(){return C},st,rec,need,pj,
  pins(L){PINS=L;for(const q of L)if(q.ph&&!LT.has(q.ph)){const e={ok:0,i:new Image};e.i.onload=()=>{e.ok=1;need(100)};e.i.src='img/'+q.ph+'.jpg';LT.set(q.ph,e)}need(200)},
  hi(L,c){if(HIB)gl.deleteBuffer(HIB.vb);HIB=null;if(!L||!L.length||!ok)return need(60);const B=L.map(p=>{const P=[];for(let i=0;i<p.length;i+=2)P.push([p[i],p[i+1]]);const cx=P.reduce((t,q)=>t+q[0],0)/P.length,cz=P.reduce((t,q)=>t+q[1],0)/P.length,t=want('t',Math.floor(cx/1000)+'_'+Math.floor(cz/1000));let H=11;if(t&&t.st){let b=1e9;for(const l of blds(t).values())for(const q of l){const d=Math.hypot(q.cx-cx,q.cz-cz);if(d<b){b=d;if(d<14)H=q.H}}}return{P:P.map(q=>[cx+(q[0]-cx)*1.012,cz+(q[1]-cz)*1.012]),cx,cz,H:Math.max(4,H)+.4,k:0,r:.5}}),k=hex(c||'#ff7a2f');HIB=mesh(B,pal.lit?[[k[0]*.5+.2,k[1]*.5+.2,k[2]*.5+.25],[k[0]*.55+.12,k[1]*.55+.12,k[2]*.55+.16],[k[0]*.4+.08,k[1]*.4+.08,k[2]*.4+.12]]:[[k[0]*.25+.75,k[1]*.25+.74,k[2]*.25+.73],[k[0]*.5+.46,k[1]*.5+.44,k[2]*.5+.42],[k[0]*.5+.32,k[1]*.5+.30,k[2]*.5+.29]]);need(300)},
  top:()=>[...cv.style.background]}})();
+/* 지도 조각이 늦게 도착하면 땅을 다시 그려요 (느린 인터넷에서 땅이 비어 보이지 않게) */
+{let t=0;window.N3up=()=>{clearTimeout(t);t=setTimeout(()=>{if(N3.ok)N3.ver()},70)}}
 
 /* ===== 안내: 지금 할 일 하나만 크게. 위치와 시간을 보고 저절로 넘어가요 =====
  LI = 지금 상태: d 날, g 단계, ph 'pre'(나가기 전)|'go'(가는 중)|'at'(도착), j 길 조각 번호, b 탔는지, k 할 일 번호, ar 도착한 시각,
@@ -1659,7 +1661,7 @@ function lvPs(a){const q=a.q,B=bkOf(a),M=mlI(a),IL=inOf(q),W=[['주의',q.warn],
  ['warn','clock','알아둘 것',W.length,()=>W.map(x=>`<div class="ln"><b>${x[0]}</b><span>${E(x[1])}</span></div>`).join('')]].filter(p=>p[3])}
 function pnD(a,P){const has=k=>P.some(p=>p[0]===k)?k:'';if(LI.ph==='at'){const T=atDo(a),o=T[LI.k]&&T[LI.k][1];if(o&&o.p)return has(o.p);if(o&&(o.s||o.j||o.g))return'';return has('bk')||(a.y==='eat'?has('eat'):'')}const s=sgs(a)[LI.j];if(!s||s.k!=='walk'||sgs(a)[LI.j+1])return'';return has('bk')||(a.y==='eat'?has('eat'):a.F.length?has('eat'):'')}
 /* 지금 장소의 볼 것 · 먹을 것 · 살 것 · 알아둘 것: 장소 쪽 한 자리로만 가요 */
-const stG=(a,t)=>{let b=0,m=1e9;if(a.w)(a.P.p.T[t]||[]).forEach((g,i)=>{for(const x of g.i||[])if(x.w){const d=Math.hypot(x.w[0]-a.w[0],x.w[1]-a.w[1]);if(d<m-4){m=d;b=i}}});return b};
+const stG=(a,t)=>{let b=0,m=1e9;if(t==='e'&&a.gid!=='d3_hoz')return 0;if(a.w)(a.P.p.T[t]||[]).forEach((g,i)=>{if(g.f)return;for(const x of g.i||[])if(x.w){const d=Math.hypot(x.w[0]-a.w[0],x.w[1]-a.w[1]);if(d<m-4){m=d;b=i}}});return b};
 const lvTb=a=>a.P?`<h2 class="s3h">${E(a.P.p.n)} 자세히</h2><div class="ltb">${TBS.slice(1).filter(t=>tbH(a.P.p,t[0])).map(([k,n,c])=>`<button data-rt="p/${a.P.k}/${k}" data-gi="${stG(a,k)}" style="--c:${c}"><b>${n}</b><small>${tbN(a.P.p,k)||'&nbsp;'}</small></button>`).join('')}</div>`:'';
 function lvPan(){const a=lvA();if(LI.end||LI.tg||LI.ph==='pre')return'';const P=lvPs(a),c=PN==null?pnD(a,P):PN,p=c&&c!=='warn'&&P.find(q=>q[0]===c),W=P.find(q=>q[0]==='warn');return`${p?`<h2 class="s3h">지금 ${p[2]}</h2><div class="lpb">${p[4]()}</div>`:''}${lvTb(a)}${W?`<h2 class="s3h">여기서는</h2>${W[4]()}`:''}`}
 /* ---- 먼저 말해 주는 것 ---- */
