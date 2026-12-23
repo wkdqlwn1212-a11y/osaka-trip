@@ -1,0 +1,34 @@
+# 물건 고르기: prod_cv.txt(편의점) · prod_dk.txt(돈키 · 피부) → G.pr
+# 줄: 이름|일본어|값(0이면 매장에서)|메모|표시  (* 추천, n 12월 신상, k 간사이에서만, p 부모님, s 아들들, h 집에 가져가기, x 한국에 못 가져가요)
+import hashlib,os
+D=os.path.dirname(os.path.abspath(__file__))+'/'
+SH=dict(
+ L=dict(w='1/5 밤 · 1/6 밤 · 1/8 밤, 공항',h='숙소 앞 로손이에요. 후식과 가라아게쿤을 잘해요. 12월 신상은 1월 5일에 없을 수도 있어요.'),
+ S=dict(w='1/7 밤, 1/8 교토',h='난바 가게에 가요. 달걀 샌드위치, 가게에서 튀긴 카레빵, 치이카와 찐빵이 세븐에만 있어요.'),
+ F=dict(w='1/7 밤, 1/8 교토',h='세븐에서 3분이에요. 닭튀김 파미치키, 수플레 푸딩, 오사카 한정 양말이 유명해요.'),
+ D=dict(w='1/7 밤, 35분',h='1층에서 과자를, 위층에서 약과 화장품을 담고 3층에서 한 번에 계산해요. 값은 2025~2026년 글과 광고지 값이라 조금씩 달라요. 액체와 크림은 캐리어에 넣어요.'),
+ A=dict(w='1/7 밤 메가 돈키 위층',h='',
+  tip=[['먼저','새 제품은 한 번에 하나씩, 사나흘 사이를 두고 써요. 그래야 무엇이 맞고 안 맞는지 알아요'],['빨갛고 아픈 것','크림 하나만 골라 그 자리에만 하루 두세 번 얇게 발라요. 두 개를 섞지 않아요'],['오돌토돌 · 까만 점','짜거나 코팩으로 뜯지 말고 씻는 것을 바꿔요. 효소 세안과 진흙 세안은 일주일에 두세 번만, 다른 날에 써요'],['병원에 갈 때','몇 주를 써도 그대로거나 크고 아픈 것이 여러 개면 한국 피부과에 가요. 좁쌀과 블랙헤드는 병원에서 주는 아다팔렌 · 과산화벤조일이 가장 잘 들어요(일본피부과학회 여드름 진료지침 2023)'],['안 사도 되는 것','테라코트릴(스테로이드라 여드름이 심해질 수 있어요), 도르마이신, 오로나인, 비후나이토'],['가져올 수 있는 만큼','약은 한 사람에 모두 합쳐 6개까지예요']],
+  ft='제품 설명서와 진료지침을 보고 고른 것이고 진단은 아니에요. 먹는 약이 있거나 피부가 예민하면 약사나 의사에게 먼저 물어봐요.'))
+def load():
+  O=[];s=k=None;ids=set()
+  for f in('prod_cv.txt','prod_dk.txt'):
+    for n,l in enumerate(open(D+f)):
+      l=l.rstrip('\n')
+      if not l:continue
+      if l[0]=='@':
+        c,nm=l[1:].split('|');s=dict(k=c,n=nm,**SH[c],g=[]);O.append(s);continue
+      if l[0]=='#':
+        nm,h=l[1:].split('|');k=dict(n=nm,h=h,v=[]);s['g'].append(k);continue
+      q=l.split('|');assert len(q)==5,(f,n+1,l)
+      i=s['k'].lower()+hashlib.md5(q[1].encode()).hexdigest()[:4];assert i not in ids,(i,l);ids.add(i)
+      assert set(q[4])<=set('*nkpshx'),(f,n+1,l)
+      k['v'].append([i,q[0],q[1],int(q[2]),q[3],q[4]])
+  for s in O:s['c']=sum(len(k['v']) for k in s['g'])
+  return O
+P=load()
+IX={v[2]:v for s in P for k in s['g'] for v in k['v']}
+if __name__=='__main__':
+  import json
+  for s in P:print(s['k'],s['n'],s['c'],'추천',sum('*' in v[5] for k in s['g'] for v in k['v']),[(k['n'],len(k['v'])) for k in s['g']])
+  print(sum(s['c'] for s in P),'개',len(json.dumps(P,ensure_ascii=False).encode())//1024,'KB')

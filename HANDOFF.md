@@ -2,7 +2,7 @@
 
 여행: 2027-01-05(화)~01-09(토), 어른 4명(부모님 + 아들 둘), 첫날 캐리어 4개, 숙소 b& 난바 4 (JR 이마미야역 서쪽 출구에서 4분).
 
-- 2D 앱(주인공): https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html  (`#all #food #buy #day1..5 #now #sim1..5 #help`)
+- 2D 앱(주인공): https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html  (`#all #food #buy #prod #day1..5 #now #sim1..5 #help`)
 - 3D 앱(시뮬레이션, 더 안 키움): https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/
 - 공개 저장소예요. 토큰 · 열쇠 · 개인 정보는 절대 커밋하지 않아요.
 - 가지: `main` 배포본, `sync` 두 앱이 나눠 쓰는 일정(state.json), `src` 작업 원본(이 가지).
@@ -26,6 +26,14 @@
 - `v42/web/` 2D 앱: page.css, icons.html, map.js(지도 엔진), ui.js(일정 · 장소 · 도움), n3.js · live.js · ui3.js(안내), sw.js, build.py(하나로 묶어 plan/map2d.html).
 - `bash /tmp/pipe.sh` 전체 다시 만들기(일정이 바뀌었을 때), `python3 guide.py && bash /tmp/bld.sh` 글이나 화면만 바뀌었을 때.
 
+## 물건 고르기 (장소 → 물건, `#prod`)
+사용자가 12/23 10:32 에 "편의점만, 도톤보리만, 돈키호테만, 상점가만 이렇게 따로 조사하라"고 해서 넣었어요.
+- 자료: `v42/prod_cv.txt`(로손 · 세븐 · 패밀리마트, 12/22~23 누리집 값) · `v42/prod_dk.txt`(메가 돈키 · 피부). 한 줄 = 이름|일본어|값(0=매장에서)|메모|표시(* 추천, n 12월 신상, k 간사이에서만, p 부모님, s 아들들, h 집에 가져가기, x 한국에 못 가져감). `v42/prod.py`가 읽어서 guide.json `pr` 로 넣어요.
+- 화면: ui.js `rProd/prL/prR/goProd`, 담은 것은 `osk-x1`.pk. 담으면 그 가게의 장보기 목록(`bkB`) 맨 위 "내가 담은 것"에 나오고, 장보기 목록(shop.py `BK`)에 이미 있으면 "목록에 있음"이에요. `BK` 줄은 `pv(열쇠, 일본어, 개수, 묶음, 메모)`로 물건 목록에서 값과 이름을 가져와요.
+- 상점가 전체 87곳: `v42/arc.txt` → store44.py 종류 `ar`(구역 a1~a9 는 가게 종류). 층별 순서는 guide.py `in-ar1` `in-arc` `in-dot` `in-big` `in-par` `in-dai`.
+- 1/7 차례: 농림회관 → 꼼데가르송 → 다이마루 9층 포켓몬센터 → 10층 후키누키(점심) → 파르코 → 상점가 위 → 빅스텝 → 상점가 아래 → 도톤보리 → 아바라야 → 메가 돈키 → 세븐 → 패밀리마트. 산리오와 유람선은 뺐어요. 저녁 예비는 guide.py `G.eat` nmb7 (하리주 그릴, 가니도라쿠, 다이마루 10층, 호쿄쿠세이, 가쓰규).
+- `v42/fixko.py`: 지도 바탕 가게 이름에 남은 한자를 한글로(다시 받으면 한 번 더 돌리기).
+
 ## 안내 화면 (n3.js 지도 · live.js 판단 · ui3.js 그리기 · live.py 글)
 사용자가 12/23 08:17 에 "자동으로 넘어가고 템플릿 별로, 실시간 움직임에 대응 안 됨"이라고 해서 새로 만든 화면이에요. **안내는 단추를 눌러야만 다음 카드로 가요. 저절로 넘기지 않기.**
 - 모양: 위에 하루 노선도(`#ln`)와 표지판(`#pl`), 뒤에 따라오는 3D 지도(`#n3`), 아래에 손으로 넘기는 카드(`#p3`), 위로 밀면 펼친 내용(`#ct`). 표지판은 실제 일본 간판을 본떴어요: 걷기=파란 도로 표지, 전철=역 이름판과 전광판(`led3`), 택시=빨간 空車, 밥집=천 간판(noren), 절·신사=현판(gaku), 거리=machi, 가게=kan, 유니버설=fes, 공항=kuko, 숙소=yado. 간판 글자는 live.py `SGN`, 사진은 `PHT`(단계별)와 `DCV`(날짜 표지), 저작자는 photos.json → guide.json `pcr`. 메뉴는 세로 종이 차림표(`mn3`), 가게 층은 층 안내판(`shU3`).
@@ -46,13 +54,14 @@
 ## 시험 (모두 /tmp 에 풀려요)
 - 안내 화면: `v3all.py c|w 390x760 [날]` 모든 카드의 넘침 · 잘림 · 오류, `v3gps.py [날]` 진짜 위치로 걷기(저절로 넘어가면 안 됨), `mv3.py` 걸음 · 나침반 · GPS 따라오기, `sw3.py` 손가락으로 넘기고 끌기, `u3.py w 390x760 해시 'js'…` 그림(/tmp/u3.png), `a_lvgps.py` `a_lvgap.py` `a_lvwr.py` 예전 판단 시험(__auto).
 - `lvall.py [WxH] [-t] 날…` 연습으로 끝까지, `lvgps.py [-n 흔들림] 날…` 진짜 위치 기능으로 안 누르고 걷기, `lvgap.py [-g 0]` 오래 껐다 켜기, `lvwr.py` 반대로 타기 · 지나치기, `lvtx.py` 택시로 바꾸기, `lvwx.py` 비, `lvask.py [WxH] 날…` 모든 물음 × 모든 상태, `lvmonkey.py 씨앗 횟수` 마구 누르기.
-- `python3 allq.py` 전 화면, `still.py` 눌러도 안 움직이는지, `navall.py` 전체 화면의 길 안내 단추, `lv1.py 해시 'js'…` 그림(/tmp/lv.png), `mont.py` `mont2.py` 여러 장 붙이기, `/home/claude/zn/chk.py` 3D.
+- `python3 pr.py c|w 390x760` 물건 고르기 화면 그림(/tmp/pr), `python3 dn.py 390x760 'js'…` 아무 화면 그림(/tmp/dn), `mont3.py 나올그림 그림…` 붙이기. `python3 allq2.py c|w 390x800` 전 화면, `still.py` 눌러도 안 움직이는지, `navall.py` 전체 화면의 길 안내 단추, `lv1.py 해시 'js'…` 그림(/tmp/lv.png), `mont.py` `mont2.py` 여러 장 붙이기, `/home/claude/zn/chk.py` 3D.
 - 사파리 엔진으로도 돌려 봐요: `python3 -m playwright install webkit` 뒤 시험 파일의 `p.chromium.launch(…)`를 `p.webkit.launch()`로 바꿔요. `lvoff.py`는 인터넷 없이 열기.
 - 한 명령은 118초를 넘기지 않기(넘으면 뒤로 넘어가요).
 
 ## 배포
 1. /home/claude/osaka-trip 에서 `git add -A`, 비밀 글자 검사:
    `git diff --cached | grep -aE '^\+' | grep -acE 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}'` → 0
+   (`plan/data/m2/*.json`의 건물 모양 글자(`b`)에 우연히 AKIA로 시작하는 곳이 몇 개 있어요. 25_-39, 26_-39, 30_-3, 31_-2. 열쇠가 아니에요. `-- . ':!plan/data/m2'`로 나머지가 0인지 봐요.)
 2. 커밋(작성자 Claude <noreply@anthropic.com>) → `git push origin HEAD:main` → 올라간 파일과 md5 비교.
 3. plans.json 의 ts 가 바뀌었으면 sync 가지도: `git fetch origin +refs/heads/sync:refs/remotes/origin/sync`, /tmp/syncwt 를 거기에 맞추고 `python3 mkstate.py /tmp/syncwt/state.json`, 커밋, `git push origin HEAD:refs/heads/sync`.
 4. 원본: `bash /tmp/srcsync.sh` → /tmp/srcwt 에서 검사, 커밋, `git push origin HEAD:refs/heads/src`.
