@@ -14,10 +14,10 @@ let BASE=null;const TL=new Map,MID=new Map;let have=new Set,haveM=new Set,q=[],b
 const MOB=matchMedia('(max-width:819px)').matches;
 function want(kind,k){const M=kind==='t'?TL:MID;let t=M.get(k);if(t){t.u=performance.now();return t}
  if(!(kind==='t'?have:haveM).has(k))return null;t={k,st:0,u:performance.now()};M.set(k,t);q.push([kind,k,t]);pump();return t}
-function pump(){while(busy<6&&q.length){const[kind,k,t]=q.pop();busy++;fetch(`data/m2/${kind==='t'?'':'m'}${k}.json`).then(r=>r.json()).then(j=>{kind==='t'?parse(t,j):parseM(t,j);t.st=1;LAY=1;dirty();cmLate()}).catch(()=>{(kind==='t'?TL:MID).delete(k)}).finally(()=>{busy--;pump()})}
+function pump(){while(busy<6&&q.length){const[kind,k,t]=q.pop();busy++;fetch(`data/m2/${kind==='t'?'':'m'}${k}.json`).then(r=>r.json()).then(j=>{kind==='t'?parse(t,j):parseM(t,j);t.st=1;LAY=1;dirty();cmLate();if(window.N3up)N3up()}).catch(()=>{(kind==='t'?TL:MID).delete(k)}).finally(()=>{busy--;pump()})}
  if(TL.size>(MOB?90:200)){const L=[...TL.values()].sort((a,b)=>a.u-b.u);for(const t of L.slice(0,20))if(t.st)TL.delete(t.k)}}
 function parse(t,j){const[a,b]=t.k.split('_').map(Number);t.ox=a*1000;t.oz=b*1000;
- if(j.g)t.g=mkC(j.g,1,1,c=>c,500);if(j.w)t.w=mkC(j.w,1,0,0,500);if(j.b){t.b=mkC(j.b,1,1,v=>v&7);const O=[1,3,4,2,5,0];t.b.sort((a,b)=>O[a.k]-O[b.k])}t.r={};for(const c in j.r||{})t.r[c]=mkC(j.r[c],0,0,0,500);
+ if(j.g)t.g=mkC(j.g,1,1,c=>c,500);if(j.w)t.w=mkC(j.w,1,0,0,500);if(j.b){t.rb=j.b;t.b=mkC(j.b,1,1,v=>v&7);const O=[1,3,4,2,5,0];t.b.sort((a,b)=>O[a.k]-O[b.k])}t.r={};for(const c in j.r||{})t.r[c]=mkC(j.r[c],0,0,0,500);
  t.p=j.p||[];t.n=j.n||[];t.x=j.x||[];t.s=j.s||[]}
 function parseM(t,j){const[a,b]=t.k.split('_').map(Number);for(const k of['r2','r3'])t[k]=j[k]?mkC(j[k],0,0,0,2000):null;for(const k of['w','pk'])t[k]=j[k]?mkC(j[k],1,0,0,2000):null;t.pl=[]}
 /* ---- 그리기: 뒤에서 한 장을 다 그린 뒤 바꿔 끼워서 끊기지 않아요 ---- */
@@ -56,7 +56,7 @@ function* paint(B,vx,vz,s,w,h,lite){const c=B.g,S=s*D;B.c.width=Math.round(w*D);
  c.globalAlpha=det&&s>.6?.55:1;st(BASE.r0,'#d98f45',18,s>.05?3.6:1.5);st(BASE.r0,'#fbc27c',15,s>.05?2.4:.9);c.globalAlpha=1;if(s>.05)st(BASE.tax,'#d3d7dc',20,1,'butt');st(BASE.run,'#c9cdd3',50,2,'butt');if(s>.04){fi(BASE.tm,C.b[2]||'#e4d8c6');st(BASE.tm,'#c3b49a',1,1,'butt')}}
 const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,out3=k=>1-Math.pow(1-k,3);
 function done(){const B=job.B;Object.assign(B,job.v,{ok:1});if(B===nx){[bk,nx]=[nx,bk];LAY=1;fade=(nx.ok||sb.use)&&!ges&&!vel?performance.now():0;if(hop){V.x=hop.x;V.z=hop.z;V.s=hop.s;hop=null}}else if(B===fx)[far,fx]=[fx,far];job=null}
-function tick(now){raf=0;
+function tick(now){raf=0;if(on3()&&N3X&&N3.ok)return;
  if(an){if(an.wait){if(!job||job.B!==fx||now-an.wait>260){an.wait=0;an.t=now}}
   if(!an.wait){const k=Math.max(0,Math.min(1,(now-an.t)/an.d)),p=(()=>{try{return an.f(an.lin?k:ease(k))}catch(e){return null}})();if(!p){an=null;req();return}V.x=p[0];V.z=p[1];V.s=p[2];if(k>=1){const cb=an.cb;an=null;settle();cb&&cb()}}req()}
  if(vel){V.x-=vel.x/V.s;V.z-=vel.z/V.s;vel.x*=.93;vel.z*=.93;if(Math.hypot(vel.x,vel.z)<.25){vel=null;settle()}req()}

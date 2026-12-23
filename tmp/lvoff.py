@@ -12,9 +12,9 @@ async def main():
       await pg.reload();await asyncio.sleep(2.5)
       await cx.set_offline(True);sv.terminate();time.sleep(.5)
       await pg.reload();await asyncio.sleep(3)
-      print(await pg.evaluate("()=>[document.title,tab,location.href,document.querySelector('#ct').innerText.slice(0,200)]"),L);await pg.evaluate('simStart(3);0');await asyncio.sleep(1);print(await pg.evaluate("()=>[LI&&LI.g,document.querySelector('.lc h1').innerText,!!BASE,TL.size]"))
+      print(await pg.evaluate("()=>[document.title,tab,location.href,document.querySelector('#ct').innerText.slice(0,200)]"),L);await pg.evaluate('simStart(3);0');await asyncio.sleep(1);print(await pg.evaluate("()=>[LI&&LI.g,document.querySelector('#pl').innerText,!!BASE,TL.size]"))
       await pg.evaluate("window.__sx=.02;lvFrom(3,'d4_kiyo');0");await asyncio.sleep(1.5)
-      print(await pg.evaluate("()=>[LI.g,document.querySelector('.lc h1').innerText]"));await pg.evaluate("lvAsk('한국 돈으로');0");await asyncio.sleep(1);print(await pg.evaluate("()=>document.querySelector('#lvAn').innerText.replace(/\\n+/g,' / ')"));await pg.evaluate("lvAsk('화장실');0");await asyncio.sleep(5);print((await pg.evaluate("()=>document.querySelector('#lvAn').innerText.replace(/\\n+/g,' / ')"))[:200],L[:3]);await pg.screenshot(path='/tmp/off.png')
+      print(await pg.evaluate("()=>[LI.g,document.querySelector('#pl').innerText]"));await pg.evaluate("lvAsk('한국 돈으로');0");await asyncio.sleep(1);print(await pg.evaluate("()=>document.querySelector('#lvAn').innerText.replace(/\\n+/g,' / ')"));await pg.evaluate("lvAsk('화장실');0");await asyncio.sleep(5);print((await pg.evaluate("()=>document.querySelector('#lvAn').innerText.replace(/\\n+/g,' / ')"))[:200],L[:3]);await pg.screenshot(path='/tmp/off.png')
   finally:
     sv.terminate()
 asyncio.run(main())

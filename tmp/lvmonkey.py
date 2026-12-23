@@ -10,15 +10,17 @@ for(let i=0;i<N;i++){const r=R();
  else if(r<.2&&LI&&!SIM){const L=lvL(),b=L[Math.floor(R()*L.length)],S=sgs(b),q=S.length&&R()<.5?onP(S[0].S,R()*S[0].n):b.w;if(q){const g={x:q[0]+(R()-.5)*60,z:q[1]+(R()-.5)*60};GPS={x:g.x,z:g.z,fx:g.x,fz:g.z,tx:g.x,tz:g.z,t1:0,a:20,h:null,at:Date.now()};lvPos();lg.push('gps '+b.gid)}}
  else if(r<.23){const d=Math.floor(R()*5);window.__m.d=d;window.__m.m=480+R()*840;if(SIM)simStop();LI=null;setTab('now');lg.push('day'+d)}
  else if(r<.26){simStart(Math.floor(R()*5));lg.push('sim')}
+ else if(r<.265&&on3()){VI=Math.floor(R()*cdL().length);if(VI===cdI())VI=null;render();lg.push('넘김'+VI)}
+ else if(r<.275&&SIM){w3To(R()*(sg3()||{n:1}).n);lg.push('밀기')}
  else if(r<.29){lvAsk(['화장실','늦었어','아무거나','순서 바꾸기','빼고 싶어','단계가 틀렸어','몇 시에 끝나','여기 아니에요'][Math.floor(R()*8)]);lg.push('ask')}
- else{const B=[...document.querySelectorAll('#ct button,#tb button,#top button,#tip button,#nv button,#pk button')].filter(b=>b.offsetParent&&!/^(claude|share|meet|mic|hear)$/.test(b.dataset.lv||'')&&!b.dataset.save&&!b.dataset.off);if(!B.length){setTab('now');continue}const b=B[Math.floor(R()*B.length)];lg.push((b.dataset.lv||b.dataset.lvq||b.innerText||'').slice(0,16));const k=Object.keys(b.dataset).join();o.h[k]=(o.h[k]||0)+1;b.click()}
+ else{const B=[...document.querySelectorAll('#ct button,#tb button,#top button,#tip button,#nv button,#pk button,#p3 button,#b3 button,#w3 button,#nt3 button,#dm button,#ln button')].filter(b=>b.offsetParent&&!/^(claude|share|meet|mic|hear)$/.test(b.dataset.lv||'')&&!b.dataset.save&&!b.dataset.off);if(!B.length){setTab('now');continue}const b=B[Math.floor(R()*B.length)];lg.push((b.dataset.lv||b.dataset.lvq||b.innerText||'').slice(0,16));const k=Object.keys(b.dataset).join();o.h[k]=(o.h[k]||0)+1;b.click()}
  o.n++;if(i%4===0)await w(8);if(R()<.35&&tab!=='now'){setTab('now')}
- const c=document.querySelector('#ct'),e=tab==='now'&&LI&&!c.hidden;if(e){const t=c.innerText.match(/.{0,30}(undefined|NaN|null|\[object|Infinity).{0,30}/);if(t&&o.bad.length<12)o.bad.push(['글',t[0],LI.g,LI.ph,lg.slice(-5)]);if(!document.querySelector('.lvb button')&&!PV&&o.bad.length<12)o.bad.push(['단추 없음',LI.g,LI.ph,LI.end,lg.slice(-5)]);if(c.scrollWidth>c.clientWidth+1&&o.bad.length<12)o.bad.push(['넘침',c.scrollWidth,LI.g,LI.ph,lg.slice(-5)]);const a=lvA();if(LI.ph==='go'&&!sgs(a)[LI.j]&&!LI.tg&&o.bad.length<12)o.bad.push(['길 없음',LI.g,LI.j,lg.slice(-5)])}
+ const c=document.querySelector('#ct'),e=tab==='now'&&LI&&!c.hidden;if(e){const t=c.innerText.match(/.{0,30}(undefined|NaN|null|\[object|Infinity).{0,30}/);if(t&&o.bad.length<12)o.bad.push(['글',t[0],LI.g,LI.ph,lg.slice(-5)]);if(!ASK3&&!document.querySelector('.lvb button')&&!PV&&o.bad.length<12)o.bad.push(['단추 없음',LI.g,LI.ph,LI.end,lg.slice(-5)]);if(c.scrollWidth>c.clientWidth+1&&o.bad.length<12)o.bad.push(['넘침',c.scrollWidth,LI.g,LI.ph,lg.slice(-5)]);const a=lvA();if(LI.ph==='go'&&!sgs(a)[LI.j]&&!LI.tg&&o.bad.length<12)o.bad.push(['길 없음',LI.g,LI.j,lg.slice(-5)])}
  if(window.__err&&window.__err.length&&!o.e){o.e=[window.__err.slice(0,3),lg.slice(-6)]}}
 return o}"""
 async def main():
   async with async_playwright() as p:
-    b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-gl=swiftshader'])
+    b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--disable-gpu'])
     cx=await b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,locale='ko-KR',reduced_motion='reduce');L=[]
     async def rt(r):
       u=r.request.url.split('?')[0].split('#')[0]

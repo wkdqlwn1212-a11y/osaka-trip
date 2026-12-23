@@ -294,6 +294,51 @@ def ics():
     for m in al:L+=['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(t),f'TRIGGER:-PT{m}M','END:VALARM']
     L.append('END:VEVENT')
   L.append('END:VCALENDAR');open('/home/claude/osaka-trip/plan/data/osaka.ics','w',newline='',encoding='utf-8').write('\r\n'.join(fold(s) for s in L)+'\r\n')
+# ---- 도착 화면의 간판: 실제 간판 글자와 맞춰 보게 [모양, 글자] ----
+# noren 천 간판 · gaku 절과 신사 현판 · machi 거리 이름 · kan 가게 간판 · fes 유니버설 · kuko 공항 · eki 역 · yado 숙소
+SGN=dict(
+d1_term=['kuko','청주국제공항'],d1_fly=['kuko','神戸空港'],d1_imm=['kuko','入国審査'],d1c_eat=['noren','鮨なかご'],
+d1_in=['yado','b&なんば4'],d1_cv=['kan','ローソン','#1f6fb8'],d1_slp=['yado','おやすみ'],
+d2_go=['eki','今宮','#ef7a00'],d2_gate=['fes','入場ゲート'],d2_4d=['fes','セーラームーン4-D'],d2_hd=['fes','ハリウッド・ドリーム'],
+d2_lun=['noren','おやつ'],d2_vc=['fes','ヴィラン・コン'],d2_fly=['fes','フライング・ダイナソー'],d2_mk=['fes','マリオカート'],
+d2_dk=['fes','ドンキーコング'],d2_hp=['fes','ハリー・ポッター'],d2_lit=['fes','ライトアップ'],d2_jaws=['fes','ジョーズ'],
+d2_hog=['fes','ホグワーツ城'],d2_gift=['kan','スタジオギフト','#c2263b'],d2_551=['noren','豚まん'],d2_law=['kan','ローソン','#1f6fb8'],d2_bed=['yado','夜ごはん'],
+d3_go=['eki','今宮','#ef7a00'],d3_cas=['gaku','大阪城'],d3_ish=['gaku','石垣館'],d3_mir=['kan','ミライザ','#6b4a2b'],
+d3_nor=['kan','大阪農林会館','#5b6b4a'],d3_cdg=['kan','コム デ ギャルソン','#1a1a1a'],d3_lun=['noren','うなぎ'],
+d3_par=['kan','心斎橋パルコ','#1a1a1a'],d3_poke=['kan','大丸 心斎橋店','#2d5c3f'],d3_ar1=['machi','心斎橋筋'],
+d3_foot=['kan','ビッグステップ','#c9483a'],d3_lv=['machi','御堂筋'],d3_arc=['machi','心斎橋筋'],d3_gli=['machi','戎橋'],
+d3_kus=['noren','たこやき'],d3_hoz=['gaku','法善寺'],d3_eat=['noren','あばらや'],d3_don=['kan','ドン・キホーテ','#c99a00'],
+d3_sev=['kan','セブン-イレブン','#d4572a'],d3_fam=['kan','ファミリーマート','#1c8a57'],
+d4_out=['yado','京都へ'],d4_go=['eki','今宮','#ef7a00'],d4_kiyo=['gaku','清水寺'],d4_shop=['machi','産寧坂'],d4_nin=['machi','二寧坂'],
+d4_lun=['noren','ビストロ'],d4_tow=['gaku','八坂の塔'],d4_ken=['gaku','建仁寺'],d4_yas=['gaku','安井金比羅宮'],d4_kag=['noren','鍵善良房'],
+d4_ish=['machi','石塀小路'],d4_nen=['machi','ねねの道'],d4_chi=['gaku','知恩院'],d4_ysk=['gaku','八坂神社'],d4_han=['machi','花見小路'],
+d4_ebi=['gaku','ゑびす神社'],d4_shi=['machi','白川'],d4_gsj=['eki','祇園四条','#0d3c84'],d4_eat=['noren','みつる'],d4_home=['kan','ローソン','#1f6fb8'],
+d5_air=['kuko','国際線出発'],d5_fly=['kuko','清州'],d5_bus=['kuko','세종'])
+# 사진: 단계마다 [파일, 한 줄]. 저작자는 PHOTOS(3D 앱)에서 가져와요
+PHT=dict(
+d1_bus=[('s01_0','신사이바시 상점가')],d1c_eat=[('r24_0','회 모둠 예시')],
+d2_t2=[('r44_0','역 앞 시티워크')],d2_gate=[('r44_1','정문 앞 시티워크')],d2_hp=[('r43_0','호그와트 성')],d2_hog=[('r43_0','호그와트 성')],
+d2_551=[('r18_1','551 호라이 매장'),('r18_0','돼지고기 만두')],
+d3_t1=[('r29_0','오사카성 돌담과 해자')],d3_cas=[('r28_0','천수각'),('r28_1','멀리서 본 천수각'),('c03_1','밤에 불 켠 천수각')],d3_ish=[('r29_1','오사카성 돌담')],
+d3_mir=[('r31_0','미라이자')],d3_poke=[('r22_0','포켓몬센터 예시')],d3_ar1=[('s01_0','신사이바시 상점가')],d3_arc=[('s01_0','신사이바시 상점가')],
+d3_foot=[('s02_0','아메리카무라 벽화')],d3_gli=[('doton_1','도톤보리 강'),('doton_0','밤의 도톤보리'),('n05_1','다리에서 본 강')],
+d3_kus=[('r13_0','타코야키 굽는 가게'),('r13_1','타코야키'),('r08_0','꼬치튀김 예시')],d3_hoz=[('r14_1','호젠지 등불'),('r14_0','호젠지 요코초')],
+d3_eat=[('r24_0','회 모둠 예시')],
+d4_t2=[('k15_1','교토역 앞'),('k15_0','교토역 안')],d4_kiyo=[('kiyo_0','청수사 본당'),('kiyo_1','삼층탑과 교토 시내')],
+d4_shop=[('sannen_0','산넨자카'),('sannen_1','산넨자카 내리막')],d4_nin=[('k14_0','다다미방 스타벅스')],d4_lun=[('r03_0','스테이크 예시')],
+d4_tow=[('k03_0','언덕 아래에서 본 야사카탑'),('k03_1','밤의 야사카탑')],d4_kag=[('k13_0','가기젠 가게 앞'),('k13_1','칡국수 예시')],
+d4_ish=[('k05_0','이시베코지'),('k05_1','이시베코지 돌길')],d4_ysk=[('k06_0','야사카 신사 등불 무대')],d4_han=[('k07_0','하나미코지 찻집')],
+d4_shi=[('k08_0','시라카와 개울가'),('k08_1','시라카와 버드나무')],d4_eat=[('r02_0','구이용 와규 예시')])
+DCV=['s01_0','r43_0','doton_1','k03_1','']  # 날짜 표지
+def photos(o):
+  import json,os
+  P=json.load(open('/home/claude/v42/photos.json'));C={}
+  for v in P.values():
+    for q in v:C[os.path.basename(q['f'])[:-4]]=q
+  use={f for L in PHT.values() for f,_ in L}|{f for f in DCV if f}
+  miss=[f for f in use if f not in C or not os.path.exists('/home/claude/osaka-trip/plan/img/'+f+'.jpg')];assert not miss,miss
+  o['pcr']={f:[C[f]['c'],C[f]['l'],C[f].get('v',''),C[f].get('u','')] for f in sorted(use)}
+  o['pht']={g:[[f,t] for f,t in L] for g,L in PHT.items()};o['dcv']=DCV
 def out(G,o):
   ics()
   bad=[g for g in LV if g not in G]
@@ -305,4 +350,7 @@ def out(G,o):
       assert all(k<n for k in a[1].get('s',[])),(g,a)
       v['at'][i]=[a[0],a[1]] if a[1] else [a[0]]
   o['lv']=LV;o['rj']=RJ;o['lvd']=LVD
+  bad=[g for g in list(SGN)+list(PHT) if g not in G]
+  assert not bad,bad
+  o['sgn']=SGN;photos(o)
   return o
