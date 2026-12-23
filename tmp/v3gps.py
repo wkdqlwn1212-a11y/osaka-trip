@@ -20,7 +20,7 @@ async def main():
         else:await r.abort()
       await cx.route('**/*',rt);await cx.add_init_script("window.__sy=60;window.__m={d:%d,m:0};window.__t=()=>({d:window.__m.d,m:window.__m.m,ds:''});try{localStorage.setItem('osk-loc','1')}catch(e){}"%d)
       pg=await cx.new_page();pg.on('pageerror',lambda e:L.append('ERR '+str(e)[:300]+' '+str(getattr(e,'stack',''))[:300]))
-      await pg.goto('https://local/plan/map2d.html#x');await asyncio.sleep(1.6)
+      await pg.goto('https://local/plan/map2d.html#now');await asyncio.sleep(1.6)
       S=await pg.evaluate("""d=>DY[d].L.filter(a=>!a.skip).map(a=>({g:a.gid,w:a.w,dw:a.dw,st:a.st,ar:a.ar,at:atDo(a).length,segs:sgs(a).map(s=>({k:s.k,n:s.n,min:s.min,S:s.S}))}))""",d)
       m=S[0]['st']-20;log=[];bad=0;auto=0;miss=0;fals=0;ok=0
       async def st():return await pg.evaluate("()=>LI?[LI.g,LI.ph,LI.j,LI.b,PP&&PP.key||PPT&&PPT.key||'',LI.end]:null")

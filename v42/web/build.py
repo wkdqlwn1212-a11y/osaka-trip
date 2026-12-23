@@ -9,6 +9,7 @@ h=f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>오사카 여행 지도</title>
 <meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light only">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="img/map-180.png">
@@ -32,13 +33,14 @@ h=f'''<!DOCTYPE html>
 <div id="fab"><button id="tbl" hidden>표</button><button id="gp" aria-label="내 위치" aria-pressed="false"><svg class="i"><use href="#i-gps"/></svg></button><button id="zi" aria-label="크게"><span style="font-size:24px;line-height:1">+</span></button><button id="zo" aria-label="작게"><span style="font-size:24px;line-height:1">−</span></button><a href="./" aria-label="3D 앱">3D</a></div>
 <button id="back" hidden><svg class="i"><use href="#i-follow"/></svg>일정 위치로</button>
 <div id="tip" hidden></div><div id="msg" role="status" hidden></div>
-<section id="sh" aria-label="일정과 안내"><div id="gr"><i></i></div><div id="nv" hidden></div><div id="pk"></div><div id="p3" hidden></div><div id="ct" hidden></div></section>
-<nav id="tb">{''.join(f'<button data-tab="{k}" aria-pressed="false"><svg class="i"><use href="#i-{i}"/></svg>{n}</button>' for k,i,n in [('now','now','안내'),('day','list','일정'),('place','food','장소'),('help','help','도움')])}</nav>
+<section id="sh" aria-label="일정과 안내"><div id="gr"><i></i></div><div id="ph" hidden></div><div id="nv" hidden></div><div id="pk"></div><div id="p3" hidden></div><div id="ct" hidden></div></section>
+<nav id="tb">{''.join(f'<button data-tab="{k}" aria-pressed="false"><svg class="i"><use href="#i-{i}"/></svg>{n}</button>' for k,i,n in [('now','now','안내'),('day','list','일정'),('place','find','찾기'),('help','help','도움')])}</nav>
 <div id="big" hidden></div>
 <script>
 const TV='{TV}';
 {R('map.js')}
 {R('ui.js')}
+{R('pg.js')}
 {R('n3.js')}
 {R('live.js')}
 {R('ui3.js')}

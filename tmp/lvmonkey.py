@@ -31,6 +31,6 @@ async def main():
       else:await r.abort()
     await cx.route('**/*',rt)
     await cx.add_init_script("window.__err=[];addEventListener('error',e=>__err.push(e.message+' '+((e.error&&e.error.stack)||'').slice(0,300)));addEventListener('unhandledrejection',e=>__err.push('P '+(e.reason&&(e.reason.stack||e.reason.message)||'').slice(0,300)));window.__sy=60;window.__sx=30;window.__m={d:1,m:570};window.__t=()=>({d:window.__m.d,m:window.__m.m,ds:''})")
-    pg=await cx.new_page();await pg.goto('https://local/plan/map2d.html#x');await asyncio.sleep(1.8)
+    pg=await cx.new_page();await pg.goto('https://local/plan/map2d.html#now');await asyncio.sleep(1.8)
     o=await pg.evaluate(JS,[sd,N]);print(sd,o['n'],'오류',json.dumps(o.get('e'),ensure_ascii=False)[:1500]);[print('  ',json.dumps(x,ensure_ascii=False)[:400]) for x in o['bad']];print('  ',json.dumps(sorted(o['h'].items(),key=lambda x:-x[1])[:30],ensure_ascii=False))
 asyncio.run(main())

@@ -21,7 +21,7 @@ async def main():
       await cx.route('**/*',rt)
       await cx.add_init_script("window.__auto=1;window.__sy=60;window.__m={d:%d,m:500};window.__t=()=>({d:window.__m.d,m:window.__m.m,ds:''});%s"%(d,"try{localStorage.setItem('osk-loc','1')}catch(e){}" if GP else ''))
       pg=await cx.new_page();pg.on('pageerror',lambda e:L.append('ERR '+str(e)[:300]+' '+str(getattr(e,'stack',''))[:400]))
-      await pg.goto('https://local/plan/map2d.html#x');await asyncio.sleep(1.6)
+      await pg.goto('https://local/plan/map2d.html#now');await asyncio.sleep(1.6)
       S=await pg.evaluate("d=>DY[d].L.filter(a=>!a.skip).map(a=>({g:a.gid,w:a.w,dw:a.dw,ar:a.ar,at:atDo(a).length,n:nmL(a)}))",d)
       auto=ask=miss=0;log=[]
       for i in range(0,len(S)-3):

@@ -29,9 +29,9 @@ async def main():
       await pg.evaluate(f"goProd('{k}');setSnap('full')");await sh(k)
     # 담기
     await pg.evaluate("goProd('S');setSnap('full')")
-    for i in (0,3,6):await pg.locator('[data-pk]').nth(i).click()
+    for i in (0,3,6):await pg.locator('[data-pgp]').nth(i).click()
     await pg.evaluate("goProd('D')")
-    for i in (0,1):await pg.locator('[data-pk]').nth(i).click()
+    for i in (0,1):await pg.locator('[data-pgp]').nth(i).click()
     await sh('picked');await pg.locator('.pgb').click();await sh('mine')
     await pg.locator('.pgb').click();await pg.locator('#pq').fill('푸딩');await sh('find');await pg.locator('#pq').fill('없는것');await sh('none');await pg.locator('#pq').fill('');await sh('clr')
     await pg.locator('[data-pf="k"]').click();await sh('kansai')

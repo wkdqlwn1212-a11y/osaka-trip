@@ -85,6 +85,22 @@ i=ix('d4_ish');q[i:i]=fin([S('d4_kag','간식: 가기젠 고다이지점 (칡국
 q[ix('d4_ish')].update(legs=['k8_kagi_ishibe'],legs0=['k8_kagi_ishibe'],pa0='KAGI')
 for g_,m_ in(('d4_ysk',15),('d4_han',10),('d4_ebi',15),('d4_shi',10),('d4_gsj',10)):
   x=q[ix(g_)];x['dw']=x['dw0']=m_
+# 1/8: 지온인 삼문 위층(2027-01-08~28 특별공개, 15시 30분까지 들어가기)을 낮에. 야사카탑은 니넨자카 앞으로, 네네노미치는 가는 길에 지나가요
+def mv(g,legs,pa,dw,**kw):
+  x=q[ix(g)];x.update(legs=legs,legs0=list(legs),pa0=pa,dw=dw,dw0=dw,**kw);return x
+mv('d4_shop',['k8_kiyo_kumonocha'],'KIYO',25)
+mv('d4_tow',['k8_kumo_tower'],'KUMONOCHA',8,d='산넨자카 아래에서 왼쪽 야사카도리로 내려가면 바로예요. 언덕 아래에서 위로 찍어요.')
+mv('d4_nin',['k8_tower_ninen'],'YASAKA_T',12)
+mv('d4_lun',['k8_ninen_kbis'],'NINEN',45)
+mv('d4_chi',['k8_kbis_chion'],'KBIS',35,ti='지온인 삼문 위층 (13년 만에 열려요)',d='돌 깔린 네네노미치를 걸어가요. 우리가 가는 날이 첫날이에요. 15시 30분까지 들어가요.',tags=['어른 800엔','1/8~1/28만'])
+mv('d4_ken',['k8_chion_kennin'],'CHION',45)
+mv('d4_yas',['k8_kennin_yasui'],'KENNIN',8)
+mv('d4_ish',['k8_kagi_ishibe'],'KAGI',8,d='등이 켜진 골목이에요. 주민이 사는 곳이라 조용히 지나가요.')
+mv('d4_ysk',['k8_ishibe_ysk'],'ISHIBE',15)
+mv('d4_han',['k8_ysk_hanami'],'YSK',5)
+mv('d4_gsj',q[ix('d4_gsj')]['legs'],q[ix('d4_gsj')].get('pa0'),5)
+O4='d4_out d4_go d4_t1 d4_t2 d4_tx d4_kiyo d4_shop d4_tow d4_nin d4_lun d4_chi d4_ken d4_yas d4_kag d4_ish d4_ysk d4_han d4_ebi d4_shi d4_gsj d4_t3 d4_t4 d4_eat d4_home'.split()
+assert set(O4)|{'d4_nen'}=={s['gid'] for s in q};q[:]=[q[ix(g)] for g in O4]
 use={s['at'] for s in d3 if s.get('at')}
 for k in('HIDEZO','ABARA','DAI10','NEWB','MEGA_N','SEV_N','FAM_N','PARCO','DARUMA','ISHI','MIRAIZA','ARCN','LV','NORIN','CDG','FOOT'):N['A']['places'][k]=pl[k]
 for k in('LODGE','KOSHI','CRUISE','BIGSTEP','ORANGE','SANKAKU','USAMI','IMAI','MEIJI'):N['A']['places'].pop(k,None)
