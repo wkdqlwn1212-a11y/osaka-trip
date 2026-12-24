@@ -2,7 +2,7 @@
    글을 내리면 지도가 그 자리로 따라가고, 앞 자리에서 어떻게 가는지 점이 길을 따라 움직여 보여 줘요.
    snap: half = 위 지도 · 아래 글(기본) / full = 글만 / peek = 지도만 */
 let BMd='half',DRG=0,WR=null,FO={},FOS=0;
-const spP=()=>innerHeight>=480&&(tab==='day'?!vf:tab==='place'&&(!!INS||/^(eat|shop|near|fam)$/.test(seg)));
+const spP=()=>innerHeight>=480&&(tab==='day'?!vf:tab==='place'&&(!!INS||/^(eat|shop|near|fam|zone)$/.test(seg)));
 const spO=()=>MOB2()&&snap==='half'&&!nav&&!on3()&&spP(),BS=()=>MOB2()?spP()?BMd:'full':snap;
 /* 글과 지도가 함께 보이는 화면: 휴대폰은 위아래로 나눴을 때, 큰 화면은 늘 */
 const foO=()=>spO()||!MOB2()&&!nav&&!on3()&&spP();
@@ -12,8 +12,8 @@ function spH(){return spO()&&!DRG?mapH()+8:innerHeight}
 function sizeH(){const h=spH();if(h===H)return;const q=(h-H)/2;H=h;cv.height=Math.round(H*D);cv.style.height=H+'px';V.z+=q/V.s;if(an&&an.f){const f=an.f;an.f=k=>{const p=f(k);return p&&[p[0],p[1]+q/p[2],p[2]]};if(an.z1!=null)an.z1+=q/an.s1}if(hop)hop.z+=q/hop.s;far.old=1;dirty()}
 function sizeQ(){clearTimeout(sizeQ.t);if(spH()>=H)sizeH();else sizeQ.t=setTimeout(sizeH,300)}
 /* ---- 글의 줄 ---- */
-const foRows=()=>{if(vf&&tab==='day')return[];const q=ALL&&tab==='day'?'.dyx':'.plc:not(.off),.it>[data-io],.sx:not(.skip),.st[data-fi]:not(.skip),.rw.kr,.rw[data-fr],.fmr,.ir,.sp[data-p],details[open] .rw[data-p]';return[...$('#ct').querySelectorAll(q)].filter(e=>e.offsetHeight>0)};
-const foK=e=>{const d=e.dataset;return e.classList.contains('dyx')?'d|'+e.firstElementChild.dataset.day:d.io?'i|'+d.io:d.in!=null?'n|'+d.in:d.fr!=null?'f|'+d.fr:d.fm2?'g|'+d.fm2:d.p?'k|'+d.p:e.classList.contains('sx')?'s|'+d.g:d.k?'t|'+d.k:d.gk?'t|'+d.gk+'-'+d.fi:d.rt?'p|'+d.rt.split('/')[1]:''};
+const foRows=()=>{if(vf&&tab==='day')return[];const q=ALL&&tab==='day'?'.dyx':'.plc:not(.off),.it>[data-io],.sx:not(.skip),.st[data-fi]:not(.skip),.rw.kr,.rw[data-fr],.fmr,.zh,.zr,.ir,.sp[data-p],details[open] .rw[data-p]';return[...$('#ct').querySelectorAll(q)].filter(e=>e.offsetHeight>0)};
+const foK=e=>{const d=e.dataset;return e.classList.contains('dyx')?'d|'+e.firstElementChild.dataset.day:d.io?'i|'+d.io:d.in!=null?'n|'+d.in:d.fr!=null?'f|'+d.fr:d.fm2?'g|'+d.fm2:d.zh!=null?'z|'+d.zh:d.zi?'y|'+d.zi:d.p?'k|'+d.p:e.classList.contains('sx')?'s|'+d.g:d.k?'t|'+d.k:d.gk?'t|'+d.gk+'-'+d.fi:d.rt?'p|'+d.rt.split('/')[1]:''};
 const foB=e=>e.matches('.ith')?e.parentNode:e;
 const foQ=k=>foRows().find(e=>foK(e)===k);
 /* 읽는 줄: 맨 위에서는 첫 줄, 맨 아래에서는 마지막 줄이 되게 조금씩 내려와요 */
@@ -51,14 +51,16 @@ function foD(k){const[t,id]=k.split('|');
  if(t==='f'){const r=FR[+id];return r&&{L:[],w:[r[2],r[3]],r:75,m:1.25}}
  if(t==='k'){const v=/^t-/.test(id)?G.st.p[+id.slice(2)]:/^s-/.test(id)?G.shop.find(s=>s.k===id.slice(2)):(([a,b])=>G.eat[a].v[b])(id.split('-'));if(!v)return null;v.id=id;return{v,L:[],w:v.xz,r:95,m:1}}
  if(t==='g'){const[a,b]=id.split('-').map(Number),x=G.fam[a].v[b];return{g:id,L:[],w:x[3]||null,r:420,m:.28}}
+ if(t==='z'){const q=znQ(zk),s=q&&q.s[+id];return s?{zs:+id,L:[],w:null,bx:znB(s),key:k}:null}
+ if(t==='y'){const[a,b]=id.split('-').map(Number),q=znQ(zk),x=q&&q.s[a]&&q.s[a].v[b];return x?{zs:a,zi:b,L:[],w:znI(x).w||null,bx:znI(x).w?null:znB(q.s[a]),r:62,m:1.1,key:k}:null}
  if(t==='d')return{d:+id,L:foDL(+id),w:null,day:1};return null}
-const foHas=e=>{const o=foD(foK(e));return!!(o&&(o.w||o.L.length||o.F&&o.F.length))};
-const foFO=o=>{FO.L=o.L;FO.I=o.I||null;FO.grp=o.grp||0;FO.fr=o.fr||null;FO.nx=o.nx||null;FO.w=o.w;FO.q=o.q||null;FO.s=o.s||'';FO.i=o.i||'';FO.d=o.d??null;FO.g=o.g||''};
+const foHas=e=>{const o=foD(foK(e));return!!(o&&(o.w||o.bx&&o.zi==null||o.L.length||o.F&&o.F.length))};
+const foFO=o=>{FO.L=o.L;FO.I=o.I||null;FO.grp=o.grp||0;FO.fr=o.fr||null;FO.nx=o.nx||null;FO.w=o.w;FO.q=o.q||null;FO.s=o.s||'';FO.i=o.i||'';FO.d=o.d??null;FO.g=o.g||'';FO.zs=o.zs??null;FO.zi=o.zi??null};
 function foSet(e,q){const k=foK(e),o=foD(k);FO.k=VK+k;foHi(e);if(!o)return;foFO(o);if(o.t!=null&&!ALL)sel=o.t;if(o.n!=null)isel=o.n;if(o.v)pv=o.v.xz?o.v:null;untip();marks();foPin();foCap(o);foCam(o,q);lay()}
 /* 번호가 없는 자리(공항, 숙소)도 어디인지 찍어 줘요 */
 function foPin(){if(!foO()||FO.vk!==VK)return;const P=(w,t,on)=>CUR.push({x:w[0],z:w[1],n:'●',t:t||'',c:'#4a5562',on,f(){}});if(FO.w&&(FO.k||FO.grp)&&!CUR.some(c=>c.on||c.gp&&Math.hypot(c.x-FO.w[0],c.z-FO.w[1])<30)){const e=FO.k&&foQ(FO.k.slice(VK.length)),k=foK(e||$('#ct')),a=FO.s&&plG(pgP).L.find(a=>a.gid===FO.s)||k[0]==='t'&&DY[+k[2]].L[sel]||FO.grp&&FO.q&&DY[FO.q.d].L[FO.I[FO.I.length-1]];P(FO.w,FO.grp&&FO.q&&(!FO.L.length||a&&!a.no&&!a.lg.length)?plN(FO.q):a?mpN(a):FO.q?FO.q.p.s||FO.q.p.n:'',FO.grp&&FO.L.length?0:1)}else if(pgP&&tab==='day'&&!CUR.length&&!ROUTES.length){const q=plG(pgP),w=pgPt()[0];if(w)P(w,q.p.s||q.p.n,0)}}
 /* ---- 지도가 앞 자리에서 이 자리까지 이어서 움직여요 ---- */
-function foCam(o,once,hp){const{L,w,r}=o;if(o.day){WR=null;WK=null;const b=dayBox(o.d);if(b)fly(b,{max:1.7});beat();if(!RM&&L.length)wkGo(L,1,null,.42,1);return}
+function foCam(o,once,hp){const{L,w,r}=o;if(o.bx){WR=null;WK=null;fly(o.bx,{max:2.2,hop:hp});beat();return}if(o.day){WR=null;WK=null;const b=dayBox(o.d);if(b)fly(b,{max:1.7});beat();if(!RM&&L.length)wkGo(L,1,null,.42,1);return}
  let F=(o.F||[]).filter(f=>f.L.length||f.w.length);if(!F.length){if(!L.length&&!w)return;F=[{L,w:w?[w]:[]}]}
  WR=null;const k0=o.pk&&FO.dn===o.pk?Math.min(o.k0||0,F.length-1):0;FO.dn=o.key||'';
  const f=GPS&&GPS.tx!=null&&nowJ().d>=0&&w&&Math.hypot(GPS.tx-w[0],GPS.tz-w[1])<1600&&(o.q?o.q===nwP(o.q.d):o.s&&$('#ct .sx.now.fo'));
@@ -96,7 +98,7 @@ function foPlay(){if(FO.au){foStop();return}const R=foRows().filter(foHas);if(R.
  const nx=()=>{const e=foRows().filter(foHas)[++i];if(!foO()||!e){foStop();return}foScr(e);foSet(e,1);t0=0};nx();if(FO.au)FO.tm=setInterval(()=>{if(!FO.au)return;if(!foO()){foStop();return}if(document.hidden||an||hop||WR||!bk.ok){t0=0;return}const n=performance.now();if(!t0)t0=n;else if(n-t0>(FO.L.length?900:1700))nx()},120)}
 /* 맨 위에서는 전체를 보여 주고, 내리면 줄마다 따라가요. 장소 쪽은 앞 장소에서 오는 길부터 보여요 */
 function foTop(q,hp){foStop();foHi(null);const o=pgP&&tab==='day'&&pgT==='o'?foD('p|'+pgP):null,g=o&&(o.F.length||o.w)?o:null;if(!g){WR=null;WK=null}
- foFO(g||{L:[],w:null});Object.assign(FO,{k:'',top:VK,s:'',i:'',d:null,g:''});if(tab==='day'&&!pgP)sel=-1;if(INS)isel=-1;if(tab==='place')pv=null;untip();marks();foPin();foCap(g);
+ foFO(g||(tab==='place'&&seg==='zone'&&zs>=0?{L:[],w:null,zs}:{L:[],w:null}));Object.assign(FO,{k:'',top:VK,s:'',i:'',d:null,g:''});if(tab==='day'&&!pgP)sel=-1;if(INS)isel=-1;if(tab==='place')pv=null;untip();marks();foPin();foCap(g);
  if(g)foCam(g,q||1,hp);else if(tab==='day'&&!pgP){lvl=0;follow=true;fly(ALL?allBox():dayBox()||allBox(),{max:1.7,hop:hp});if(!ALL&&!RM){const L=foDL(day);if(L.length)wkGo(L,1,null,.5,1)}}else mpFly({all:1});lay()}
 function foGo(f,hp){if(!DY||!foO())return;const c=$('#ct');if(c.scrollTop<18){if(f||FO.top!==VK||FO.k)foTop(0,hp);return}const e=foPick();if(!e){if(f)foTop(0,hp);return}if(!f&&VK+foK(e)===FO.k)return;foSet(e)}
 /* 줄이나 지도 번호를 눌렀을 때 */
@@ -105,7 +107,7 @@ function foTo(k){let e=foQ(k);if(!e&&k[0]==='k'){const x=$('#ct').querySelector(
 /* 화면을 그린 뒤마다 */
 function foAft(nw){const o=foO();document.body.classList.toggle('spv',spO());document.body.classList.toggle('fow',o&&!MOB2());sizeQ();const lp=foAft.pg,hp=lp&&(tab==='day'&&!vf?(pgP?plG(pgP).d:day)!==lp.d||ALL!==lp.a:0)||!lp;foAft.pg=tab==='day'&&!vf?{k:pgP,d:pgP?plG(pgP).d:day,a:ALL}:null;if(!o){if(FO.vk){foStop();WR=null;if(!nav)WK=null;FO={}}$('#cap').hidden=true;if(/^글을 내리면/.test($('#msg').textContent))$('#msg').hidden=true;return}
  if(!foAft.h&&!SIM&&spO()){foAft.h=1;if(!LS.g('osk-sph')){LS.s('osk-sph',1);setTimeout(()=>{if(spO())say('글을 내리면 지도가 따라 움직여요')},1400)}}
- if(nw||FO.vk!==VK){foStop();const dn=FO.dn;FO={vk:VK,dn};if(tab!=='day'||vf){WR=null;WK=null;FO.dn=''}foCap(null);clearTimeout(foAft.t);const F=opP.f,S0=SC[VK]&&(hsB||tab==='day'&&!pgP);opP.f=0;FOS=performance.now()+150;foAft.t=setTimeout(()=>{if(!foO())return;const c=$('#ct'),td=nowJ().d,bk_=lp&&tab==='day'&&!vf&&!pgP&&(ALL?!lp.a&&foQ('d|'+lp.d):lp.k&&lp.d===day&&foQ('p|'+lp.k))||null,e=bk_||(pgP&&tab==='day'?pgI&&foQ('i|'+pgI)||pgG&&(F||td===day&&!S0)&&foQ('s|'+pgG):tab==='day'&&td>=0&&!S0?ALL?foQ('d|'+td):td===day?c.querySelector('.plc.now')||c.querySelector('.st.now[data-fi]'):null:pv&&FO.pv===pv?foQ('k|'+pv.id):null);if(bk_){const r=foB(e).getBoundingClientRect(),b=c.getBoundingClientRect();if(r.top<b.top-4||r.bottom>b.bottom+4)foScr(e,1);else foHold(c.scrollTop);foSet(e,2)}else if(e){if(!F&&!pgI)foScr(e,1);else foHold(c.scrollTop);foSet(e)}else foGo(1,hp);capU()},60)}
+ if(nw||FO.vk!==VK){foStop();const dn=FO.dn;FO={vk:VK,dn};if(tab!=='day'||vf){WR=null;WK=null;FO.dn=''}foCap(null);clearTimeout(foAft.t);const F=opP.f,S0=SC[VK]&&(hsB||tab==='day'&&!pgP);opP.f=0;FOS=performance.now()+150;foAft.t=setTimeout(()=>{if(!foO())return;const c=$('#ct'),td=nowJ().d,bk_=lp&&tab==='day'&&!vf&&!pgP&&(ALL?!lp.a&&foQ('d|'+lp.d):lp.k&&lp.d===day&&foQ('p|'+lp.k))||null,e=bk_||(pgP&&tab==='day'?pgI&&foQ('i|'+pgI)||pgG&&(F||td===day&&!S0)&&foQ('s|'+pgG):tab==='day'&&td>=0&&!S0?ALL?foQ('d|'+td):td===day?c.querySelector('.plc.now')||c.querySelector('.st.now[data-fi]'):null:tab==='place'&&seg==='zone'&&zs>=0&&!hsB?foQ(zo?'y|'+zo:'z|'+zs):pv&&FO.pv===pv?foQ('k|'+pv.id):null);if(bk_){const r=foB(e).getBoundingClientRect(),b=c.getBoundingClientRect();if(r.top<b.top-4||r.bottom>b.bottom+4)foScr(e,1);else foHold(c.scrollTop);foSet(e,2)}else if(e){if(!F&&!pgI)foScr(e,1);else foHold(c.scrollTop);foSet(e)}else foGo(1,hp);capU()},60)}
  else{if(FO.k){const e=foRows().find(e=>VK+foK(e)===FO.k);if(e)foHi(e)}capU()}}
 {const c=$('#ct');let t=0,r=0;c.addEventListener('scroll',()=>{if(!foO()||FO.au||performance.now()<FOS)return;if(FO.y!=null){if(Math.abs(c.scrollTop-FO.y)<56)return;FO.y=null}if(!r)r=requestAnimationFrame(()=>{r=0;if(foO())foHi(c.scrollTop<18?null:foPick())});clearTimeout(t);t=setTimeout(()=>{if(!FO.au&&FO.y==null&&performance.now()>=FOS)foGo()},140)},{passive:true});
  for(const e of[c,$('#map')])for(const n of['pointerdown','wheel'])e.addEventListener(n,()=>foStop(),{passive:true});

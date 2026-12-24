@@ -40,9 +40,11 @@ h=f'''<!DOCTYPE html>
 <script>
 const TV='{TV}',AV='__AV__';
 {R('map.js')}
+{R('gm.js')}
 {R('ui.js')}
 {R('pg.js')}
 {R('sp.js')}
+{R('zn.js')}
 {R('n3.js')}
 {R('live.js')}
 {R('ui3.js')}
