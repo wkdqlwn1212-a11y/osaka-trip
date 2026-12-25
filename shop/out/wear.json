@@ -1,0 +1,971 @@
+{
+ "items": [
+  {
+   "cat": "바지",
+   "name": "옴므 플리세 주름 바지 (11월 색)",
+   "ja": "HOMME PLISSÉ ISSEY MIYAKE MONTHLY COLORS : NOVEMBER パンツ",
+   "en": "Homme Plisse Issey Miyake monthly colors pleated pants",
+   "yen": 38500,
+   "krw": 555000,
+   "krs": "한국 공식(SSF숍)",
+   "who": "ma",
+   "star": 1,
+   "no": 0,
+   "memo": "구김이 안 가요. 면세 전에도 23만 원 싸요",
+   "where": "신사이바시 파르코 2층 옴므 플리세(10~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://www.isseymiyake.com/products/hp63jf114",
+    "https://www.ssfshop.com/HOMME-PLISS%C3%89-ISSEY-MIYAKE/GM0026103074951/good"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "바지",
+   "name": "옴므 플리세 기본 일자 바지",
+   "ja": "HOMME PLISSÉ ISSEY MIYAKE BASICS ストレートパンツ",
+   "en": "Homme Plisse Issey Miyake Basics straight pants",
+   "yen": 35200,
+   "krw": 475000,
+   "krs": "한국 공식(SSF숍)",
+   "who": "ma",
+   "star": 1,
+   "no": 0,
+   "memo": "벨트 고리와 단추가 있어 단정해요. 18만 원 싸요",
+   "where": "신사이바시 파르코 2층 옴므 플리세(10~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://www.isseymiyake.com/products/hp55jf550",
+    "https://www.ssfshop.com/HOMME-PLISS%C3%89-ISSEY-MIYAKE/GM0026062934038/good"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "양말",
+   "name": "옴므 플리세 양말",
+   "ja": "HOMME PLISSÉ ISSEY MIYAKE SIMPLE SOCKS",
+   "en": "Homme Plisse Issey Miyake simple socks",
+   "yen": 3850,
+   "krw": 55000,
+   "krs": "한국 공식(SSF숍)",
+   "who": "mbg",
+   "star": 1,
+   "no": 0,
+   "memo": "이 상표에서 가장 싼 물건. 한 켤레 2만 원 넘게 싸요",
+   "where": "신사이바시 파르코 2층 옴므 플리세(10~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://www.isseymiyake.com/products/hp63ai455",
+    "https://www.ssfshop.com/HOMME-PLISS%C3%89-ISSEY-MIYAKE/GM0026062934087/good"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "모자",
+   "name": "옴므 플리세 윈터기어 비니",
+   "ja": "HOMME PLISSÉ ISSEY MIYAKE WINTER GEAR : COLOR BLOCK ビーニー",
+   "en": "Homme Plisse Issey Miyake Winter Gear Color Block beanie",
+   "yen": 19800,
+   "krw": 0,
+   "krs": "",
+   "who": "m",
+   "star": 1,
+   "no": 0,
+   "memo": "전등갓 모양 두툼한 비니. 뒤집어 쓰면 느낌이 달라져요",
+   "where": "신사이바시 파르코 2층 옴므 플리세(10~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://www.isseymiyake.com/products/hp63aa442"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "팔찌",
+   "name": "토가 돌 장식 가죽 팔찌",
+   "ja": "TOGA TOO ストーンレザーバングル",
+   "en": "TOGA stone leather bangle",
+   "yen": 17600,
+   "krw": 260000,
+   "krs": "한국 공식(SSF숍) · 지금 세일 182,000원",
+   "who": "m",
+   "star": 0,
+   "no": 0,
+   "memo": "한국 세일 값보다도 3만 원 넘게 싸요",
+   "where": "신사이바시 파르코 2층 토가(10~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://store.toga.jp/products/tz262-ak967",
+    "https://www.ssfshop.com/search/result?keyword=TOGA"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "후드",
+   "name": "더블렛 실 없는 자수 후드",
+   "ja": "doublet Threadless Air Embroidery Hoodie",
+   "en": "doublet threadless air embroidery hoodie",
+   "yen": 51700,
+   "krw": 960000,
+   "krs": "한국 공식(SSF숍) · 지금 세일 672,000원",
+   "who": "m",
+   "star": 1,
+   "no": 0,
+   "memo": "한국의 절반 값. 세일 값보다도 24만 원 싸요",
+   "where": "패시네이트 더 R(니시신사이바시 1-5-25, 12~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://fascinate-online.com/commodity/SFAS1662D/DO8220EM000118/",
+    "https://www.ssfshop.com/search/result?keyword=DOUBLET"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "셔츠",
+   "name": "에프디엠티엘 조각천 셔츠",
+   "ja": "FDMTL PATCHWORK SHIRT 3YR WASH",
+   "en": "FDMTL patchwork shirt indigo",
+   "yen": 19965,
+   "krw": 0,
+   "krs": "",
+   "who": "m",
+   "star": 1,
+   "no": 0,
+   "memo": "하늘색 회색 천을 이어 붙였어요. 정가에서 45% 세일",
+   "where": "패시네이트 더 R(니시신사이바시 1-5-25, 12~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://fascinate-online.com/commodity/SFAS1662D/FD7717EM000066/"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "양말",
+   "name": "사카이 골지 긴 양말",
+   "ja": "sacai Rib High Socks",
+   "en": "sacai rib high socks",
+   "yen": 7700,
+   "krw": 0,
+   "krs": "",
+   "who": "mg",
+   "star": 1,
+   "no": 0,
+   "memo": "사카이에서 가장 싼 물건. 빨강 노랑 흰색 검정",
+   "where": "신사이바시 파르코 1층 사카이(10~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://www.sacai.jp/products/rib-high-socks_27-01217s-751"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "목도리",
+   "name": "코키 조각 이불 목도리",
+   "ja": "KHOKI Quilt muffler（カーキ）",
+   "en": "KHOKI quilt patchwork muffler",
+   "yen": 43120,
+   "krw": 0,
+   "krs": "",
+   "who": "m",
+   "star": 1,
+   "no": 0,
+   "memo": "색 천 조각을 이어 누빈 목도리. 정가 61,600엔",
+   "where": "패시네이트 더 R(니시신사이바시 1-5-25, 12~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://fascinate-online.com/commodity/SFAS1662D/KH8219DM000061/"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "겉옷",
+   "name": "코키 십자수 코치 재킷",
+   "ja": "KHOKI Cross-stitch coach jacket（ブラック）",
+   "en": "KHOKI cross stitch coach jacket black",
+   "yen": 57750,
+   "krw": 0,
+   "krs": "",
+   "who": "m",
+   "star": 1,
+   "no": 0,
+   "memo": "검은 재킷에 흰 십자수. 82,500엔에서 30% 세일",
+   "where": "패시네이트 더 R(니시신사이바시 1-5-25, 12~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://fascinate-online.com/commodity/SFAS1662D/KH8219EM000041/"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "니트",
+   "name": "마스 마름모 배색 니트",
+   "ja": "MASU Diamond Scraped Sweater（ピスタチオ）",
+   "en": "MASU diamond argyle sweater pistachio",
+   "yen": 71500,
+   "krw": 0,
+   "krs": "",
+   "who": "m",
+   "star": 0,
+   "no": 0,
+   "memo": "연두 · 밤색 · 흰색 큰 마름모. 노랑 · 분홍도 있어요",
+   "where": "패시네이트 더 R(니시신사이바시 1-5-25, 12~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://fascinate-online.com/commodity/SFAS1662D/MA4912EM000226/"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "후드",
+   "name": "사카이 나일론 섞은 후드",
+   "ja": "sacai Sponge Sweat x Nylon Twill Hoodie（ネイビー×カーキ）",
+   "en": "sacai sponge sweat nylon twill hoodie navy khaki",
+   "yen": 63800,
+   "krw": 0,
+   "krs": "",
+   "who": "m",
+   "star": 1,
+   "no": 0,
+   "memo": "맨투맨 옆에 점퍼 천을 붙인 사카이 대표 옷",
+   "where": "신사이바시 파르코 1층 사카이(10~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://www.sacai.jp/products/sponge-sweat-x-nylon-twill-hoodie_771_scm-325-212"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "지갑",
+   "name": "사카이 × 포터 가죽 지갑",
+   "ja": "sacai × PORTER / Leather Wallet",
+   "en": "sacai PORTER leather wallet navy",
+   "yen": 42900,
+   "krw": 0,
+   "krs": "",
+   "who": "ma",
+   "star": 0,
+   "no": 0,
+   "memo": "두 일본 상표가 같이 만든 반지갑. 남색",
+   "where": "신사이바시 파르코 1층 사카이(10~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://www.sacai.jp/products/sacai-x-porter-leather-wallet_scu-003-201"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "후드",
+   "name": "토가 × 챔피온 후드",
+   "ja": "Champion Exclusive for TOGA HOODED SWEAT",
+   "en": "TOGA Champion hooded sweatshirt",
+   "yen": 28600,
+   "krw": 0,
+   "krs": "",
+   "who": "mb",
+   "star": 1,
+   "no": 0,
+   "memo": "토가에서 가장 사기 쉬운 윗옷. 회색 남색 검정",
+   "where": "신사이바시 파르코 2층 토가(10~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://store.toga.jp/products/tc271-ju513"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "배지",
+   "name": "토가 금속 배지 5개",
+   "ja": "TOGA TOO PIN SET 2（ミックス）",
+   "en": "TOGA metal pin set",
+   "yen": 19800,
+   "krw": 0,
+   "krs": "",
+   "who": "m",
+   "star": 1,
+   "no": 0,
+   "memo": "강아지 · 불가사리 · 돌 모양 쇠 배지 다섯 개",
+   "where": "신사이바시 파르코 2층 토가(10~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://store.toga.jp/products/tz271-ak934"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "열쇠고리",
+   "name": "토가 돌 박은 쇠 열쇠고리",
+   "ja": "TOGA TOO METAL KEYCHAIN SISI",
+   "en": "TOGA metal keychain Sisi",
+   "yen": 24200,
+   "krw": 0,
+   "krs": "",
+   "who": "m",
+   "star": 0,
+   "no": 0,
+   "memo": "초록 · 빨강 돌을 박은 묵직한 쇠 열쇠고리",
+   "where": "신사이바시 파르코 2층 토가(10~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://store.toga.jp/products/tz271-ak946"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "니트",
+   "name": "콜로어 색 나눈 니트",
+   "ja": "kolor 左右配色ニット（Asymmetric Colorblock Sweater）",
+   "en": "kolor asymmetric colorblock sweater",
+   "yen": 82500,
+   "krw": 0,
+   "krs": "",
+   "who": "m",
+   "star": 1,
+   "no": 0,
+   "memo": "왼쪽 오른쪽 색과 실이 달라요. 목은 하늘색",
+   "where": "신사이바시 파르코 2층 콜로어(10~20시) · 패시네이트",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://fascinate-online.com/commodity/SFAS1662D/KO8968EM000044/",
+    "https://kolor.jp/pages/shoplist/"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "가디건",
+   "name": "플레이 꼼데가르송 하트 가디건",
+   "ja": "PLAY COMME des GARÇONS ハートワッペン カーディガン",
+   "en": "PLAY Comme des Garcons heart cardigan",
+   "yen": 26400,
+   "krw": 455000,
+   "krs": "한국 공식(SSF숍)",
+   "who": "mb",
+   "star": 1,
+   "no": 0,
+   "memo": "절반 값. 일본 값은 유튜브 기준이라 조금 다를 수 있어요",
+   "where": "난바 파크스 2층 플레이 박스(공식 매장) · 미나미센바점은 물어봐요",
+   "route": "1/7 난바에서 걸어 8분",
+   "src": [
+    "https://www.comme-des-garcons.com/stores/",
+    "https://www.ssfshop.com/search/result?keyword=%ED%94%8C%EB%A0%88%EC%9D%B4%20%EA%BC%BC%EB%8D%B0%EA%B0%80%EB%A5%B4%EC%86%A1",
+    "/tmp/ag2/found.md"
+   ],
+   "chk": "매장 공식 12/26 · 값 유튜브 10월"
+  },
+  {
+   "cat": "티셔츠",
+   "name": "퍼플라벨 주머니 티셔츠",
+   "ja": "THE NORTH FACE PURPLE LABEL ポケットTシャツ",
+   "en": "The North Face Purple Label pocket tee",
+   "yen": 13200,
+   "krw": 0,
+   "krs": "",
+   "who": "mb",
+   "star": 1,
+   "no": 1,
+   "memo": "한국에 매장이 없어요. 퍼플라벨 가운데 가장 싼 축",
+   "where": "신사이바시 파르코 2층 노스페이스 퍼플라벨",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://www.youtube.com/watch?v=P8Lv0wQtD3s",
+    "/tmp/ag2/found.md"
+   ],
+   "chk": "유튜브 12월"
+  },
+  {
+   "cat": "바지",
+   "name": "퍼플라벨 넓은 치노 바지",
+   "ja": "THE NORTH FACE PURPLE LABEL ワイドチノパンツ",
+   "en": "The North Face Purple Label wide chino",
+   "yen": 17710,
+   "krw": 0,
+   "krs": "",
+   "who": "m",
+   "star": 1,
+   "no": 1,
+   "memo": "25,300엔에서 30% 세일할 때 값. 세일이 끝나면 정가",
+   "where": "신사이바시 파르코 2층 노스페이스 퍼플라벨",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://www.youtube.com/watch?v=P8Lv0wQtD3s",
+    "/tmp/ag2/found.md"
+   ],
+   "chk": "유튜브 12월"
+  },
+  {
+   "cat": "가방",
+   "name": "포터 탱커 슬링백",
+   "ja": "PORTER タンカー SLING BAG",
+   "en": "PORTER Tanker sling bag",
+   "yen": 49500,
+   "krw": 0,
+   "krs": "",
+   "who": "m",
+   "star": 1,
+   "no": 0,
+   "memo": "새 탱커에서 가장 싼 가방. 11월에 11,000엔 올랐어요",
+   "where": "신사이바시 파르코 1층 포터(10~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://pricey.jp/web/articles/4949"
+   ],
+   "chk": "정가 목록 기사 12/16"
+  },
+  {
+   "cat": "지갑",
+   "name": "포터 탱커 열쇠 지갑",
+   "ja": "PORTER タンカー KEY PACK",
+   "en": "PORTER Tanker key pack",
+   "yen": 27500,
+   "krw": 0,
+   "krs": "",
+   "who": "ma",
+   "star": 0,
+   "no": 0,
+   "memo": "탱커에서 가장 싼 물건. 반지갑은 29,700엔",
+   "where": "신사이바시 파르코 1층 포터(10~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://pricey.jp/web/articles/4949"
+   ],
+   "chk": "정가 목록 기사 12/16"
+  },
+  {
+   "cat": "겉옷",
+   "name": "지유 × 엔지니어드 가먼츠 플리스 재킷",
+   "ja": "GU ENGINEERED GARMENTS フリースユーティリティジャケット（E360440）",
+   "en": "GU Engineered Garments fleece utility jacket",
+   "yen": 2990,
+   "krw": 0,
+   "krs": "",
+   "who": "mb",
+   "star": 1,
+   "no": 0,
+   "memo": "플리스와 천을 섞은 디자이너 협업. 세일 중이에요",
+   "where": "신사이바시 상점가 유니클로 · 지유 건물(11~21시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://www.gu-global.com/jp/ja/products/E360440-000/00"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "후드",
+   "name": "지유 × 포켓몬 플리스 후드",
+   "ja": "GU Pokémon フリースフルジップパーカ（E361825）",
+   "en": "GU Pokemon fleece full zip hoodie",
+   "yen": 1990,
+   "krw": 0,
+   "krs": "",
+   "who": "mb",
+   "star": 1,
+   "no": 0,
+   "memo": "초록에 남색을 넣은 배색 플리스가 1,990엔. 세일 중",
+   "where": "신사이바시 상점가 유니클로 · 지유 건물(11~21시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://www.gu-global.com/jp/ja/products/E361825-000/00"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "가방",
+   "name": "지유 × 엔지니어드 가먼츠 두 가지로 드는 가방",
+   "ja": "GU ENGINEERED GARMENTS 2WAYトートバッグ（E361185）",
+   "en": "GU Engineered Garments 2way tote bag",
+   "yen": 1490,
+   "krw": 0,
+   "krs": "",
+   "who": "mbg",
+   "star": 1,
+   "no": 0,
+   "memo": "어깨에도 메요. 검정 밤색 남색. 세일 중",
+   "where": "신사이바시 상점가 유니클로 · 지유 건물(11~21시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://www.gu-global.com/jp/ja/products/E361185-000/00"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "티셔츠",
+   "name": "유니클로 포켓몬 티셔츠",
+   "ja": "ユニクロ ポケモン UT（E489910）",
+   "en": "UNIQLO Pokemon UT graphic tee",
+   "yen": 1990,
+   "krw": 0,
+   "krs": "",
+   "who": "mb",
+   "star": 1,
+   "no": 0,
+   "memo": "그림이 여러 가지. 검정 · 흰색 · 회색을 골라요",
+   "where": "신사이바시 상점가 유니클로 · 지유 건물(11~21시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://www.uniqlo.com/jp/ja/products/E489910-000/00",
+    "https://www.uniqlo.com/jp/ja/products/E489909-000/00"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "티셔츠",
+   "name": "유니클로 히트텍 긴팔",
+   "ja": "ユニクロ ヒートテッククルーネックT メンズ（E461001）",
+   "en": "UNIQLO Heattech crew neck T-shirt",
+   "yen": 990,
+   "krw": 16900,
+   "krs": "한국 공식(유튜브로 확인)",
+   "who": "mbea",
+   "star": 1,
+   "no": 0,
+   "memo": "지금 세일 990엔. 끝나면 1,290엔. 한 장에 8천 원 싸요",
+   "where": "신사이바시 상점가 유니클로 · 지유 건물(11~21시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://www.uniqlo.com/jp/ja/products/E461001-000/00",
+    "/tmp/ag2/found.md"
+   ],
+   "chk": "일본 공식 12/26 · 한국 유튜브 12월"
+  },
+  {
+   "cat": "모자",
+   "name": "몽벨 굵은 실 니트 모자",
+   "ja": "モンベル ローゲージ ニットキャップ #2",
+   "en": "Montbell low gauge knit cap",
+   "yen": 2500,
+   "krw": 29000,
+   "krs": "한국 공식(몽벨)",
+   "who": "mbg",
+   "star": 1,
+   "no": 0,
+   "memo": "도톰한 겨울 모자. 한국보다 8천 원 싸요",
+   "where": "다이마루 남관 6층 몽벨(11~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://webshop.montbell.jp/goods/list_search.php?top_sk=%E3%83%8B%E3%83%83%E3%83%88%E3%82%AD%E3%83%A3%E3%83%83%E3%83%97",
+    "https://www.montbell.co.kr/shop/search.php?stx=%EB%8B%88%ED%8A%B8%20%EC%BA%A1"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "모자",
+   "name": "몽벨 무늬 니트 모자",
+   "ja": "モンベル ジャカード ニットキャップ #1",
+   "en": "Montbell jacquard knit cap",
+   "yen": 4290,
+   "krw": 49000,
+   "krs": "한국 공식(몽벨)",
+   "who": "mb",
+   "star": 1,
+   "no": 0,
+   "memo": "무늬를 짜 넣은 모자. 1만 3천 원 싸요",
+   "where": "다이마루 남관 6층 몽벨(11~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://webshop.montbell.jp/goods/list_search.php?top_sk=%E3%83%8B%E3%83%83%E3%83%88%E3%82%AD%E3%83%A3%E3%83%83%E3%83%97",
+    "https://www.montbell.co.kr/shop/search.php?stx=%EB%8B%88%ED%8A%B8%20%EC%BA%A1"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "겉옷",
+   "name": "몽벨 윈드블라스트 바람막이",
+   "ja": "モンベル ウインドブラスト パーカ Men's",
+   "en": "Montbell Wind Blast parka men",
+   "yen": 8400,
+   "krw": 98000,
+   "krs": "한국 공식(유튜브로 확인)",
+   "who": "mba",
+   "star": 1,
+   "no": 0,
+   "memo": "가볍고 접히는 바람막이. 2만 8천 원 싸요",
+   "where": "다이마루 남관 6층 몽벨(11~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://webshop.montbell.jp/goods/list_search.php?top_sk=%E3%82%A6%E3%82%A4%E3%83%B3%E3%83%89%E3%83%96%E3%83%A9%E3%82%B9%E3%83%88%20%E3%83%91%E3%83%BC%E3%82%AB",
+    "/tmp/ag2/found.md"
+   ],
+   "chk": "일본 공식 12/26 · 한국 유튜브"
+  },
+  {
+   "cat": "양말",
+   "name": "소우소우 우키요에 양말",
+   "ja": "SOU・SOU 足袋下（普通丈）歌麿 ポッピンを吹く女 写し",
+   "en": "SOU SOU tabi socks Utamaro",
+   "yen": 880,
+   "krw": 0,
+   "krs": "",
+   "who": "mbeag",
+   "star": 1,
+   "no": 1,
+   "memo": "빨강 보라 배색에 옛 그림. 엄지가 갈라진 양말",
+   "where": "교토 신쿄고쿠 소우소우(시조가와라마치, 12~20시)",
+   "route": "1/8 교토, 다리 건너 들를 때만",
+   "src": [
+    "https://www.sousou.co.jp/products/2000242",
+    "https://www.sousou.co.jp/pages/store-info"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "티셔츠",
+   "name": "소우소우 조각 주머니 긴팔",
+   "ja": "SOU・SOU 長袖 ポケットTシャツ［5.6］",
+   "en": "SOU SOU pocket long sleeve T-shirt",
+   "yen": 3740,
+   "krw": 0,
+   "krs": "",
+   "who": "mb",
+   "star": 1,
+   "no": 1,
+   "memo": "숫자 무늬 천으로 주머니를 달았어요. 색 여섯 가지",
+   "where": "교토 신쿄고쿠 소우소우(시조가와라마치, 12~20시)",
+   "route": "1/8 교토, 다리 건너 들를 때만",
+   "src": [
+    "https://www.sousou.co.jp/products/5701053"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "지갑",
+   "name": "소우소우 숫자 무늬 동전 지갑",
+   "ja": "SOU・SOU 12号帆布 軟 天溝 ぽちがま／SO-SU-U昆",
+   "en": "SOU SOU gamaguchi coin purse numbers",
+   "yen": 2600,
+   "krw": 0,
+   "krs": "",
+   "who": "mbeg",
+   "star": 1,
+   "no": 1,
+   "memo": "똑딱 여닫는 천 지갑. 교토 선물로 좋아요",
+   "where": "교토 신쿄고쿠 소우소우(시조가와라마치, 12~20시)",
+   "route": "1/8 교토, 다리 건너 들를 때만",
+   "src": [
+    "https://www.sousou.co.jp/products/6300715"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "바지",
+   "name": "니들스 나비 자수 트랙 바지",
+   "ja": "NEEDLES Track Pant - Poly Smooth",
+   "en": "Needles track pant poly smooth",
+   "yen": 23100,
+   "krw": 435000,
+   "krs": "한국 공식(SSF숍) · 지금 세일 304,500원",
+   "who": "m",
+   "star": 1,
+   "no": 0,
+   "memo": "보라 줄에 나비 자수. 한국의 절반 값도 안 돼요",
+   "where": "네펜데스 오사카(니시구 교마치보리 1-13-16, 11:30~20시)",
+   "route": "일정 밖",
+   "src": [
+    "https://onlinestore.nepenthes.co.jp/products/track-pant-poly-smooth-37",
+    "https://www.ssfshop.com/search/result?keyword=NEEDLES"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "겉옷",
+   "name": "사우스투웨스트에이트 조각 플리스",
+   "ja": "SOUTH2 WEST8 Patchwork Fleece Jacket",
+   "en": "South2 West8 patchwork fleece jacket",
+   "yen": 41800,
+   "krw": 0,
+   "krs": "",
+   "who": "m",
+   "star": 1,
+   "no": 0,
+   "memo": "밤색 · 초록 네모 천을 이어 붙인 플리스",
+   "where": "네펜데스 오사카(니시구 교마치보리 1-13-16, 11:30~20시)",
+   "route": "일정 밖",
+   "src": [
+    "https://onlinestore.nepenthes.co.jp/products/patchwork-fleece-jacket"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "겉옷",
+   "name": "에프디엠티엘 누더기 무늬 셔츠 재킷",
+   "ja": "FDMTL BORO JACQUARD SHIRT JACKET 3YR WASH",
+   "en": "FDMTL boro jacquard shirt jacket",
+   "yen": 36300,
+   "krw": 0,
+   "krs": "",
+   "who": "m",
+   "star": 1,
+   "no": 0,
+   "memo": "기운 옷처럼 짠 청 셔츠 재킷. 48,400엔에서 25% 세일",
+   "where": "패시네이트 더 R(니시신사이바시 1-5-25, 12~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://fascinate-online.com/commodity/SFAS1662D/FD7717EM000124/"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "가방",
+   "name": "스탠더드 프로덕츠 네모 배낭",
+   "ja": "Standard Products カジュアルスクエアリュック",
+   "en": "Standard Products casual square backpack",
+   "yen": 1100,
+   "krw": 0,
+   "krs": "",
+   "who": "mb",
+   "star": 1,
+   "no": 0,
+   "memo": "1,100엔 배낭. 검정과 회색. 돌아올 때 짐이 늘면 써요",
+   "where": "난바 파크스 1층 스탠더드 프로덕츠(11~21시)",
+   "route": "1/7 난바에서 걸어 8분",
+   "src": [
+    "https://jp.daisonet.com/products/4550480545622",
+    "https://prtimes.jp/main/html/rd/p/000000326.000039955.html"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "문구",
+   "name": "자석으로 닫는 서류 파일 (킹짐 협업)",
+   "ja": "KING JIM × Standard Products マグネットファイル A4",
+   "en": "King Jim Standard Products magnet file A4",
+   "yen": 770,
+   "krw": 0,
+   "krs": "",
+   "who": "m",
+   "star": 1,
+   "no": 0,
+   "memo": "문제지를 자석으로 착 끼워요. 공부할 때 써요",
+   "where": "난바 파크스 1층 스탠더드 프로덕츠(11~21시)",
+   "route": "1/7 난바에서 걸어 8분",
+   "src": [
+    "https://jp.daisonet.com/products/4550480901138",
+    "https://prtimes.jp/main/html/rd/p/000000326.000039955.html"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "후드",
+   "name": "휴먼메이드 클래식 집업",
+   "ja": "HUMAN MADE クラシックジップパーカ",
+   "en": "Human Made classic zip hoodie",
+   "yen": 28000,
+   "krw": 330000,
+   "krs": "크림(되파는 곳) 시세",
+   "who": "mb",
+   "star": 1,
+   "no": 0,
+   "memo": "값은 유튜브 기준 어림이에요. 9만 원쯤 싸요",
+   "where": "신사이바시 파르코 1층 휴먼메이드(줄 10분쯤)",
+   "route": "1/7 지나가요",
+   "src": [
+    "/tmp/ag2/found.md"
+   ],
+   "chk": "먼저 찾은 값(유튜브 가을)"
+  },
+  {
+   "cat": "티셔츠",
+   "name": "베이프 × 빌리 아일리시 티셔츠",
+   "ja": "BAPE X BILLIE EILISH TEE",
+   "en": "BAPE Billie Eilish tee",
+   "yen": 16500,
+   "krw": 189000,
+   "krs": "한국 공식(베이프)",
+   "who": "mb",
+   "star": 0,
+   "no": 0,
+   "memo": "5만 원 싸요. 꼼데 안 베이프에 있는지 먼저 물어봐요",
+   "where": "꼼데가르송 오사카 1층 베이프(11~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://bape.com/products/1m73-109-902",
+    "https://kr.bape.com/products/bape-x-billie-eilish-티셔츠m-black"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "사지 않아도 돼요",
+   "name": "스투시 기본 후드",
+   "ja": "STÜSSY BASIC STÜSSY HOODIE",
+   "en": "Stussy basic hoodie",
+   "yen": 28600,
+   "krw": 209000,
+   "krs": "한국 공식(스투시)",
+   "who": "mb",
+   "star": 0,
+   "no": 0,
+   "memo": "같은 품번이 한국이 2만 8천 원 싸요. 면세를 받아도요",
+   "where": "",
+   "route": "",
+   "src": [
+    "https://jp.stussy.com/products/1925000-basic-stussy-hoodie-ash-heather",
+    "https://kr.stussy.com/products/1925000-basic-stussy-hoodie-black"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "사지 않아도 돼요",
+   "name": "스투시 물 빠진 맨투맨",
+   "ja": "STÜSSY BASIC STÜSSY CREW GARMENT DYED",
+   "en": "Stussy basic crew garment dyed",
+   "yen": 27500,
+   "krw": 199000,
+   "krs": "한국 공식(스투시)",
+   "who": "mb",
+   "star": 0,
+   "no": 0,
+   "memo": "같은 품번이 한국이 2만 9천 원 싸요",
+   "where": "",
+   "route": "",
+   "src": [
+    "https://jp.stussy.com/products/1915000gd-basic-stussy-crew-garment-dyed-gold",
+    "https://kr.stussy.com/products/1915000gd-basic-stussy-crew-garment-dyed-gold"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "사지 않아도 돼요",
+   "name": "스투시 8볼 티셔츠",
+   "ja": "STÜSSY 8 BALL TEE",
+   "en": "Stussy 8 ball tee",
+   "yen": 10450,
+   "krw": 75000,
+   "krs": "한국 공식(스투시)",
+   "who": "mb",
+   "star": 0,
+   "no": 0,
+   "memo": "같은 품번이 한국이 1만 1천 원 싸요. 오사카 한정만 봐요",
+   "where": "",
+   "route": "",
+   "src": [
+    "https://jp.stussy.com/products/1905022-8-ball-tee-midnight",
+    "https://kr.stussy.com/products/1905022-8-ball-tee-midnight"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "모자",
+   "name": "마스 글씨 모자",
+   "ja": "MASU MB Message Cap（ブラウン）",
+   "en": "MASU message cap brown",
+   "yen": 19800,
+   "krw": 0,
+   "krs": "",
+   "who": "m",
+   "star": 1,
+   "no": 0,
+   "memo": "밤색 야구 모자에 흘림 글씨. 흰색 자수 모자는 15,400엔",
+   "where": "패시네이트 더 R(니시신사이바시 1-5-25, 12~20시)",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://fascinate-online.com/commodity/SFAS1662D/MA4912EM000223/",
+    "https://fascinate-online.com/commodity/SFAS1662D/MA4912DM000111/"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "가방",
+   "name": "포터 PX 탱커 허리 가방 (네 곳 한정)",
+   "ja": "PORTER PX TANKER HIP BAG",
+   "en": "PORTER PX Tanker hip bag",
+   "yen": 71500,
+   "krw": 0,
+   "krs": "",
+   "who": "m",
+   "star": 0,
+   "no": 1,
+   "memo": "11월에 새로 나왔어요. 일본 네 곳에서만 팔고 온라인에 없어요",
+   "where": "포터 익스체인지 오사카(신사이바시) · 교토",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://www.fashionsnap.com/article/2026-11-20/px-tanker-2026/"
+   ],
+   "chk": "기사 11/20"
+  }
+ ],
+ "plan": [
+  {
+   "day": "1/7",
+   "topic": "플리츠 플리즈 매장 자리",
+   "now": "다이마루 본관 2층 플리츠 플리즈",
+   "new": "다이마루에는 없어요. 꼼데가르송 가까이 있는 이세이 미야케 센바(미나미센바 4-11-28, 11:00~20:00)로 가요. 플리츠 플리즈 · 옴므 플리세 · 바오바오를 다 팔아요.",
+   "why": "이세이 미야케 공식 매장 자료와 다이마루 층별 상표 목록(12/26) 둘 다 다이마루에 플리츠 플리즈가 없어요",
+   "src": [
+    "https://www.isseymiyake.com/pages/stores",
+    "https://www.daimaru.co.jp/shinsaibashi/floor/2f.html"
+   ],
+   "sure": "공식",
+   "lv": 3
+  },
+  {
+   "day": "1/7",
+   "topic": "파르코 1층 · 2층에 더 있는 매장",
+   "now": "1층 휴먼메이드 · 사카이 · 그라운드 와이 · 포터, 2층 퍼플라벨 · 골드윈 · 니폰메이드 · 콜로어",
+   "new": "1층에 언더커버와 바오바오, 2층에 토가와 옴므 플리세 이세이 미야케도 있어요.",
+   "why": "네 상표 공식 매장 목록에 신사이바시 파르코 1층 · 2층으로 나와요",
+   "src": [
+    "https://undercoverism.com/stockist",
+    "https://store.toga.jp/pages/store",
+    "https://www.isseymiyake.com/pages/stores",
+    "https://kolor.jp/pages/shoplist/"
+   ],
+   "sure": "공식",
+   "lv": 3
+  },
+  {
+   "day": "1/9",
+   "topic": "간사이공항 이세이 미야케",
+   "now": "북쪽 새 구역 유니클로 · 이세이 미야케",
+   "new": "출국 심사 뒤 2층 매장에서 플리츠 플리즈 · 옴므 플리세 · 바오바오까지 팔아요. 시내에서 못 샀으면 여기가 마지막이에요.",
+   "why": "공식 매장 자료에 제1터미널 2층 출국 구역 안, 다루는 상표 6개로 나와요",
+   "src": [
+    "https://www.isseymiyake.com/pages/stores"
+   ],
+   "sure": "공식",
+   "lv": 2
+  },
+  {
+   "day": "1/7",
+   "topic": "하트 그림 플레이",
+   "now": "꼼데가르송 1층 · 2층: 하트 그림 플레이는 있는지 물어봐요",
+   "new": "확실한 곳은 난바 파크스 2층 '플레이 박스'예요(11:00~21:00). 난바 돈키호테에서 남쪽으로 걸어 8분쯤이고, 미나미센바점에서는 있는지 물어봐요.",
+   "why": "꼼데가르송 공식 매장 목록(12/26)에 난바 파크스 2층 Play Box가 있고 미나미센바점에는 플레이 표시가 없어요. 먼저 읽은 11월 유튜브 기록에는 미나미센바에도 하트 가디건이 있었다고 해요",
+   "src": [
+    "https://www.comme-des-garcons.com/stores/",
+    "https://www.youtube.com/watch?v=sUFCU3m_eRE"
+   ],
+   "sure": "공식",
+   "lv": 3
+  },
+  {
+   "day": "1/7",
+   "topic": "독특한 일본 옷 편집숍",
+   "now": "빅스텝 둘레에 옷 편집숍 없음",
+   "new": "패시네이트 더 R(니시신사이바시 1-5-25, 12:00~20:00)에 들러요. 더블렛 · 마스 · 코키 · 콜로어 · 에프디엠티엘을 한곳에서 보고, 겨울 세일 30~45%를 하고 있어요.",
+   "why": "공식 누리집 매장 안내와 상표별 물건 값(12/26). 큰아들이 좋아하는 배색 · 자수 · 조각천 옷이 가장 많이 모여 있어요",
+   "src": [
+    "https://fascinate-online.com/shop/",
+    "https://fascinate-online.com/brands/"
+   ],
+   "sure": "공식",
+   "lv": 3
+  },
+  {
+   "day": "1/7",
+   "topic": "난바 파크스",
+   "now": "없음(난바는 돈키호테 위주)",
+   "new": "시간이 되면 난바 파크스(11:00~21:00)를 돈키호테보다 먼저 들러요. 1층에 스탠더드 프로덕츠와 다이소, 2층에 플레이 박스와 히스테릭 글래머가 같이 있어요.",
+   "why": "다이소 보도자료(2026년 5월 29일 문 엶), 꼼데가르송 · 히스테릭 글래머 공식 매장 목록",
+   "src": [
+    "https://prtimes.jp/main/html/rd/p/000000326.000039955.html",
+    "https://www.comme-des-garcons.com/stores/",
+    "https://www.hystericglamour.jp/store/"
+   ],
+   "sure": "공식",
+   "lv": 2
+  }
+ ],
+ "notes": [
+  "크롬(유튜브)은 도중에 멈췄어요. 댓글 3개 영상만 읽었고 자막은 못 읽었어요.",
+  "패시네이트 물건은 온라인 재고 기준이에요. 신사이바시 매장에 그 물건이 있는지는 가서 봐야 해요.",
+  "파르코 누리집은 점검 중(12/26 새벽)이라 층은 상표 공식 매장 목록과 앱 자료로 맞췄어요.",
+  "사카이 · 콜로어 · 마스 · 코키 한국 공식 값은 못 찾아 0이에요."
+ ]
+}

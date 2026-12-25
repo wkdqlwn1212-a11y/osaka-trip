@@ -1,0 +1,399 @@
+[
+ {
+  "day": "1/7",
+  "topic": "면세를 한 사람이 몰아서 사기",
+  "now": "네 명 것을 한 사람 여권으로 모아요 / 한 사람 여권으로 한 번에 계산해요",
+  "new": "돈키호테는 대표 한 사람이 일행 것을 몰아 사면 면세를 안 해 줘요. 자기가 고른 것은 자기 여권과 자기 카드로 계산해요.",
+  "why": "돈키호테 공식 안내(11월 1일 새 규칙)예요. 일본 관광청도 산 사람이 직접 들고 나가야 한다고 해요. 집에서 같이 쓸 과자와 약은 한 사람이 자기 물건으로 사는 것이라 괜찮다고 봐요(이 부분은 제 판단). 고칠 곳: guide.py 664·724·740~741줄, live.py 138줄, pl3_.py 85줄, brief.py 20줄.",
+  "src": [
+   "https://www.donki.com/en/tax_free/",
+   "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html"
+  ],
+  "sure": "공식",
+  "lv": 3
+ },
+ {
+  "day": "1/7",
+  "topic": "계산하는 카드 이름",
+  "now": "환급받을 카드는 여권 주인 이름으로 된 것을 준비해요",
+  "new": "계산하는 카드도 여권과 이름이 같아야 해요. 다이마루 면세 창구에는 산 날 안에 여권, 산 물건, 영수증, 계산한 카드를 다 들고 가요.",
+  "why": "다이마루 신사이바시점 공식 안내예요. 창구는 본관 9층과 남관 4층이에요. 돈키호테도 카드 이름을 볼 수 있다고 적어 뒀어요.",
+  "src": [
+   "https://www.daimaru.co.jp/shinsaibashi-store/e/service/",
+   "https://www.donki.com/en/tax_free/"
+  ],
+  "sure": "공식",
+  "lv": 3
+ },
+ {
+  "day": "1/5",
+  "topic": "리무진 요금 내는 때",
+  "now": "요금은 내릴 때 현금이나 교통카드로 내요",
+  "new": "버스에 탈 때 내요. 한 사람 1,000엔이고 현금이나 교통카드만 돼요(신용카드는 안 돼요).",
+  "why": "버스 회사 안내에 탈 때 내라고 적혀 있어요. 고칠 곳: guide.py d1_bus, live.py d1_bus, pl1.py 버스 줄.",
+  "src": [
+   "https://citybus-osaka.co.jp/naniwamarineairexpress/"
+  ],
+  "sure": "공식",
+  "lv": 3
+ },
+ {
+  "day": "1/9",
+  "topic": "면세 세관 기계 자리",
+  "now": "체크인 카운터 B 근처와 E 근처",
+  "new": "4층 카운터 B 근처와 F 근처(E와 F 사이)예요. 역에서 올라오면 E 앞에서 오른쪽 F로 가서 \"TAX Refund\" 기둥을 찾아요.",
+  "why": "오사카 세관 한국어 지도, 12월 11일 취재 글, 11월 영상 두 개가 같아요. 한 곳에 12대씩이고 24시간이에요.",
+  "src": [
+   "https://www.customs.go.jp/osaka/images/kix_tax%20refund_kr.pdf",
+   "https://livejapan.com/ja/in-kansai/in-pref-osaka/in-kansai-airport/article-a0006134/",
+   "https://www.youtube.com/watch?v=awijhyThGcQ",
+   "https://www.youtube.com/watch?v=_-81Pln4zPc"
+  ],
+  "sure": "공식",
+  "lv": 3
+ },
+ {
+  "day": "1/9",
+  "topic": "세관 와이파이",
+  "now": "비짓 재팬 웹으로도 돼요. 공항 와이파이에 연결해서 해요",
+  "new": "공항 무료 와이파이가 아니라 세관 전용 와이파이예요(Customs_WiFi_For_TaxRefund, 비밀번호 jcustoms). 4층에서 연결하고 비짓 재팬 웹에서 Confirm을 눌러 Completed가 뜨면 끝이에요.",
+  "why": "세관은 기계 줄이 길 수 있다며 휴대폰을 권해요. 화면은 영어뿐이고 보안 검사 뒤에는 안 돼요.",
+  "src": [
+   "https://www.customs.go.jp/osaka/images/kix_tax%20refund_kr.pdf",
+   "https://livejapan.com/ja/in-kansai/in-pref-osaka/in-kansai-airport/article-a0006134/",
+   "https://www.nta.go.jp/publication/pamph/shohi/menzei/201805/format/002/onlinetetsuzuki/faqkor.htm"
+  ],
+  "sure": "공식",
+  "lv": 3
+ },
+ {
+  "day": "1/6 · 1/9",
+  "topic": "551 만두",
+  "now": "줄이 너무 길면 지나가요. 1월 9일 간사이공항에도 있어요",
+  "new": "공항 551은 10시까지 차가운 만두만 팔아서 우리는 못 먹어요. 먹으려면 1월 6일에 꼭 사요.",
+  "why": "7시에 열지만 따뜻한 것은 10시부터예요. 우리는 9시쯤 심사를 지나요. 고칠 곳: live.py d2_551, guide.py 121줄, kix 식당 목록의 551.",
+  "src": [
+   "https://hoshinoresorts.com/jp/guide/area/kinki/osaka/kansai-airport/kansai-airport/"
+  ],
+  "sure": "기사 하나, 유튜브",
+  "lv": 3
+ },
+ {
+  "day": "1/5",
+  "topic": "고베 비행기는 막 생긴 노선",
+  "now": "청주 국제선은 넷 중 하나가 늦어요",
+  "new": "이 비행기(RF3203)는 12월 24일에 생긴 전세편이고 화·목·토·일에만 떠요. 결항되면 다음 고베행은 1월 7일이니, 간사이공항 가는 편으로 바꿀 수 있는지 바로 물어봐요.",
+  "why": "고베시 공식 시간표(12월 24일~3월 27일, 14:40 → 16:10)와 12월 22일 기사예요. 생긴 지 얼마 안 돼 늦는 정도를 보여 주는 기록은 없어요.",
+  "src": [
+   "https://www.city.kobe.lg.jp/a11380/kurashi/access/airport/internationalization.html",
+   "https://www.khan.co.kr/article/202612221424001"
+  ],
+  "sure": "공식",
+  "lv": 3
+ },
+ {
+  "day": "1/5",
+  "topic": "17시 26분 버스 자리",
+  "now": "먼저 온 차례대로 타요. 15분 앞에 내리는 인천 비행기 손님도 같은 버스를 타요",
+  "new": "이 버스는 산노미야에서 손님을 태우고 와요. 자리가 다 차면 서서 못 가고 18시 45분 차를 타야 하니, 한 사람이 먼저 나와 줄을 서요.",
+  "why": "공항에서 떠나는 8대 가운데 13시 21분과 17시 26분 차만 산노미야에서 와요. 접는 의자까지 다 차면 다음 차로 안내해요.",
+  "src": [
+   "https://citybus-osaka.co.jp/naniwamarineairexpress/"
+  ],
+  "sure": "공식",
+  "lv": 3
+ },
+ {
+  "day": "1/5",
+  "topic": "숙소가 A동인지 B동인지",
+  "now": "예약 내역에 적힌 동과 번지를 보고 들어가요",
+  "new": "트립닷컴 예약의 방 이름을 봐요. \"Family Room (Building A)\"나 \"(Building B)\"라고 적혀 있고, 방이 2개니 둘 다 봐요.",
+  "why": "예약 사이트 방 목록이 동마다 따로예요. A동은 8층, B동은 9층까지고 엘리베이터가 있어요.",
+  "src": [
+   "https://www.trip.com/hotels/osaka-hotel-detail-130907272/bnamba4/"
+  ],
+  "sure": "공식(예약 사이트)",
+  "lv": 3
+ },
+ {
+  "day": "1/5",
+  "topic": "숙소 들어가는 방법이 오는 때",
+  "now": "도착 하루 전에 메일로 온다고 해요",
+  "new": "도착하는 날 자동으로 온다고 숙소가 12월 16일에 답했어요. 청주에서 비행기를 타기 전에 트립닷컴 메시지를 보고, 없으면 바로 물어봐요.",
+  "why": "숙소 답장은 보통 한 시간 안에 와요. 다른 예약 사이트에는 24시간 안에 메일로 온다고 적혀 있어요. 도착 전에 여권 사진을 올리는 등록도 있어요.",
+  "src": [
+   "https://www.trip.com/hotels/osaka-hotel-detail-130907272/bnamba4/",
+   "https://jcation.com/hotel/detail-26205/"
+  ],
+  "sure": "공식(예약 사이트)",
+  "lv": 3
+ },
+ {
+  "day": "1/7",
+  "topic": "산 기록을 밤마다 확인",
+  "now": "막히면 영수증만 챙겨 나와 숙소에서 해요",
+  "new": "밤에 비짓 재팬 웹의 구매 기록을 열어 봐요. 산 것이 없으면 다음 날 영수증과 물건을 들고 그 가게에 가요.",
+  "why": "가게가 보낸 것만 떠요. 직원이 마지막 단추를 안 눌러 등록이 안 된 돈키호테 손님은 물건을 다 들고 다시 가서 결제를 취소하고 새로 했어요. 공항에서는 고칠 길이 없어요. 돈키호테 난바점은 1월 8일 저녁집 근처라 그날 들를 수 있어요.",
+  "src": [
+   "https://www.nta.go.jp/publication/pamph/shohi/menzei/201805/format/002/onlinetetsuzuki/faqkor.htm",
+   "https://www.youtube.com/watch?v=LTf2ll_E80Y",
+   "https://www.youtube.com/watch?v=ELnh1GdC1aE"
+  ],
+  "sure": "공식, 후기 여러 개",
+  "lv": 3
+ },
+ {
+  "day": "1/7",
+  "topic": "돈키호테 환급 등록 순서",
+  "now": "받은 QR로 돌려받을 카드를 등록해요",
+  "new": "QR → 로그인 눌러 보기 → 없다고 나오면 새 계정 → 메일로 온 번호 → 비밀번호 → 여권 찍기 → 카드 넣기 순서예요. 마지막 화면에 산 금액이 보이면 끝이에요.",
+  "why": "돈키호테 공식 그림 안내예요. 여권 하나에 계정 하나라, 유니클로에서 만들었으면 그 아이디로 들어가요.",
+  "src": [
+   "https://www.donki.com/en/j-tax-refund/"
+  ],
+  "sure": "공식",
+  "lv": 3
+ },
+ {
+  "day": "1/7",
+  "topic": "\"여권 인증 실패\"가 뜨면",
+  "now": "(없음)",
+  "new": "산 지 10분 뒤에 다시 하고, 입국일이 1월 5일인지 봐요. 그래도 안 되면 데이터 말고 와이파이로 하고, 맨 처음 만든 아이디로 들어가요.",
+  "why": "가장 많이 막히는 곳이에요. 산 기록이 없으면 인증이 안 돼서 한국에서 미리 해 둘 수 없어요. 이름은 여권처럼 성, 이름 순서로 한 칸 띄어 쓰고, 붙여 써서 됐다는 댓글도 있어요.",
+  "src": [
+   "https://jptaxrefund.com/ko/blog/j-taxrefund-guide",
+   "https://www.youtube.com/watch?v=LTf2ll_E80Y",
+   "https://www.youtube.com/watch?v=ELnh1GdC1aE"
+  ],
+  "sure": "후기 여러 개",
+  "lv": 3
+ },
+ {
+  "day": "준비",
+  "topic": "한국 번호로 문자 받기",
+  "now": "안 되는 폰만 로밍해요",
+  "new": "면세로 살 사람 폰은 한국 번호로 문자를 받을 수 있게 켜 둬요. 환급 회사 가입과 카드 등록 때 인증 문자가 와요.",
+  "why": "이심만 쓰다가 문자를 못 받아 등록을 못 했다는 후기가 여러 개예요. 공항 기계만 통과하고 한국에 와서 등록해도 돼요.",
+  "src": [
+   "https://www.youtube.com/watch?v=ELnh1GdC1aE",
+   "https://www.youtube.com/watch?v=lR7fmVpCcKU"
+  ],
+  "sure": "후기 여러 개",
+  "lv": 3
+ },
+ {
+  "day": "1/9",
+  "topic": "라피트 QR 표",
+  "now": "표에 적힌 칸을 찾아 서요. 놓치면 7시 42분 공항급행을 타요",
+  "new": "난카이 디지털 표면 QR 찍는 전용 개찰기로만 들어가요. 늦을 것 같으면 7시 27분 전에 휴대폰에서 8시 2분 열차로 바꿔요(두 번까지).",
+  "why": "난카이 공식 안내예요. 날짜, 열차, 자리를 골라 둬야 QR이 나와요. 휴대폰이 꺼지면 다시 안 줘요. 다른 곳에서 산 표는 규칙이 다를 수 있어요.",
+  "src": [
+   "https://www.nankai.co.jp/kr_railway/ticket/rapit"
+  ],
+  "sure": "공식",
+  "lv": 2
+ },
+ {
+  "day": "1/5",
+  "topic": "버스를 놓쳤을 때 기다리는 곳",
+  "now": "먹을 곳이 없어요",
+  "new": "걸어서 3분쯤인 1터미널 3층 푸드코트가 21시까지 열어요. 18시 45분 버스는 1터미널에서도 타요.",
+  "why": "버스는 두 터미널에 같은 시각이 적혀 있어요.",
+  "src": [
+   "https://www.fun-japan.jp/ko/articles/14160",
+   "https://citybus-osaka.co.jp/naniwamarineairexpress/"
+  ],
+  "sure": "기사, 공식",
+  "lv": 2
+ },
+ {
+  "day": "1/5",
+  "topic": "고베공항에서 나오는 시간",
+  "now": "입국 줄 앞쪽에 서야 17시 26분 버스를 타요",
+  "new": "내려서 짐을 찾고 밖에 나오기까지 20분 걸렸다는 올해 후기가 있어요. 일본 사람 기록이라 우리는 더 걸리니 17시 10분까지 나오는 걸 목표로 해요.",
+  "why": "15시 55분에 트리니티(옛 티웨이) 인천편이 먼저 내려서 입국 줄이 겹쳐요.",
+  "src": [
+   "https://voyage.pen-and.co.jp/kobe-airport/",
+   "https://www.city.kobe.lg.jp/a11380/kurashi/access/airport/internationalization.html"
+  ],
+  "sure": "후기 하나, 공식",
+  "lv": 2
+ },
+ {
+  "day": "1/5",
+  "topic": "밤에 윗집 소리가 나면",
+  "now": "예민하시면 귀마개를 껴요",
+  "new": "트립닷컴 메시지로 숙소에 말해요. 11월 손님은 자정 넘어 윗집이 시끄러웠는데, 말한 다음 날은 훨씬 조용했대요.",
+  "why": "숙소가 그 방에 연락해 줘요. 22시~8시가 조용히 하는 시간이에요. 12월 후기는 대부분 조용하고 깨끗하다고 해요.",
+  "src": [
+   "https://www.trip.com/hotels/osaka-hotel-detail-130907272/bnamba4/"
+  ],
+  "sure": "후기 하나",
+  "lv": 2
+ },
+ {
+  "day": "1/5",
+  "topic": "상륙 허가 스티커",
+  "now": "(없음)",
+  "new": "숙소에 오면 여권에 붙은 상륙 허가 스티커를 비짓 재팬 웹에 찍어 넣어요. 그래야 산 기록이 보이고 공항에서 휴대폰으로 확인받을 수 있어요.",
+  "why": "일본 국세청 안내예요.",
+  "src": [
+   "https://www.nta.go.jp/publication/pamph/shohi/menzei/201805/format/002/onlinetetsuzuki/faqkor.htm"
+  ],
+  "sure": "공식",
+  "lv": 2
+ },
+ {
+  "day": "1/7",
+  "topic": "가게마다 환급 회사",
+  "now": "유니클로 · GU 돼요 / 다이마루 9층 창구 / 돈키호테 수수료 없음",
+  "new": "돈키호테, 유니클로, GU는 J-TaxRefund 계정 하나로 돼요. 유니클로는 돌려받는 돈에서 10%, 다이마루는 물건값의 최대 2.3%를 떼요.",
+  "why": "돈키호테만 0원이에요. 다이마루는 글로벌블루를 쓴다는 후기예요. 유니클로 공식 쪽은 막혀 있어 가게 안내를 모은 글로 봤어요.",
+  "src": [
+   "https://jptaxrefund.com/ko/blog/uniqlo-tax-free",
+   "https://jptaxrefund.com/ko/blog/tax-refund-company-by-store",
+   "https://www.daimaru.co.jp/shinsaibashi-store/e/service/"
+  ],
+  "sure": "공식, 가게 안내를 모은 글",
+  "lv": 2
+ },
+ {
+  "day": "1/7",
+  "topic": "몽벨 면세는 따로",
+  "now": "(없음)",
+  "new": "몽벨 다이마루점은 9층 창구가 아니라 PIE VAT 앱으로 해요. 전날 가입하고 산 날 계산대에서 신청하고, 한국에 와서 앱에서 출금을 눌러요.",
+  "why": "산 날이 지나면 신청이 안 돼요. 출금 뒤 2주에서 한 달 걸리고, 공항 현금은 안 돼요.",
+  "src": [
+   "https://jptaxrefund.com/ko/blog/montbell-tax-free",
+   "https://help.pievat.com/en/articles/17700067-important-notice-regarding-withdrawal-delays-updated-on-nov-17-2026"
+  ],
+  "sure": "가게 안내를 모은 글",
+  "lv": 2
+ },
+ {
+  "day": "1/9",
+  "topic": "환급 들어오는 날",
+  "now": "등록한 카드로 며칠 뒤에 들어와요",
+  "new": "빠르면 3일, 늦으면 한 달이에요. 초록 화면을 찍어 두고, 1월 말까지 안 들어오면 세관이 아니라 환급 회사에 물어봐요.",
+  "why": "12월 24일까지 모은 후기 42개 가운데 23개는 받았고(가운데 값 3일), 17개는 기다리는 중이었어요. 12월에는 세관 확인이 환급 회사로 안 넘어간 일이 있었대요(글 한 곳).",
+  "src": [
+   "https://jptaxrefund.com/ko/blog/j-taxrefund-guide",
+   "https://www.youtube.com/watch?v=LTf2ll_E80Y"
+  ],
+  "sure": "후기 여러 개",
+  "lv": 2
+ },
+ {
+  "day": "1/9",
+  "topic": "등록이 끝까지 안 되면",
+  "now": "(없음)",
+  "new": "세관 기계만 초록으로 통과하고, 한국에 와서 180일 안에 등록해요. 현금으로 받고 싶으면 심사 바로 뒤 3층 \"Cash Refund\" 기계에 여권을 대 봐요(10%를 떼요).",
+  "why": "현금은 돈키호테, 유니클로, 다이마루가 쓰는 회사는 되고 몽벨은 안 돼요. 등록을 못 하고도 현금 기계에서 받은 사람이 있어요.",
+  "src": [
+   "https://livejapan.com/ja/in-kansai/in-pref-osaka/in-kansai-airport/article-a0006134/",
+   "https://www.donki.com/en/tax_free/",
+   "https://www.youtube.com/watch?v=ELnh1GdC1aE"
+  ],
+  "sure": "공식, 후기 하나",
+  "lv": 2
+ },
+ {
+  "day": "1/9",
+  "topic": "역에서 4층 가는 길",
+  "now": "개찰구를 나와 다리를 건너요",
+  "new": "\"Terminal 1\" 표지에서 왼쪽, 바닥의 파란 국제선 선을 따라 2층 C문으로 들어가요. 4층 카운터까지 10분쯤이에요.",
+  "why": "12월 11일 취재 글이 사진 12장으로 안내해요.",
+  "src": [
+   "https://livejapan.com/ja/in-kansai/in-pref-osaka/in-kansai-airport/article-a0006134/",
+   "https://ez-hotel.jp/blog/kix-new-year-holiday-crowds/"
+  ],
+  "sure": "기사",
+  "lv": 2
+ },
+ {
+  "day": "1/9",
+  "topic": "체크인 카운터 여는 시각",
+  "now": "8시 10분에 닿아요. 보안 검사는 9시 전에 지나가요",
+  "new": "에어로케이 카운터는 출발 2시간 30분 전(8시 30분쯤)에 열어요. 그 전에 세관 기계부터 하고, 9시 20분까지 심사를 마치면 넉넉해요.",
+  "why": "신치토세공항의 에어로케이 안내 시각이에요. 간사이공항 것은 막혀 있어 못 봤어요.",
+  "src": [
+   "https://www.hokkaido-airports.com/ko/new-chitose/airport/airline/eok/"
+  ],
+  "sure": "다른 공항 안내",
+  "lv": 2
+ },
+ {
+  "day": "1/9",
+  "topic": "보안 검사 걸리는 시간",
+  "now": "보안 검사 → 출국 심사 30분",
+  "new": "빠르면 둘 다 합쳐 7분, 붐비면 줄만 30분이에요. 노트북은 안 꺼내도 되는 기계가 많아요.",
+  "why": "아침 9시 38분에 들어가 7분 만에 끝난 후기(2025년 3월)와 밤에 30분 줄 선 후기(2026년 4월)예요. 토요일 아침 기록은 못 찾았어요.",
+  "src": [
+   "https://pattayalife.net/archives/72220",
+   "https://4travel.jp/dm_shisetsu/11612835"
+  ],
+  "sure": "후기 여러 개",
+  "lv": 2
+ },
+ {
+  "day": "1/9",
+  "topic": "탑승구 번호",
+  "now": "탑승구 10시 20분까지 가요",
+  "new": "탑승구 번호가 화면에 늦게 떠요. 아침을 먹으며 화면을 보고, 끝쪽이면 셔틀 열차를 타니 10분을 더 잡아요.",
+  "why": "6월부터 간사이공항이 번호를 일부러 늦게 알려 줘요.",
+  "src": [
+   "https://www.aviationwire.jp/archives/344728",
+   "https://www.youtube.com/watch?v=_-81Pln4zPc"
+  ],
+  "sure": "기사, 후기 하나",
+  "lv": 2
+ },
+ {
+  "day": "1/5",
+  "topic": "버스 짐칸",
+  "now": "캐리어 4개는 버스 아래 짐칸에 넣어요",
+  "new": "기사에게 먼저 말하고 우리가 직접 넣어요. 개수 제한은 안 적혀 있어요.",
+  "why": "버스 회사 안내예요.",
+  "src": [
+   "https://citybus-osaka.co.jp/naniwamarineairexpress/"
+  ],
+  "sure": "공식",
+  "lv": 1
+ },
+ {
+  "day": "1/5",
+  "topic": "16시 55분 오사카역 버스",
+  "now": "(없음)",
+  "new": "아주 빨리 나왔고 17시 26분 줄이 너무 길면 16시 55분 오사카역 버스도 있어요. 18시 10분에 오사카역에 닿아요.",
+  "why": "우메다에서 지하철로 갈아타야 해서 짐이 많으면 덜 편해요. 그 뒤로는 이 버스가 없어요.",
+  "src": [
+   "https://www.osakabus.jp/route/kobekuukou/"
+  ],
+  "sure": "공식",
+  "lv": 1
+ },
+ {
+  "day": "1/5",
+  "topic": "청주공항 체크인 줄",
+  "now": "평일에도 체크인과 보안 검사 줄이 있어요",
+  "new": "아침에 가장 붐비고 출발편이 적은 때는 한산해요. 셀프 체크인 기계도 8대 있어요.",
+  "why": "카운터는 23개예요. 11월에 기계 5대를 더 놓는다고 했어요. 제1주차장은 올해 거의 날마다 꽉 찼으니 버스가 맞아요.",
+  "src": [
+   "https://www.traveltimes.co.kr/news/articleView.html?idxno=500671"
+  ],
+  "sure": "기사 하나",
+  "lv": 1
+ },
+ {
+  "day": "1/9",
+  "topic": "돌아오는 비행기가 늦으면",
+  "now": "11시에 떠나 12시 45분에 청주에 내려요",
+  "new": "앞 비행기가 늦게 와서 밀리는 일이 많아요. 아침에 화면의 출발 시각을 한 번 봐요.",
+  "why": "에어로케이 간사이 노선은 지난해 이 까닭으로 200번 넘게 늦었어요.",
+  "src": [
+   "https://v.daum.net/v/20260106210553489"
+  ],
+  "sure": "기사 하나",
+  "lv": 1
+ }
+]

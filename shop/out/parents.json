@@ -1,0 +1,749 @@
+{
+ "items": [
+  {
+   "cat": "플리츠 플리즈",
+   "name": "주름 스카프 (컬러풀)",
+   "ja": "PLEATS PLEASE COLORFUL SCARF",
+   "en": "Pleats Please Issey Miyake colorful scarf",
+   "yen": 15400,
+   "krw": 235000,
+   "krs": "한국 공식(SSF)",
+   "who": "eg",
+   "star": 1,
+   "no": 0,
+   "memo": "플리츠 플리즈에서 가장 싼 축. 한국의 절반쯤",
+   "where": "미나미센바 이세이 미야케 매장(11~20시) · 난바 다카시마야 4층 · 간사이공항 1터미널 2층 출국장 안",
+   "route": "1/7 꼼데가르송에서 직선 180m라 들를 수 있어요",
+   "src": [
+    "https://www.isseymiyake.com/products/pp15ad981",
+    "https://www.ssfshop.com/search/result?keyword=플리츠플리즈 스카프",
+    "https://www.isseymiyake.com/pages/stores"
+   ],
+   "chk": "공식 12/26(누리집 품절, 매장 확인)"
+  },
+  {
+   "cat": "플리츠 플리즈",
+   "name": "주름 상의 · 12월 색",
+   "ja": "PLEATS PLEASE MONTHLY COLORS : DECEMBER トップ",
+   "en": "Pleats Please Issey Miyake monthly colors december top",
+   "yen": 30800,
+   "krw": 375000,
+   "krs": "한국 공식(SSF)",
+   "who": "e",
+   "star": 1,
+   "no": 0,
+   "memo": "구김이 안 가고 세탁기로 빨아요. 32% 싸요",
+   "where": "미나미센바 이세이 미야케 매장(11~20시) · 난바 다카시마야 4층 · 간사이공항 1터미널 2층 출국장 안",
+   "route": "1/7 꼼데가르송에서 직선 180m라 들를 수 있어요",
+   "src": [
+    "https://www.isseymiyake.com/products/pp63jk161",
+    "https://www.ssfshop.com/search/result?keyword=플리츠플리즈 상의",
+    "https://www.isseymiyake.com/pages/stores"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "플리츠 플리즈",
+   "name": "주름 바지 · 12월 색",
+   "ja": "PLEATS PLEASE MONTHLY COLORS : DECEMBER パンツ",
+   "en": "Pleats Please Issey Miyake monthly colors december pants",
+   "yen": 59400,
+   "krw": 715000,
+   "krs": "한국 공식(SSF)",
+   "who": "e",
+   "star": 0,
+   "no": 0,
+   "memo": "한국보다 22만 원쯤 싸요. 허리가 고무줄",
+   "where": "미나미센바 이세이 미야케 매장(11~20시) · 난바 다카시마야 4층 · 간사이공항 1터미널 2층 출국장 안",
+   "route": "1/7 꼼데가르송에서 직선 180m라 들를 수 있어요",
+   "src": [
+    "https://www.isseymiyake.com/products/pp63jf164",
+    "https://www.ssfshop.com/search/result?keyword=플리츠 플리즈",
+    "https://www.isseymiyake.com/pages/stores"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "바오바오",
+   "name": "카드지갑 (트윙클)",
+   "ja": "BAO BAO ISSEY MIYAKE TWINKLE カードケース",
+   "en": "Bao Bao Issey Miyake twinkle card case",
+   "yen": 17600,
+   "krw": 195000,
+   "krs": "한국 공식(SSF)",
+   "who": "eg",
+   "star": 1,
+   "no": 0,
+   "memo": "바오바오에서 가장 부담 없는 것. 5만 원 싸요",
+   "where": "신사이바시 파르코 1층 바오바오 · 간사이공항 1터미널 2층 출국장 안",
+   "route": "1/7 파르코에서 지나가요",
+   "src": [
+    "https://www.isseymiyake.com/products/bb63ag721",
+    "https://www.ssfshop.com/search/result?keyword=바오바오 카드지갑",
+    "https://www.isseymiyake.com/pages/stores"
+   ],
+   "chk": "공식 12/26(누리집 품절, 매장 확인)"
+  },
+  {
+   "cat": "양산·우산",
+   "name": "몽벨 해 가리는 접이 양산 55",
+   "ja": "モンベル トラベル サンブロックアンブレラ 55",
+   "en": "montbell travel sun block umbrella 55",
+   "yen": 6200,
+   "krw": 99000,
+   "krs": "한국 공식(몽벨)",
+   "who": "e",
+   "star": 1,
+   "no": 0,
+   "memo": "은색 안감 접이 양산. 비 올 때도 써요. 절반 값",
+   "where": "다이마루 신사이바시 남관 6층 몽벨(11~20시)",
+   "route": "1/7 다이마루에서 지나가요",
+   "src": [
+    "https://webshop.montbell.jp/goods/list_search.php?top_sk=サンブロック",
+    "https://www.montbell.co.kr/shop/search.php?stx=우산"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "옷",
+   "name": "몽벨 얇은 다운 재킷 (목 없는 것, 여)",
+   "ja": "モンベル スペリオダウン ラウンドネックジャケット Women's",
+   "en": "montbell superior down round neck jacket women",
+   "yen": 14700,
+   "krw": 189000,
+   "krs": "한국 공식(몽벨)",
+   "who": "e",
+   "star": 1,
+   "no": 0,
+   "memo": "코트 속에 껴입어요. 35% 싸요",
+   "where": "다이마루 신사이바시 남관 6층 몽벨(11~20시)",
+   "route": "1/7 다이마루에서 지나가요",
+   "src": [
+    "https://webshop.montbell.jp/goods/list_search.php?top_sk=スペリオダウン ラウンドネック",
+    "https://www.montbell.co.kr/shop/search.php?stx=수페리어 다운"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "옷",
+   "name": "몽벨 가벼운 다운 재킷 (여)",
+   "ja": "モンベル スペリオダウン ジャケット Women's",
+   "en": "montbell superior down jacket women",
+   "yen": 18300,
+   "krw": 259000,
+   "krs": "한국 공식(몽벨)",
+   "who": "e",
+   "star": 0,
+   "no": 0,
+   "memo": "작게 접혀요. 한국보다 10만 원쯤 싸요",
+   "where": "다이마루 신사이바시 남관 6층 몽벨(11~20시)",
+   "route": "1/7 다이마루에서 지나가요",
+   "src": [
+    "https://webshop.montbell.jp/goods/list_search.php?top_sk=ダウンジャケット",
+    "https://www.montbell.co.kr/shop/search.php?stx=수페리어 다운"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "가벼운 가방",
+   "name": "몽벨 접는 토트백 S",
+   "ja": "モンベル ポケッタブル ライトトート S",
+   "en": "montbell pocketable light tote",
+   "yen": 4900,
+   "krw": 65000,
+   "krs": "한국 공식(몽벨)",
+   "who": "eg",
+   "star": 1,
+   "no": 0,
+   "memo": "손바닥만 하게 접혀요. 장바구니와 여행용",
+   "where": "다이마루 신사이바시 남관 6층 몽벨(11~20시)",
+   "route": "1/7 다이마루에서 지나가요",
+   "src": [
+    "https://webshop.montbell.jp/goods/list_search.php?top_sk=ポケッタブル",
+    "https://www.montbell.co.kr/shop/search.php?stx=포켓터블"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "옷",
+   "name": "몽벨 바람막이 (여)",
+   "ja": "モンベル ウインドブラスト パーカ Women's",
+   "en": "montbell wind blast parka women",
+   "yen": 8000,
+   "krw": 109000,
+   "krs": "한국 공식(몽벨)",
+   "who": "e",
+   "star": 0,
+   "no": 0,
+   "memo": "얇고 가벼운 바람막이. 봄가을 산책용",
+   "where": "다이마루 신사이바시 남관 6층 몽벨(11~20시)",
+   "route": "1/7 다이마루에서 지나가요",
+   "src": [
+    "https://webshop.montbell.jp/goods/list_search.php?top_sk=ウインドブラスト",
+    "https://www.montbell.co.kr/shop/search.php?stx=윈드 블라스트"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "옷",
+   "name": "몽벨 가벼운 다운 재킷 (남)",
+   "ja": "モンベル スペリオダウン ジャケット Men's",
+   "en": "montbell superior down jacket men",
+   "yen": 19500,
+   "krw": 259000,
+   "krs": "한국 공식(몽벨)",
+   "who": "a",
+   "star": 1,
+   "no": 0,
+   "memo": "일상에서 막 입기 좋아요. 10만 원 싸요",
+   "where": "다이마루 신사이바시 남관 6층 몽벨(11~20시)",
+   "route": "1/7 다이마루에서 지나가요",
+   "src": [
+    "https://webshop.montbell.jp/goods/list_search.php?top_sk=ダウンジャケット",
+    "https://www.montbell.co.kr/shop/search.php?stx=수페리어 다운"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "옷",
+   "name": "몽벨 가장 가벼운 다운 조끼 (남)",
+   "ja": "モンベル プラズマ1000 ダウン ベスト Men's",
+   "en": "montbell plasma 1000 down vest men",
+   "yen": 21780,
+   "krw": 269000,
+   "krs": "한국 공식(몽벨)",
+   "who": "a",
+   "star": 0,
+   "no": 0,
+   "memo": "점퍼 속에 입는 아주 얇은 조끼",
+   "where": "다이마루 신사이바시 남관 6층 몽벨(11~20시)",
+   "route": "1/7 다이마루에서 지나가요",
+   "src": [
+    "https://webshop.montbell.jp/goods/list_search.php?top_sk=ダウンベスト",
+    "https://www.montbell.co.kr/shop/search.php?stx=플라즈마 1000"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "지갑·벨트",
+   "name": "몽벨 지퍼 지갑",
+   "ja": "モンベル ジップワレット",
+   "en": "montbell zip wallet",
+   "yen": 3100,
+   "krw": 39000,
+   "krs": "한국 공식(몽벨)",
+   "who": "a",
+   "star": 0,
+   "no": 0,
+   "memo": "가볍고 물에 젖어도 되는 등산 · 운동용 지갑",
+   "where": "다이마루 신사이바시 남관 6층 몽벨(11~20시)",
+   "route": "1/7 다이마루에서 지나가요",
+   "src": [
+    "https://webshop.montbell.jp/goods/list_search.php?top_sk=ジップワレット",
+    "https://www.montbell.co.kr/shop/search.php?stx=지갑"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "양말",
+   "name": "몽벨 메리노울 걷기 양말 (남)",
+   "ja": "モンベル メリノウール ウォーキング ソックス Men's",
+   "en": "montbell merino wool walking socks",
+   "yen": 1815,
+   "krw": 0,
+   "krs": "한국 공식몰에 없어요",
+   "who": "a",
+   "star": 0,
+   "no": 1,
+   "memo": "따뜻하고 냄새가 덜 나요. 여자 것도 같은 값",
+   "where": "다이마루 신사이바시 남관 6층 몽벨(11~20시)",
+   "route": "1/7 다이마루에서 지나가요",
+   "src": [
+    "https://webshop.montbell.jp/goods/list_search.php?top_sk=メリノウール ソックス"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "옴므 플리세",
+   "name": "주름 양말 (심플)",
+   "ja": "HOMME PLISSÉ ISSEY MIYAKE SIMPLE SOCKS",
+   "en": "Homme Plisse Issey Miyake simple socks",
+   "yen": 3850,
+   "krw": 55000,
+   "krs": "한국 공식(SSF)",
+   "who": "a",
+   "star": 1,
+   "no": 0,
+   "memo": "옴므 플리세에서 가장 싼 것. 40% 싸요",
+   "where": "신사이바시 파르코 2층 옴므 플리세",
+   "route": "1/7 파르코에서 지나가요",
+   "src": [
+    "https://www.isseymiyake.com/products/hp63ai455",
+    "https://www.ssfshop.com/search/result?keyword=옴므 플리세",
+    "https://www.isseymiyake.com/pages/stores"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "플리츠 플리즈",
+   "name": "주름 상의 (컬러풀 베이직)",
+   "ja": "PLEATS PLEASE NEW COLORFUL BASICS 5 トップ",
+   "en": "Pleats Please Issey Miyake new colorful basics top",
+   "yen": 25300,
+   "krw": 335000,
+   "krs": "한국 공식(SSF)",
+   "who": "e",
+   "star": 1,
+   "no": 0,
+   "memo": "옷 가운데 가장 싼 축. 일 년 내내 입어요",
+   "where": "미나미센바 이세이 미야케 매장(11~20시) · 난바 다카시마야 4층 · 간사이공항 1터미널 2층 출국장 안",
+   "route": "1/7 꼼데가르송에서 직선 180m라 들를 수 있어요",
+   "src": [
+    "https://www.isseymiyake.com/products/pp15jk981",
+    "https://www.ssfshop.com/search/result?keyword=플리츠플리즈 상의",
+    "https://www.isseymiyake.com/pages/stores"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "플리츠 플리즈",
+   "name": "무늬 양말 (와우)",
+   "ja": "PLEATS PLEASE WOW! SOCKS",
+   "en": "Pleats Please Issey Miyake wow socks",
+   "yen": 5500,
+   "krw": 0,
+   "krs": "한국 공식몰에 없어요",
+   "who": "eg",
+   "star": 0,
+   "no": 1,
+   "memo": "플리츠 플리즈에서 가장 싸요. 선물 상자 무늬",
+   "where": "미나미센바 이세이 미야케 매장(11~20시) · 난바 다카시마야 4층 · 간사이공항 1터미널 2층 출국장 안",
+   "route": "1/7 꼼데가르송에서 직선 180m라 들를 수 있어요",
+   "src": [
+    "https://www.isseymiyake.com/products/pp64ai901",
+    "https://www.isseymiyake.com/pages/stores"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "바오바오",
+   "name": "토트백 (프리즘 플러스)",
+   "ja": "BAO BAO ISSEY MIYAKE PRISM PLUS トート",
+   "en": "Bao Bao Issey Miyake prism plus tote",
+   "yen": 41800,
+   "krw": 515000,
+   "krs": "한국 공식(SSF)",
+   "who": "e",
+   "star": 1,
+   "no": 0,
+   "memo": "매일 드는 기본 크기. 17만 원쯤 싸요",
+   "where": "신사이바시 파르코 1층 바오바오 · 간사이공항 1터미널 2층 출국장 안",
+   "route": "1/7 파르코에서 지나가요",
+   "src": [
+    "https://www.isseymiyake.com/products/bb63ag511",
+    "https://www.ssfshop.com/search/result?keyword=바오바오 토트",
+    "https://www.isseymiyake.com/pages/stores"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "술",
+   "name": "가쿠빈 위스키 700mL",
+   "ja": "サントリー 角瓶 700ml",
+   "en": "Suntory Kakubin whisky bottle 700ml",
+   "yen": 2101,
+   "krw": 31000,
+   "krs": "한국 판매가(데일리샷)",
+   "who": "a",
+   "star": 1,
+   "no": 0,
+   "memo": "하이볼 만드는 위스키. 병이라 부치는 짐에 넣어요",
+   "where": "다이마루 남관 1층 빅카메라 리커(11~21시) · 돈키호테",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://pricey.jp/web/articles/2929",
+    "https://dailyshot.co/m/search/result?q=산토리 가쿠빈"
+   ],
+   "chk": "기사 2026년 정가 · 한국 12/26"
+  },
+  {
+   "cat": "술",
+   "name": "히비키 하모니 700mL",
+   "ja": "サントリー 響 JAPANESE HARMONY 700ml",
+   "en": "Hibiki Japanese Harmony whisky bottle",
+   "yen": 8800,
+   "krw": 179000,
+   "krs": "한국 판매가(데일리샷)",
+   "who": "a",
+   "star": 1,
+   "no": 0,
+   "memo": "정가예요. 정가로는 드물어요. 부치는 짐에 넣어요",
+   "where": "다이마루 남관 1층 빅카메라 리커(11~21시) · 돈키호테",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://gourmet.watch.impress.co.jp/docs/news/2097106.html",
+    "https://dailyshot.co/m/search/result?q=히비키"
+   ],
+   "chk": "기사 2026년 4월 정가 · 한국 12/26"
+  },
+  {
+   "cat": "술",
+   "name": "야마자키 (나이 표시 없는 것) 700mL",
+   "ja": "サントリー シングルモルト 山崎 700ml",
+   "en": "Yamazaki single malt whisky distillers reserve bottle",
+   "yen": 8250,
+   "krw": 240000,
+   "krs": "한국 판매가(데일리샷)",
+   "who": "a",
+   "star": 0,
+   "no": 0,
+   "memo": "정가예요. 아마존은 평균 12,500엔쯤. 부치는 짐",
+   "where": "다이마루 남관 1층 빅카메라 리커(11~21시) · 돈키호테",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://gourmet.watch.impress.co.jp/docs/news/2097106.html",
+    "https://pricey.jp/web/articles/2929",
+    "https://dailyshot.co/m/search/result?q=야마자키"
+   ],
+   "chk": "기사 2026년 4월 정가 · 한국 12/26"
+  },
+  {
+   "cat": "술",
+   "name": "닷사이 23 사케 720mL",
+   "ja": "獺祭 純米大吟醸 磨き二割三分 720ml",
+   "en": "Dassai 23 junmai daiginjo sake 720ml",
+   "yen": 6380,
+   "krw": 89500,
+   "krs": "한국 판매가(데일리샷)",
+   "who": "ea",
+   "star": 1,
+   "no": 0,
+   "memo": "향이 과일 같아요. 병이라 부치는 짐에 넣어요",
+   "where": "다이마루 남관 1층 빅카메라 리커(11~21시) · 돈키호테",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://dassai.com/product/main/23.html",
+    "https://dailyshot.co/m/search/result?q=닷사이"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "술",
+   "name": "더 초야 매실주 3년 700mL",
+   "ja": "The CHOYA 熟成三年 700ml",
+   "en": "The Choya aged 3 years umeshu bottle",
+   "yen": 2750,
+   "krw": 49700,
+   "krs": "한국 판매가(데일리샷)",
+   "who": "ea",
+   "star": 1,
+   "no": 0,
+   "memo": "진한 매실주. 한국의 절반 값. 부치는 짐에 넣어요",
+   "where": "다이마루 남관 1층 빅카메라 리커(11~21시) · 돈키호테",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://www.choya.co.jp/products/umeshu/the_choya3/",
+    "https://dailyshot.co/m/search/result?q=더 초야"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "화장품",
+   "name": "데코르테 리포솜 세럼 30mL",
+   "ja": "コスメデコルテ リポソーム アドバンスト リペアセラム 30mL",
+   "en": "Decorte Liposome Advanced Repair Serum bottle",
+   "yen": 8800,
+   "krw": 100000,
+   "krs": "한국 정가(화해)",
+   "who": "e",
+   "star": 1,
+   "no": 0,
+   "memo": "세안 뒤 바로 바르는 세럼. 액체라 부치는 짐",
+   "where": "다이마루 본관 1층 데코르테",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://www.decorte.com/site/g/gJVAN/",
+    "https://www.hwahae.co.kr/search?q=데코르테 리포솜"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "화장품",
+   "name": "시세이도 베네피앙스 아이크림",
+   "ja": "SHISEIDO ベネフィアンス リンクル スムージング アイクリーム N",
+   "en": "Shiseido Benefiance wrinkle smoothing eye cream",
+   "yen": 7150,
+   "krw": 79000,
+   "krs": "한국 정가(화해)",
+   "who": "e",
+   "star": 1,
+   "no": 0,
+   "memo": "눈가에 바르는 크림. 한국보다 2만 원쯤 싸요",
+   "where": "다이마루 본관 1층 시세이도",
+   "route": "1/7 지나가요",
+   "src": [
+    "https://brand.shiseido.co.jp/search?q=アイクリーム",
+    "https://www.hwahae.co.kr/search?q=시세이도 아이크림"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "옴므 플리세",
+   "name": "주름 바지 (베이직, 허리끈)",
+   "ja": "HOMME PLISSÉ ISSEY MIYAKE BASICS 消しプリーツ パンツ",
+   "en": "Homme Plisse Issey Miyake basics partial pleated pants",
+   "yen": 33000,
+   "krw": 475000,
+   "krs": "한국 공식(SSF)",
+   "who": "a",
+   "star": 1,
+   "no": 0,
+   "memo": "앞은 반듯하고 허리는 끈이라 편해요. 20만 원 싸요",
+   "where": "신사이바시 파르코 2층 옴므 플리세",
+   "route": "1/7 파르코에서 지나가요",
+   "src": [
+    "https://www.isseymiyake.com/products/hp55jf551",
+    "https://www.ssfshop.com/search/result?keyword=옴므 플리세 팬츠",
+    "https://www.isseymiyake.com/pages/stores"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "모자·장갑",
+   "name": "몽벨 털모자 (남녀 같이)",
+   "ja": "モンベル ワッチキャップ #3",
+   "en": "montbell watch cap knit",
+   "yen": 2750,
+   "krw": 39000,
+   "krs": "한국 공식(몽벨)",
+   "who": "ea",
+   "star": 0,
+   "no": 0,
+   "memo": "귀까지 덮어요. 1월 유니버설과 교토에서 바로 써요",
+   "where": "다이마루 신사이바시 남관 6층 몽벨(11~20시)",
+   "route": "1/7 다이마루에서 지나가요",
+   "src": [
+    "https://webshop.montbell.jp/goods/list_search.php?top_sk=ワッチキャップ",
+    "https://www.montbell.co.kr/shop/search.php?stx=비니"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "모자·장갑",
+   "name": "몽벨 겨울 장갑 (남)",
+   "ja": "モンベル ウインター トレッキンググローブ Men's",
+   "en": "montbell winter trekking gloves men",
+   "yen": 5500,
+   "krw": 65000,
+   "krs": "한국 공식(몽벨)",
+   "who": "a",
+   "star": 0,
+   "no": 0,
+   "memo": "따뜻한데 손가락이 잘 움직여요. 2만 원 싸요",
+   "where": "다이마루 신사이바시 남관 6층 몽벨(11~20시)",
+   "route": "1/7 다이마루에서 지나가요",
+   "src": [
+    "https://webshop.montbell.jp/goods/list_search.php?top_sk=ウインタートレッキング グローブ",
+    "https://www.montbell.co.kr/shop/search.php?stx=장갑"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "손톱깎이·면도기",
+   "name": "돋보기 달린 손톱깎이 (그린벨)",
+   "ja": "グリーンベル ルーペ付き深爪防止ツメキリ G-1309",
+   "en": "Green Bell nail clipper with magnifying loupe G-1309",
+   "yen": 1760,
+   "krw": 21000,
+   "krs": "한국 판매가(텐바이텐)",
+   "who": "ea",
+   "star": 1,
+   "no": 0,
+   "memo": "돋보기가 붙어 잘 보여요. 같은 번호로 30% 싸요",
+   "where": "파르코 9~11층 핸즈에서 G-1309를 보여 주고 물어봐요",
+   "route": "1/7 파르코에서 지나가요",
+   "src": [
+    "https://greenbell.ne.jp/product-list/nail_clipper",
+    "https://www.10x10.co.kr/search/renewal/index.asp?rect=그린벨 손톱깎이"
+   ],
+   "chk": "공식 12/26(가게 재고는 확인 못 함)"
+  },
+  {
+   "cat": "옷",
+   "name": "몽벨 폭신한 집업 (여)",
+   "ja": "モンベル シャミース ジャケット Women's",
+   "en": "montbell chameece jacket women fleece",
+   "yen": 6200,
+   "krw": 79000,
+   "krs": "한국 공식(몽벨)",
+   "who": "e",
+   "star": 0,
+   "no": 0,
+   "memo": "얇고 보드라운 플리스. 집에서도 입어요. 35% 싸요",
+   "where": "다이마루 신사이바시 남관 6층 몽벨(11~20시)",
+   "route": "1/7 다이마루에서 지나가요",
+   "src": [
+    "https://webshop.montbell.jp/goods/list_search.php?top_sk=シャミース",
+    "https://www.montbell.co.kr/shop/search.php?stx=샤미즈"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "부엌",
+   "name": "기야 구리 강판 (작은 것)",
+   "ja": "日本橋木屋 純銅 薬味おろし 江戸流金",
+   "en": "Kiya copper grater small yakumi",
+   "yen": 2420,
+   "krw": 0,
+   "krs": "한국 값을 못 찾았어요",
+   "who": "e",
+   "star": 0,
+   "no": 0,
+   "memo": "생강 · 고추냉이 가는 작은 강판. 가볍고 안 깨져요",
+   "where": "다이마루 본관 8층 기야(10~20시)",
+   "route": "1/7 다이마루에서 지나가요",
+   "src": [
+    "https://kiya-hamono.jp/products/0300723306",
+    "https://www.kiya-hamono.co.jp/shop/kiya_daimaru_shinsaibashi.html"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "지갑·벨트",
+   "name": "키프리스 가죽 벨트 30mm",
+   "ja": "キプリス ベルト(30mm幅) グラデーション",
+   "en": "Cypris leather belt men 30mm",
+   "yen": 9900,
+   "krw": 0,
+   "krs": "한국 값을 못 찾았어요",
+   "who": "a",
+   "star": 1,
+   "no": 0,
+   "memo": "일본 가죽 집. 공식몰 어르신 인기 2위예요",
+   "where": "다이마루 본관 6층 키프리스(10~20시)",
+   "route": "1/7 다이마루에서 지나가요",
+   "src": [
+    "https://www.cypris-online.jp/f/ranking_senior",
+    "https://www.daimaru.co.jp/shinsaibashi/floor/6f.html"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "차",
+   "name": "기온 쓰지리 호지차 80g",
+   "ja": "祇園辻利 ほうじ茶 古都かをり 80g",
+   "en": "Gion Tsujiri hojicha roasted green tea bag",
+   "yen": 1296,
+   "krw": 0,
+   "krs": "한국 값을 못 찾았어요",
+   "who": "eag",
+   "star": 1,
+   "no": 0,
+   "memo": "볶은 찻잎이라 구수하고 순해요. 가벼운 선물",
+   "where": "기온 본점(10:30~21시) · 다이마루 본관 8층",
+   "route": "1/8 기온에서 지나가요",
+   "src": [
+    "https://shop.giontsujiri.co.jp/",
+    "https://www.giontsujiri.co.jp/store/giontsujiri-honten/"
+   ],
+   "chk": "공식 12/26"
+  },
+  {
+   "cat": "향",
+   "name": "쇼에이도 향주머니",
+   "ja": "松栄堂 匂い袋",
+   "en": "Shoyeido nioibukuro scent sachet Kyoto",
+   "yen": 660,
+   "krw": 0,
+   "krs": "한국 값을 못 찾았어요",
+   "who": "eg",
+   "star": 1,
+   "no": 0,
+   "memo": "불 없이 가방이나 옷장에 넣는 향. 가장 싼 값이에요",
+   "where": "산넨자카 청룡원 안 쇼에이도",
+   "route": "1/8 산넨자카에서 지나가요",
+   "src": [
+    "https://www.gltjp.com/ja/directory/item/12213/"
+   ],
+   "chk": "본점 공식 확인 안내 10/9(660엔부터)"
+  },
+  {
+   "cat": "가벼운 가방",
+   "name": "이치자와 신자부로 천 가방",
+   "ja": "一澤信三郎帆布 手さげ",
+   "en": "Ichizawa Shinzaburo Hanpu canvas tote Kyoto",
+   "yen": 0,
+   "krw": 0,
+   "krs": "한국 값을 못 찾았어요",
+   "who": "e",
+   "star": 0,
+   "no": 0,
+   "memo": "교토 천 가방 집. 값은 가게에서 봐요. 화요일 쉼",
+   "where": "교토 히가시야마 후루몬젠(10~18시, 지온인 서쪽)",
+   "route": "1/8(금) 지온인에서 들러요",
+   "src": [
+    "https://www.ichizawa.co.jp/shop/",
+    "https://www.ichizawa.co.jp/products/?type=1"
+   ],
+   "chk": "공식 12/26(값은 확인 못 함)"
+  },
+  {
+   "cat": "신발",
+   "name": "스케쳐스 손 안 대고 신는 걷기 신발",
+   "ja": "スケッチャーズ スリップインズ ゴーウォーク アーチフィット 2.0",
+   "en": "Skechers Slip-ins GO WALK Arch Fit 2.0",
+   "yen": 11400,
+   "krw": 139000,
+   "krs": "한국 공식(이름이 같은 모델)",
+   "who": "ea",
+   "star": 0,
+   "no": 0,
+   "memo": "세일 값. 정가 16,390엔이면 한국과 같아 안 사요",
+   "where": "파르코 8층 ABC마트에서 물어봐요(파는지 확인 못 함)",
+   "route": "1/7 파르코에서 지나가요",
+   "src": [
+    "https://www.skechers.jp/technologies/comfort-technologies/slip-ins/?prefn1=gender&prefv1=M&start=96&sz=96",
+    "https://www.skecherskorea.co.kr/"
+   ],
+   "chk": "공식 12/26(1월에도 세일인지 모름)"
+  }
+ ],
+ "sched": [
+  {
+   "day": "1/7",
+   "topic": "다이마루 외국인 5% 쿠폰",
+   "now": "9층 창구에서 영수증을 모아 면세를 한 번에 해요",
+   "new": "물건을 사기 전에 본관 1층 안내 데스크에서 여권을 보여 주고 5% 할인 쿠폰을 받아요. 일부 식품 · 행사 상품 · 시계 · 명품에는 못 써요.",
+   "why": "다이마루 신사이바시 공식 한국어 안내에 받는 곳과 안 되는 물건이 적혀 있어요. 몽벨과 화장품에 되는지는 안 적혀 있어서 계산할 때 물어봐요.",
+   "src": [
+    "https://www.daimaru.co.jp/shinsaibashi-store/k/service"
+   ],
+   "sure": "공식",
+   "lv": 3
+  }
+ ],
+ "fix": [
+  {
+   "day": "1/7",
+   "topic": "다이마루 2층 플리츠 플리즈",
+   "now": "다이마루 본관 2층 플리츠 플리즈(이세이 미야케)",
+   "new": "다이마루에는 플리츠 플리즈가 없어요. 바오바오는 옆 건물 파르코 1층, 옴므 플리세는 파르코 2층이고, 플리츠 플리즈는 미나미센바 이세이 미야케(4-11-28, 11~20시)나 난바 다카시마야 4층, 간사이공항 1터미널 2층 출국장 안에서 사요.",
+   "why": "다이마루 공식 층별 가게 목록(지하 2층~10층, 남관)과 이세이 미야케 공식 매장 목록 둘 다에 다이마루 신사이바시점이 없어요. 본관 2층 목록은 프라다 · 로에베 같은 명품과 보석, 마리벨 라운지뿐이에요.",
+   "src": [
+    "https://www.daimaru.co.jp/shinsaibashi/floor/2f.html",
+    "https://www.daimaru.co.jp/shinsaibashi/shop/json/brand.json",
+    "https://www.isseymiyake.com/pages/stores"
+   ],
+   "sure": "공식 두 곳(12/26 다시 확인)",
+   "lv": 3
+  }
+ ],
+ "note": [
+  "술은 한 사람 2리터 · 400달러까지예요. 닷사이 23(720mL), 매실주(700mL), 위스키(700mL)를 한 사람이 다 들면 2.12리터라 넘어요. 두 사람이 나눠 들어요.",
+  "히비키 8,800엔과 야마자키 8,250엔은 2026년 4월에 오른 정가예요. 가게에 정가로 있는 일은 드물어요. 야마자키는 일본 아마존 평균이 12,523엔이에요.",
+  "몽벨은 모두 다이마루 남관 6층이에요. 한국 공식 값보다 30~48% 싸서 부모님 옷은 여기서 한 번에 고르는 것이 가장 이득이에요.",
+  "스케쳐스는 정가면 한국과 값이 같아요. 일본에서 세일하는 모델일 때만 사요.",
+  "부엌칼을 사면 기내에 못 들고 타요. 부치는 짐에 넣어요.",
+  "유튜브 영상과 댓글(부모님 선물로 괜히 샀다는 것)은 크롬을 멈춰서 못 읽었어요. 그래서 실패담은 적지 않았어요."
+ ]
+}

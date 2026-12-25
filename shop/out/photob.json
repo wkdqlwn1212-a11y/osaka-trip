@@ -1,0 +1,920 @@
+[
+{
+"id": "f_oden",
+"what": "편의점 오뎅 통",
+"for": [
+"つゆしみ大根",
+"つゆしみたまご"
+],
+"a": "Ocr7041r38",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Cvs_oden.jpg",
+"y": "2016",
+"ok": "비슷함"
+},
+{
+"id": "f_famichiki",
+"what": "파미치키",
+"for": [
+"ファミチキ"
+],
+"a": "毒島みるく",
+"l": "CC0 1.0",
+"u": "https://commons.wikimedia.org/wiki/File:Famichiki_of_FamilyMart.jpg",
+"y": "2021",
+"ok": "딱 맞음"
+},
+{
+"id": "f_fm_hotcase",
+"what": "패밀리마트 계산대 옆 튀김 진열장",
+"for": [
+"ファミチキ（レッド）",
+"クリスピーチキン（プレーン）",
+"スパイシーチキン"
+],
+"a": "毒島みるく",
+"l": "CC0 1.0",
+"u": "https://commons.wikimedia.org/wiki/File:Hot_snacks_of_FamilyMart_in_Japan_2021.jpg",
+"y": "2021",
+"ok": "비슷함",
+"cut": 1
+},
+{
+"id": "f_karaage_red",
+"what": "가라아게쿤 레드 한 알",
+"for": [
+"からあげクン レッド"
+],
+"a": "Corpse Reviver",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Karaagekun_Red.jpg",
+"y": "2009",
+"ok": "딱 맞음"
+},
+{
+"id": "f_karaage",
+"what": "가라아게쿤 한 알",
+"for": [
+"からあげクン レギュラー"
+],
+"a": "𠥼迚 圕",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:%E7%88%AA%E6%A5%8A%E6%9E%9D%E3%81%AB%E5%88%BA%E3%81%95%E3%81%A3%E3%81%9F%E3%81%8B%E3%82%89%E3%81%82%E3%81%92%E3%82%AF%E3%83%B3.png",
+"y": "2026",
+"ok": "딱 맞음"
+},
+{
+"id": "f_blackthunder",
+"what": "블랙썬더 자른 모습",
+"for": [
+"ブラックサンダー 20個",
+"有楽 ブラックサンダーインフィニティシュガーミルク"
+],
+"a": "Boneyard90",
+"l": "CC BY 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Black_Thunder_(8).JPG",
+"y": "2011",
+"ok": "비슷함"
+},
+{
+"id": "f_kinoko",
+"what": "버섯산과 죽순마을 초콜릿 과자",
+"for": [
+"きのこの山 たけのこの里"
+],
+"a": "毒島みるく",
+"l": "CC0 1.0",
+"u": "https://commons.wikimedia.org/wiki/File:Kinoko_vs_Takenoko.jpg",
+"y": "2019",
+"ok": "딱 맞음"
+},
+{
+"id": "f_jagariko",
+"what": "자가리코 컵을 위에서 본 모습",
+"for": [
+"じゃがりこ",
+"じゃがりこ たこ焼き味"
+],
+"a": "TNewfields",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:An_overhead_view_of_one_can_of_Jagarico.jpg",
+"y": "2022",
+"ok": "비슷함"
+},
+{
+"id": "f_pretz",
+"what": "프리츠 봉지 (구운 맛 · 샐러드 맛)",
+"for": [
+"ジャイアントプリッツ たこ焼味 13袋"
+],
+"a": "Davidng913",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Pretz_Roast_and_Salad_Packages.jpg",
+"y": "2018",
+"ok": "비슷함"
+},
+{
+"id": "f_babystar",
+"what": "베이비스타 라면과자",
+"for": [
+"おやつＣ ベビースターラーメン丸 築地銀だこたこ焼ソース味"
+],
+"a": "毒島みるく",
+"l": "CC0 1.0",
+"u": "https://commons.wikimedia.org/wiki/File:Babystar_Ramen.jpg",
+"y": "2018",
+"ok": "비슷함"
+},
+{
+"id": "f_yukimi",
+"what": "유키미다이후쿠 두 알",
+"for": [
+"ロッテ 雪見だいふく"
+],
+"a": "些細な日常",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Yukimidaifuku-2.jpg",
+"y": "2017",
+"ok": "딱 맞음"
+},
+{
+"id": "f_ufo",
+"what": "UFO 볶음면을 비빈 모습",
+"for": [
+"日清焼そばU.F.O."
+],
+"a": "Ocdp",
+"l": "CC0 1.0",
+"u": "https://commons.wikimedia.org/wiki/File:Instant_yakisoba_002.jpg",
+"y": "2017",
+"ok": "딱 맞음"
+},
+{
+"id": "f_ryukakusan",
+"what": "용각산 목사탕",
+"for": [
+"龍角散"
+],
+"a": "Dinkun Chen",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Ryukakusan_Medicated_Drops_Candy_Shekwasha_Flavor_Chinese_Version_(2).jpg",
+"y": "2022",
+"ok": "비슷함"
+},
+{
+"id": "f_rollcake",
+"what": "로손 프리미엄 롤케이크",
+"for": [
+"プレミアムロールケーキ"
+],
+"a": "Popbeans",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%AD%E3%83%BC%E3%83%AB%E3%82%B1%E3%83%BC%E3%82%AD.jpg",
+"y": "2023",
+"ok": "딱 맞음",
+"sim": [
+"【ファミマの無限クリーム】生クリームロールケーキ"
+]
+},
+{
+"id": "f_doramochi",
+"what": "로손 도라못치 (팥 크림)",
+"for": [
+"どらもっち あんこ＆ホイップ"
+],
+"a": "Popbeans",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:%E3%81%A9%E3%82%89%E3%82%82%E3%81%A3%E3%81%A1.jpg",
+"y": "2023",
+"ok": "딱 맞음",
+"sim": [
+"Uchi Café×ゴディバ どらもっち ダブルショコラ",
+"ふわっと生どら焼つぶあん＆ホイップ"
+]
+},
+{
+"id": "f_kamapurin",
+"what": "가마에 구운 푸딩 (패밀리마트)",
+"for": [
+"窯出しとろけるプリン"
+],
+"a": "Popbeans",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:%E7%AA%AF%E5%87%BA%E3%81%97%E3%81%A8%E3%82%8D%E3%81%91%E3%82%8B%E3%83%97%E3%83%AA%E3%83%B3.jpg",
+"y": "2023",
+"ok": "딱 맞음",
+"sim": [
+"とろける窯焼きプリン"
+]
+},
+{
+"id": "f_pucchin",
+"what": "접시에 엎은 푸칭 푸딩",
+"for": [
+"グリコ プッチンプリン"
+],
+"a": "ume-y",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/ume-y/4591639584/",
+"y": "2010",
+"ok": "비슷함"
+},
+{
+"id": "f_yakipurin",
+"what": "모리나가 구운 푸딩",
+"for": [
+"森永乳業 森永の焼プリンアイス"
+],
+"a": "Ryosuke Sekido",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/sekido/2586944795/",
+"y": "2008",
+"ok": "비슷함"
+},
+{
+"id": "f_tamagosand",
+"what": "달걀 샌드위치",
+"for": [
+"セブン‐イレブンこだわりＴＨＥたまごサンド",
+"コク旨たまごサンド",
+"こだわりたまごサンド"
+],
+"a": "Kyu3a",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:%E3%81%9F%E3%81%BE%E3%81%94%E3%82%B5%E3%83%B3%E3%83%89.jpg",
+"y": "2025",
+"ok": "비슷함",
+"cut": 1
+},
+{
+"id": "f_kitkat",
+"what": "말차 킷캣 포장과 속",
+"for": [
+"キットカット 濃い抹茶"
+],
+"a": "Raimond Spekking",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Kit_Kat_Matcha-9136.jpg",
+"y": "2018",
+"ok": "비슷함"
+},
+{
+"id": "f_tokyobanana",
+"what": "도쿄바나나 한 개",
+"for": [
+"東京ばな奈"
+],
+"a": "KKPCW（kyu3）",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Tokyo_Banana_-_2.jpg",
+"y": "2023",
+"ok": "딱 맞음",
+"cut": 1
+},
+{
+"id": "f_shiroi",
+"what": "시로이 코이비토 두 장",
+"for": [
+"白い恋人"
+],
+"a": "Fk at Japanese Wikipedia",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Shiroi_koibito.jpg",
+"y": "2008",
+"ok": "딱 맞음"
+},
+{
+"id": "f_letao",
+"what": "르타오 진열장",
+"for": [
+"ルタオ"
+],
+"a": "Evelyn-rose",
+"l": "CC0 1.0",
+"u": "https://commons.wikimedia.org/wiki/File:LeTAO-1.jpg",
+"y": "2021",
+"ok": "비슷함",
+"cut": 1
+},
+{
+"id": "f_donbei",
+"what": "돈베이 우동 (서쪽 맛)",
+"for": [
+"日清のどん兵衛 きつねうどん 西"
+],
+"a": "Corpse Reviver",
+"l": "CC BY 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Nissin_Donbei_Kitsune_for_West_Japan_J09_7.jpg",
+"y": "2009",
+"ok": "딱 맞음"
+},
+{
+"id": "f_irohasu",
+"what": "이로하스 복숭아 물 (가운데)",
+"for": [
+"い・ろ・は・す もも"
+],
+"a": "Tokumeigakarinoaoshima",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:I_LOHAS.jpg",
+"y": "2023",
+"ok": "딱 맞음",
+"cut": 1
+},
+{
+"id": "f_ichiran",
+"what": "이치란 라면 진열대",
+"for": [
+"一蘭 とんこつ カップ麺"
+],
+"a": "Evelyn-rose",
+"l": "CC0 1.0",
+"u": "https://commons.wikimedia.org/wiki/File:Ichiran-1.jpg",
+"y": "2021",
+"ok": "비슷함"
+},
+{
+"id": "f_horoyoi",
+"what": "호로요이 (레몬맛)",
+"for": [
+"サントリー ほろよい もも"
+],
+"a": "Tatsuo Yamashita",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/yto/8557584985/",
+"y": "2013",
+"ok": "비슷함"
+},
+{
+"id": "f_gogotea",
+"what": "오후의 홍차 밀크티 (저당)",
+"for": [
+"午後の紅茶 ミルクティー"
+],
+"a": "POHAN CHEN",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/pohan-camera/2738558166/",
+"y": "2008",
+"ok": "비슷함"
+},
+{
+"id": "f_haagen",
+"what": "하겐다즈 미니컵 (콩고물 흑당)",
+"for": [
+"ハーゲンダッツ ミニカップ"
+],
+"a": "Norio NAKAYAMA",
+"l": "CC BY-NC-SA 2.0",
+"u": "https://www.flickr.com/photos/norio-nakayama/16468162019/",
+"y": "2015",
+"ok": "비슷함",
+"cut": 1
+},
+{
+"id": "f_sevencafe",
+"what": "세븐카페 커피 기계",
+"for": [
+"セブンカフェ ホットコーヒーR",
+"セブンカフェ ホットカフェラテR"
+],
+"a": "Tatsuo Yamashita",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/yto/9721838178/",
+"y": "2013",
+"ok": "비슷함"
+},
+{
+"id": "f_alfort",
+"what": "알포트 큰 상자",
+"for": [
+"ブルボン アルフォート"
+],
+"a": "Nori Norisa",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/norisa/11747573886/",
+"y": "2014",
+"ok": "비슷함",
+"cut": 1
+},
+{
+"id": "f_sante",
+"what": "산테 안약 (다른 종류)",
+"for": [
+"サンテFXネオ 12mL"
+],
+"a": "Yuya Tamai",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Sante_Beauteye_(12028105744).jpg",
+"y": "2013",
+"ok": "비슷함"
+},
+{
+"id": "f_vrohto",
+"what": "브이로토 안약 (다른 종류)",
+"for": [
+"Vロートプレミアム 15mL"
+],
+"a": "勇者プクリン",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:%E6%96%B0V%E3%83%BB%E3%83%AD%E3%83%BC%E3%83%88_%E5%A4%A7%E5%AE%B9%E9%87%8F%E3%82%BF%E3%82%A4%E3%83%97.jpg",
+"y": "2016",
+"ok": "비슷함",
+"cut": 1
+},
+{
+"id": "f_royce",
+"what": "로이스 생초콜릿 상자",
+"for": [
+"ロイズ 生チョコレート"
+],
+"a": "Bitterschoko",
+"l": "CC0 1.0",
+"u": "https://commons.wikimedia.org/wiki/File:Royce%27_Chocolate_-_Bangkok_-_2018-11-07_(2).jpg",
+"y": "2018",
+"ok": "딱 맞음"
+},
+{
+"id": "f_currypan",
+"what": "세븐 카레빵 진열장",
+"for": [
+"お店で揚げたカレーパン"
+],
+"a": "石焼ビビンバ",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Curry_bread_at_7-Eleven.jpg",
+"y": "2022",
+"ok": "딱 맞음",
+"cut": 1
+},
+{
+"id": "f_onigiri_sake",
+"what": "세븐 연어 주먹밥",
+"for": [
+"手巻おにぎり 炭火焼銀しゃけ",
+"手巻おにぎり 炙り熟成紅鮭",
+"手巻 紅しゃけ",
+"紅しゃけおむすび（おみくじ付き）"
+],
+"a": "Immanuelle",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Onigiri_and_Melonpan.jpg",
+"y": "2023",
+"ok": "비슷함",
+"cut": 1
+},
+{
+"id": "f_onigiri_tarako",
+"what": "패밀리마트 명란버터 주먹밥 (1·2·3 번호)",
+"for": [
+"手巻 辛子明太子",
+"手巻おにぎり 具たっぷり辛子明太子"
+],
+"a": "Kyu3a",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:%E3%83%95%E3%82%A1%E3%83%9F%E3%83%9E%E3%81%AE%E3%81%9F%E3%82%89%E3%81%93%E3%83%90%E3%82%BF%E3%83%BC%E3%81%8A%E3%81%AB%E3%81%8E%E3%82%8A.jpg",
+"y": "2024",
+"ok": "비슷함"
+},
+{
+"id": "f_onigiri_chahan",
+"what": "패밀리마트 마늘볶음밥 주먹밥",
+"for": [
+"南京町監修 ごま香る炒飯おにぎり"
+],
+"a": "Kyu3a",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:%E3%83%95%E3%82%A1%E3%83%9F%E3%83%9E_%E3%83%8B%E3%83%B3%E3%83%8B%E3%82%AF%E3%83%81%E3%83%A3%E3%83%BC%E3%83%8F%E3%83%B3%E3%81%8A%E3%82%80%E3%81%99%E3%81%B3_-_1.jpg",
+"y": "2024",
+"ok": "비슷함"
+},
+{
+"id": "f_onigiri_ebi",
+"what": "새우튀김 주먹밥",
+"for": [
+"地雷也監修 海老天むす"
+],
+"a": "KKPCW",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:%E5%9C%B0%E5%9F%9F%E9%99%90%E5%AE%9A%E3%82%B3%E3%83%BC%E3%83%9F%E3%81%93%E3%81%84%E3%81%8F%E3%81%A1%E3%82%BD%E3%83%BC%E3%82%B9_%E6%B5%B7%E8%80%81%E3%83%95%E3%83%A9%E3%82%A4%E3%81%8A%E3%82%80%E3%81%99%E3%81%B3_-_2.jpg",
+"y": "2021",
+"ok": "비슷함",
+"cut": 1
+},
+{
+"id": "f_anman",
+"what": "패밀리마트 팥 찐빵",
+"for": [
+"つぶあんまん"
+],
+"a": "Kyu3a",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:%E3%83%95%E3%82%A1%E3%83%9F%E3%83%9E%E3%81%AE%E3%81%A4%E3%81%B6%E3%81%82%E3%82%93%E3%81%BE%E3%82%93_-_2.jpg",
+"y": "2024",
+"ok": "딱 맞음",
+"cut": 1,
+"sim": [
+"ほかほかつぶつぶ粒あんまん"
+]
+},
+{
+"id": "f_nikuman",
+"what": "찐빵 찜기 (패밀리마트)",
+"for": [
+"極旨 黒豚まん",
+"じゅわっとジューシー本格肉まん",
+"ほかほかごろっと肉まん",
+"ほかほかジューシー特製豚まん"
+],
+"a": "Kyu3a",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%83%9E%E3%83%BC%E3%83%88%E3%81%AE%E5%90%84%E7%A8%AE%E8%82%89%E3%81%BE%E3%82%93.jpg",
+"y": "2023",
+"ok": "비슷함",
+"cut": 1
+},
+{
+"id": "f_katsusand",
+"what": "돈까스 샌드위치",
+"for": [
+"三元豚とんかつサンド",
+"厚切りロースカツサンド"
+],
+"a": "Fg2",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:KatsuSando6515.jpg",
+"y": "2005",
+"ok": "비슷함"
+},
+{
+"id": "f_fruitsand",
+"what": "과일 샌드위치",
+"for": [
+"4種のフルーツミックスサンド",
+"ストロベリーホイップサンド"
+],
+"a": "Kykk wiki",
+"l": "CC0 1.0",
+"u": "https://commons.wikimedia.org/wiki/File:Yaoiso_Fruits_sand.jpg",
+"y": "2017",
+"ok": "비슷함"
+},
+{
+"id": "f_ebisand",
+"what": "새우튀김 샌드위치",
+"for": [
+"タルタル海老カツサンド"
+],
+"a": "Lombroso",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Fried_prawn_sandwich,_at_Konparu_(2013.06.22).jpg",
+"y": "2013",
+"ok": "비슷함"
+},
+{
+"id": "f_shiomelon",
+"what": "소금버터 메론빵 (로손)",
+"for": [
+"塩バターメロンパン"
+],
+"a": "RuinDig/Yuki Uchida",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:%E3%81%98%E3%82%85%E3%82%8F%E3%83%90%E3%82%BF%E5%A1%A9%E3%83%A1%E3%83%AD%E3%83%B3%E3%83%91%E3%83%B3---2024-04-23_01.jpg",
+"y": "2024",
+"ok": "비슷함",
+"cut": 1
+},
+{
+"id": "f_melonpan",
+"what": "세븐 메론빵",
+"for": [
+"ふんわりしっとりメロンパン",
+"ファミマ・ザ・メロンパン"
+],
+"a": "Immanuelle",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Onigiri_and_Melonpan.jpg",
+"y": "2023",
+"ok": "비슷함",
+"cut": 1
+},
+{
+"id": "f_choux",
+"what": "생크림 슈",
+"for": [
+"濃厚カスタードのシュークリーム",
+"クリームたっぷり！ダブルシュー",
+"とろける２種のクリームシュー カスタードとホイップ"
+],
+"a": "Yuichi Sakuraba",
+"l": "CC BY-NC 2.0",
+"u": "https://www.flickr.com/photos/skrb/28421422996/",
+"y": "2016",
+"ok": "비슷함"
+},
+{
+"id": "f_canele",
+"what": "패밀리마트 카늘레",
+"for": [
+"濃厚ショコラカヌレ"
+],
+"a": "KKPCW（Kyu3）",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:FamilyMart_Canel%C3%A9_-_2.jpg",
+"y": "2023",
+"ok": "비슷함"
+},
+{
+"id": "f_wafflecone",
+"what": "세븐 와플콘 (우유 바닐라)",
+"for": [
+"ワッフルコーン贅沢ミルク",
+"ワッフルコーン 桔梗信玄餅味"
+],
+"a": "lazy fri13th",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:%E9%87%91%E3%81%AE%E3%83%AF%E3%83%83%E3%83%95%E3%83%AB%E3%82%B3%E3%83%BC%E3%83%B3_(47655576521).jpg",
+"y": "2019",
+"ok": "비슷함",
+"cut": 1
+},
+{
+"id": "f_asahi",
+"what": "아사히 슈퍼드라이 보통 캔",
+"for": [
+"アサヒスーパードライ 生ジョッキ缶"
+],
+"a": "Batholith",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:Asahi_SUPER_DRY_20110111.jpg",
+"y": "2011",
+"ok": "비슷함"
+},
+{
+"id": "f_highball",
+"what": "가쿠 하이볼 한 잔",
+"for": [
+"サントリー 角ハイボール缶"
+],
+"a": "Ttsuchitori",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:HiBall-1.jpg",
+"y": "2011",
+"ok": "비슷함",
+"cut": 1
+},
+{
+"id": "f_kakubin",
+"what": "가쿠빈 위스키",
+"for": [
+"サントリー 角瓶"
+],
+"a": "Akonnchiroll",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:SW_4963.jpg",
+"y": "2024",
+"ok": "딱 맞음"
+},
+{
+"id": "f_strongzero",
+"what": "스트롱제로 자몽 맛",
+"for": [
+"－196 ストロングゼロ"
+],
+"a": "Pastequeenor",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Strong_Zero_500ml_can.jpg",
+"y": "2024",
+"ok": "딱 맞음",
+"cut": 1
+},
+{
+"id": "f_pocky",
+"what": "포키",
+"for": [
+"ポッキー"
+],
+"a": "Evan-Amos",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Pocky-Sticks.jpg",
+"y": "2012",
+"ok": "딱 맞음"
+},
+{
+"id": "f_jagabee",
+"what": "자가비 컵 (치즈명란 맛)",
+"for": [
+"カルビー じゃがビー"
+],
+"a": "takaokun",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/takaokun/15712631781/",
+"y": "2014",
+"ok": "비슷함"
+},
+{
+"id": "f_jagapokkuru",
+"what": "자가포쿠르 상자",
+"for": [
+"じゃがポックル"
+],
+"a": "shiokuma",
+"l": "CC BY-NC 2.0",
+"u": "https://www.flickr.com/photos/shiokuma/520184387/",
+"y": "2007",
+"ok": "딱 맞음"
+},
+{
+"id": "f_salonpas",
+"what": "사론파스 (미국판)",
+"for": [
+"サロンパス 80枚"
+],
+"a": "AddisWang",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Salonpas_Pain_Relieving_Patch.jpg",
+"y": "2014",
+"ok": "비슷함"
+},
+{
+"id": "f_lchiki",
+"what": "로손 L치키",
+"for": [
+"Ｌチキ レギュラー"
+],
+"a": "小野田和晃",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:PAP_0128.jpg",
+"y": "2011",
+"ok": "딱 맞음",
+"cut": 1
+},
+{
+"id": "f_basque",
+"what": "바스크 치즈케이크 (왼쪽 세븐 · 오른쪽 로손)",
+"for": [
+"バスク風チーズケーキ 2個入"
+],
+"a": "さえぼー",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Basque-style_cheesecake_from_Japanese_convenience_stores.jpg",
+"y": "2020",
+"ok": "비슷함"
+},
+{
+"id": "f_cupnoodle",
+"what": "컵누들 (미니 · 보통 · 빅)",
+"for": [
+"日清 カップヌードル"
+],
+"a": "ボッチボード",
+"l": "CC0 1.0",
+"u": "https://commons.wikimedia.org/wiki/File:202404_Cup_Noodle.jpg",
+"y": "2024",
+"ok": "딱 맞음",
+"cut": 1
+},
+{
+"id": "f_onigiri_tuna",
+"what": "세븐 큰 주먹밥 (참치마요 · 차슈와사비)",
+"for": [
+"手巻おにぎり ツナマヨネーズ",
+"手巻おにぎり シーチキンマヨネーズ",
+"手巻 シーチキン®マヨネーズ",
+"おおきなおむすび チャーシューわさび"
+],
+"a": "ray3909",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:%E3%81%8A%E3%82%80%E3%81%99%E3%81%B3_2016_%E3%82%BB%E3%83%96%E3%83%B3%E3%82%A4%E3%83%AC%E3%83%96%E3%83%B3_(28933997105).jpg",
+"y": "2016",
+"ok": "비슷함",
+"cut": 1
+},
+{
+"id": "f_meltykiss",
+"what": "멜티키스 진한 딸기",
+"for": [
+"メルティーキッスフロマージュフレーズ"
+],
+"a": "Kanesue",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/kanesue/11203988323/",
+"y": "2013",
+"ok": "비슷함"
+},
+{
+"id": "f_happyturn",
+"what": "해피턴 (단풍시럽 맛)",
+"for": [
+"大阪限定 ハッピーターン たこ焼きソース風味 16枚"
+],
+"a": "Tatsuo Yamashita",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/yto/9732242941/",
+"y": "2013",
+"ok": "비슷함",
+"cut": 1
+},
+{
+"id": "f_tirol",
+"what": "치롤초코 (카스텔라 맛)",
+"for": [
+"チロルチョコ ゴディバ監修 生チョコ仕立て",
+"チロルチョコ ゴディバ監修 生もちきなこチョコレート"
+],
+"a": "kagawa_ymg",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/7284762@N07/5461693992/",
+"y": "2011",
+"ok": "비슷함",
+"cut": 1
+},
+{
+"id": "f_umaibo",
+"what": "우마이봉 한 상자",
+"for": [
+"うまい棒 30本"
+],
+"a": "Yuichiro MASUI",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:%E5%B1%B1%E7%9B%9B%E3%82%8A%E3%81%AE%E3%81%86%E3%81%BE%E3%81%84%E6%A3%92_(11114389334).jpg",
+"y": "2013",
+"ok": "딱 맞음",
+"cut": 1
+},
+{
+"id": "f_imokenpi",
+"what": "고구마 튀김과자",
+"for": [
+"情熱価格 芋けんぴ 職人の逸品"
+],
+"a": "Ocdp",
+"l": "CC0 1.0",
+"u": "https://commons.wikimedia.org/wiki/File:Imo-kenpi_002.jpg",
+"y": "2021",
+"ok": "비슷함"
+},
+{
+"id": "f_furikake",
+"what": "후리카케 봉지 (미시마)",
+"for": [
+"ドン・キホーテのふりかけ"
+],
+"a": "Mr.ちゅらさん",
+"l": "CC0 1.0",
+"u": "https://commons.wikimedia.org/wiki/File:Mishima_Furikake.jpg",
+"y": "2024",
+"ok": "비슷함",
+"cut": 1
+},
+{
+"id": "f_nuts",
+"what": "견과 모둠",
+"for": [
+"情熱価格 素煎りミックスナッツDX"
+],
+"a": "Choo Yut Shing",
+"l": "Public Domain Mark 1.0",
+"u": "https://www.flickr.com/photos/25802865@N08/55604458561/",
+"y": "2026",
+"ok": "비슷함"
+},
+{
+"id": "f_garigari",
+"what": "가리가리군 (소다 맛)",
+"for": [
+"赤城 ガリガリ君リッチ チョコチョコチョコチップ"
+],
+"a": "yoppy",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/spilt-milk/5994337769/",
+"y": "2011",
+"ok": "비슷함",
+"cut": 1
+},
+{
+"id": "f_bub",
+"what": "거품 입욕제 바브",
+"for": [
+"きき湯"
+],
+"a": "Tatsuo Yamashita",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/yto/46414222824/",
+"y": "2019",
+"ok": "비슷함"
+},
+{
+"id": "f_yakiimo",
+"what": "군고구마",
+"for": [
+"やきいも",
+"情熱価格 ひとくち焼きいも"
+],
+"a": "Norihiro Kataoka",
+"l": "CC BY-SA 2.0",
+"u": "https://www.flickr.com/photos/noriqnub/5353334490/",
+"y": "2011",
+"ok": "비슷함",
+"cut": 1
+}
+]

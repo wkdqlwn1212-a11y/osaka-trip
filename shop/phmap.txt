@@ -1,0 +1,9 @@
+# 상품 이름(또는 일본어) = 사진 [~ 비슷한 물건]
+오니츠카 타이거 멕시코 66 = g_mex66
+나이키 에어맥스 95 OG = g_airmax95
+나이키 코르테즈 = g_cortez ~
+나이키 덩크 로우 = g_dunk ~
+카시오 A158 은색 전자시계 = g_casio_a158w
+몽벨 접는 배낭 15L = g_montbell_pack ~
+몽벨 접는 토트백 S = g_montbell_pack ~
+에어 조던 1 로우 SE = g_aj1 ~

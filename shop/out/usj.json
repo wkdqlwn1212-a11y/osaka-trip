@@ -1,0 +1,242 @@
+[
+{
+"day": "1/6",
+"topic": "명탐정 코난 4-D (틀린 글)",
+"now": "패스에 \"코난\"이라고 적혀 있으면 직원에게 물어요. 이날은 세일러문만 상영해요 / 준비 목록: 4-D는 1월에 세일러문 하나만 해요",
+"new": "코난 4-D 쇼도 뉴욕 구역의 다른 극장에서 늘 해요(30분, 앉아서 봐요). 패스에 코난이 적혀 있으면 세일러문 극장이 아니라 뉴욕 구역 코난 극장으로 가요.",
+"why": "공식: 코난 4-D는 상설(뉴욕 구역, 750석)이고 1월 휴지 목록에 없어요. 세일러문은 시네마 4-D 극장이에요",
+"src": [
+"https://www.usj.co.jp/web/ja/jp/attractions/detective-conan-4d-live-show",
+"https://www.usj.co.jp/web/ja/jp/park-guide/schedule/attraction-closure",
+"https://www.usj.co.jp/web/ja/jp/service-guide/safe/detective-conan-4d-live-show"
+],
+"sure": "공식",
+"lv": 3
+},
+{
+"day": "1/6",
+"topic": "면세 (바뀐 순서)",
+"now": "계산할 때 여권을 보여 주고 \"면세 되나요?\"라고 물어요. 창구가 따로 있다고 하면 정문 옆 스튜디오 기프트 웨스트로 가요",
+"new": "파크 안 가게에서 산 것은 모두 스튜디오 기프트 웨스트 한 곳에서 해요. 산 물건, 영수증, 여권 원본을 그날 들고 가요. 14시부터 문 닫을 때까지이고 16시 뒤에는 붐벼요.",
+"why": "공식 면세 안내(이용 조건 글이 12월 9일에 고쳐졌어요). 비짓 재팬 웹 QR은 안 받아요",
+"src": [
+"https://www.usj.co.jp/web/ja/jp/service-guide/theme-park-services",
+"https://www.usj.co.jp/web/ja/jp/shopping/studio-gifts-west"
+],
+"sure": "공식",
+"lv": 3
+},
+{
+"day": "1/6",
+"topic": "면세 금액과 수수료",
+"now": "표, 패스, 음식은 안 돼요",
+"new": "그날 영수증을 모아 세금 빼고 5,000엔부터 돼요. 수수료가 3.3%라서 10,000엔어치면 700엔쯤 돌아와요. 팝콘 통과 사진도 안 돼요.",
+"why": "공식: 합계 5,000엔(세금 빼고) 이상, 수수료 3.3%, 팝콘 통·사진·표·패스는 제외. 계산: 세금 1,000엔 - 수수료 330엔",
+"src": [
+"https://www.usj.co.jp/web/ja/jp/service-guide/theme-park-services"
+],
+"sure": "공식",
+"lv": 3
+},
+{
+"day": "1/6",
+"topic": "들고 들어갈 수 없는 것",
+"now": "페트병은 돼요. 음식, 캔, 유리병은 안 돼요",
+"new": "뚜껑 달린 종이컵 커피와 종이팩 음료도 못 들고 들어가요. 꽉 닫히는 텀블러와 페트병은 돼요. 셀카봉, 가위, 다용도 칼도 빼고 가요.",
+"why": "공식 \"못 들고 들어가는 것\" 안내",
+"src": [
+"https://www.usj.co.jp/web/ja/jp/rules-manners/prohibited-items",
+"https://www.usj.co.jp/web/ja/jp/faq/service-guide"
+],
+"sure": "공식",
+"lv": 3
+},
+{
+"day": "1/6",
+"topic": "닌텐도 5주년 스티커",
+"now": "닌텐도 월드 간식 시간(14시 50분)에 받아요",
+"new": "하루에 나눠 주는 수가 정해져 있어서 다 나가면 끝나요. 들어가서 직원이 보이면 먼저 받아요. 넷이 손이나 몸으로 별 모양을 만들어 보여 줘도 줘요.",
+"why": "공식 5주년 스티커 안내(2027년 1월 11일까지, 하루 수량 한정)",
+"src": [
+"https://www.usj.co.jp/web/ja/jp/areas/super-nintendo-world/5th-anniversary-sticker"
+],
+"sure": "공식",
+"lv": 3
+},
+{
+"day": "1/6",
+"topic": "부모님이 앉아서 보는 쇼",
+"now": "부모님은 할리우드 거리 빵집에서 커피를 마셔요 (10시 42분~11시 20분)",
+"new": "빵집이 꽉 찼으면 할리우드 구역의 \"싱 온 투어\"를 봐요. 따뜻한 실내에 앉아 20분 보는 노래 쇼이고, 의자가 안 움직여요. 앱에서 다음 시작 시간을 봐요.",
+"why": "공식: 506석 실내 극장, 약 20분, 심장·허리 제한 없음, 1월 휴지 아님",
+"src": [
+"https://www.usj.co.jp/web/ja/jp/attractions/sing-on-tour",
+"https://www.usj.co.jp/web/ja/jp/service-guide/safe/sing-on-tour"
+],
+"sure": "공식",
+"lv": 3
+},
+{
+"day": "1/6",
+"topic": "세일러문 4-D와 몸 상태",
+"now": "부모님이 편하게 즐길 수 있는 몇 안 되는 실내 시설이에요",
+"new": "의자가 움직이고 큰 소리와 물이 나와요. 심장이나 혈압, 허리나 목이 안 좋거나 멀미가 심하면 이용할 수 없다고 적혀 있으니 부모님께 먼저 여쭤봐요.",
+"why": "공식 이용 기준",
+"src": [
+"https://www.usj.co.jp/web/ja/jp/events/universal-cool-japan-2027/prettyguardiansailormoon"
+],
+"sure": "공식",
+"lv": 3
+},
+{
+"day": "1/6",
+"topic": "금속 탐지기",
+"now": "안경과 주머니 물건은 로커에 넣어요",
+"new": "할리우드 드림과 플라잉 다이너소어는 타기 전에 금속 탐지기를 지나요. 동전, 열쇠, 휴대폰을 로커에 다 넣어야 해요. 타는 동안 쓰는 로커는 무료예요.",
+"why": "공식 이용 기준",
+"src": [
+"https://www.usj.co.jp/web/ja/jp/attractions/requirements"
+],
+"sure": "공식",
+"lv": 2
+},
+{
+"day": "1/6",
+"topic": "흡연 구역 자리",
+"now": "없음",
+"new": "파크 안은 두 곳뿐이에요. 멜즈 드라이브인 맞은편 공원의 분수 옆 호숫길 끝, 쥬라기 구역 로스트 월드 식당 입구 왼쪽이에요. 둘 다 바깥이고, 식당과 가게 안은 모두 금연이에요. 파크 밖은 시티워크 4층(실내, 10시부터)이에요.",
+"why": "공식은 \"2~3곳, 자리는 앱에서\". 12월 1일 고친 안내 글은 2곳(정문 쪽 한 곳은 쉬는 중)",
+"src": [
+"https://www.usj.co.jp/web/ja/jp/rules-manners/dining-and-smoking",
+"https://castel.jp/p/2780"
+],
+"sure": "공식 + 후기 하나",
+"lv": 2
+},
+{
+"day": "1/6",
+"topic": "실제로 문 여는 시간",
+"now": "오늘은 9시부터 20시까지예요",
+"new": "공식은 9시지만 8시 반쯤 문을 여는 날이 많아요. 우리가 도착하는 10시에는 처음 몰린 줄이 빠진 뒤예요.",
+"why": "개장 시간 예상 사이트: 1월 6일 8시 30분 예상. 앞당겨 여는 것은 미리 알리지 않아요",
+"src": [
+"https://happyell.co.jp/usjopentime"
+],
+"sure": "후기 하나",
+"lv": 1
+},
+{
+"day": "1/6",
+"topic": "혼잡도",
+"now": "작년 이날 줄 시간만 적혀 있어요",
+"new": "예상이 갈려요. \"한산\"부터 \"뜻밖에 크게 붐빌 수 있다\"까지 있어요. 1월 6일까지 방학인 학교가 많고 표 값이 싼 날이라 붐비는 날로 생각하고 움직여요.",
+"why": "예상 네 곳: 한산 / 보통 / 조금 혼잡 / 6~7일은 크게 붐빌 수도",
+"src": [
+"https://happyell.co.jp/usjopentime",
+"https://www.youtube.com/watch?v=q04WEkZ7-z4",
+"https://www.youtube.com/watch?v=Fg_snyffHFo",
+"https://castel.jp/p/10753"
+],
+"sure": "후기 여러 개",
+"lv": 2
+},
+{
+"day": "1/6",
+"topic": "열쇠 모으기(밴드)",
+"now": "다섯 군데 게임에서 열쇠 세 개를 모아요",
+"new": "1월 11일까지는 더 쉬워요. 마리오와 루이지를 만나면 하나, 피치 공주를 만나면 하나, 벽에 숨은 캐릭터를 다 찾으면 하나를 줘요(하루에 하나씩).",
+"why": "공식 5주년 키 챌린지 안내",
+"src": [
+"https://www.usj.co.jp/web/ja/jp/areas/super-nintendo-world/5th-anniversary-power-up-band-key-challenges"
+],
+"sure": "공식",
+"lv": 2
+},
+{
+"day": "1/6",
+"topic": "해리포터 식당 4인 세트",
+"now": "넷이 서로 다른 것을 시켜서 나눠 먹어요",
+"new": "1월 17일까지 4인용 \"홀리데이 피스트\"가 있어요(10,000엔. 로스트치킨, 소시지, 감자, 채소, 샐러드). 한 접시로 먹으려면 \"홀리데이 플레이트\" 3,100엔이에요.",
+"why": "공식 쓰리 브룸스틱스 메뉴(세금 넣은 값)",
+"src": [
+"https://www.usj.co.jp/web/ja/jp/restaurants/three-broomsticks",
+"https://www.usj.co.jp/web/ja/jp/events/christmas-2026/universal-holiday-wonders/food-festival"
+],
+"sure": "공식",
+"lv": 2
+},
+{
+"day": "1/6",
+"topic": "따뜻한 국물 간식",
+"now": "뜨거운 체리 음료 500엔 (애미티 보드워크 스낵)",
+"new": "같은 가게에서 따뜻한 수프도 팔아요. 닭고기 치즈 검보 수프 500엔, 새우 토마토 클램차우더 550엔이에요(1월 17일까지). 밤 쇼 전에 몸을 녹이기 좋아요.",
+"why": "공식 보드워크 스낵 메뉴",
+"src": [
+"https://www.usj.co.jp/web/ja/jp/restaurants/boardwalk-snacks"
+],
+"sure": "공식",
+"lv": 2
+},
+{
+"day": "1/6",
+"topic": "유니버설 마켓 핫 와인",
+"now": "핫 와인 850엔 (유니버설 마켓)",
+"new": "유니버설 마켓은 새해에 쉬어요. 핫 와인과 커피는 1월 5일까지, 핫도그와 감자는 1월 4일까지 안 팔고, 우리가 가는 6일에는 다시 팔아요. 따뜻한 라테는 650엔이에요.",
+"why": "공식 푸드 페스티벌 안내의 쉬는 기간",
+"src": [
+"https://www.usj.co.jp/web/ja/jp/events/christmas-2026/universal-holiday-wonders/food-festival",
+"https://www.usj.co.jp/web/ja/jp/restaurants/universal-market"
+],
+"sure": "공식",
+"lv": 1
+},
+{
+"day": "1/6",
+"topic": "물 채우기",
+"now": "페트병은 돼요",
+"new": "화장실 입구마다 마시는 물이 나와요(해리포터 구역 일부 빼고). 텀블러를 가져가면 채워 마실 수 있어요.",
+"why": "공식 편의 시설 안내",
+"src": [
+"https://www.usj.co.jp/web/ja/jp/service-guide/theme-park-services"
+],
+"sure": "공식",
+"lv": 1
+},
+{
+"day": "1/6",
+"topic": "패스 보여 주기",
+"now": "패스 QR을 보여 주고 들어가요",
+"new": "QR만 잘라 낸 캡처는 안 받아요. 이름과 시간이 함께 나온 화면 전체를 캡처해 둬요. QR은 한 사람에 하나씩이라 네 개가 다 있어야 해요.",
+"why": "공식 익스프레스 패스 이용 안내",
+"src": [
+"https://www.usj.co.jp/web/ja/jp/tickets/guide/expresspass"
+],
+"sure": "공식",
+"lv": 3
+},
+{
+"day": "1/6",
+"topic": "자리 맡기",
+"now": "둘씩 번갈아 지켜요",
+"new": "짐이나 돗자리만 두고 자리를 맡는 것은 안 돼요. 꼭 사람이 서 있어요.",
+"why": "공식 라이트 업 더 나이트 주의 사항",
+"src": [
+"https://www.usj.co.jp/web/ja/jp/events/christmas-2026/universal-holiday-wonders/light-up-the-night"
+],
+"sure": "공식",
+"lv": 2
+},
+{
+"day": "1/6",
+"topic": "혼자 타기 줄이 있는 것",
+"now": "할리우드 드림만 적혀 있어요",
+"new": "마리오 카트, 동키콩, 금지된 여행, 플라잉, 죠스, 미니언 메이헴에도 혼자 타기 줄이 있어요. 죠스 줄이 길 때 써요. 그날 하는지는 앞에 있는 직원에게 물어요.",
+"why": "공식 싱글 라이더 목록(하지 않는 날과 시간이 있어요)",
+"src": [
+"https://www.usj.co.jp/web/ja/jp/attractions/how-to-fun/single-rider",
+"https://www.usj.co.jp/web/ja/jp/faq"
+],
+"sure": "공식",
+"lv": 2
+}
+]

@@ -1,0 +1,737 @@
+[
+{
+"id": "g_mex66",
+"what": "오니츠카 타이거 멕시코66 (흰색·남색)",
+"for": [
+"オニツカタイガー メキシコ 66"
+],
+"a": "Blundstoneboy",
+"l": "CC BY-NC 2.0",
+"u": "https://www.flickr.com/photos/blundstoneboy/3344460248/",
+"y": "2009쯤",
+"ok": "딱 맞음"
+},
+{
+"id": "g_shiroi",
+"what": "시로이 코이비토 상자를 연 모습",
+"for": [
+"石屋製菓 白い恋人 ホワイト 12枚入",
+"白い恋人 ホワイト＆ミルク 24枚入",
+"白い恋人"
+],
+"a": "些細な日常",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Shiroikoibito-1.jpg",
+"y": "2020",
+"ok": "딱 맞음",
+"sim": [
+"白い恋人 ホワイト＆ミルク 24枚入"
+]
+},
+{
+"id": "g_casio_a158w",
+"what": "카시오 A158W 은색 전자시계",
+"for": [
+"カシオ A158W"
+],
+"a": "mmoroca",
+"l": "CC BY-NC-SA 2.0",
+"u": "https://www.flickr.com/photos/mmoroca/5103968707/",
+"y": "2010쯤",
+"ok": "딱 맞음"
+},
+{
+"id": "g_spingle110",
+"what": "스핑글 110 캥거루 가죽 (짙은 초록)",
+"for": [
+"スピングル SP-110（カンガルーレザー）"
+],
+"a": "Tobenaibuta",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/tobenaibuta/12029596614/",
+"y": "2014쯤",
+"ok": "딱 맞음"
+},
+{
+"id": "g_letao",
+"what": "르타오 더블 프로마주 한 조각",
+"for": [
+"ルタオ ドゥーブルフロマージュ",
+"ルタオ フロマージュ 抹茶（関西空港限定）",
+"ルタオ"
+],
+"a": "Ryosuke Hosoi",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/rhosoi/492317201/",
+"y": "2007쯤",
+"ok": "딱 맞음",
+"sim": [
+"ルタオ フロマージュ 抹茶（関西空港限定）"
+]
+},
+{
+"id": "g_jagapokkuru",
+"what": "자가포쿠르 10봉 상자와 봉지",
+"for": [
+"じゃがポックル 10袋入",
+"じゃがポックル"
+],
+"a": "shiokuma",
+"l": "CC BY-NC 2.0",
+"u": "https://www.flickr.com/photos/shiokuma/520184387/",
+"y": "2007쯤",
+"ok": "딱 맞음"
+},
+{
+"id": "g_nyperfect",
+"what": "뉴욕 퍼펙트 치즈 상자와 낱개",
+"for": [
+"ニューヨークパーフェクトチーズ 8個入"
+],
+"a": "whity",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/whitefield_d/53230983900/",
+"y": "2023쯤",
+"ok": "딱 맞음"
+},
+{
+"id": "g_chanoka",
+"what": "말브랑슈 차노카 낱개 포장",
+"for": [
+"マールブランシュ お濃茶ラングドシャ 茶の菓 8枚入",
+"マールブランシュ 清水坂店限定 茶の菓 5枚入",
+"茶の菓 3枚入 お正月限定パッケージ",
+"マールブランシュ 茶の菓"
+],
+"a": "Norio NAKAYAMA",
+"l": "CC BY-NC-SA 2.0",
+"u": "https://www.flickr.com/photos/norio-nakayama/3321746680/",
+"y": "2009쯤",
+"ok": "딱 맞음"
+},
+{
+"id": "g_hijiri",
+"what": "쇼고인 야쓰하시 \"히지리\" 포장",
+"for": [
+"聖護院八ッ橋総本店 聖 10個入"
+],
+"a": "Hajime NAKANO",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/jetalone/2788179457/",
+"y": "2008쯤",
+"ok": "딱 맞음"
+},
+{
+"id": "g_rikuro",
+"what": "리쿠로 아저씨 치즈케이크 한 판",
+"for": [
+"りくろーおじさんの店 焼きたてチーズケーキ"
+],
+"a": "Norio NAKAYAMA",
+"l": "CC BY-NC-SA 2.0",
+"u": "https://www.flickr.com/photos/norio-nakayama/35851370475/",
+"y": "2016~18쯤",
+"ok": "딱 맞음"
+},
+{
+"id": "g_kakubin",
+"what": "산토리 가쿠빈 (뒤쪽 노란 딱지가 보통 가쿠빈)",
+"for": [
+"サントリー 角瓶 700ml",
+"サントリー 角瓶"
+],
+"a": "Tatsuo Yamashita",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/yto/8733782513/",
+"y": "2013쯤",
+"ok": "딱 맞음"
+},
+{
+"id": "g_takopatissier",
+"what": "다코 파티에 낱개 포장",
+"for": [
+"たこパティエ 12本入"
+],
+"a": "Yuya Tamai",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/tamaiyuya/19661087491/",
+"y": "2015쯤",
+"ok": "딱 맞음"
+},
+{
+"id": "g_kikujuto",
+"what": "가기젠 국화 설탕 과자 (기쿠주토)",
+"for": [
+"鍵善良房 菊寿糖 紙箱20個入"
+],
+"a": "挪威 企鵝",
+"l": "CC BY-SA 2.0",
+"u": "https://www.flickr.com/photos/macglee/1889662071/",
+"y": "2007",
+"ok": "딱 맞음"
+},
+{
+"id": "g_551",
+"what": "551 호라이 돼지고기 만두 (상자째)",
+"for": [
+"551蓬莱 豚まん 2個入"
+],
+"a": "nakashi",
+"l": "CC BY-SA 2.0",
+"u": "https://www.flickr.com/photos/nakashi/46583845994/",
+"y": "2019",
+"ok": "딱 맞음",
+"ed": "잘라 냄"
+},
+{
+"id": "g_tsujirinosato",
+"what": "기온 쓰지리 말차 롤과자 \"쓰지리노사토\" 낱개",
+"for": [
+"祇園辻利 つじりの里 21本入"
+],
+"a": "Kanesue",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/kanesue/48064836796/",
+"y": "2019",
+"ok": "딱 맞음",
+"ed": "잘라 냄"
+},
+{
+"id": "g_pleats",
+"what": "플리츠 플리즈 매장에 걸린 주름 옷",
+"for": [
+"PLEATS PLEASE MONTHLY COLORS : DECEMBER トップ",
+"PLEATS PLEASE MONTHLY COLORS : DECEMBER パンツ",
+"PLEATS PLEASE NEW COLORFUL BASICS 5 トップ",
+"PLEATS PLEASE COLORFUL SCARF"
+],
+"a": "Associated Fabrication",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/associatedfabrication/5494256279/",
+"y": "2011쯤",
+"ok": "비슷함"
+},
+{
+"id": "g_spingle_ivory",
+"what": "스핑글 110 (아이보리)",
+"for": [
+"スピングル SP-1420LTD（店舗限定）ブラウン／バーガンディ"
+],
+"a": "whity",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/whitefield_d/52050150529/",
+"y": "2022쯤",
+"ok": "비슷함"
+},
+{
+"id": "g_puma_suede",
+"what": "푸마 스웨이드 클래식 (노랑·검정)",
+"for": [
+"プーマ スウェード V MIJ BILLY’S 10TH（日本製）"
+],
+"a": "Keith Hamilton Putnam",
+"l": "CC BY-NC-SA 2.0",
+"u": "https://www.flickr.com/photos/qxz/41126027355/",
+"y": "2016~18쯤",
+"ok": "비슷함"
+},
+{
+"id": "g_royce_nama",
+"what": "로이스 생초콜릿 (야마자키 위스키 맛)",
+"for": [
+"ROYCE' 生チョコレート オーレ 20粒",
+"ロイズ 京都 生チョコレート 宇治抹茶＆フロマージュ",
+"ROYCE' 生チョコレート ピスタチオ",
+"ロイズ 生チョコレート"
+],
+"a": "t-mizo",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/tmizo/6875629633/",
+"y": "2012쯤",
+"ok": "비슷함"
+},
+{
+"id": "g_yatsuhashi",
+"what": "말차 생 야쓰하시 (다른 가게 것)",
+"for": [
+"こたべ 栗きんとん 5個入"
+],
+"a": "Alf Altendorf",
+"l": "CC BY-SA 2.0",
+"u": "https://www.flickr.com/photos/alfaltendorf/48009762951/",
+"y": "2019",
+"ok": "비슷함"
+},
+{
+"id": "g_kakinotane",
+"what": "가키노타네 과자 (다른 회사 것)",
+"for": [
+"かきたねキッチン 大阪限定 たこ焼ソース味"
+],
+"a": "uka0310",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/uka0310/7221458984/",
+"y": "2012쯤",
+"ok": "비슷함"
+},
+{
+"id": "g_shichimi",
+"what": "시치미 고춧가루",
+"for": [
+"七味家本舗 七味唐がらし 薬味缶付 15g",
+"七味家本舗 七味唐がらし 豆袋"
+],
+"a": "Jun OHWADA",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/june29/2420863683/",
+"y": "2008쯤",
+"ok": "비슷함"
+},
+{
+"id": "g_incense",
+"what": "색색의 일본 향",
+"for": [
+"松栄堂 薫路アソート 7種",
+"清水寺 銘香清泉"
+],
+"a": "Jun OHWADA",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/june29/2506797909/",
+"y": "2008쯤",
+"ok": "비슷함"
+},
+{
+"id": "g_tenugui",
+"what": "일본 무늬 수건 (데누구이)",
+"for": [
+"清水寺 手拭",
+"NIGO®デザイン 二ノ字手拭い"
+],
+"a": "Tatsuo Yamashita",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/yto/5367196732/",
+"y": "2011",
+"ok": "비슷함"
+},
+{
+"id": "g_pokeball",
+"what": "몬스터볼 열쇠고리",
+"for": [
+"モンスターボールチャーム My Pokémon Party"
+],
+"a": "Shinya ICHINOHE",
+"l": "CC BY-NC 2.0",
+"u": "https://www.flickr.com/photos/shinyai/2213282751/",
+"y": "2008쯤",
+"ok": "비슷함"
+},
+{
+"id": "g_gacha",
+"what": "뽑기 기계",
+"for": [
+"ポケモン 30周年 メタルチャームマスコット イーブイフレンズ",
+"ポケモン 30周年 メタルチャームマスコット ～アローラ、ガラル、パルデア～",
+"ポケモン じゃらじゃらキーホルダー",
+"ポケモンカードゲーム ポケモンコインコレクション 第6弾"
+],
+"a": "Dick Thomas Johnson",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/31029865@N06/8413799855/",
+"y": "2013쯤",
+"ok": "비슷함"
+},
+{
+"id": "g_nailclipper",
+"what": "일본 손톱깎이 두 가지 (다른 모델)",
+"for": [
+"グリーンベル ルーペ付き深爪防止ツメキリ G-1309"
+],
+"a": "Tatsuo Yamashita",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/yto/3971894424/",
+"y": "2009",
+"ok": "비슷함"
+},
+{
+"id": "g_salomon_xt",
+"what": "살로몬 XT 윙스 고어텍스 (XT-6의 앞 모델)",
+"for": [
+"サロモン XT-6",
+"サロモン XT-6 “A Space Odyssey”（BILLY’S 別注）",
+"サロモン XT-WHISPER",
+"サロモン XT-WHISPER EMBROIDERY"
+],
+"a": "sean dreilinger",
+"l": "CC BY-NC-SA 2.0",
+"u": "https://www.flickr.com/photos/seandreilinger/3448771626/",
+"y": "2009쯤",
+"ok": "비슷함"
+},
+{
+"id": "g_salomon_trail",
+"what": "살로몬 산길 신발 스피드크로스 3 (파랑)",
+"for": [
+"サロモン X ULTRA 360 GORE-TEX",
+"サロモン X ULTRA 360 GORE-TEX GORAIKO（日本限定）"
+],
+"a": "ray_explores",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/raybouk/8718599245/",
+"y": "2013쯤",
+"ok": "비슷함"
+},
+{
+"id": "g_kazurasei",
+"what": "가즈라세이 가게 앞 (교토 기온)",
+"for": [
+"かづら清老舗 五島特産 旬しぼり 特製つばき油"
+],
+"a": "I-Ta Tsai",
+"l": "CC BY-NC-SA 2.0",
+"u": "https://www.flickr.com/photos/tsaiid/15406177909/",
+"y": "2014쯤",
+"ok": "비슷함"
+},
+{
+"id": "g_heattech",
+"what": "유니클로 히트텍 엑스트라 웜 상표",
+"for": [
+"ユニクロ ヒートテッククルーネックT メンズ（E461001）"
+],
+"a": "whity",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/whitefield_d/51771654174/",
+"y": "2021쯤",
+"ok": "비슷함"
+},
+{
+"id": "g_dassai",
+"what": "닷사이 작은 병 셋 (맨 뒤 보라 천이 23)",
+"for": [
+"獺祭 純米大吟醸 磨き二割三分 720ml"
+],
+"a": "othree",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/othree/17739640476/",
+"y": "2015쯤",
+"ok": "비슷함",
+"ed": "잘라 냄"
+},
+{
+"id": "g_montbell_pack",
+"what": "몽벨 접는 배낭 15L (예전 모델)",
+"for": [
+"モンベル ポケッタブル ライトパック 15",
+"モンベル ポケッタブル ライトトート S"
+],
+"a": "Tatsuo Yamashita",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/yto/5621202754/",
+"y": "2011",
+"ok": "비슷함",
+"ed": "잘라 냄"
+},
+{
+"id": "g_yojiya",
+"what": "요지야 가게 입구 천 (교토)",
+"for": [
+"よーじや あぶらとり紙 2冊セット",
+"よーじや ゆずつややリップクリーム",
+"よーじや まゆごもり はんどくりーむ 30g"
+],
+"a": "挪威 企鵝",
+"l": "CC BY-SA 2.0",
+"u": "https://www.flickr.com/photos/macglee/1502708448/",
+"y": "2007",
+"ok": "비슷함",
+"ed": "잘라 냄"
+},
+{
+"id": "g_pokecen_osaka",
+"what": "포켓몬센터 오사카 DX 입구",
+"for": [
+"ロゴピンズ ポケモンセンターオーサカDX"
+],
+"a": "Alpha",
+"l": "CC BY-NC 2.0",
+"u": "https://www.flickr.com/photos/avlxyz/51549231381/",
+"y": "2021쯤",
+"ok": "비슷함",
+"ed": "잘라 냄"
+},
+{
+"id": "g_porter_tanker",
+"what": "포터 계열(헤드포터) 남색 나일론 가방",
+"for": [
+"PORTER タンカー SLING BAG",
+"PORTER タンカー KEY PACK"
+],
+"a": "Karen Ka Ying Wong",
+"l": "CC BY-NC-SA 2.0",
+"u": "https://www.flickr.com/photos/kky/131259659/",
+"y": "2006쯤",
+"ok": "비슷함",
+"ed": "잘라 냄"
+},
+{
+"id": "g_hibiki",
+"what": "히비키 위스키 (17년)",
+"for": [
+"サントリー 響 JAPANESE HARMONY 700ml"
+],
+"a": "Kevin Buehler",
+"l": "CC BY-NC-SA 2.0",
+"u": "https://www.flickr.com/photos/buehlerphoto/4799964363/",
+"y": "2010쯤",
+"ok": "비슷함",
+"ed": "잘라 냄"
+},
+{
+"id": "g_tabi_sport",
+"what": "운동용 지카타비 (다른 회사, 빨강)",
+"for": [
+"SOU・SOU 運動足袋 LOW いろは底"
+],
+"a": "Anagoria",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:20260420_Jikatabi-Schuhe_Kamakura,_Kanagawa,_Japan_anagoria.jpg",
+"y": "2026",
+"ok": "비슷함"
+},
+{
+"id": "g_goshuincho",
+"what": "도장책 표지 (가시마 신궁 것)",
+"for": [
+"清水寺 青龍納経帳／舞台納経帳"
+],
+"a": "Alpharigid",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:%E9%B9%BF%E5%B3%B6%E7%A5%9E%E5%AE%AE%E3%83%BB%E5%BE%A1%E6%9C%B1%E5%8D%B0%E5%B8%B3.jpg",
+"y": "2015",
+"ok": "비슷함"
+},
+{
+"id": "g_omamori_study",
+"what": "학업 부적 (다른 신사 것)",
+"for": [
+"八坂神社 合格学業守（赤／青）"
+],
+"a": "Timothy Takemoto",
+"l": "CC BY-NC 2.0",
+"u": "https://www.flickr.com/photos/nihonbunka/4538873/",
+"y": "2005쯤",
+"ok": "비슷함"
+},
+{
+"id": "g_omamori",
+"what": "비단 부적 여러 개 (다른 절 것)",
+"for": [
+"八坂神社 美守（薄紫／水色）"
+],
+"a": "Peter Thoeny - Quality HDR Photography",
+"l": "CC BY-NC-SA 2.0",
+"u": "https://www.flickr.com/photos/peterthoeny/13137957013/",
+"y": "2014쯤",
+"ok": "비슷함"
+},
+{
+"id": "g_vans",
+"what": "반스 신발 (검정·빨강 끈, 다른 모델)",
+"for": [
+"ヴァンズ オーセンティック ウィングチップ ブローグ（ABC-MART限定）"
+],
+"a": "Adriano Ferreira",
+"l": "CC BY-NC-SA 2.0",
+"u": "https://www.flickr.com/photos/adrianof14/26052464374/",
+"y": "2016~18쯤",
+"ok": "비슷함",
+"ed": "잘라 냄"
+},
+{
+"id": "g_converse",
+"what": "컨버스 올스타 (빨강·파랑)",
+"for": [
+"コンバース キャンバス オールスター J（日本製）"
+],
+"a": "Mikko Lautamäki",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Red_and_blue_Chuck_Taylor_All-Stars_sneakers,_2010.jpg",
+"y": "2010",
+"ok": "비슷함",
+"ed": "잘라 냄"
+},
+{
+"id": "g_hojicha",
+"what": "기온 쓰지리 찻집의 차 한 잔",
+"for": [
+"祇園辻利 ほうじ茶 古都かをり 80g"
+],
+"a": "macg",
+"l": "CC BY-NC 2.0",
+"u": "https://www.flickr.com/photos/macg/61755510/",
+"y": "2005쯤",
+"ok": "비슷함"
+},
+{
+"id": "g_airmax95",
+"what": "나이키 에어맥스95 OG (형광)",
+"for": [
+"ナイキ エア マックス 95 OG"
+],
+"a": "Daniel Go",
+"l": "CC BY-NC 2.0",
+"u": "https://www.flickr.com/photos/danielygo/8399685881/",
+"y": "2013쯤",
+"ok": "딱 맞음"
+},
+{
+"id": "g_tokyobanana",
+"what": "도쿄바나나 한 개 (포장째)",
+"for": [
+"東京ばな奈 8個入（免税店限定）",
+"東京ばな奈"
+],
+"a": "KKPCW（kyu3）",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Tokyo_Banana_-_1.jpg",
+"y": "2023",
+"ok": "딱 맞음"
+},
+{
+"id": "g_ichizawa",
+"what": "이치자와 신자부로 천 가방 (주황색)",
+"for": [
+"一澤信三郎帆布 手さげ"
+],
+"a": "hslo",
+"l": "CC BY-SA 2.0",
+"u": "https://www.flickr.com/photos/hslo/4669133088/",
+"y": "2010쯤",
+"ok": "딱 맞음"
+},
+{
+"id": "g_yamazaki",
+"what": "야마자키 위스키 (나이 표시 없는 것)",
+"for": [
+"サントリー シングルモルト 山崎 700ml"
+],
+"a": "Tjeerd Wiersma",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/tjeerd/26546831896/",
+"y": "2016",
+"ok": "딱 맞음",
+"ed": "잘라 냄"
+},
+{
+"id": "g_cortez",
+"what": "나이키 코르테즈 (갈색 천)",
+"for": [
+"ナイキ コルテッツ"
+],
+"a": "Daniel Go",
+"l": "CC BY-NC 2.0",
+"u": "https://www.flickr.com/photos/danielygo/5711888422/",
+"y": "2011쯤",
+"ok": "비슷함"
+},
+{
+"id": "g_dunk",
+"what": "나이키 SB 덩크 로우 (검정)",
+"for": [
+"ナイキ ダンク LOW レトロ HF5441-105"
+],
+"a": "Jacek Halicki",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2023_Nike_SB_Dunk_Low_Pro_(1).jpg",
+"y": "2023",
+"ok": "비슷함"
+},
+{
+"id": "g_puma_hstreet",
+"what": "푸마 H-스트리트 (왼쪽 초록색)",
+"for": [
+"プーマ H-STREET ELASTIC BILLY’S"
+],
+"a": "Jim Newsome",
+"l": "CC BY-NC 2.0",
+"u": "https://www.flickr.com/photos/sporksmith/30495001/",
+"y": "2005쯤",
+"ok": "비슷함"
+},
+{
+"id": "g_skechers",
+"what": "스케쳐스 고워크 신발 (옛 모델)",
+"for": [
+"スケッチャーズ スリップインズ ゴーウォーク アーチフィット 2.0"
+],
+"a": "Sarah Tirona",
+"l": "CC BY-NC 2.0",
+"u": "https://www.flickr.com/photos/fashioneggplant/22802653958/",
+"y": "2015쯤",
+"ok": "비슷함",
+"ed": "잘라 냄"
+},
+{
+"id": "g_kayano",
+"what": "아식스 젤 카야노 15 (흰색·주황)",
+"for": [
+"アシックス GEL-KAYANO 14",
+"アシックス GEL-NYC 2.0 for BILLY’S"
+],
+"a": "Tomomi Sasaki",
+"l": "CC BY-NC-SA 2.0",
+"u": "https://www.flickr.com/photos/ripplet/3956289832/",
+"y": "2009쯤",
+"ok": "비슷함"
+},
+{
+"id": "g_nb996",
+"what": "뉴발란스 996 (남색)",
+"for": [
+"뉴발란스 996",
+"뉴발란스"
+],
+"a": "MIKI Yoshihito",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/mujitra/31881170344/",
+"y": "2016~17",
+"ok": "딱 맞음"
+},
+{
+"id": "g_aj1",
+"what": "에어 조던 1 하이 (흰색·검정)",
+"for": [
+"나이키 AJ1 로우",
+"조던"
+],
+"a": "Daniel Go",
+"l": "CC BY-NC 2.0",
+"u": "https://www.flickr.com/photos/danielygo/15575991067/",
+"y": "2014쯤",
+"ok": "비슷함"
+},
+{
+"id": "g_aj4",
+"what": "에어 조던 4 (검정·빨강)",
+"for": [
+"조던"
+],
+"a": "Daniel Go",
+"l": "CC BY-NC 2.0",
+"u": "https://www.flickr.com/photos/danielygo/9959029156/",
+"y": "2013쯤",
+"ok": "비슷함"
+},
+{
+"id": "g_aj11",
+"what": "에어 조던 11 로우 (흰색·검정)",
+"for": [
+"조던"
+],
+"a": "Daniel Go",
+"l": "CC BY-NC 2.0",
+"u": "https://www.flickr.com/photos/danielygo/14111038595/",
+"y": "2014쯤",
+"ok": "비슷함"
+}
+]
