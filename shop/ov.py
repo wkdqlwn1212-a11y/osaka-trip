@@ -23,3 +23,10 @@ OV.setdefault('슈즈 라이크 포터리 S.L.P.01',{}).update(where='농림회�
 OV.setdefault('문스타 짐 클래식 (구루메 제작)',{}).update(where='교토 루츠 루츠 (기온 시조도리에서 1분)',pl='ysk ken')
 OV.update({'스투시 기본 후드':dict(memo='면세를 받아도 한국이 더 싸요'),'스투시 물 빠진 맨투맨':dict(memo='면세를 받아도 한국이 더 싸요'),'스투시 8볼 티셔츠':dict(memo='오사카 매장에서만 파는 티셔츠만 봐요')})
 OV['르타오 말차 더블 치즈케이크 (공항 한정)']=None
+# 33: 12/26 아침에 찾은 쪽과 값
+for _n,_u in {'문스타 짐 클래식 (구루메 제작)':dict(url='https://moonstar-manufacturing.jp/gymclassicl-26fw/'),
+ '지온인 절 향 (빨간 상자)':dict(url='https://shopping.chion-in.or.jp/products/p-95.php'),
+ '지온인 커피 "염불 블렌드"':dict(url='https://shopping.chion-in.or.jp/products/p-87.php'),
+ '휴먼메이드 클래식 집업':dict(yen=30800,url='https://humanmade.jp/collections/all',memo='온라인에서는 자주 다 팔려요'),
+ '퍼플라벨 주머니 티셔츠':dict(yen=8800,url='https://store.nanouniverse.jp/products/6706224003',memo='반팔. 두꺼운 면이에요. 한국에 매장이 없어요. 퍼플라벨 가운데 가장 싼 축'),
+ '퍼플라벨 넓은 치노 바지':dict(yen=25300,url='https://www.daytona-park.com/item/1043328900062',memo='1월 3일부터 세일이면 더 싸요. 한국에 매장이 없어요')}.items():OV.setdefault(_n,{}).update(_u)

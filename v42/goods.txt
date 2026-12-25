@@ -19,7 +19,7 @@
 살로몬 XT-6 | サロモン XT-6 | 28600 | 280000 | mb | 익스팬스는 24,200엔(한국 24만). 26.5와 27.0 있어요 | 살로몬 신사이바시: 상점가 1초메 3-15 | arc | https://salomon.jp/products.json
 오니츠카 타이거 멕시코 66 | オニツカタイガー メキシコ 66 | 16500 | 196000 | *mbp | 얇고 좁으니 꼭 신어 봐요 | 오니츠카 신사이바시, 난바점 | arc | https://nlab.itmedia.co.jp/research/articles/3814617/
 미즈노 웨이브 프로페시 스트랩 2 | ミズノ ウエーブプロフェシー ストラップ 2 D1GA2603 | 14520 | 229000 | *b | 진회색만 40% 세일. 26.5는 있고 27.0은 다 팔렸어요 | 빌리스 미나미센바 (꼼데에서 3분) | nor | https://www.billys-tokyo.net/shop/g/g7092820001045/
-오니츠카 니폰메이드 콜레스니 | オニツカタイガー NIPPON MADE コルセア | 29700 | 420000 | *mb | 일본에서 손으로 만든 줄이에요 | 신사이바시 파르코 2층 오니츠카 니폰메이드 | par | 
+오니츠카 니폰메이드 콜레스니 | オニツカタイガー NIPPON MADE COLESNE NM | 29700 | 420000 | *mb | 일본에서 손으로 만든 줄이에요 | 신사이바시 파르코 2층 오니츠카 니폰메이드 | par | https://www.onitsukatiger.com/jp/ja-jp/product/colesne-nm/1183c321_100.html
 나이키 에어맥스 95 OG | ナイキ エア マックス 95 OG | 24200 | 229000 | mb |  | 나이키 신사이바시: 상점가 1초메 4-19 | arc | 
 - 일본 신발
 푸마 스웨이드 V 일본 제작 (빌리스 10주년) | プーマ スウェード V MIJ BILLY’S 10TH（日本製） | 19250 | - | *mb | 일본에서 만든 벨트 두 줄 스웨이드. 30% 세일 중. 남색은 26.5와 27.0, 갈색은 27.0만 있어요 | 빌리스 미나미센바 (꼼데에서 3분) | nor | https://www.billys-tokyo.net/shop/g/g6879440001045/
@@ -28,11 +28,12 @@
 소우소우 운동 지카타비 (이로하 바닥) | SOU・SOU 運動足袋 LOW いろは底 | 13490 | - | *m | 발가락이 갈라진 교토 운동화. 바닥에 글자가 찍혀요. 27.0은 있고 26.5는 없어요 | 일정 밖 · 소우소우 다비: 교토 신쿄고쿠 시조 북쪽 |  | https://www.sousou.co.jp/collections/jikatabi
 살로몬 XT-위스퍼 자수 | サロモン XT-WHISPER EMBROIDERY | 22000 | - | *mb | 자수와 스웨이드가 들어간 두 색 그물 신발. 초록은 26.5와 27.0 있어요 | 살로몬 신사이바시: 상점가 1초메 3-15 | arc | https://salomon.jp/products/xt-whisper-embroidery-l479574
 오니츠카 타이거 세라노 | オニツカタイガー セラーノ（SERRANO） | 14300 | 0 | mb | 가볍고 더 날씬한 달리기 모양. 값이 가장 낮아요 | 오니츠카 신사이바시, 난바점 | arc | https://nlab.itmedia.co.jp/research/articles/3814617/
-문스타 짐 클래식 (구루메 제작) | ムーンスター ジムクラシック（GYM CLASSIC） | 12100 | 0 | *mbp | 1960년대 체육화 그대로. 상표가 없고 바닥은 단단해요 | 교토 루츠 루츠 (기온 시조도리에서 1분) | ysk ken | 
+문스타 짐 클래식 (구루메 제작) | ムーンスター ジムクラシック（GYM CLASSIC） | 12100 | 0 | *mbp | 1960년대 체육화 그대로. 상표가 없고 바닥은 단단해요 | 교토 루츠 루츠 (기온 시조도리에서 1분) | ysk ken | https://moonstar-manufacturing.jp/gymclassicl-26fw/
 슈즈 라이크 포터리 S.L.P.01 | シューズライクポタリー S.L.P.01 LOW | 12100 | 0 | *mb | 가마에 구워 붙인 고무 바닥. 밑창의 파란 표시가 멋 | 농림회관 2층 월스 앤 브리지스 | nor | https://shoeslikepottery.com/stockist/
 컨버스 캔버스 올스타 J (일본 제작) | コンバース キャンバス オールスター J（日本製） | 16500 | - | *mb | 일본에서 만든 올스타. 분홍은 세일 13,200엔이에요. 26.5와 27.0 있어요 | 빌리스 미나미센바 (꼼데에서 3분) | nor | https://converse.co.jp/collections/japan
 컨버스 원스타 J 빈티지 (보라) | コンバース ワンスター J VTG（日本製）パープル | 23100 | - | *m | 33,000엔짜리 일본 제작 원스타가 30% 세일 중. 27.0은 있고 26.5는 다 팔렸어요 | 빌리스 미나미센바 (꼼데에서 3분) | nor | https://www.billys-tokyo.net/shop/g/g7123510001020/
 반스 어센틱 윙팁 브로그 (일본 ABC마트 한정) | ヴァンズ オーセンティック ウィングチップ ブローグ（ABC-MART限定） | 11000 | - | *mb | 구두처럼 구멍 무늬를 낸 가죽 반스. 구두와 섞은 모양. 26.5와 27.0 있어요 | ABC마트(파르코 8층, 상점가 2초메 그랜드스테이지) | par arc | https://www.abc-mart.net/shop/g/g7171320001014/
+오니츠카 니폰메이드 멕시코 66 디럭스 | オニツカタイガー NIPPON MADE MEXICO 66 DELUXE | 33000 | 0 | mb | 일본에서 손으로 만든 멕시코 66. 색에 따라 35,200엔이에요 | 신사이바시 파르코 2층 오니츠카 니폰메이드 | par | https://www.onitsukatiger.com/jp/ja-jp/product/mexico-66-deluxe/1181a370_102.html
 - 편한 신발
 문스타 810s 호스프 (편한 신발) | ムーンスター 810s ホスプ（HOSP） | 7150 | 0 | *p | 간호사 신발로 만든 편한 신발. 뒤를 밟고 신어도 돼요. 1cm마다 있어요 | 농림회관 2층 월스 앤 브리지스 | nor | https://www.bymoonstar.jp/810s/product/hosp.php
 호킨스 햄프턴 퀵 슬라이드 5E (아빠 신발) | ホーキンス ハンプトン クイックスライド 5E HL13109 | 9790 | - | *p | 발볼 5E로 아주 넓고 손 안 대고 신어요. 가벼워요 | ABC마트(파르코 8층, 상점가 2초메 그랜드스테이지) | par arc | https://www.abc-mart.net/shop/g/g7054320001017/
@@ -42,7 +43,7 @@
 나이키 P-6000 | ナイキ P-6000 BV1021 | 17160 | 139000 | mb | 한국과 비슷해요. 한국 ABC마트 세일이 훨씬 싸요 | 나이키 신사이바시: 상점가 1초메 4-19 | arc | https://www.nike.com/jp/w?q=p-6000
 나이키 덩크 로우 | ナイキ ダンク LOW レトロ HF5441-105 | 17050 | 149000 | mb | 한국과 비슷해요. 지금은 한국 세일이 더 싸요 | 나이키 신사이바시: 상점가 1초메 4-19 | arc | https://www.nike.com/jp/w?q=dunk%20low%20retro
 나이키 코르테즈 | ナイキ コルテッツ | 13860 | 119000 | mb | 같은 품번 값이 한국과 거의 같아요 |  | arc | 
-나이키 줌 보메로 5 | ナイキ ズーム ボメロ 5 | 23760 | 199000 | mb | 같은 품번 값이 한국과 거의 같아요 |  | arc | 
+나이키 줌 보메로 5 | ナイキ ズーム ボメロ 5 | 23760 | 199000 | mb | 같은 품번 값이 한국과 거의 같아요 |  | arc | https://search.kakaku.com/%E3%83%8A%E3%82%A4%E3%82%AD%20%E3%82%BA%E3%83%BC%E3%83%A0%20%E3%83%9C%E3%83%A1%E3%83%AD%205/
 아식스 젤 카야노 14 | アシックス GEL-KAYANO 14 | 22000 | 189000 | mb | 한국과 거의 같아요. 19,800엔짜리 색만 조금 싸요 |  | par | 
 = W
 - 겉옷 · 후드
@@ -56,24 +57,24 @@
 몽벨 윈드블라스트 바람막이 | モンベル ウインドブラスト パーカ Men's | 8400 | 98000 | *mb | 가볍고 접히는 바람막이 | 다이마루 남관 6층 몽벨 | dai | https://webshop.montbell.jp/goods/list_search.php?top_sk=%E3%82%A6%E3%82%A4%E3%83%B3%E3%83%89%E3%83%96%E3%83%A9%E3%82%B9%E3%83%88%20%E3%83%91%E3%83%BC%E3%82%AB
 사우스투웨스트에이트 조각 플리스 | SOUTH2 WEST8 Patchwork Fleece Jacket | 41800 | 0 | *m | 밤색 · 초록 네모 천을 이어 붙인 플리스 | 일정 밖 · 네펜데스 오사카 |  | https://onlinestore.nepenthes.co.jp/products/patchwork-fleece-jacket
 에프디엠티엘 누더기 무늬 셔츠 재킷 | FDMTL BORO JACQUARD SHIRT JACKET 3YR WASH | 36300 | 0 | *m | 기운 옷처럼 짠 청 셔츠 재킷. 48,400엔에서 25% 세일 | 패시네이트 더 R | big | https://fascinate-online.com/commodity/SFAS1662D/FD7717EM000124/
-휴먼메이드 클래식 집업 | HUMAN MADE クラシックジップパーカ | 28000 | 330000 | *mb | 값은 유튜브 기준 어림이에요 | 신사이바시 파르코 1층 휴먼메이드(줄 10분쯤) | par | 
+휴먼메이드 클래식 집업 | HUMAN MADE クラシックジップパーカ | 30800 | 330000 | *mb | 온라인에서는 자주 다 팔려요 | 신사이바시 파르코 1층 휴먼메이드(줄 10분쯤) | par | https://humanmade.jp/collections/all
 몽벨 스톰 크루저 재킷 | モンベル ストームクルーザー ジャケット | 22000 | 299000 | *mb | 비를 막는 고어텍스 겉옷 | 다이마루 남관 6층 몽벨 | dai | https://webshop.montbell.jp/goods/list_search.php?top_sk=ストームクルーザー
 몽벨 플라즈마 1000 다운 재킷 | モンベル プラズマ1000 ダウンジャケット | 27940 | 369000 | *mb | 아주 가벼운 패딩. 주먹만 하게 접혀요 | 다이마루 남관 6층 몽벨 | dai | https://webshop.montbell.jp/goods/list_search.php?top_sk=プラズマ1000
-퍼플라벨 마운틴 파카 | THE NORTH FACE PURPLE LABEL マウンテンパーカ | 49500 | - | *m | 한국에 매장이 없어요. 입어 볼 수 있어요 | 신사이바시 파르코 2층 노스페이스 퍼플라벨 | par | 
+퍼플라벨 마운틴 파카 | THE NORTH FACE PURPLE LABEL マウンテンパーカ | 49500 | - | *m | 한국에 매장이 없어요. 입어 볼 수 있어요 | 신사이바시 파르코 2층 노스페이스 퍼플라벨 | par | https://search.kakaku.com/THE%20NORTH%20FACE%20PURPLE%20LABEL%20%E3%83%9E%E3%82%A6%E3%83%B3%E3%83%86%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AB/
 - 티 · 니트
 에프디엠티엘 조각천 셔츠 | FDMTL PATCHWORK SHIRT 3YR WASH | 19965 | 0 | *m | 하늘색 회색 천을 이어 붙였어요. 정가에서 45% 세일 | 패시네이트 더 R | big | https://fascinate-online.com/commodity/SFAS1662D/FD7717EM000066/
 마스 마름모 배색 니트 | MASU Diamond Scraped Sweater（ピスタチオ） | 71500 | 0 | m | 연두 · 밤색 · 흰색 큰 마름모. 노랑 · 분홍도 있어요 | 패시네이트 더 R | big | https://fascinate-online.com/commodity/SFAS1662D/MA4912EM000226/
 콜로어 색 나눈 니트 | kolor 左右配色ニット（Asymmetric Colorblock Sweater） | 82500 | 0 | *m | 왼쪽 오른쪽 색과 실이 달라요. 목은 하늘색 | 신사이바시 파르코 2층 콜로어 · 패시네이트 | par big | https://fascinate-online.com/commodity/SFAS1662D/KO8968EM000044/
-퍼플라벨 주머니 티셔츠 | THE NORTH FACE PURPLE LABEL ポケットTシャツ | 13200 | - | *mb | 한국에 매장이 없어요. 퍼플라벨 가운데 가장 싼 축 | 신사이바시 파르코 2층 노스페이스 퍼플라벨 | par | 
+퍼플라벨 주머니 티셔츠 | THE NORTH FACE PURPLE LABEL ポケットTシャツ | 8800 | - | *mb | 반팔. 두꺼운 면이에요. 한국에 매장이 없어요. 퍼플라벨 가운데 가장 싼 축 | 신사이바시 파르코 2층 노스페이스 퍼플라벨 | par | https://store.nanouniverse.jp/products/6706224003
 유니클로 포켓몬 티셔츠 | ユニクロ ポケモン UT（E489910） | 1990 | 0 | *mb | 그림이 여러 가지. 검정 · 흰색 · 회색을 골라요 | 상점가 유니클로 · 지유 건물 | arc | https://www.uniqlo.com/jp/ja/products/E489910-000/00
 유니클로 히트텍 긴팔 | ユニクロ ヒートテッククルーネックT メンズ（E461001） | 990 | 16900 | *mb | 1월 7일까지 990엔 세일이라고 나와요. 평소 1,290엔. 넷이 같이 사면 좋아요 | 상점가 유니클로 · 지유 건물 | arc | https://www.uniqlo.com/jp/ja/products/E461001-000/00
 소우소우 조각 주머니 긴팔 | SOU・SOU 長袖 ポケットTシャツ［5.6］ | 3740 | - | *mb | 숫자 무늬 천으로 주머니를 달았어요. 색 여섯 가지 | 교토 신쿄고쿠 소우소우 |  | https://www.sousou.co.jp/products/5701053
 베이프 × 빌리 아일리시 티셔츠 | BAPE X BILLIE EILISH TEE | 16500 | 189000 | mb | 꼼데 안 베이프에 있는지 먼저 물어봐요 | 꼼데가르송 오사카 1층 베이프 | nor | https://bape.com/products/1m73-109-902
-베르디 편지로 접히는 티셔츠 | VERDY'S POSTAL SERVICE Tシャツ | 19800 | - | *m | 편지처럼 접어서 줘요. 수량이 적어요 | 신사이바시 파르코 지하 1층 베르디 | par | 
+베르디 편지로 접히는 티셔츠 | Verdy's Postal Service × doublet T-SHIRT (AIRMAIL) | 19800 | - | *m | 접으면 편지 봉투 모양이 돼요. 수량이 적어요. 로고 티셔츠는 8,250엔이에요 | 신사이바시 파르코 지하 1층 베르디 | par | https://prtimes.jp/main/html/rd/p/000004068.000003639.html
 - 바지
 옴므 플리세 주름 바지 (11월 색) | HOMME PLISSÉ ISSEY MIYAKE MONTHLY COLORS : NOVEMBER パンツ | 38500 | 555000 | *m | 구김이 안 가요 | 신사이바시 파르코 2층 옴므 플리세 | par | https://www.isseymiyake.com/products/hp63jf114
 옴므 플리세 기본 일자 바지 | HOMME PLISSÉ ISSEY MIYAKE BASICS ストレートパンツ | 35200 | 475000 | *m | 벨트 고리와 단추가 있어 단정해요 | 신사이바시 파르코 2층 옴므 플리세 | par | https://www.isseymiyake.com/products/hp55jf550
-퍼플라벨 넓은 치노 바지 | THE NORTH FACE PURPLE LABEL ワイドチノパンツ | 17710 | - | *m | 25,300엔에서 30% 세일할 때 값. 세일이 끝나면 정가 | 신사이바시 파르코 2층 노스페이스 퍼플라벨 | par | 
+퍼플라벨 넓은 치노 바지 | THE NORTH FACE PURPLE LABEL ワイドチノパンツ | 25300 | - | *m | 1월 3일부터 세일이면 더 싸요. 한국에 매장이 없어요 | 신사이바시 파르코 2층 노스페이스 퍼플라벨 | par | https://www.daytona-park.com/item/1043328900062
 니들스 나비 자수 트랙 바지 | NEEDLES Track Pant - Poly Smooth | 23100 | 435000 | *m | 보라 줄에 나비 자수 | 일정 밖 · 네펜데스 오사카 |  | https://onlinestore.nepenthes.co.jp/products/track-pant-poly-smooth-37
 - 안 사도 돼요 | 같은 품번이 한국이 더 싸요
 스투시 기본 후드 | STÜSSY BASIC STÜSSY HOODIE | 28600 | 209000 | mb | 면세를 받아도 한국이 더 싸요 |  |  | https://jp.stussy.com/products/1925000-basic-stussy-hoodie-ash-heather
@@ -239,8 +240,8 @@
 니고가 디자인한 가기젠 수건 | NIGO®デザイン 二ノ字手拭い | 2750 | - | *m | 휴먼메이드 만든 니고의 무늬와 얼굴 그림. 가기젠 찻집에는 없어요 | 하나미코지 옆 ZENBI 미술관 가게 Zplus | ysk | https://www.kagizen.co.jp/collections/all
 야사카 신사 합격 부적 | 八坂神社 合格学業守（赤／青） | 1000 | - | *mb | 시험 합격 부적. 17시에 닫으니 저녁에 가면 못 사요 | 야사카 신사 부적 파는 곳 | ysk | https://www.yasaka-jinja.or.jp/prize_all/
 야사카 신사 예뻐지는 부적 | 八坂神社 美守（薄紫／水色） | 1000 | - | *p | 피부에 좋다는 샘물 신사의 부적. 신사 기름종이는 400엔 | 야사카 신사 부적 파는 곳 | ysk | https://www.yasaka-jinja.or.jp/prize_all/
-지온인 절 향 (빨간 상자) | 知恩院さんのお線香 赤箱 約100本入 | 880 | - | p | 절에서만 파는 향 100개쯤. 16시에 닫고 계단 위 본당 앞이에요 | 지온인 본당 앞 매점 다이헤이테이 | chi | 
-지온인 커피 "염불 블렌드" | 知恩院珈琲「NEMBUTSU BLEND」 | 290 | - | *p | 절 이름이 든 커피. 가볍고 싸서 여럿에게 나눠 주기 좋아요 | 지온인 본당 앞 매점 다이헤이테이 | chi | 
+지온인 절 향 (빨간 상자) | 知恩院さんのお線香 赤箱 約100本入 | 880 | - | p | 절에서만 파는 향 100개쯤. 16시에 닫고 계단 위 본당 앞이에요 | 지온인 본당 앞 매점 다이헤이테이 | chi | https://shopping.chion-in.or.jp/products/p-95.php
+지온인 커피 "염불 블렌드" | 知恩院珈琲「NEMBUTSU BLEND」 | 290 | - | *p | 절 이름이 든 커피. 가볍고 싸서 여럿에게 나눠 주기 좋아요 | 지온인 본당 앞 매점 다이헤이테이 | chi | https://shopping.chion-in.or.jp/products/p-87.php
 기온 쓰지리 말차 롤과자 21개 | 祇園辻利 つじりの里 21本入 | 1296 | - | * | 말차 크림을 채운 얇은 과자. 이 집에서 가장 많이 팔려요. 작은 것 756엔 | 기온 시조도리 쓰지리 (기온시조역 앞) | ysk | 
 - 공항 | 출국 심사 뒤에 있는 가게예요
 로이스 생초콜릿 오레 | ROYCE' 生チョコレート オーレ 20粒 | 1125 | 0 | * | 20알. 7일쯤 가요. 얼음팩과 보냉 봉투를 꼭 받아요 | 1터미널 2층 면세점(출국 심사 뒤) 냉장 칸 | kix | https://www.kixdutyfree.jp/en/nama-chocolate-%5Bau-lait%5D-2122100030.html

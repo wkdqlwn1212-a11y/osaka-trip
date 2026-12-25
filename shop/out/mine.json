@@ -5,14 +5,15 @@
 "한국보다 싸요"
 ],
 "name": "오니츠카 니폰메이드 콜레스니",
-"ja": "オニツカタイガー NIPPON MADE コルセア",
+"ja": "オニツカタイガー NIPPON MADE COLESNE NM",
 "yen": 29700,
 "krw": 420000,
 "who": "mb",
 "star": 1,
 "memo": "일본에서 손으로 만든 줄이에요. 17만 원 넘게 싸요",
 "where": "신사이바시 파르코 2층 오니츠카 니폰메이드",
-"pl": "par"
+"pl": "par",
+"url": "https://www.onitsukatiger.com/jp/ja-jp/product/colesne-nm/1183c321_100.html"
 },
 {
 "to": [
@@ -57,7 +58,8 @@
 "star": 0,
 "memo": "같은 품번 값이 한국과 거의 같아요",
 "where": "",
-"pl": "arc"
+"pl": "arc",
+"url": "https://search.kakaku.com/%E3%83%8A%E3%82%A4%E3%82%AD%20%E3%82%BA%E3%83%BC%E3%83%A0%20%E3%83%9C%E3%83%A1%E3%83%AD%205/"
 },
 {
 "to": [
@@ -124,7 +126,8 @@
 "star": 1,
 "memo": "한국에 매장이 없어요. 입어 볼 수 있어요",
 "where": "신사이바시 파르코 2층 노스페이스 퍼플라벨",
-"pl": "par"
+"pl": "par",
+"url": "https://search.kakaku.com/THE%20NORTH%20FACE%20PURPLE%20LABEL%20%E3%83%9E%E3%82%A6%E3%83%B3%E3%83%86%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AB/"
 },
 {
 "to": [
@@ -132,15 +135,16 @@
 "티 · 니트"
 ],
 "name": "베르디 편지로 접히는 티셔츠",
-"ja": "VERDY'S POSTAL SERVICE Tシャツ",
+"ja": "Verdy's Postal Service × doublet T-SHIRT (AIRMAIL)",
 "yen": 19800,
 "krw": 0,
 "no": 1,
 "who": "m",
 "star": 1,
-"memo": "편지처럼 접어서 줘요. 수량이 적어요",
+"memo": "접으면 편지 봉투 모양이 돼요. 수량이 적어요. 로고 티셔츠는 8,250엔이에요",
 "where": "신사이바시 파르코 지하 1층 베르디",
-"pl": "par"
+"pl": "par",
+"url": "https://prtimes.jp/main/html/rd/p/000004068.000003639.html"
 },
 {
 "to": [
@@ -239,5 +243,21 @@
 "where": "조던 매장: 파르코 지하 1층",
 "pl": "par",
 "url": "https://www.fashion-press.net/news/146040"
+},
+{
+"to": [
+"H",
+"일본 신발"
+],
+"name": "오니츠카 니폰메이드 멕시코 66 디럭스",
+"ja": "オニツカタイガー NIPPON MADE MEXICO 66 DELUXE",
+"yen": 33000,
+"krw": 0,
+"who": "mb",
+"star": 0,
+"memo": "일본에서 손으로 만든 멕시코 66. 색에 따라 35,200엔이에요",
+"where": "신사이바시 파르코 2층 오니츠카 니폰메이드",
+"pl": "par",
+"url": "https://www.onitsukatiger.com/jp/ja-jp/product/mexico-66-deluxe/1181a370_102.html"
 }
 ]
