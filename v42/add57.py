@@ -1,4 +1,4 @@
-# 1/7 밤: 메가 돈키 → 세븐일레븐 → 패밀리마트 → 택시
+# 1/7 밤: 돈키 → 세븐일레븐 → 패밀리마트 → 택시
 import json,sys,rt3,turns,math
 from smoothlib import *
 D='/home/claude/osaka-trip/plan/data/';R=json.load(open(D+'routes.json'));T=json.load(open(D+'turns.json'));L=R['legs']

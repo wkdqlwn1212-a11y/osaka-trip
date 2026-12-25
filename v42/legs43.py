@@ -3,7 +3,7 @@ import json,math,sys
 import rt3,turns
 F='/home/claude/osaka-trip/plan/data/routes.json';R=json.load(open(F));L=R['legs'];S=R['S']
 PL={k:tuple(v) for k,v in json.load(open('pl3.json')).items()}
-PL.update({'NISHIYA':(225,-415,'니시야 본점(우동 전골)'),'HIDEZO':(366,675,'스시 히데조'),'SANGOKU':(621,88,'삼국정(중식)'),'MEGA_N':(291,604,'메가 돈키호테 난바 센니치마에점')})
+PL.update({'NISHIYA':(225,-415,'니시야 본점(우동 전골)'),'HIDEZO':(366,675,'스시 히데조'),'SANGOKU':(621,88,'삼국정(중식)'),'MEGA_N':(291,604,'돈키호테 난바 센니치마에점')})
 pt=lambda k:tuple(PL[k][:2]) if k in PL else tuple(S[k][:2])
 G=rt3.G('os_*')
 TU=json.load(open('tu_new.json'))

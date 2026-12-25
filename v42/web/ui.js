@@ -74,7 +74,7 @@ function marks(){ROUTES=[];CUR=[];DOTS=[];HL=[];MN=null;ZAR=[];if(!DY)return;if(
   nav.T.forEach((t,i)=>{if(t[1]!=='k'||i===nav.k)DOTS.push({x:t[3],z:t[4],n:i+1,on:i===nav.k,r:nav.H[i]})})}
  const b=dayBox();if(b){const w=MOB2()?104:132,s=Math.min((w-18)/(b[2]-b[0]),(w-18)/(b[3]-b[1]));MN={k:day+'|'+PS.ts+'|'+w+'|'+b.map(Math.round).join(),x:(b[0]+b[2])/2,z:(b[1]+b[3])/2,s,s0:boxV(b,{max:1.7})[2],w,h:w,R,P:CUR.filter(c=>!c.sub&&!c.pl).map(c=>({x:c.x,z:c.z,i:c.i})),sel,show:()=>(tab==='day'&&!INS&&!ALL&&!pgP)&&snap!=='full'}}}
 /* 지도 번호 옆 이름. 목록 제목과 다른 것, 너무 긴 것만 여기서 맞춰요 */
-const MPN={d4_kiyo:'청수사',d4_shop:'산넨자카',d4_chi:'지온인 삼문',d4_kag:'가기젠',d4_han:'하나미코지',d4_ebi:'에비스 신사',d3_poke:'포켓몬센터 DX',d3_don:'메가 돈키호테',d3_par:'파르코',d3_foot:'빅스텝',d3_lv:'명품 거리',d2_lun:'점심 간식',d2_vc:'빌런콘 미니언',d1_cv:'로손',d2_law:'로손'};
+const MPN={d4_kiyo:'청수사',d4_shop:'산넨자카',d4_chi:'지온인 삼문',d4_kag:'가기젠',d4_han:'하나미코지',d4_ebi:'에비스 신사',d3_poke:'포켓몬센터 DX',d3_don:'돈키호테',d3_par:'파르코',d3_foot:'빅스텝',d3_lv:'명품 거리',d2_lun:'점심 간식',d2_vc:'빌런콘 미니언',d1_cv:'로손',d2_law:'로손'};
 const rawT=a=>a.ti.replace(/^(점심|저녁|간식|단팥죽)\s*:\s*/,'').replace(/\s*\(.*?\)/g,'').split(' · ')[0].split(' → ').pop().slice(0,18),short=a=>MPN[a.gid]||rawT(a),mpN=a=>a.at==='HOTEL'?'숙소':short(a);
 const bbox=(L,p=0)=>L.reduce((b,q)=>[Math.min(b[0],q[0]-p),Math.min(b[1],q[1]-p),Math.max(b[2],q[0]+p),Math.max(b[3],q[1]+p)],[1e9,1e9,-1e9,-1e9]);
 const inB=(b,w,p=0)=>b&&w[0]>b[0]-p&&w[0]<b[2]+p&&w[1]>b[1]-p&&w[1]<b[3]+p;

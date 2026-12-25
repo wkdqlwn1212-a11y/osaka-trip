@@ -26,13 +26,13 @@ h=f'''<!DOCTYPE html>
 <div id="n3" hidden><canvas id="n3g"></canvas><canvas id="n3o"></canvas></div>
 <div id="top"><div id="days" role="group" aria-label="날짜"><button data-all="1" aria-pressed="false"><b>전체</b>5일</button>{''.join(f'<button data-day="{i}" aria-pressed="false"><b>{a}</b>{b}</button>' for i,(a,b) in enumerate([('1/5','화'),('1/6','수'),('1/7','목'),('1/8','금'),('1/9','토')]))}</div><div id="ar" role="group" aria-label="동네" hidden></div></div>
 <div id="ln" hidden></div><div id="pl" hidden></div><div id="g3" role="status" hidden></div>
-<div id="b3" hidden><button data-n3="nup" id="cp3" aria-label="북쪽을 위로" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5l6.5 15h-13z" fill="#e0312b"/><path d="M20 35l6.5-15h-13z" fill="#9aa7b4"/></svg></button><button data-n3="all" aria-label="길 전체 보기" aria-pressed="false"><svg class="i"><use href="#i-wide"/></svg></button><button data-n3="ask" aria-label="도움"><svg class="i"><use href="#i-help"/></svg></button><button data-n3="me" class="me" aria-label="내 자리로"><svg class="i"><use href="#i-gps"/></svg></button></div>
+<div id="b3" hidden><button data-n3="nup" id="cp3" aria-label="북쪽을 위로" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5l6.5 15h-13z" fill="#e0312b"/><path d="M20 35l6.5-15h-13z" fill="#9aa7b4"/></svg></button><button data-n3="all" aria-label="길 전체 보기" aria-pressed="false"><svg class="i"><use href="#i-wide"/></svg></button><button data-fmo="1" aria-label="가족에게 할 말"><svg class="i"><use href="#i-say"/></svg></button><button data-n3="ask" aria-label="도움"><svg class="i"><use href="#i-help"/></svg></button><button data-n3="me" class="me" aria-label="내 자리로"><svg class="i"><use href="#i-gps"/></svg></button></div>
 <div id="nt3" role="status" hidden></div><div id="w3" hidden></div><div id="dm" hidden></div>
 <button id="mini" aria-label="하루 전체 보기"><canvas></canvas></button>
 <button id="cl" hidden></button>
 <div id="fab"><button id="tbl" hidden>표</button><button id="gp" aria-label="내 위치" aria-pressed="false"><svg class="i"><use href="#i-gps"/></svg></button><button id="zi" aria-label="크게"><span style="font-size:24px;line-height:1">+</span></button><button id="zo" aria-label="작게"><span style="font-size:24px;line-height:1">−</span></button><a href="./" aria-label="3D 앱">3D</a></div>
 <button id="back" hidden><svg class="i"><use href="#i-follow"/></svg>일정 위치로</button>
-<div id="hd" hidden></div><div id="cap" hidden><button id="cpp"></button><span id="cpt" hidden></span><button id="cpg" aria-label="내 위치"><svg class="i"><use href="#i-gps"/></svg></button></div>
+<div id="hd" hidden></div><div id="cap" hidden><button id="cpp"></button><button id="cpb" hidden><svg class="i"><use href="#i-say"/></svg><b>브리핑</b></button><span id="cpt" hidden></span><button id="cpg" aria-label="내 위치"><svg class="i"><use href="#i-gps"/></svg></button></div>
 <div id="tip" hidden></div><div id="msg" role="status" hidden></div>
 <section id="sh" aria-label="일정과 안내"><div id="gr"><i></i></div><div id="ph" hidden></div><div id="nv" hidden></div><div id="pk"></div><div id="p3" hidden></div><div id="ct" hidden></div></section>
 <nav id="tb">{''.join(f'<button data-tab="{k}" aria-pressed="false"><svg class="i"><use href="#i-{i}"/></svg>{n}</button>' for k,i,n in [('now','now','안내'),('day','list','일정'),('place','find','찾기'),('help','help','도움')])}</nav>
@@ -48,6 +48,7 @@ const TV='{TV}',AV='__AV__';
 {R('n3.js')}
 {R('live.js')}
 {R('ui3.js')}
+{R('bf.js')}
 boot();
 </script>
 </body>
