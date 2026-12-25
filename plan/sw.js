@@ -1,5 +1,5 @@
 /* 2D 지도를 인터넷 없이 쓰게 해 주는 파일이에요. 3D 앱 파일은 건드리지 않아요. */
-const C='osk-2d-7d278fd7',T='osk-2d-tile-2398ff44';
+const C='osk-2d-425347eb',T='osk-2d-tile-2398ff44';
 const SHELL=['map2d.html','data/guide.json','data/hl.json','data/turns.json','data/plans.json','data/routes.json','data/m2/base.json'];
 const base=new URL('./',self.location).pathname;
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
