@@ -76,7 +76,7 @@ function rtGo(r,o={}){const m=r.endsWith('~'),q=m?r.slice(0,-1):r;let[a,b,c,c4]=
  if(G.st.k.some(k=>k.k===a))return go(()=>{setTab('place','shop');openKat(a,o.z)});
  if(/^in-/.test(a)&&G.in.some(k=>k.k===a))return go(()=>openIn(a));
  if(/^(find|eat|shop|in|near|fam)$/.test(a))return go(()=>{if(a==='shop')kat='plan';setTab('place',a==='find'?'':a)});
- if(a==='z'&&znQ(b)){const s=c!=null?+c:-1,sm=tab==='place'&&seg==='zone'&&!INS&&zk===b&&s>=0&&!o.back,r=go(()=>{if(!o.back||zk!==b){zs=s;zo=s>=0&&c4!=null?s+'-'+c4:'';zf='';}zk=b;setTab('place','zone')});/* 같은 동네 안에서 다른 구역으로 갈 때도 글과 지도가 그 자리로 가요 */if(sm)setTimeout(()=>{if(!foTo(zo?'y|'+zo:'z|'+s))znFly()},70);return r}
+ if(a==='z'&&znQ(b)){const s=c!=null?+c:-1,sm=tab==='place'&&seg==='zone'&&!INS&&zk===b&&s>=0&&!o.back,r=go(()=>{if(!o.back||zk!==b){zs=s;zo=s>=0&&c4!=null?s+'-'+c4:'';zf='';}zk=b;setTab('place','zone')});/* 같은 동네 안에서 다른 구역으로 갈 때도 글과 지도가 그 자리로 가요 */if(sm)setTimeout(()=>{if(!foTo(zo?'y|'+zo:'z|'+s))znFly()},70);else if(s<0&&(znQ(b)||{}).ov&&!o.back)setTimeout(()=>{$('#ct').scrollTop=0;znFly()},90);return r}
  if(ZN[a]){toDay(0);setSnap('peek');fly(ZN[a],{now:1});hand();return true}return false}
 /* ---- 장소 쪽 열기 ---- */
 function opP(k,t,o={}){const q=plG(k);if(tab==='now')document.body.classList.remove('up3');ALL=false;vf='';oc='';INS=null;hpG='';txi=-1;navStop();untip();tab='day';day=q.d;pgP=k;pgT=t&&tbH(q.p,t)?t:'o';pgI=o.io||'';pgG=o.g||(pgT==='o'?sx0(q):'');sel=-1;open=-1;lvl=0;follow=true;opP.f=!!o.g;$('#back').hidden=true;if(pgI){const g=q.p.T[pgT][+pgI.split('-')[0]];if(g)GOF[k+pgT+pgI.split('-')[0]]=1}if(o.gi)GOF[k+pgT+o.gi]=2;

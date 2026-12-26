@@ -1,0 +1,132 @@
+# 구역 모양을 실제 길 · 강 · 산 경계로 깎기 → shape.json   (python3 shape.py. zone_d.py · over_d.py 의 자리가 바뀌면 다시)
+import json,math,pickle,os
+from shapely.geometry import LineString,Polygon,Point,MultiPoint,box
+from shapely.ops import unary_union,polygonize
+from shapely.strtree import STRtree
+from shapely.prepared import prep
+M2='/home/claude/osaka-trip/plan/data/m2/';A64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';AI={c:i for i,c in enumerate(A64)}
+def dc(s):
+  o=[];v=sh=0
+  for c in s:
+    b=AI[c];v|=(b&31)<<sh
+    if b&32:sh+=5
+    else:o.append((v>>1) if not v&1 else -((v+1)>>1));v=sh=0
+  return o
+def geo(s,u=1):
+  a=dc(s or '');i=0;R=[]
+  while i<len(a):
+    n=a[i];i+=1;x=z=0;p=[]
+    for _ in range(n):x+=a[i];z+=a[i+1];i+=2;p.append((x*u,z*u))
+    R.append(p)
+  return R
+B=json.load(open(M2+'base.json'))
+GR=[pickle.load(open(f,'rb')) for f in('g_ky_.pkl','g_os_.pkl')]
+MAIN={'motorway','trunk','primary','secondary','tertiary','trunk_link','primary_link','secondary_link'}
+def poly(P):
+  o=[]
+  for p in P:
+    if len(p)>3:
+      q=Polygon(p).buffer(0)
+      if q.area>0:o.append(q)
+  return o
+def mid(bb):
+  o=[]
+  for a in range(math.floor(bb[0]/8000),math.floor(bb[2]/8000)+1):
+    for b in range(math.floor(bb[1]/8000),math.floor(bb[3]/8000)+1):
+      f=f'{M2}m{a}_{b}.json'
+      if os.path.exists(f):o.append(json.load(open(f)))
+  return o
+WB=poly(geo(B['w'],2));MT=unary_union(poly(geo(B['mt'],2)));SEA=unary_union(poly(geo(B['sea'],2)))
+def lines(bb,fine):
+  X=box(*bb);L=[]
+  for N,A,W,sig,C in GR:
+    seen=set()
+    for G in (A,C):
+      for n,es in G.items():
+        p=N.get(n)
+        if p is None or not(bb[0]<p[0]<bb[2] and bb[1]<p[1]<bb[3]):continue
+        for m,l,w in es:
+          if m not in N or (m,n) in seen:continue
+          h=W[w][0]
+          if fine and h in('steps','corridor','footway','path') and not W[w][1] or not fine and h not in MAIN or W[w][4]:continue
+          seen.add((n,m));L.append(LineString([p,N[m]]))
+  if not fine:
+    for j in mid(bb):
+      for k in('r2','r3'):L+=[LineString(p) for p in geo(j.get(k)) if len(p)>1]
+    L+=[LineString(p) for p in geo(B['r1'],2) if len(p)>1]
+  WA=[w for w in WB if w.intersects(X) and w.area>6000]
+  for j in mid(bb):WA+=[w for w in poly(geo(j.get('w'))) if w.intersects(X) and w.area>3000]
+  WA=unary_union(WA) if WA else Polygon()
+  L=[l for l in L if l.intersects(X)]
+  return L,WA
+def big(g,mn):
+  G=[q for q in(g.geoms if hasattr(g,'geoms') else [g]) if q.geom_type=='Polygon' and q.area>mn]
+  return sorted(G,key=lambda q:-q.area)
+def tidy(g,r,t,mn,keep=3):
+  g=g.buffer(r,join_style=2).buffer(-2*r,join_style=2).buffer(r,join_style=2).simplify(t)
+  o=[]
+  for q in big(g,mn)[:keep]:
+    q=Polygon(q.exterior);o.append([round(c) for p in list(q.exterior.coords)[:-1] for c in p])
+  return o
+def over(q):
+  """도시 하나: 길 덩어리마다 가장 가까운 구역에 넣고 합쳐요"""
+  Z=[(i,s) for i,s in enumerate(q['s'])];out={}
+  near=[(i,s) for i,s in Z if len(s)<=6 or not s[6]];far=[(i,s) for i,s in Z if (i,s) not in near]
+  def run(ZZ,lim,fine=0):
+    P={i:[Point(*XZ(v[4],v[5])) for v in s[5]] for i,s in ZZ}
+    xs=[p.x for V in P.values() for p in V];zs=[p.y for V in P.values() for p in V];bb=(min(xs)-1500,min(zs)-1500,max(xs)+1500,max(zs)+1500)
+    L,WA=lines(bb,fine);tk=unary_union(list(out.values())) if out else None;Bk=list(polygonize(unary_union(L+[box(*bb).exterior]+([WA.boundary] if not WA.is_empty else []))))
+    H={}
+    for i,V in P.items():
+      l=LIM.get((q['k'],i),lim);H[i]=(V,l,MultiPoint(V).convex_hull.buffer(l*.55).union(unary_union([p.buffer(l) for p in V])))
+    G={i:[] for i in H}
+    for b in Bk:
+      c=b.representative_point();wet=not WA.is_empty and WA.contains(c) and b.area<9e5
+      if wet:continue
+      if tk is not None and b.intersection(tk).area>.5*b.area:continue
+      D=sorted((min(b.distance(p) for p in V)*.6+min(c.distance(p) for p in V)*.4,i) for i,(V,l,h) in H.items())
+      for d,i in D[:2]:
+        h=H[i][2]
+        if b.intersection(h).area>(.5 if fine else .36)*b.area:G[i].append(b);break
+        if any(b.contains(p) for p in H[i][0]):G[i].append(b.intersection(h));break
+    for i,g in G.items():
+      if not g:print('빈 구역',q['k'],i,q['s'][i][0]);continue
+      u=unary_union(g).buffer(14).buffer(-14).difference(SEA)
+      if tk is not None:u=u.difference(tk)
+      m=unary_union([p.buffer(330) for p in H[i][0]]);u=u.difference(MT.difference(m))
+      if (q['k'],i) in RIV:# 강은 물 모양 그대로
+        a=box(*RIV[(q['k'],i)]);u=u.union(WA.intersection(a))
+      out[i]=u
+  FINE=dict(ok=(0,1,2,3,4),oo=(0,1,2,3));LIM={('ok',0):260,('ok',1):380,('ok',2):330,('ok',3):430,('ok',4):420,('oo',0):420,('oo',1):380,('oo',2):380,('oo',3):380,('oo',6):600,('oo',5):700,('oo',8):750}
+  RIV={('ok',0):(24300,-37900,25100,-36000)}
+  F=FINE[q['k']];run([z for z in near if z[0] in F],420,1);run([z for z in near if z[0] not in F],820)
+  for z in far:run([z],900)
+  done=[]
+  for i in sorted(out,key=lambda i:0 if (q['k'],i) in RIV else 1):
+    g=out[i]
+    for d in done:g=g.difference(d)
+    done.append(g);out[i]=g
+  return {i:tidy(g,10,9,9000) for i,g in out.items()}
+def zones(q,R):
+  """작은 구역: 네모 안의 길 덩어리들"""
+  Q=[(i,[Polygon(p) for p in s['p']]) for i,s in enumerate(q['s']) if s.get('p')]
+  if not Q:return {}
+  A=unary_union([p for _,V in Q for p in V]);bb=A.bounds;bb=(bb[0]-150,bb[1]-150,bb[2]+150,bb[3]+150)
+  if (bb[2]-bb[0])*(bb[3]-bb[1])>4e7:return {}
+  L,WA=lines(bb,1);Bk=list(polygonize(unary_union(L+([WA.boundary] if not WA.is_empty else []))));o={}
+  U={i:unary_union(V) for i,V in Q};G={i:[] for i in U};order={i:n for n,(i,_) in enumerate(Q)}
+  for b in Bk:
+    D=sorted(((-b.intersection(u).area/b.area,order[i],i) for i,u in U.items() if u.intersects(b)))
+    if D and D[0][0]<-.5:G[D[0][2]].append(b)
+  for i,g in G.items():
+    u=unary_union(g).buffer(9).buffer(-9) if g else Polygon();c=u.area/U[i].area
+    if c<.45:# 길 자료가 성기면(놀이공원 · 성 · 절 안) 네모와 섞어요
+      u=u.union(U[i])
+    k=tidy(u,4,3,500)
+    if k:o[i]=k
+  return o
+if __name__=='__main__':
+  import over_d,zone_d;from over_d import XZ
+  o={q['k']:over(q) for q in over_d.O}
+  for q in zone_d.Z:o[q['k']]=zones(q,0)
+  json.dump(o,open('shape.json','w'),separators=(',',':'));print({k:(len(v),sum(len(p)//2 for V in v.values() for p in V)) for k,v in o.items()},os.path.getsize('shape.json')//1024,'KB')

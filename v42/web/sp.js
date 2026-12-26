@@ -6,7 +6,7 @@ const spP=()=>innerHeight>=480&&(tab==='day'?!vf:tab==='place'&&(!!INS||/^(eat|s
 const spO=()=>MOB2()&&snap==='half'&&!nav&&!on3()&&spP(),BS=()=>MOB2()?spP()?BMd:'full':snap;
 /* 글과 지도가 함께 보이는 화면: 휴대폰은 위아래로 나눴을 때, 큰 화면은 늘 */
 const foO=()=>spO()||!MOB2()&&!nav&&!on3()&&spP();
-const mapH=()=>Math.round(Math.max(208,Math.min(372,innerHeight*.4)))+sat();
+const znOv=()=>tab==='place'&&seg==='zone'&&!INS&&(znQ(zk)||{}).ov&&zs<0,mapH=()=>Math.round(znOv()?Math.min(560,innerHeight*.62):Math.max(208,Math.min(372,innerHeight*.4)))+sat();
 /* 지도 그림판도 보이는 만큼만: 휴대폰이 덜 바빠서 더 매끄러워요 */
 function spH(){return spO()&&!DRG?mapH()+8:innerHeight}
 function sizeH(){const h=spH();if(h===H)return;const q=(h-H)/2;H=h;cv.height=Math.round(H*D);cv.style.height=H+'px';V.z+=q/V.s;if(an&&an.f){const f=an.f;an.f=k=>{const p=f(k);return p&&[p[0],p[1]+q/p[2],p[2]]};if(an.z1!=null)an.z1+=q/an.s1}if(hop)hop.z+=q/hop.s;far.old=1;dirty()}
