@@ -188,14 +188,14 @@ UID:osk8-2150@osaka-trip
 DTSTAMP:20261223T000000Z
 DTSTART:20270108T125000Z
 DTEND:20270108T131000Z
-SUMMARY:내일 아침 택시 2대 예약하기
-DESCRIPTION:앱 GO에서 1월 9일 6시 55분\, 2대. 캐리어도 다 
- 싸요.\nhttps://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#n
- ow
+SUMMARY:내일 아침 택시 2대 확인하기
+DESCRIPTION:앱 GO에서 1월 9일 6시 55분\, 아들 둘이 한 대씩.
+  캐리어도 다 싸요.\nhttps://wkdqlwn1212-a11y.github.io/osaka-trip
+ /plan/map2d.html#now
 URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:내일 아침 택시 2대 예약하기
+DESCRIPTION:내일 아침 택시 2대 확인하기
 TRIGGER:-PT0M
 END:VALARM
 END:VEVENT
