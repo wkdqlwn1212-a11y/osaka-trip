@@ -1,0 +1,965 @@
+[
+{
+"id": "st.p[9]",
+"n": "돈키호테 도톤보리점 (관람차)",
+"s": "맞음",
+"src": "https://www.donki.com/store/shop_list.php?pref=28"
+},
+{
+"id": "st.p[10]",
+"n": "돈키호테 도톤보리 미도스지점",
+"s": "맞음",
+"src": "https://www.donki.com/store/shop_list.php?pref=28"
+},
+{
+"id": "st.p[128]",
+"n": "디자인 포켓",
+"s": "맞음",
+"src": "https://www.designpocket.net/",
+"note": "공식: 쉬는 날 없이 10:00~18:00, 19:30까지 여는 날은 그때그때 달라요"
+},
+{
+"id": "zn[2].s[2].v[0]",
+"n": "와하 가미가타",
+"s": "맞음",
+"src": "https://wahha-kamigata.jp/",
+"note": "돈키호테와 같은 건물 7층. 1/4부터 다시 열어요"
+},
+{
+"id": "zn[2].s[3].v[2]",
+"n": "야마카 도기",
+"s": "맞음",
+"src": "https://www.doguyasuji.or.jp/shop/yamakatouki/"
+},
+{
+"id": "zn[2].s[3].v[3]",
+"n": "오사카 칠기",
+"s": "맞음",
+"src": "https://www.doguyasuji.or.jp/shop/osakashikki/"
+},
+{
+"id": "zn[2].s[3].v[4]",
+"n": "가와니시 주방",
+"s": "맞음",
+"src": "https://www.doguyasuji.or.jp/shop/kawanishichubo/",
+"note": "1/4부터 열어요"
+},
+{
+"id": "st.p[20]",
+"n": "다이소 에비스바시",
+"s": "맞음",
+"src": "https://www.daiso-sangyo.co.jp/shop/result?keyword=難波",
+"note": "공식 이름 DAISO なんば戎橋店, 1층, 10:00~23:00. 1/4부터 평소 시각"
+},
+{
+"id": "st.p[19]",
+"n": "다이소 신사이바시",
+"s": "고침",
+"field": "text",
+"now": "1층부터 3층까지 커요",
+"new": "3층 한 층이에요. 10:00~22:00",
+"src": "https://www.daiso-sangyo.co.jp/shop/result?keyword=心斎橋",
+"note": "공식 주소가 心斎橋筋2-2-19 3階예요. 1층은 쓰루하 드럭. 121번(다이소 3층)과 같은 가게"
+},
+{
+"id": "st.p[121]",
+"n": "다이소",
+"s": "맞음",
+"src": "https://www.daiso-sangyo.co.jp/shop/result?keyword=心斎橋"
+},
+{
+"id": "zn[2].s[3].v[5]",
+"n": "다이소 난바센니치마에",
+"s": "없어짐",
+"src": "https://www.daiso-sangyo.co.jp/shop/result?keyword=千日前",
+"note": "다이소 공식 가게 찾기에 난바 센니치마에 가게가 없어요. 가장 가까운 곳은 DAISO なんばなんさん通店(難波中2-2-17, 09:00~21:30)"
+},
+{
+"id": "st.p[164]",
+"n": "스탠더드 프로덕츠",
+"s": "맞음",
+"src": "https://www.daiso-sangyo.co.jp/shop/result?keyword=難波",
+"note": "난바 파크스 1층 10:00~21:00"
+},
+{
+"id": "st.p[163]",
+"n": "플레이 박스 (꼼데가르송)",
+"s": "맞음",
+"src": "https://www.comme-des-garcons.com/stores/index.html",
+"note": "なんばパークス Play Box 2층"
+},
+{
+"id": "st.p[321]",
+"n": "미니스톱",
+"s": "없어짐",
+"src": "https://map.ministop.co.jp/大阪府/大阪市/",
+"note": "미니스톱 공식 목록의 오사카시 22곳에 니시신사이바시가 없어요"
+},
+{
+"id": "st.p[186]",
+"n": "타코야키 (문어가 삐져나온 것)",
+"s": "고침",
+"field": "hours",
+"now": "속이 아주 묽고 화이트와인 향이 나요. 저녁에는 30분 넘게 줄을 서요. 12:00~22:30",
+"new": "속이 아주 묽고 화이트와인 향이 나요. 저녁에는 30분 넘게 줄을 서요. 평일 10:30~21:30 (앉아 먹기는 11:00~20:30)",
+"src": "https://dotonbori-kukuru.com/",
+"note": "1/7 목 기준 본점(道頓堀1-10-5). 토·일은 21:45까지. 1/4부터 평소 시각"
+},
+{
+"id": "st.p[200]",
+"n": "타코센 (새우과자 + 타코야키)",
+"s": "고침",
+"field": "hours",
+"now": "한 손에 들고 먹어요. 11:00~21:00",
+"new": "한 손에 들고 먹어요. 10:30~21:00",
+"src": "https://takoyaki-wanaka.com/tenpo-dotonbori.html"
+},
+{
+"id": "st.p[205]",
+"n": "타코야키",
+"s": "맞음",
+"src": "https://takoyaki-wanaka.com/tenpo-sennichimae.html",
+"note": "평일 10:30~21:00, 토·일·공휴일 09:30~21:00"
+},
+{
+"id": "st.p[201]",
+"n": "꼬치튀김",
+"s": "맞음",
+"src": "https://www.kushikatu-daruma.com/location/doutonbori",
+"note": "평일 11:00~22:30, 주문 22:00까지"
+},
+{
+"id": "st.p[204]",
+"n": "단팥죽 3.58",
+"s": "맞음",
+"src": "https://store.srsholdings.com/detail/0662116455/",
+"note": "10:00~22:00, 1/1부터 평소대로"
+},
+{
+"id": "st.p[199]",
+"n": "소고기 커틀릿 (한 입 크기)",
+"s": "맞음",
+"src": "https://www.harijyu.co.jp/shop-info/category/doutonbori/",
+"note": "저녁 주문은 20:00까지. 화요일은 쉬어요(1/7은 목요일)"
+},
+{
+"id": "st.p[198]",
+"n": "에그타르트",
+"s": "맞음",
+"src": "https://eggtart.jp/shop/",
+"note": "道頓堀1-7-5, 7월 3일 옮김, 11:00~21:00"
+},
+{
+"id": "st.p[209]",
+"n": "소룡포 (얇은 피에 육즙 가득)",
+"s": "맞음",
+"src": "https://d.rt-c.co.jp/namba/",
+"note": "11:00~22:00, 주문 21:00까지, 전석 금연, 예약 안 받아요"
+},
+{
+"id": "st.p[187]",
+"n": "타코야키 (튀김 부스러기를 얹은 것)",
+"s": "고침",
+"field": "ja",
+"now": "たこ焼十八番 道頓堀店",
+"new": "たこ焼十八番 SONS-DOHTONBORI",
+"src": "https://d-sons18.co.jp/free/shop_sonsdohtonbori",
+"note": "공식에 도톤보리 가게는 이 이름으로만 있어요(道頓堀1-8-26). 11:00~22:00, 쉬는 날 없음"
+},
+{
+"id": "st.p[125]",
+"n": "리쿠로 아저씨 치즈케이크",
+"s": "맞음",
+"src": "https://www.rikuro.co.jp/shoplist/",
+"note": "1층 09:00~20:00. 마루이 1층에도 새 가게(11:00~20:00)"
+},
+{
+"id": "st.p[206]",
+"n": "치즈케이크 한 판 · 사과 파이",
+"s": "맞음",
+"src": "https://www.rikuro.co.jp/shoplist/"
+},
+{
+"id": "st.p[360]",
+"n": "쓰루하 드럭",
+"s": "맞음",
+"src": "https://shop.tsuruha-g.com/osaka/osakashi",
+"note": "ツルハドラッグ なんさん通り店, 難波中2-2-18"
+},
+{
+"id": "st.p[21]",
+"n": "3코인스 (난바워크)",
+"s": "맞음",
+"src": "https://walk.osaka-chikagai.jp/floor",
+"note": "二番街, 1/3부터 평소 시각(10:00~21:00)"
+},
+{
+"id": "st.p[28]",
+"n": "구제후쿠 · 주피터 (난바워크)",
+"s": "맞음",
+"src": "https://walk.osaka-chikagai.jp/floor",
+"note": "둘 다 二番街에 있어요. 식품은 10:00~21:00"
+},
+{
+"id": "zn[2].s[0].v[10]",
+"n": "난바 워크",
+"s": "맞음",
+"src": "https://walk.osaka-chikagai.jp/important",
+"note": "1/3부터 평소대로 10:00~21:00(식당 22:00)"
+},
+{
+"id": "zn[2].s[5].v[2]",
+"n": "타이토 스테이션",
+"s": "맞음",
+"src": "https://www.nippombashi.jp/shoplist.php"
+},
+{
+"id": "zn[2].s[5].v[5]",
+"n": "옐로 서브마린",
+"s": "맞음",
+"src": "https://www.nippombashi.jp/shoplist.php",
+"note": "なんば本店"
+},
+{
+"id": "zn[2].s[5].v[7]",
+"n": "게이머즈",
+"s": "맞음",
+"src": "https://www.nippombashi.jp/shoplist.php",
+"note": "日本橋3-8-16"
+},
+{
+"id": "zn[2].s[5].v[8]",
+"n": "드래곤스타",
+"s": "맞음",
+"src": "https://www.nippombashi.jp/shoplist.php",
+"note": "이 동네에 네 곳쯤 있어요"
+},
+{
+"id": "zn[2].s[5].v[10]",
+"n": "보크스",
+"s": "맞음",
+"src": "https://www.nippombashi.jp/shoplist.php",
+"note": "공식 이름 ボークス大阪SR"
+},
+{
+"id": "zn[2].s[5].v[11]",
+"n": "애니메이트",
+"s": "맞음",
+"src": "https://www.animate.co.jp/shop/nipponbashi/",
+"note": "평일 11:00~20:00, 쉬는 날 없음"
+},
+{
+"id": "zn[2].s[5].v[13]",
+"n": "카드라보",
+"s": "맞음",
+"src": "https://www.c-labo.jp/shop/"
+},
+{
+"id": "zn[2].s[5].v[15]",
+"n": "만다라케",
+"s": "맞음",
+"src": "https://www.mandarake.co.jp/dir/gcs/",
+"note": "12:00~20:00"
+},
+{
+"id": "zn[2].s[5].v[16]",
+"n": "조신 슈퍼키즈랜드",
+"s": "맞음",
+"src": "https://www.nippombashi.jp/shoplist.php"
+},
+{
+"id": "zn[2].s[5].v[17]",
+"n": "이오시스",
+"s": "맞음",
+"src": "https://iosys.co.jp/shop"
+},
+{
+"id": "zn[2].s[5].v[0]",
+"n": "오타로드",
+"s": "맞음",
+"src": "https://www.nippombashi.jp/",
+"note": "공식 이름 日本橋筋西通商店会(オタロード)"
+},
+{
+"id": "st.p[320]",
+"n": "세븐일레븐",
+"s": "맞음",
+"field": "hours",
+"now": null,
+"new": "24시간",
+"src": "https://location.sevenbank.co.jp/sevenbank/spot/detail?code=0000032684",
+"note": "빈칸 채우기. 공식 이름 御堂筋三ツ寺店"
+},
+{
+"id": "st.p[329]",
+"n": "세븐일레븐",
+"s": "맞음",
+"field": "hours",
+"now": null,
+"new": "24시간",
+"src": "https://location.sevenbank.co.jp/sevenbank/spot/detail?code=0000023165",
+"note": "빈칸 채우기. 1/7 밤에 들르는 곳. 공식 이름 難波千日前店, 難波千日前7-19"
+},
+{
+"id": "st.p[374]",
+"n": "세븐일레븐 ATM",
+"s": "맞음",
+"src": "https://location.sevenbank.co.jp/sevenbank/spot/detail?code=0000032684",
+"note": "24시간"
+},
+{
+"id": "st.p[376]",
+"n": "세븐일레븐 ATM",
+"s": "맞음",
+"src": "https://location.sevenbank.co.jp/sevenbank/spot/detail?code=0000023165",
+"note": "24시간"
+},
+{
+"id": "st.p[377]",
+"n": "세븐일레븐 ATM",
+"s": "맞음",
+"src": "https://location.sevenbank.co.jp/sevenbank/spot/detail?code=0000018651",
+"note": "大阪宗右衛門町店, 24시간"
+},
+{
+"id": "st.p[375]",
+"n": "세븐일레븐 ATM",
+"s": "맞음",
+"field": "hours",
+"now": null,
+"new": "06:00~23:00",
+"src": "https://location.sevenbank.co.jp/sevenbank/spot/detail?code=0000002009",
+"note": "빈칸 채우기. 난바 워크 안에 여덟 대"
+},
+{
+"id": "st.p[325]",
+"n": "패밀리마트",
+"s": "맞음",
+"field": "hours",
+"now": null,
+"new": "24시간",
+"src": "https://pkg.navitime.co.jp/enet/spot/detail?code=EN-180992",
+"note": "빈칸 채우기. 1/8 밤 미쓰루 앞. 道頓堀店, 道頓堀1-5-8. 24시간은 안에 있는 ATM 시각으로 확인"
+},
+{
+"id": "st.p[323]",
+"n": "패밀리마트",
+"s": "맞음",
+"src": "https://pkg.navitime.co.jp/enet/spot/detail?code=EN-182072",
+"note": "戎橋店, 道頓堀1-9-1"
+},
+{
+"id": "zn[2].s[5].v[1]",
+"n": "남코",
+"s": "고침",
+"field": "ja",
+"now": "namco なんば店",
+"new": "namco大阪日本橋店",
+"src": "https://bandainamco-am.co.jp/game_center/loc/nipponbashi/",
+"note": "공식에는 이 이름이에요. 難波中2-1-17 コスモビル 1~3층"
+},
+{
+"id": "st.p[7]",
+"n": "마쓰모토키요시 신사이바시점",
+"s": "고침",
+"field": "hours",
+"now": "10:00~21:30",
+"new": "10:00~23:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/3ohdfvxeg/ja",
+"note": "에비스바시 바로 북쪽은 AG빌딩점이에요(心斎橋筋2-5-1). 상점가 공식 시각"
+},
+{
+"id": "st.p[7]",
+"n": "마쓰모토키요시 신사이바시점",
+"s": "고침",
+"field": "n",
+"now": "마쓰모토키요시 신사이바시점",
+"new": "마쓰모토키요시 AG빌딩점",
+"src": "https://www.shinsaibashi.or.jp/stores/show/3ohdfvxeg/ja",
+"note": "\"신사이바시점\"은 다른 가게(心斎橋筋2-1-21)예요"
+},
+{
+"id": "st.p[113]",
+"n": "유니클로 · GU",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/348/ja",
+"note": "11:00~21:00, 유니클로와 GU 모두 2-1-17"
+},
+{
+"id": "st.p[114]",
+"n": "아디다스",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/227/ja",
+"note": "11:00~21:00"
+},
+{
+"id": "st.p[115]",
+"n": "아트모스",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/243/ja",
+"note": "10:30~20:30"
+},
+{
+"id": "st.p[116]",
+"n": "FR2",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/z_56qj_t143m/ja"
+},
+{
+"id": "st.p[117]",
+"n": "시플라플러스 (뽑기)",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/334/ja",
+"note": "10:00~23:00"
+},
+{
+"id": "st.p[118]",
+"n": "위고",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/001/ja",
+"note": "ShinsaibashiGATE 4~5층, 10:00~22:00"
+},
+{
+"id": "st.p[120]",
+"n": "벤스 쿠키",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/1iy_4kblq2_f/ja"
+},
+{
+"id": "st.p[355]",
+"n": "선드럭",
+"s": "맞음",
+"field": "hours",
+"now": null,
+"new": "09:00~23:00",
+"src": "https://www.sundrug.co.jp/news/newyearhours2027-2",
+"note": "빈칸 채우기. 心斎橋中央店, 心斎橋筋2-8-5"
+},
+{
+"id": "st.p[122]",
+"n": "오니츠카 타이거 난바점",
+"s": "맞음",
+"field": "hours",
+"now": null,
+"new": "11:00~20:00",
+"src": "https://www.onitsukatiger.com/jp/magazine/shoplocation/namba-2/",
+"note": "빈칸 채우기. 道頓堀1-8-14. 20시에 닫으니 저녁 먹기 전에 들러야 해요"
+},
+{
+"id": "st.p[123]",
+"n": "이치비리안 도톤보리점",
+"s": "맞음",
+"field": "hours",
+"now": null,
+"new": "10:00~22:00",
+"src": "https://nakaza-cuidaore.com/shop/ichibirian/",
+"note": "빈칸 채우기. 구이다오레 빌딩 1층"
+},
+{
+"id": "st.p[190]",
+"n": "믹스주스 · 사탕 과일",
+"s": "고침",
+"field": "hours",
+"now": "오사카 사람들이 마시는 과일우유 맛 주스예요. 10:00~22:00",
+"new": "오사카 사람들이 마시는 과일우유 맛 주스예요. 10:00~20:00",
+"src": "https://nakaza-cuidaore.com/shop/taros-parlor/",
+"note": "22:00까지가 아니에요"
+},
+{
+"id": "st.p[191]",
+"n": "도테야키 (된장에 조린 소힘줄)",
+"s": "고침",
+"field": "hours",
+"now": "달콤한 흰 된장 맛. 꼬치튀김과 같이 오사카 술안주예요. 10:00~22:00",
+"new": "달콤한 흰 된장 맛. 꼬치튀김과 같이 오사카 술안주예요. 10:00~22:30 · 주문 22:00까지",
+"src": "https://www.takohachi.jp/shop/doutonbori/"
+},
+{
+"id": "st.p[203]",
+"n": "타코야키 작은 판",
+"s": "고침",
+"field": "hours",
+"now": "오타코 줄이 길면 여기예요. 10:00~22:00",
+"new": "오타코 줄이 길면 여기예요. 10:00~22:30 · 주문 22:00까지",
+"src": "https://www.takohachi.jp/shop/doutonbori/"
+},
+{
+"id": "st.p[195]",
+"n": "핫케이크 · 커피",
+"s": "고침",
+"field": "hours",
+"now": "백명점 3.65. 1946년에 연 화려한 찻집. 소파에 앉아 쉬어요",
+"new": "백명점 3.65. 1946년에 연 화려한 찻집. 소파에 앉아 쉬어요. 10:00~22:00. 한 달에 세 번쯤 목요일에 쉬어서 1/7에는 닫혀 있을 수 있어요",
+"src": "https://www.junkissa-american.com/access.html",
+"note": "1/7이 목요일이에요. 어느 목요일에 쉬는지는 안 나와요"
+},
+{
+"id": "st.p[196]",
+"n": "커피와 병 푸딩",
+"s": "고침",
+"field": "hours",
+"now": "1934년부터 한 진한 커피. 부모님",
+"new": "1934년부터 한 진한 커피. 부모님. 08:00~23:00",
+"src": "https://marufukucoffeeten.com/store/marufukucoffee-sennichimae/",
+"note": "시각이 비어 있었어요"
+},
+{
+"id": "st.p[193]",
+"n": "용 간판 라멘",
+"s": "맞음",
+"src": "https://kinryuramen.com/",
+"note": "도톤보리점이 공식 목록에 있어요. 24시간인지는 공식에 안 나와요"
+},
+{
+"id": "st.p[183]",
+"n": "게 숯불구이",
+"s": "맞음",
+"src": "https://douraku.co.jp/lacne/api/shop/?area=3",
+"note": "본점 11:00~23:00, 1/4부터 평소대로. 가게 앞 구이 파는 시각은 따로 안 나와요"
+},
+{
+"id": "st.p[208]",
+"n": "551 돼지고기 만두",
+"s": "맞음",
+"src": "https://www.551horai.co.jp/shop/",
+"note": "売店 10:00~21:30. 1/5(화)는 쉬어요. 1/7과 1/8은 열어요"
+},
+{
+"id": "st.p[207]",
+"n": "소룡포 (육즙이 흘러넘치는 만두)",
+"s": "맞음",
+"src": "https://www.551horai.co.jp/shop/",
+"note": "레스토랑 11:00부터, 주문 21:30까지. 1/5(화)는 쉬어요"
+},
+{
+"id": "st.p[210]",
+"n": "오방떡 · 아이스캔디",
+"s": "맞음",
+"field": "hours",
+"now": null,
+"new": "10:30~20:00",
+"src": "https://hokkyoku.jp/company/",
+"note": "빈칸 채우기. 난바 3-8-22. 1/7 밤에는 닫은 뒤예요"
+},
+{
+"id": "st.p[356]",
+"n": "다이코쿠 드럭",
+"s": "맞음",
+"field": "hours",
+"now": null,
+"new": "10:05~22:50",
+"src": "https://daikokudrug.com/store/820/",
+"note": "빈칸 채우기. 北エビス店, 道頓堀1-9-3"
+},
+{
+"id": "st.p[357]",
+"n": "다이코쿠 드럭",
+"s": "맞음",
+"field": "hours",
+"now": null,
+"new": "10:05~23:20",
+"src": "https://daikokudrug.com/store/822/",
+"note": "빈칸 채우기. 道頓堀中央店, 道頓堀1-6-6"
+},
+{
+"id": "st.p[359]",
+"n": "다이코쿠 드럭",
+"s": "맞음",
+"field": "hours",
+"now": null,
+"new": "10:05~22:50",
+"src": "https://daikokudrug.com/store/851/",
+"note": "빈칸 채우기. 1/7 밤 돈키 가까이. 南海通り店, 千日前2-11-14"
+},
+{
+"id": "st.p[129]",
+"n": "다카시마야 지하",
+"s": "맞음",
+"src": "https://location.sevenbank.co.jp/sevenbank/spot/detail?code=0000032958",
+"note": "다카시마야 누리집은 안 열려서, 그 안 세븐은행 ATM 공식 안내(10:00~20:00)로 확인했어요"
+},
+{
+"id": "zn[2].s[4].v[3]",
+"n": "이세야",
+"s": "맞음",
+"src": "https://kuromon-iseya.com/",
+"note": "08:30~18:00, 쉬는 날 없음, 日本橋2-3-4"
+},
+{
+"id": "zn[2].s[4].v[1]",
+"n": "구로몬 산페이",
+"s": "맞음",
+"src": "https://kuromon-sanpei.co.jp/"
+},
+{
+"id": "zn[2].s[4].v[0]",
+"n": "구로몬시장",
+"s": "맞음",
+"src": "https://osaka-info.jp/spot/kuromon-market/",
+"note": "약 580m, 가게 150곳쯤"
+},
+{
+"id": "zn[2].s[0].v[0]",
+"n": "난바 광장",
+"s": "맞음",
+"src": "https://www.namba-hiroba.jp/",
+"note": "2023년 11월에 광장, 2025년 3월에 난산도리 쪽까지 열었어요"
+},
+{
+"id": "zn[2].s[5].v[14]",
+"n": "스루가야",
+"s": "맞음",
+"src": "https://www.nippombashi.jp/shoplist.php",
+"note": "상점가 공식 목록에는 두 곳(大阪日本橋本館, 日本橋乙女館)이에요. '세 곳'은 못 확인"
+},
+{
+"id": "zn[2].s[6].v[1]",
+"n": "OCAT",
+"s": "맞음",
+"src": "https://www.ocat.co.jp/floor/b1/"
+},
+{
+"id": "zn[2].s[1].v[8]",
+"n": "야마다 전기 난바",
+"s": "맞음",
+"src": "https://osaka-info.jp/spot/yamada-denki-labi1-namba/",
+"note": "難波中2-11-35, 10:00~22:00(관광국 안내)"
+},
+{
+"id": "zn[2].s[6].v[3]",
+"n": "미나토마치 리버플레이스",
+"s": "맞음",
+"src": "https://osaka-info.jp/spot/minatomachi-river-place/"
+},
+{
+"id": "zn[2].s[6].v[2]",
+"n": "에디온 아레나",
+"s": "맞음",
+"src": "https://osaka-info.jp/spot/osaka-prefectural-gymnasium/"
+},
+{
+"id": "zn[2].s[1].v[0]",
+"n": "파크스 가든",
+"s": "맞음",
+"src": "https://osaka-info.jp/spot/namba-parks/",
+"note": "파크스 자체 누리집은 막혀 있어서 관광국 안내로 확인"
+},
+{
+"id": "zn[2].s[2].v[3]",
+"n": "우라난바",
+"s": "맞음",
+"src": "https://osaka-info.jp/spot/gastronomy-urananba/"
+},
+{
+"id": "st.p[24]",
+"n": "난바시티 · 난바파크스",
+"s": "맞음",
+"src": "https://osaka-info.jp/spot/namba-city/",
+"note": "난바시티 가게는 11:00~21:00, 난바파크스 가게도 11:00~21:00(관광국 안내). 두 건물 누리집은 막혀 있어요"
+},
+{
+"id": "st.p[22]",
+"n": "세리아 · 무인양품 (난바마루이)",
+"s": "고침",
+"field": "text",
+"now": "세리아는 3층이에요",
+"new": "세리아는 4층이에요. 무인양품은 파르코 7층에 있어요",
+"src": "https://www.0101.co.jp/contents2/shopinfo/085/shop_introduce_list.json",
+"note": "공식 층별 목록: 세리아 4층. 무인양품은 난바마루이 목록에 없어요"
+},
+{
+"id": "st.p[22]",
+"n": "세리아 · 무인양품 (난바마루이)",
+"s": "고침",
+"field": "n",
+"now": "세리아 · 무인양품 (난바마루이)",
+"new": "세리아 (난바마루이 4층)",
+"src": "https://www.0101.co.jp/contents2/shopinfo/085/shop_introduce_list.json",
+"note": "ja도 セリア なんばマルイ로"
+},
+{
+"id": "st.p[126]",
+"n": "빅카메라 난바점",
+"s": "맞음",
+"src": "https://www.biccamera.com/bc/i/shop/shoplist/shop013.jsp",
+"note": "10:00~22:00. 3층 카메라·이어폰, 7층 장난감. 1층 소프맵과 8층 아웃렛은 21:00까지"
+},
+{
+"id": "zn[2].s[1].v[5]",
+"n": "난바 스카이오",
+"s": "맞음",
+"src": "https://www.nankai.co.jp/",
+"note": "난카이 누리집에 그대로 있어요. 건물 누리집은 막혀 있어요"
+},
+{
+"id": "st.p[434]",
+"n": "파출소",
+"s": "맞음",
+"src": "https://www.police.pref.osaka.lg.jp/ochikakunokeisatsusho/keisatsushobetsujoho/8/2/1/16328.html"
+},
+{
+"id": "st.p[435]",
+"n": "파출소",
+"s": "맞음",
+"src": "https://www.police.pref.osaka.lg.jp/ochikakunokeisatsusho/keisatsushobetsujoho/8/2/1/16307.html"
+},
+{
+"id": "st.p[437]",
+"n": "파출소",
+"s": "맞음",
+"src": "https://www.police.pref.osaka.lg.jp/ochikakunokeisatsusho/keisatsushobetsujoho/8/2/1/16320.html"
+},
+{
+"id": "st.p[436]",
+"n": "파출소",
+"s": "고침",
+"field": "ja",
+"now": "南地下街交番",
+"new": "南地下街警ら連絡所",
+"src": "https://www.police.pref.osaka.lg.jp/ochikakunokeisatsusho/keisatsushobetsujoho/8/2/1/index.html",
+"note": "미나미 경찰서 파출소 목록에 없고, 난바 워크 안내에는 경찰 연락소로 나와요. 급하면 道頓堀·千日前 파출소로 가요"
+},
+{
+"id": "st.p[127]",
+"n": "이치비리안 난바점",
+"s": "맞음",
+"src": "https://www.ichibirian.com/",
+"note": "千日前2-11-10, 평일 11:00~20:00, 토·일·공휴일 10:00~21:00. 1/7 저녁 먹고 나면 닫혀 있어요"
+},
+{
+"id": "st.p[119]",
+"n": "스티커 사진",
+"s": "맞음",
+"field": "hours",
+"now": null,
+"new": "10:00~23:00",
+"src": "https://www.puri.furyu.jp/mignon/gm/",
+"note": "빈칸 채우기. Shinsaibashi GATE 7층"
+},
+{
+"id": "st.p[358]",
+"n": "마쓰모토키요시",
+"s": "맞음",
+"src": "https://sennichimae.com/shopping/",
+"note": "マツモトキヨシ 道頓堀千日前店. 센니치마에 상점가 공식 목록에 있어요. 시각은 못 확인"
+},
+{
+"id": "st.p[391]",
+"n": "화장실",
+"s": "맞음",
+"src": "https://sennichimae.com/wp-content/uploads/toiletmap.pdf",
+"note": "太左衛門橋 남쪽 공중화장실. 상점가 공식 지도가 2016년 것이라 지금 쓸 수 있는지는 가서 봐야 해요"
+},
+{
+"id": "st.p[124]",
+"n": "가샤코코 난바",
+"s": "맞음",
+"src": "https://gashacoco.jp/shop-list/",
+"note": "난바 3-5-1 1층, 11:00~21:00"
+},
+{
+"id": "zn[2].s[5].v[6]",
+"n": "슈퍼 포테이토",
+"s": "고침",
+"field": "ja",
+"now": "スーパーポテト レトロ館",
+"new": "スーパーポテト オタロード店",
+"src": "https://www.superpotato.com/shop/otaroad/",
+"note": "공식 가게 목록에 레트로관이라는 이름은 없어요. 日本橋3-8-18 1층, 주말 10:00~20:00"
+},
+{
+"id": "st.p[188]",
+"n": "타코야키 (주꾸미가 통째로)",
+"s": "맞음",
+"src": "https://odoridako.com/",
+"note": "도톤보리점이 공식 목록에 있어요. 시각(11:00~21:00)은 공식에 안 나와요. 파르코에도 있어요"
+},
+{
+"id": "st.p[13]",
+"n": "팝마트 난바",
+"s": "못 확인",
+"src": "https://www.popmart.com/jp",
+"note": "공식 누리집에 가게 주소 목록이 안 나와요"
+},
+{
+"id": "st.p[29]",
+"n": "아르하임 (빵)",
+"s": "못 확인",
+"src": "https://walk.osaka-chikagai.jp/floor",
+"note": "난바 워크 가게 목록에는 없어요. 역 안 가게라서 역 쪽 자료가 따로 필요해요"
+},
+{
+"id": "st.p[182]",
+"n": "명란 빵",
+"s": "못 확인",
+"src": "https://www.shinsaibashi.or.jp/",
+"note": "신사이바시스지 상점가 공식 가게 목록에 이 이름이 없어요. 브랜드 누리집은 안 열려요"
+},
+{
+"id": "st.p[184]",
+"n": "게살 만두 (낮에만)",
+"s": "못 확인",
+"src": "https://douraku.co.jp/lacne/api/shop/?area=3",
+"note": "본점은 그대로 있어요. 게살 만두 파는 시각은 공식에 안 나와요"
+},
+{
+"id": "st.p[185]",
+"n": "교자 한 접시",
+"s": "못 확인",
+"src": "https://www.osaka-ohsho.com/store/",
+"note": "공식 가게 찾기가 화면으로만 열려서 못 봤어요"
+},
+{
+"id": "st.p[189]",
+"n": "타코야키 (강가)",
+"s": "못 확인",
+"src": "https://acchichi.com/",
+"note": "공식 누리집이 안 열려요"
+},
+{
+"id": "st.p[192]",
+"n": "크루아상 30가지",
+"s": "못 확인",
+"src": "",
+"note": "공식 누리집을 못 찾았어요"
+},
+{
+"id": "st.p[194]",
+"n": "크레페 · 홍차",
+"s": "못 확인",
+"src": "",
+"note": "공식 누리집을 못 찾았어요"
+},
+{
+"id": "st.p[197]",
+"n": "치즈 10엔빵",
+"s": "못 확인",
+"src": "",
+"note": "공식 누리집을 못 찾았어요"
+},
+{
+"id": "st.p[202]",
+"n": "타코야키 3.49",
+"s": "못 확인",
+"src": "",
+"note": "공식 누리집을 못 찾았어요"
+},
+{
+"id": "st.p[322]",
+"n": "패밀리마트",
+"s": "못 확인",
+"src": "https://pkg.navitime.co.jp/enet/spot/list?address=27128",
+"note": "편의점 ATM 공식 목록에 이 자리 패밀리마트가 없어요. 유니클로 가까이에서는 心斎橋清水通店(心斎橋筋1-4-10)이 확실해요"
+},
+{
+"id": "st.p[324]",
+"n": "로손",
+"s": "못 확인",
+"src": "https://www.areamarker.com/lawson/top",
+"note": "로손 공식 가게 찾기를 볼 수 없었어요"
+},
+{
+"id": "st.p[326]",
+"n": "로손",
+"s": "못 확인",
+"src": "https://www.areamarker.com/lawson/top",
+"note": "로손 공식 가게 찾기를 볼 수 없었어요. 1/8 밤에는 미쓰루 바로 앞 패밀리마트 道頓堀店이 확실해요"
+},
+{
+"id": "st.p[327]",
+"n": "로손",
+"s": "못 확인",
+"src": "https://www.areamarker.com/lawson/top",
+"note": "로손 공식 가게 찾기를 볼 수 없었어요. 1/7 밤에는 패밀리마트 ナンバプラザホテル店이 확실해요"
+},
+{
+"id": "st.p[392]",
+"n": "화장실",
+"s": "못 확인",
+"src": "https://nannan.osaka-chikagai.jp/floor",
+"note": "이 자리 아래 난난타운 지하 1층에 화장실이 있는 것은 공식 안내에 나와요"
+},
+{
+"id": "st.p[422]",
+"n": "코인로커",
+"s": "못 확인",
+"src": "https://walk.osaka-chikagai.jp/service",
+"note": "길가 로커라 공식 자료가 없어요. 공식으로 확실한 곳은 난바 워크 アートパーク와 フォレストパーク 지하 2층(05:00~23:30, 한 번 300엔)이에요"
+},
+{
+"id": "st.p[423]",
+"n": "코인로커",
+"s": "못 확인",
+"src": "https://walk.osaka-chikagai.jp/service",
+"note": "길가 로커라 공식 자료가 없어요. 공식으로 확실한 곳은 난바 워크 アートパーク와 フォレストパーク 지하 2층(05:00~23:30, 한 번 300엔)이에요"
+},
+{
+"id": "st.p[424]",
+"n": "코인로커",
+"s": "못 확인",
+"src": "https://walk.osaka-chikagai.jp/service",
+"note": "길가 로커라 공식 자료가 없어요. 공식으로 확실한 곳은 난바 워크 アートパーク와 フォレストパーク 지하 2층(05:00~23:30, 한 번 300엔)이에요"
+},
+{
+"id": "zn[2].s[4].v[2]",
+"n": "마루젠 정육점",
+"s": "못 확인",
+"src": "https://kuromon.com/",
+"note": "구로몬시장 누리집이 막혀 있어요"
+},
+{
+"id": "zn[2].s[5].v[4]",
+"n": "빅매직",
+"s": "못 확인",
+"src": "https://www.bigmagic.net/",
+"note": "누리집이 막혀 있어요. 상점가 공식 목록에는 없어요"
+},
+{
+"id": "zn[2].s[5].v[9]",
+"n": "고토부키야",
+"s": "못 확인",
+"src": "https://www.kotobukiya.co.jp/store/",
+"note": "누리집이 막혀 있어요. 상점가 공식 목록에는 없어요"
+},
+{
+"id": "zn[2].s[5].v[12]",
+"n": "라신반",
+"s": "못 확인",
+"src": "https://www.lashinbang.com/store/",
+"note": "누리집이 막혀 있어요. 상점가 공식 목록에는 없어요"
+},
+{
+"id": "zn[2].s[6].v[0]",
+"n": "난바 야사카 신사 (사자 머리)",
+"s": "못 확인",
+"src": "https://nambayasaka.jp/",
+"note": "신사는 그대로 있어요. 여닫는 시각(06:30~17:00)은 공식 누리집에 안 나와요"
+},
+{
+"id": "st.p[436]",
+"n": "파출소",
+"s": "고침",
+"field": "n",
+"now": "파출소",
+"new": "경찰 연락소 (지하)",
+"src": "https://www.police.pref.osaka.lg.jp/ochikakunokeisatsusho/keisatsushobetsujoho/8/2/1/index.html",
+"note": "늘 사람이 있는지는 못 확인했어요"
+},
+{
+"id": "st.p[8]",
+"n": "돈키호테 난바",
+"s": "맞음",
+"src": "https://www.donki.com/store/shop_list.php?pref=28",
+"note": "공식: 난바 센니치마에 12-7, 09:00~04:00, 쉬는 날 없음, 면세 되는 가게. 1월에 일찍 닫는다는 알림은 없어요"
+},
+{
+"id": "st.p[328]",
+"n": "패밀리마트",
+"s": "맞음",
+"field": "hours",
+"now": null,
+"new": "24시간",
+"src": "https://pkg.navitime.co.jp/enet/spot/detail?code=EN-175353",
+"note": "빈칸 채우기. 1/7 밤에 들르는 곳. 공식 이름 ナンバプラザホテル店, 難波千日前1-20. 24시간은 안에 있는 E-net ATM 시각으로 확인"
+}
+]

@@ -222,7 +222,7 @@
 "krw": 159000,
 "who": "mb",
 "star": 0,
-"memo": "가게에 늘 있는 조던이에요. SE가 아닌 것은 세일 때 13,999엔까지 내려가요",
+"memo": "한국과 값이 거의 같아요. 나이키 연말 세일은 1월 3일에 끝나요",
 "where": "조던 매장 · 나이키 신사이바시 3층",
 "pl": "par arc",
 "url": "https://www.nike.com/jp/t/エア-ジョーダン-1-low-se-メンズシューズ-Xv5I3WY0/HV4089-006"
@@ -259,5 +259,367 @@
 "where": "신사이바시 파르코 2층 오니츠카 니폰메이드",
 "pl": "par",
 "url": "https://www.onitsukatiger.com/jp/ja-jp/product/mexico-66-deluxe/1181a370_102.html"
+},
+{
+"to": [
+"H",
+"한정판"
+],
+"name": "컨버스 올스타 쿵후 슬립온 (용 자수)",
+"ja": "コンバース ALL STAR KUNGFU SLIP-ON 龍の刺繍 ブラック 31319890／レッド 31319891",
+"yen": 13200,
+"krw": 0,
+"who": "mb",
+"star": 1,
+"memo": "벨벳에 큰 용 얼굴 자수. 검정은 26.5와 27.0, 빨강은 26.5만 있어요",
+"where": "빌리스 미나미센바 (꼼데에서 3분)",
+"pl": "nor",
+"url": "https://www.billys-tokyo.net/shop/g/g7243950001019/",
+"no": 1
+},
+{
+"to": [
+"H",
+"한정판"
+],
+"name": "마스 × 푸마 스웨이드",
+"ja": "MASU × PUMA CURIO SUEDE（ALPINE SNOW）",
+"yen": 24200,
+"krw": 0,
+"who": "mb",
+"star": 1,
+"memo": "낡게 만든 아이보리에 금박 천사. 천사 양말은 2,750엔. 26.5와 27.0 있어요",
+"where": "패시네이트 교토점 (시조 다리 건너 10분, 12~20시)",
+"pl": "ken",
+"url": "https://www.fashionsnap.com/article/2026-10-05/masu-puma-collaboration/"
+},
+{
+"to": [
+"W",
+"겉옷 · 후드"
+],
+"name": "칼하트 × V.A. 액티브 재킷",
+"ja": "Carhartt WIP × V.A. ACTIVE JACKET（左袖コーデュロイ切り替え）",
+"yen": 57200,
+"krw": 0,
+"who": "m",
+"star": 1,
+"memo": "왼쪽 팔 아래만 골덴으로 바꿔 단 작업 재킷. 갈색 · 검정. 긴 코트는 52,800엔이에요",
+"where": "V.A. 오사카 지하 1층 (상점가 위쪽)",
+"pl": "arc",
+"url": "https://www.fashionsnap.com/article/2026-12-15/va-carhartt-wip-first-collection/",
+"no": 1
+},
+{
+"to": [
+"H",
+"한정판"
+],
+"name": "아디다스 스탠 스미스 로 프로 스웨이드 (빌리스 한정)",
+"ja": "アディダス STAN SMITH LO PRO（BILLY’S 別注・スエード）HP4909",
+"yen": 16500,
+"krw": 0,
+"who": "mb",
+"star": 0,
+"memo": "빌리스가 뽑은 올해 많이 팔린 다섯 켤레. 아주 납작해요. 26.5와 27.0 있어요",
+"where": "빌리스 미나미센바 (꼼데에서 3분)",
+"pl": "nor",
+"url": "https://www.billys-tokyo.net/shop/g/g7145030001043/",
+"no": 1
+},
+{
+"to": [
+"O",
+"문구 · 시계"
+],
+"name": "지샥 GW-5000U (일본 제작 네모 지샥)",
+"ja": "カシオ G-SHOCK GW-5000U-1JF",
+"yen": 31400,
+"krw": 450000,
+"who": "ma",
+"star": 1,
+"memo": "쇠 뒷뚜껑에 전파 · 태양광. 정가 46,200엔인데 전자 가게에서 31,000엔대예요",
+"where": "빅카메라 난바점 (호젠지에서 2분)",
+"pl": "dot",
+"url": ""
+},
+{
+"to": [
+"O",
+"문구 · 시계"
+],
+"name": "시티즌 아나디지 템프 시계",
+"ja": "シチズンコレクション アナデジテンプ JG2101-78E／JG2103-72X／JG2105-93E",
+"yen": 33000,
+"krw": 299000,
+"who": "m",
+"star": 1,
+"memo": "바늘 · 숫자 · 온도계가 한 얼굴에. 1982년 모양 그대로. 한국 값은 중고 장터 크림의 새 제품 값이에요",
+"where": "빅카메라 난바점 (호젠지에서 2분)",
+"pl": "dot",
+"url": "https://citizen.jp/shop/goods/search.aspx?search=x&keyword=%E3%82%A2%E3%83%8A%E3%83%87%E3%82%B8%E3%83%86%E3%83%B3%E3%83%97"
+},
+{
+"to": [
+"O",
+"문구 · 시계"
+],
+"name": "시티즌 쓰노 크로노 시계 (번지는 새 색)",
+"ja": "シチズンコレクション ツノクロノ AN3714-50H／-68L／-76W／-84Z",
+"yen": 29700,
+"krw": 0,
+"who": "mb",
+"star": 1,
+"memo": "단추가 위쪽에 뿔처럼 달린 1970년대 모양. 회색 · 파랑 · 초록 · 빨강이 번지는 새 색이에요",
+"where": "빅카메라 난바점 (호젠지에서 2분)",
+"pl": "dot",
+"url": "https://citizen.jp/shop/goods/search.aspx?search=x&keyword=%E3%83%84%E3%83%8E%E3%82%AF%E3%83%AD%E3%83%8E"
+},
+{
+"to": [
+"P",
+"모자 · 지갑"
+],
+"name": "세이코 크로노그래프 SBTR055",
+"ja": "セイコーセレクション SBTR055（Sシリーズ）",
+"yen": 49300,
+"krw": 579000,
+"who": "a",
+"star": 1,
+"memo": "38.7mm 작은 검정 시계에 아이보리 작은 바늘판. 일본 정가는 63,800엔이에요",
+"where": "빅카메라 난바점 (호젠지에서 2분)",
+"pl": "dot",
+"url": "https://www.seikowatches.com/jp-ja/products/seikoselection/sbtr055"
+},
+{
+"to": [
+"H",
+"한정판"
+],
+"name": "아디다스 BW 로 프로 (빌리스 한정)",
+"ja": "アディダス BW LO PRO（BILLY’S 限定）グレー／ブラウン",
+"yen": 17600,
+"krw": 0,
+"who": "mb",
+"star": 0,
+"memo": "가죽에 같은 색 스웨이드를 덧댄 납작한 신발. 26.5와 27.0 있어요",
+"where": "빌리스 미나미센바 (꼼데에서 3분)",
+"pl": "nor",
+"url": "https://www.billys-tokyo.net/shop/g/g7233360001044/",
+"no": 1
+},
+{
+"to": [
+"O",
+"모자 · 양말"
+],
+"name": "토가 × 타비오 양말",
+"ja": "TOGA × Tabio ソックス",
+"yen": 2420,
+"krw": 0,
+"who": "mb",
+"star": 1,
+"memo": "12월 19일부터 네 가지가 차례로 나와요. 가장 비싼 것이 8,580엔. 토가에서 가장 싼 물건이에요",
+"where": "신사이바시 파르코 2층 토가",
+"pl": "par",
+"url": ""
+},
+{
+"to": [
+"P",
+"옷"
+],
+"name": "유니클로 × 띠어리 후드 다운 재킷",
+"ja": "Uniqlo and Theory フーデッドダウンジャケット（E494741）",
+"yen": 16900,
+"krw": 0,
+"who": "am",
+"star": 1,
+"memo": "1월 1일에 나오는 새 협업 다운. 회색과 검정. 엄마 것은 긴 다운 코트 19,900엔이에요",
+"where": "상점가 유니클로 · 지유 건물",
+"pl": "arc",
+"url": "https://www.uniqlo.com/jp/ja/products/E494741-000/00"
+},
+{
+"to": [
+"H",
+"한정판"
+],
+"name": "미즈노 × 브랑크 웨이브 프로페시 13.2",
+"ja": "ミズノ × VRUNK WAVE PROPHECY 13.2",
+"yen": 26400,
+"krw": 0,
+"who": "b",
+"star": 1,
+"memo": "프랑스 상표와 만든 색. 숯색에 자주색과 파랑. 27.0만 있어요. 26.5는 미즈노 가게에 물어봐요",
+"where": "미즈노 오사카 신사이바시 (상점가)",
+"pl": "arc",
+"url": ""
+},
+{
+"to": [
+"T",
+"유니버설"
+],
+"name": "크리스마스 핀 배지 (캐릭터별)",
+"ja": "USJ クリスマス ピンバッジ（ミニオン／スヌーピー／モッピー／ハローキティ）",
+"yen": 1500,
+"krw": 0,
+"who": "m",
+"star": 1,
+"memo": "캐릭터마다 하나씩 네 가지. 1월 17일까지 팔아요",
+"where": "정문 안 유니버설 스튜디오 스토어",
+"pl": "unt",
+"url": "",
+"no": 1
+},
+{
+"to": [
+"W",
+"티 · 니트"
+],
+"name": "베이프 × 고질라 티셔츠 (일본 한정)",
+"ja": "A BATHING APE × ゴジラ-0.0 Tシャツ（日本限定）",
+"yen": 14300,
+"krw": 0,
+"who": "mb",
+"star": 0,
+"memo": "10년 만의 협업. 12월 26일에 나왔어요. 원숭이 얼굴 안에 고질라가 있어요",
+"where": "꼼데가르송 안 베이프",
+"pl": "nor",
+"url": "",
+"no": 1
+},
+{
+"to": [
+"O",
+"모자 · 양말"
+],
+"name": "코키 손자수 숄 (검정)",
+"ja": "KHOKI Hand-embroidered stole（BLACK）",
+"yen": 29260,
+"krw": 0,
+"who": "m",
+"star": 1,
+"memo": "손으로 수놓은 큰 목도리. 41,800엔에서 30% 세일. 딱 하나 남았어요",
+"where": "패시네이트 더 R (빅스텝 가는 길)",
+"pl": "big",
+"url": "https://fascinate-online.com/commodity/SFAS1662D/KH8219DM000063/"
+},
+{
+"to": [
+"W",
+"겉옷 · 후드"
+],
+"name": "에프디엠티엘 누더기 무늬 셔츠 재킷 (진한 남색)",
+"ja": "FDMTL BORO JACQUARD SHIRT JACKET RINSE（INDIGO）",
+"yen": 32340,
+"krw": 0,
+"who": "m",
+"star": 1,
+"memo": "기운 옷처럼 짠 청 재킷. M과 L이 하나씩 있어요",
+"where": "패시네이트 더 R (빅스텝 가는 길)",
+"pl": "big",
+"url": "https://fascinate-online.com/commodity/SFAS1662D/FD7717EM000118/"
+},
+{
+"to": [
+"H",
+"한정판"
+],
+"name": "컨버스 올스타 하이 × 펜들턴",
+"ja": "コンバース ALL STAR AGED HI / PENDLETON（グレー）",
+"yen": 15400,
+"krw": 0,
+"who": "mb",
+"star": 1,
+"memo": "펜들턴 체크 모직을 입힌 올스타. 천을 일본에서 짰어요. 26.5와 27.0 있어요",
+"where": "빌리스 미나미센바 (꼼데에서 3분)",
+"pl": "nor",
+"url": "https://www.billys-tokyo.net/shop/g/g7214630001015/",
+"no": 1
+},
+{
+"to": [
+"M",
+"가방 · 양산"
+],
+"name": "치카자와 레이스 손수건 (후지산 · 초밥 · 종이학)",
+"ja": "近澤レース店【和レース】タオルハンカチ／富士山・お寿司・折り鶴・茶道",
+"yen": 1500,
+"krw": 0,
+"who": "e",
+"star": 1,
+"memo": "수건에 그림 레이스를 두른 손수건. 50대 댓글에 인기",
+"where": "파르코 9~11층 핸즈",
+"pl": "par",
+"url": "https://chikazawa-lace.co.jp/pages/stores"
+},
+{
+"to": [
+"W",
+"티 · 니트"
+],
+"name": "콜로어 와펜 로고 티셔츠",
+"ja": "kolor Wappen logo over t shirt（グリーン／ブラック／ホワイト）",
+"yen": 27500,
+"krw": 0,
+"who": "m",
+"star": 0,
+"memo": "천 조각 로고를 단 넉넉한 티. 초록 · 검정 · 흰색. 색마다 M과 L이 하나씩 있어요",
+"where": "패시네이트 더 R (빅스텝 가는 길)",
+"pl": "big",
+"url": "https://fascinate-online.com/commodity/SFAS1662D/KO8968EM000022/"
+},
+{
+"to": [
+"H",
+"한정판"
+],
+"name": "컨버스 × 프래그먼트 × V.A. 올스타",
+"ja": "CONVERSE × fragment × V.A. ALL STAR",
+"yen": 19800,
+"krw": 0,
+"who": "b",
+"star": 1,
+"memo": "뒤꿈치에 번개 로고. 검정 · 파랑 · 분홍 · 흰색. 10월에 나온 것이라 있는지 물어봐요",
+"where": "V.A. 오사카 지하 1층 (상점가 위쪽)",
+"pl": "arc",
+"url": "",
+"no": 1
+},
+{
+"to": [
+"H",
+"한정판"
+],
+"name": "온 클라우드틸트 리믹스 (빌리스에서만)",
+"ja": "On Cloudtilt Remix（BILLY’S 流通限定）",
+"yen": 24200,
+"krw": 0,
+"who": "b",
+"star": 1,
+"memo": "비치는 천을 여러 겹 쌓고 주황을 넣은 가벼운 신발. 26.5와 27.0 있어요",
+"where": "빌리스 미나미센바 (꼼데에서 3분)",
+"pl": "nor",
+"url": "https://www.billys-tokyo.net/shop/g/g7167810001019/",
+"no": 1
+},
+{
+"to": [
+"H",
+"한정판"
+],
+"name": "컨버스 잭 퍼셀 모직 (빌리스 한정)",
+"ja": "コンバース JACK PURCELL CL WOOL（BILLY’S 別注）",
+"yen": 15400,
+"krw": 0,
+"who": "b",
+"star": 1,
+"memo": "긴 털 모직으로 감싼 남색 신발. 올해 많이 팔렸어요. 26.5만 남았어요",
+"where": "빌리스 미나미센바 (꼼데에서 3분)",
+"pl": "nor",
+"url": "https://www.billys-tokyo.net/shop/g/g7216440001013/",
+"no": 1
 }
 ]

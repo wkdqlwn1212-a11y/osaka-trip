@@ -1,0 +1,994 @@
+[
+{
+"id": "st.p[30]",
+"n": "프레스코 (슈퍼)",
+"s": "맞음",
+"src": "https://www.super-fresco.co.jp/store/fresco/kyoto/",
+"note": "東山安井店, 24시간"
+},
+{
+"id": "st.p[31]",
+"n": "시즈야 기온점 (빵)",
+"s": "고침",
+"field": "hours",
+"now": "",
+"new": "7:30~18:30",
+"src": "https://www.sizuya.co.jp/shop/gion.html",
+"note": "쉬는 날 없음. 우리가 역으로 갈 때(18:50쯤)는 닫혀요 → 역 안 가게(21시까지)에서 사요"
+},
+{
+"id": "st.p[32]",
+"n": "시즈야 기온시조역점 (빵)",
+"s": "고침",
+"field": "hours",
+"now": "",
+"new": "7:00~21:00",
+"src": "https://www.sizuya.co.jp/shop/gionshijo.html",
+"note": "기온시조역 안에 있어요. 1/1만 쉬어요"
+},
+{
+"id": "st.p[130]",
+"n": "ABC마트 요도바시점",
+"s": "고침",
+"field": "text",
+"now": "교토역 ABC마트 3곳 가운데 가장 늦게까지 열어요. 09:30~22:00",
+"new": "요도바시 5층에 있어요. 10:00~21:00",
+"src": "https://www.abc-mart.net/shop/store/storedetail.aspx?store=1719",
+"note": "'가장 늦게까지, 09:30~22:00'은 요도바시 건물 시각이에요. 이온몰점도 21시까지예요"
+},
+{
+"id": "st.p[131]",
+"n": "ABC마트 포르타점",
+"s": "고침",
+"field": "text",
+"now": "금요일은 10:00~21:00",
+"new": "포르타 지하 1층. 11:00~20:30",
+"src": "https://www.abc-mart.net/shop/store/storedetail.aspx?store=2040",
+"note": "금요일도 같아요. 포르타 공식 시각(물건 가게 11:00~20:30)과도 맞아요"
+},
+{
+"id": "st.p[132]",
+"n": "ABC마트 이온몰점",
+"s": "고침",
+"field": "text",
+"now": "쇼핑몰 안에 있어요",
+"new": "쇼핑몰 3층에 있어요. 10:00~21:00",
+"src": "https://www.abc-mart.net/shop/store/storedetail.aspx?store=1683"
+},
+{
+"id": "st.p[133]",
+"n": "포르타 과자 가게들",
+"s": "고침",
+"field": "text",
+"now": "선물. 교토 과자를 한 번에. 10:00~21:00",
+"new": "선물. 교토 과자를 한 번에. 8:30~21:00",
+"src": "https://www.porta.co.jp/access",
+"note": "과자 매장만 이 시각이에요. '오미야게 카이도'는 7:30~22:00. 시각이 다른 날은 12/31~1/3뿐이에요"
+},
+{
+"id": "st.p[134]",
+"n": "이세탄",
+"s": "맞음",
+"src": "https://www.kyoto-station-building.co.jp/service/",
+"note": "과자와 도시락은 지하 1·2층, 10:00~20:00(교토역 건물 공식 안내). 새해 시각은 이세탄 누리집이 막혀 못 봤어요"
+},
+{
+"id": "st.p[135]",
+"n": "청수사 도장책 · 부적",
+"s": "맞음",
+"src": "https://www.juyosho.com/",
+"note": "도장책(青龍納経帳) 1,650엔은 공식 값이에요. 붓글씨 도장 300엔은 공식 누리집에 값이 없어 못 확인. 도장과 부적은 8시부터 받아요. 입장료 어른 500엔은 맞아요(루루부 2027 새해 안내)"
+},
+{
+"id": "st.p[136]",
+"n": "말브랑슈",
+"s": "맞음",
+"src": "https://www.kyoto-quality.com/shop",
+"note": "9:00~18:00, 쉬는 날 없음"
+},
+{
+"id": "st.p[137]",
+"n": "스밋코구라시도",
+"s": "맞음",
+"src": "https://sumikkogurashido.jp/",
+"note": "9:30~17:30, 쉬는 날 없음. 5,000엔 이상 선물은 1/1부터 새해 선물로 바뀌어요(다 떨어지면 끝)"
+},
+{
+"id": "st.p[138]",
+"n": "시치미야",
+"s": "맞음",
+"src": "https://www.shichimiya.co.jp/store",
+"note": "9:30~17:30, 쉬는 날 없음(철마다 달라짐)"
+},
+{
+"id": "st.p[139]",
+"n": "쇼에이도 (향)",
+"s": "맞음",
+"src": "http://www.shoyeido.co.jp/topics/nenmatsunenshi2026.pdf",
+"note": "1/5부터 10:00~18:00 평소대로예요"
+},
+{
+"id": "st.p[140]",
+"n": "도토리 공화국",
+"s": "고침",
+"field": "hours",
+"now": "",
+"new": "10:30~18:30",
+"src": "http://benelic.com/donguri/shop-list/",
+"note": "쉬는 날은 정해지지 않았어요. 산넨자카 위(清水2-218 豊山堂 안)에도 청수점이 있어요(9:30~17:30)"
+},
+{
+"id": "st.p[141]",
+"n": "요지야",
+"s": "맞음",
+"src": "https://www.yojiya.co.jp/archives/shop/192",
+"note": "9:00~18:00, 쉬는 날 없음. 2026년 4월에 청룡원 안에서 자리를 옮겼어요"
+},
+{
+"id": "st.p[142]",
+"n": "아자리모치 만게쓰",
+"s": "없어짐",
+"src": "https://www.ajyarimochi.com/a_toriatukai.html",
+"note": "공식 판매처 목록에 청수사 길 가게가 없어요(직접 하는 가게는 본점과 금각사점뿐). 이 표시는 빼고, 사려면 교토역 이세탄이나 난바 다카시마야에서 사요"
+},
+{
+"id": "st.p[143]",
+"n": "오차노코사이사이",
+"s": "고침",
+"field": "text",
+"now": "아주 매운 고춧가루와 고추기름. 09:00~18:00",
+"new": "아주 매운 고춧가루와 고추기름. 10:00~17:30",
+"src": "https://www.ochanokosaisai.com/f/shoplist/",
+"note": "새해에도 같은 시각, 쉬는 날 없음"
+},
+{
+"id": "st.p[144]",
+"n": "교바움",
+"s": "못 확인",
+"src": "https://www.bijuu.co.jp/brand",
+"note": "브랜드 공식 누리집(kyobaum.com)이 막혀 못 봤어요. 회사 소개에는 브랜드가 그대로 있어요"
+},
+{
+"id": "st.p[145]",
+"n": "호쿠사이 그래픽",
+"s": "고침",
+"field": "text",
+"now": "일본 그림 우산과 손수건. 10:00~19:00",
+"new": "일본 그림 우산과 손수건. 평일 11:00~18:00",
+"src": "https://www.hokusai-graphic.com/kyoto"
+},
+{
+"id": "st.p[145]",
+"n": "호쿠사이 그래픽",
+"s": "고침",
+"field": "ja",
+"now": "北斎グラフィック 二年坂",
+"new": "京都祇園 北斎グラフィック",
+"src": "https://www.hokusai-graphic.com/kyoto"
+},
+{
+"id": "st.p[145]",
+"n": "호쿠사이 그래픽",
+"s": "옮김",
+"field": "where",
+"now": "청수사 비탈길 니넨자카",
+"new": "기온시조역 6번 출구에서 1분",
+"src": "https://wargo.jp/blogs/shop-list",
+"note": "공식 목록에 니넨자카 우산 가게가 없어요. 그 자리(桝屋町363-21)는 같은 회사의 비녀 가게 かんざし屋wargo(10:00~19:00)예요. 기온점 주소는 四条通大和大路西入中之町216, 지도 자리는 x 24963, z -37017쯤. 평일 18시에 닫아서 19시에 지나갈 때는 닫혀요"
+},
+{
+"id": "st.p[146]",
+"n": "쇼고인 야쓰하시",
+"s": "고침",
+"field": "text",
+"now": "계피 떡. 맛보기를 먼저 해요. 오래 못 둬요",
+"new": "계피 떡. 맛보기를 먼저 해요. 오래 못 둬요. 9:00~18:00",
+"src": "https://shogoin.co.jp/shop/",
+"note": "공식 이름은 岩月堂清水店이에요(聖護院八ッ橋総本店이 하는 가게). 시치미야 바로 옆"
+},
+{
+"id": "st.p[146]",
+"n": "쇼고인 야쓰하시",
+"s": "고침",
+"field": "ja",
+"now": "聖護院八ッ橋",
+"new": "聖護院八ッ橋 岩月堂清水店",
+"src": "https://shogoin.co.jp/shop/",
+"note": "공식 가게 이름이에요. 주소 清水2-218, 시치미야 바로 옆 번지"
+},
+{
+"id": "st.p[147]",
+"n": "아사히도",
+"s": "맞음",
+"src": "https://www.asahido.co.jp/shops/main-store/",
+"note": "1/3부터 평소대로 9:30~18:00"
+},
+{
+"id": "st.p[148]",
+"n": "바람신 · 천둥신 도장책",
+"s": "못 확인",
+"src": "https://www.kenninji.jp/access/",
+"note": "겐닌지 공식 누리집에 도장책 값과 파는 곳 안내가 없어요. 절은 10:00~17:00, 16:30까지 들어가요"
+},
+{
+"id": "st.p[149]",
+"n": "인연 부적",
+"s": "고침",
+"field": "hours",
+"now": "",
+"new": "9:00~17:30",
+"src": "http://www.yasui-konpiragu.or.jp/keidai/",
+"note": "부적 파는 곳 시각이에요. 돌과 종이 부적(100엔 이상)은 24시간. 인연 부적은 500엔"
+},
+{
+"id": "st.p[150]",
+"n": "이치자와 신자부로 한푸",
+"s": "맞음",
+"src": "https://www.ichizawa.co.jp/shop/",
+"note": "10:00~18:00, 화요일은 쉬어요. 금요일은 열어요"
+},
+{
+"id": "st.p[151]",
+"n": "복 대나무 가지",
+"s": "고침",
+"field": "hours",
+"now": "",
+"new": "1/8 9:00~23:00",
+"src": "http://www.kyoto-ebisu.jp/tooka.html",
+"note": "1/8~1/12에만 나와요"
+},
+{
+"id": "st.p[152]",
+"n": "빔즈 재팬 기온",
+"s": "맞음",
+"src": "https://www.kanjimuseum.kyoto/guide/floor/1f/",
+"note": "10:00~20:00, 쉬는 날은 정해지지 않았어요. 박물관이 쉬는 날 여는지는 못 봤어요"
+},
+{
+"id": "st.p[153]",
+"n": "미피 가게",
+"s": "고침",
+"field": "text",
+"now": "교토 한정. 1층 빵과 과자, 2층 물건. 교토 한정 접시 990엔, 자석 550엔. 11:00~19:00",
+"new": "교토 한정. 과자와 물건을 팔아요. 빵은 이제 안 팔아요. 교토 한정 접시 990엔, 자석 550엔. 11:00~19:00",
+"src": "https://miffykitchenbakery.jp/oyatsudo/2025/02/27/111-19/",
+"note": "빵은 2025년 3월 31일에 끝났어요(다른 새 소식 없음). 쉬는 날 없음. 접시·자석 값은 못 확인. 전화가 안 되는 상태예요"
+},
+{
+"id": "st.p[154]",
+"n": "쓰지리",
+"s": "맞음",
+"src": "https://www.giontsujiri.co.jp/store/giontsujiri-honten/",
+"note": "10:30~21:00"
+},
+{
+"id": "st.p[155]",
+"n": "하라료카쿠",
+"s": "고침",
+"field": "text",
+"now": "교토 한정. 검은 시치미로 유명한 양념집",
+"new": "교토 한정. 검은 시치미로 유명한 양념집. 10:00~18:00이라 18시 전에 가요",
+"src": "https://shop.hararyoukaku.co.jp/tenpoichiran",
+"note": "1/3부터 평소대로 열어요. 저녁에 역으로 갈 때는 닫혀요"
+},
+{
+"id": "st.p[156]",
+"n": "요지야 기온점",
+"s": "맞음",
+"src": "https://www.yojiya.co.jp/archives/shop/167",
+"note": "평일 10:30~18:30(토·일·쉬는 날 19:00). 하나미코지 동북쪽 모퉁이"
+},
+{
+"id": "st.p[157]",
+"n": "이토큐에몬",
+"s": "맞음",
+"src": "https://www.itohkyuemon.co.jp/corporate/shop/gion/",
+"note": "10:30~18:30(찻집 주문 18:00). 1/3부터 열어요"
+},
+{
+"id": "st.p[158]",
+"n": "루츠 루츠",
+"s": "맞음",
+"src": "https://moonstar-manufacturing.jp/shoplist/",
+"note": "문스타 공식 판매처에 있어요. 주소 大和大路通四条下る四丁目小松町570-23, 전화 075-741-8816. 여는 시각은 못 확인"
+},
+{
+"id": "st.p[159]",
+"n": "닌텐도 교토",
+"s": "고침",
+"field": "hours",
+"now": "",
+"new": "10:30~20:00",
+"src": "https://www.nintendo.com/jp/officialstore/index.html",
+"note": "다카시마야 별관 T8의 7층. 붐비면 정리권을 나눠 줘요"
+},
+{
+"id": "st.p[160]",
+"n": "포켓몬센터 교토",
+"s": "맞음",
+"src": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-kyoto/",
+"note": "10:00~20:00. 교토경제센터 SUINA 2층"
+},
+{
+"id": "st.p[161]",
+"n": "ABC마트 교토시조점",
+"s": "맞음",
+"src": "https://www.abc-mart.net/shop/store/storedetail.aspx?store=2344",
+"note": "11:00~21:30, 면세 돼요"
+},
+{
+"id": "st.p[162]",
+"n": "ABC마트 신쿄고쿠점",
+"s": "맞음",
+"src": "https://www.abc-mart.net/shop/store/storedetail.aspx?store=1170",
+"note": "11:00~21:00, 면세 돼요. '1층이 나이키'와 '가장 커요'는 못 확인"
+},
+{
+"id": "st.p[211]",
+"n": "유바 치즈 꼬치",
+"s": "맞음",
+"src": "https://www.baizando.jp/shop/",
+"note": "매이산도 제2영업소 앞에서 튀겨 팔아요. 생선 살도 들어 있어요. 값 500엔은 공식 누리집에 없어 못 확인"
+},
+{
+"id": "st.p[212]",
+"n": "야쓰하시 슈크림",
+"s": "고침",
+"field": "text",
+"now": "교아미 · 380엔쯤",
+"new": "교아미 · 400엔",
+"src": "https://www.kiyomizukyoami.com/menu",
+"note": "값 칸(y)의 380엔쯤도 같이 고쳐요. 清水1丁目262. 시각 10:00~18:00, 쉬는 날은 정해지지 않았어요"
+},
+{
+"id": "st.p[213]",
+"n": "유바 크림 고로케 · 치즈 멘치카츠",
+"s": "맞음",
+"src": "https://livejapan.com/ja/in-kansai/in-pref-kyoto/in-gion_kawaramachi_kiyomizu-dera-temple/article-a2000501/",
+"note": "清水3-340-3, 075-708-5338. 10:00~18:00(날마다 조금 달라짐), 쉬는 날 없음, 고로케 250엔부터. 안내 글(2026년 10월에 고침)로 봤어요"
+},
+{
+"id": "st.p[214]",
+"n": "간장 당고 세트",
+"s": "맞음",
+"src": "https://macaro-ni.jp/124381",
+"note": "清水3丁目338. 매일 10:00~18:00, 다섯 꼬치 650엔(안내 글, 2025년 8월). 주소로 보면 지금 표시보다 북쪽(계단 아래)일 수 있어요. 공식 누리집은 못 찾았어요"
+},
+{
+"id": "st.p[215]",
+"n": "단팥죽 · 오하기 3.62",
+"s": "맞음",
+"src": "https://rurubu.jp/andmore/spot/80026978",
+"note": "10:00~17:00, 주문 16:40까지. 화요일만 쉬어서 금요일은 열어요"
+},
+{
+"id": "st.p[216]",
+"n": "대왕 당고",
+"s": "맞음",
+"src": "https://macaro-ni.jp/124381",
+"note": "주소 桝屋町351-14. 안내 글(2025년 8월)은 9:30~18:00, 한 꼬치 290엔. 공식 누리집은 못 찾았어요"
+},
+{
+"id": "st.p[217]",
+"n": "고등어 초밥 두 조각 3.60",
+"s": "맞음",
+"src": "https://rurubu.jp/andmore/spot/80067405",
+"note": "11:00~17:00. 목요일은 쉬고 수요일도 가끔 쉬어요. 금요일은 여는 날이에요. 가게 공식 누리집은 없어서 여행 안내 사이트(루루부)로 봤어요"
+},
+{
+"id": "st.p[218]",
+"n": "축제 노점 100곳쯤",
+"s": "맞음",
+"src": "http://www.kyoto-ebisu.jp/",
+"note": "1/8(금) 9:00~23:00이 공식 시각이에요"
+},
+{
+"id": "st.p[219]",
+"n": "햄 빵 카르네",
+"s": "맞음",
+"src": "https://www.sizuya.co.jp/shop/gionshijo.html",
+"note": "7:00~21:00. 역 안에 있어요. 값은 못 확인"
+},
+{
+"id": "st.p[332]",
+"n": "세븐일레븐",
+"s": "고침",
+"field": "hours",
+"now": "24시간",
+"new": "24시간은 아니에요",
+"src": "https://location.sevenbank.co.jp/sevenbank/spot/list?address=26105&search=address",
+"note": "京都東山安井店. 세븐은행 공식 목록에 '24시간 영업 아님'으로 나와요. 여는 시각은 못 확인. 24시간인 곳은 남쪽 2분 더 東大路清水道店"
+},
+{
+"id": "st.p[333]",
+"n": "패밀리마트",
+"s": "맞음",
+"src": "https://pkg.navitime.co.jp/enet/",
+"note": "東郷東山安井店. 가게 안 돈 찾는 기계는 6:00~24:00. 가게가 24시간인지는 못 확인"
+},
+{
+"id": "st.p[334]",
+"n": "로손",
+"s": "못 확인",
+"src": "https://www.lawson.co.jp/",
+"note": "로손 가게 찾기가 안 열려요"
+},
+{
+"id": "st.p[335]",
+"n": "패밀리마트",
+"s": "못 확인",
+"src": "https://pkg.navitime.co.jp/enet/",
+"note": "돈 찾는 기계 공식 목록에는 없어요. 가게 찾기 누리집은 안 열려요"
+},
+{
+"id": "st.p[336]",
+"n": "패밀리마트",
+"s": "맞음",
+"src": "https://pkg.navitime.co.jp/enet/",
+"note": "四条花見小路店. 돈 찾는 기계도 24시간"
+},
+{
+"id": "st.p[337]",
+"n": "로손",
+"s": "못 확인",
+"src": "https://www.lawson.co.jp/",
+"note": "로손 가게 찾기가 안 열려요"
+},
+{
+"id": "st.p[338]",
+"n": "패밀리마트",
+"s": "맞음",
+"src": "https://pkg.navitime.co.jp/enet/",
+"note": "祇園白川店. 돈 찾는 기계도 24시간"
+},
+{
+"id": "st.p[339]",
+"n": "패밀리마트",
+"s": "못 확인",
+"src": "https://pkg.navitime.co.jp/enet/",
+"note": "공식 목록에 없고, 같은 자리(中之町216)에 지금 우산 가게가 있어요. 없어졌을 수 있어요. 확실한 곳은 다쓰미바시 쪽 祇園白川店"
+},
+{
+"id": "st.p[340]",
+"n": "세븐일레븐",
+"s": "고침",
+"field": "hours",
+"now": "",
+"new": "24시간",
+"src": "https://location.sevenbank.co.jp/sevenbank/spot/list?address=26105&search=address",
+"note": "京都東山団栗橋前店. 가게 안 돈 찾는 기계가 24시간이에요"
+},
+{
+"id": "st.p[341]",
+"n": "세븐일레븐",
+"s": "맞음",
+"src": "https://location.sevenbank.co.jp/sevenbank/spot/list?address=27127&search=address",
+"note": "アントレマルシェ大阪店(역 안). 24시간은 아니에요"
+},
+{
+"id": "st.p[342]",
+"n": "패밀리마트",
+"s": "맞음",
+"src": "https://pkg.navitime.co.jp/enet/",
+"note": "うめきたセラー店으로 보여요(60m 안). 돈 찾는 기계 7:00~23:00"
+},
+{
+"id": "st.p[343]",
+"n": "세븐일레븐",
+"s": "맞음",
+"src": "https://location.sevenbank.co.jp/sevenbank/spot/list?address=26106&search=address",
+"note": "ハートインJR京都駅中央改札口店. 24시간은 아니에요. 앱의 06:30~23:30은 다른 자료로 못 맞춰 봤어요"
+},
+{
+"id": "st.p[344]",
+"n": "로손",
+"s": "못 확인",
+"src": "https://www.lawson.co.jp/",
+"note": "로손 가게 찾기가 안 열려요"
+},
+{
+"id": "st.p[345]",
+"n": "안스리",
+"s": "고침",
+"field": "n",
+"now": "안스리",
+"new": "모요리이치 (편의점)",
+"src": "https://www.keihan-the-store.jp/moyoriichi-eki/",
+"note": "안스리는 '모요리이치(もより市)'로 바뀌었어요. 일본어 이름 もより市 淀屋橋駅, 시각 6:30~23:00, 개찰구 밖"
+},
+{
+"id": "st.p[345]",
+"n": "안스리",
+"s": "고침",
+"field": "ja",
+"now": "アンスリー",
+"new": "もより市 淀屋橋駅",
+"src": "https://www.keihan-the-store.jp/moyoriichi-eki/"
+},
+{
+"id": "st.p[345]",
+"n": "안스리",
+"s": "고침",
+"field": "hours",
+"now": "",
+"new": "6:30~23:00",
+"src": "https://www.keihan-the-store.jp/moyoriichi-eki/"
+},
+{
+"id": "st.p[346]",
+"n": "패밀리마트",
+"s": "못 확인",
+"src": "https://pkg.navitime.co.jp/enet/",
+"note": "공식 목록에 없어요. 확실한 곳은 개찰구 밖 もより市(6:30~23:00)"
+},
+{
+"id": "st.p[361]",
+"n": "쓰루하 드럭",
+"s": "고침",
+"field": "hours",
+"now": "",
+"new": "9:00~22:00",
+"src": "https://shop.tsuruha-g.com/3364",
+"note": "八坂神社前店"
+},
+{
+"id": "st.p[362]",
+"n": "다이코쿠 드럭",
+"s": "고침",
+"field": "hours",
+"now": "",
+"new": "10:05~22:50",
+"src": "https://daikokudrug.com/store/tax-free/",
+"note": "祇園四条店(祇園町北側247). 면세 돼요"
+},
+{
+"id": "st.p[363]",
+"n": "마쓰모토키요시",
+"s": "못 확인",
+"src": "https://www.matsukiyococokara-online.com/",
+"note": "공식 누리집이 막혀 못 봤어요. 다리 건너라 우리 길은 아니에요"
+},
+{
+"id": "st.p[364]",
+"n": "코코카라파인",
+"s": "못 확인",
+"src": "https://www.matsukiyococokara-online.com/",
+"note": "공식 누리집이 막혀 못 봤어요. 오사카역에서는 갈아타기만 해요"
+},
+{
+"id": "st.p[365]",
+"n": "다이코쿠 드럭",
+"s": "고침",
+"field": "hours",
+"now": "",
+"new": "9:05~22:50",
+"src": "https://daikokudrug.com/store/tax-free/",
+"note": "京都駅八条口店. 역 북쪽 교토타워 옆에도 京都駅前店(평일 9:05~22:50)이 있어요. 우리는 북쪽으로 나가요"
+},
+{
+"id": "st.p[366]",
+"n": "고쿠민",
+"s": "고침",
+"field": "hours",
+"now": "",
+"new": "9:00~20:30",
+"src": "https://store.welcia.co.jp/welcia/spot/list?category=13&address=27128",
+"note": "평일 시각(토 18:00까지, 일·쉬는 날 쉼). 역 안의 KoKuMiN 요도야바시역점은 7:30~22:00이라 저녁엔 그쪽이 나아요"
+},
+{
+"id": "st.p[379]",
+"n": "세븐일레븐 ATM",
+"s": "고침",
+"field": "hours",
+"now": "",
+"new": "24시간",
+"src": "https://location.sevenbank.co.jp/sevenbank/spot/list?address=26105&search=address",
+"note": "東大路清水道店 안"
+},
+{
+"id": "st.p[380]",
+"n": "세븐일레븐 ATM",
+"s": "고침",
+"field": "hours",
+"now": "24시간",
+"new": "24시간은 아니에요",
+"src": "https://location.sevenbank.co.jp/sevenbank/spot/list?address=26105&search=address",
+"note": "위 가게(京都東山安井店) 안 기계예요. 우리가 지나가는 17시와 저녁에는 문제없어 보여요"
+},
+{
+"id": "st.p[381]",
+"n": "세븐일레븐 ATM",
+"s": "고침",
+"field": "hours",
+"now": "",
+"new": "24시간",
+"src": "https://location.sevenbank.co.jp/sevenbank/spot/list?address=26105&search=address",
+"note": "게이한 기온시조역 안에도 세븐은행 기계가 있어요(6:00~24:00)"
+},
+{
+"id": "st.p[382]",
+"n": "세븐일레븐 ATM",
+"s": "고침",
+"field": "hours",
+"now": "",
+"new": "24시간",
+"src": "https://location.sevenbank.co.jp/sevenbank/spot/list?address=26105&search=address",
+"note": "京都祇園北店 안"
+},
+{
+"id": "st.p[383]",
+"n": "세븐일레븐 ATM",
+"s": "맞음",
+"src": "https://location.sevenbank.co.jp/sevenbank/spot/list?address=27127&search=address",
+"note": "바로 옆 에키마르셰 기계는 6:30~23:30"
+},
+{
+"id": "st.p[384]",
+"n": "세븐일레븐 ATM",
+"s": "맞음",
+"src": "https://location.sevenbank.co.jp/sevenbank/spot/list?address=26106&search=address",
+"note": "포르타 지하 기계는 5:00~23:30, 교토역 건물 기계는 5:00~25:30"
+},
+{
+"id": "st.p[385]",
+"n": "세븐일레븐 ATM",
+"s": "고침",
+"field": "hours",
+"now": "",
+"new": "7:00~24:30",
+"src": "https://location.sevenbank.co.jp/sevenbank/spot/list?address=27128&search=address",
+"note": "淀屋橋odona 안. 12/31~1/1만 쉬어요"
+},
+{
+"id": "st.p[405]",
+"n": "화장실",
+"s": "고침",
+"field": "hours",
+"now": "06:00~18:30",
+"new": "6:00~18:00",
+"src": "https://www.city.kyoto.lg.jp/kankyo/page/0000329491.html",
+"note": "18:30은 7~8월만이에요. 1월은 18:00"
+},
+{
+"id": "st.p[406]",
+"n": "화장실",
+"s": "고침",
+"field": "hours",
+"now": "",
+"new": "24시간",
+"src": "https://www.city.kyoto.lg.jp/kankyo/page/0000330382.html",
+"note": "청수사 주차장 북동쪽 시 공중화장실"
+},
+{
+"id": "st.p[407]",
+"n": "화장실",
+"s": "못 확인",
+"src": "https://www.city.kyoto.lg.jp/menu1/category/1-24-1-1-0-0-0-0-0-0.html",
+"note": "시 공중화장실 목록에 없어요. 야사카탑 안쪽(손님용)으로 보여요. 확실한 곳은 고다이지 공원과 청수사 주차장(24시간)"
+},
+{
+"id": "st.p[408]",
+"n": "화장실",
+"s": "고침",
+"field": "hours",
+"now": "",
+"new": "24시간",
+"src": "https://www.city.kyoto.lg.jp/kankyo/page/0000330390.html",
+"note": "고다이지 공원 공중화장실"
+},
+{
+"id": "st.p[409]",
+"n": "화장실",
+"s": "못 확인",
+"src": "https://www.city.kyoto.lg.jp/menu1/category/1-24-1-1-0-0-0-0-0-0.html",
+"note": "시 목록에 없어요. 겐닌지 안(표 산 사람용)으로 보여요. 표 없이 쓸 곳은 서쪽 문 앞 공중화장실(24시간)"
+},
+{
+"id": "st.p[410]",
+"n": "화장실",
+"s": "못 확인",
+"src": "https://www.city.kyoto.lg.jp/menu1/category/1-24-1-1-0-0-0-0-0-0.html",
+"note": "시 목록에 없어요. 손님용으로 보여요. 확실한 곳은 고다이지 공원(24시간)"
+},
+{
+"id": "st.p[411]",
+"n": "화장실",
+"s": "맞음",
+"src": "https://www.kodaiji.com/haikan.html",
+"note": "고다이지 공식 지도에 주차장 쪽 화장실이 나와요. 네네노미치 쪽 표 받는 곳 바로 옆에도 하나 더 있어요"
+},
+{
+"id": "st.p[412]",
+"n": "화장실",
+"s": "맞음",
+"src": "https://www.chion-in.or.jp/guide/",
+"note": "공식 경내 지도에 삼문 앞 버스 서는 곳과 유젠엔 입구 옆, 두 곳이 나와요"
+},
+{
+"id": "st.p[413]",
+"n": "화장실",
+"s": "고침",
+"field": "hours",
+"now": "",
+"new": "24시간",
+"src": "https://www.city.kyoto.lg.jp/kankyo/page/0000330425.html",
+"note": "마루야마 공원 쪽 공중화장실. 신사 안 서쪽 화장실은 새해 동안 20:00~6:00에 못 써요"
+},
+{
+"id": "st.p[414]",
+"n": "화장실",
+"s": "고침",
+"field": "hours",
+"now": "",
+"new": "24시간",
+"src": "https://www.city.kyoto.lg.jp/kankyo/page/0000330439.html",
+"note": "겐닌지 서쪽 문 앞 공중화장실"
+},
+{
+"id": "st.p[415]",
+"n": "화장실",
+"s": "고침",
+"field": "hours",
+"now": "",
+"new": "24시간",
+"src": "https://www.city.kyoto.lg.jp/kankyo/page/0000330438.html",
+"note": "시조대교 동쪽(강가 길) 공중화장실. 게이한 역 안에도 따로 있어요. 시라카와 옆 石橋町에도 24시간 공중화장실이 있는데 앱에 없어요"
+},
+{
+"id": "st.p[416]",
+"n": "화장실",
+"s": "못 확인",
+"src": "https://www.osakastation.com/",
+"note": "역 누리집이 막혀 못 봤어요"
+},
+{
+"id": "st.p[417]",
+"n": "화장실",
+"s": "맞음",
+"src": "https://www.kyoto-station-building.co.jp/service/",
+"note": "교토역 건물 안내에 화장실이 있어요. 표시한 자리까지는 못 확인"
+},
+{
+"id": "st.p[425]",
+"n": "코인로커",
+"s": "못 확인",
+"src": "https://www.kenninji.jp/around/",
+"note": "겐닌지 누리집에 안내가 없어요. 절 안 손님용으로 보여요"
+},
+{
+"id": "st.p[426]",
+"n": "코인로커",
+"s": "못 확인",
+"src": "https://www.osakastation.com/",
+"note": "역 누리집이 막혀 못 봤어요"
+},
+{
+"id": "st.p[427]",
+"n": "코인로커",
+"s": "맞음",
+"src": "https://www.kyoto-station-building.co.jp/service/",
+"note": "교토역 건물 안내에 코인로커가 있어요. 표시한 자리까지는 못 확인"
+},
+{
+"id": "st.p[439]",
+"n": "파출소",
+"s": "맞음",
+"src": "https://www.pref.kyoto.jp/fukei/site/policemap/higashiyama/index.html"
+},
+{
+"id": "st.p[440]",
+"n": "파출소",
+"s": "맞음",
+"src": "https://www.pref.kyoto.jp/fukei/site/policemap/higashiyama/index.html",
+"note": "祇園町南側551, 야사카 신사 맞은편. 075-561-3255"
+},
+{
+"id": "st.p[441]",
+"n": "파출소",
+"s": "맞음",
+"src": "https://www.pref.kyoto.jp/fukei/site/policemap/higashiyama/index.html"
+},
+{
+"id": "st.p[442]",
+"n": "파출소",
+"s": "고침",
+"field": "ja",
+"now": "大和大路交番",
+"new": "大和大路警備派出所",
+"src": "https://www.pref.kyoto.jp/fukei/site/policemap/higashiyama/index.html",
+"note": "미나미자 가까이. 075-561-0153"
+},
+{
+"id": "st.p[443]",
+"n": "파출소",
+"s": "맞음",
+"src": "https://www.pref.kyoto.jp/fukei/site/policemap/nakagyo/index.html"
+},
+{
+"id": "st.p[444]",
+"n": "파출소",
+"s": "맞음",
+"src": "https://www.police.pref.osaka.lg.jp/sogo/keisatsusho/kobanmap/6345.html"
+},
+{
+"id": "st.p[445]",
+"n": "파출소",
+"s": "고침",
+"field": "ja",
+"now": "京都駅北交番",
+"new": "京都駅警備派出所",
+"src": "https://www.pref.kyoto.jp/fukei/site/policemap/shimogyo/index.html",
+"note": "교토역 건물 1층 북쪽. 075-352-7110. 공식 목록에 '京都駅北交番'은 없어요"
+},
+{
+"id": "st.p[446]",
+"n": "파출소",
+"s": "맞음",
+"src": "https://www.police.pref.osaka.lg.jp/sogo/keisatsusho/kobanmap/6340.html",
+"note": "中央区北浜3-5-29"
+},
+{
+"id": "zn[5].s[3].v[2]",
+"n": "로쿠도친노지",
+"s": "맞음",
+"src": "https://www.rokudou.jp/",
+"note": "1/9~1/11에 새해 특별 행사가 있어요. 1/8은 밖에서 보기"
+},
+{
+"id": "zn[5].s[3].v[3]",
+"n": "로쿠하라미쓰지",
+"s": "맞음",
+"src": "https://rokuhara.or.jp/",
+"note": "8:30~16:30. 스님 상이 있는 전시관은 9:00~16:15(16시까지 입장), 어른 700엔"
+},
+{
+"id": "zn[5].s[4].v[1]",
+"n": "고다이지",
+"s": "맞음",
+"src": "https://www.kodaiji.com/haikan.html",
+"note": "9:00~17:30, 17시까지 들어가요. 어른 800엔(밖에서만 보면 무료)"
+},
+{
+"id": "zn[5].s[4].v[2]",
+"n": "료젠 관음",
+"s": "맞음",
+"src": "http://www.ryozen-kwannon.jp/",
+"note": "8:40~16:20, 16시까지 들어가요"
+},
+{
+"id": "zn[5].s[5].v[1]",
+"n": "겐닌지 ○△□ 정원",
+"s": "맞음",
+"src": "https://www.kenninji.jp/access/",
+"note": "10:00~17:00, 16:30까지 들어가요. 1/1부터 어른 1,000엔(대학생도), 초·중·고등학생 500엔. 새해에도 쉬지 않아요"
+},
+{
+"id": "zn[5].s[5].v[3]",
+"n": "겐닌지 모래 정원",
+"s": "맞음",
+"src": "https://www.kenninji.jp/around/",
+"note": "정원과 작품만 찍을 수 있고, 기념사진·인물 사진·동영상은 안 돼요. 비에 양말이 많이 젖으면 못 들어갈 수 있어요"
+},
+{
+"id": "zn[5].s[5].v[4]",
+"n": "겐닌지 쌍룡 천장화",
+"s": "맞음",
+"src": "https://www.kenninji.jp/property/"
+},
+{
+"id": "zn[5].s[6].v[1]",
+"n": "한자 박물관",
+"s": "고침",
+"field": "text",
+"now": "한문교육과라면 여기예요. \"올해의 한자\" 큰 글씨 원본을 1995년 것부터 걸어 두고(2월 14일까지), \"한자 폐지\"를 다룬 전시도 12월 22일에 시작했어요",
+"new": "“올해의 한자” 큰 글씨를 걸어 두는 곳이에요. 우리가 가는 1월 8일(금)은 쉬는 날이라 못 들어가요",
+"src": "https://www.kanjimuseum.kyoto/news/files/fbb1c5b8dd74f565f8792b82b61643b7.pdf",
+"note": "1/7(목)과 1/8(금)을 이어서 쉬어요. 박물관 달력 PDF와 누리집에 붙은 달력 둘 다 휴관일이에요. '혼자 30분쯤 보고 다시 만나요'와 시각·값 설명 줄은 빼야 해요. 1층 빔즈(10:00~20:00)와 사루타히코 커피(8:00~22:00)는 박물관과 따로 운영해요"
+},
+{
+"id": "zn[5].s[6].v[2]",
+"n": "미나미자",
+"s": "맞음",
+"src": "https://www.shochiku.co.jp/play/theater/minamiza/"
+},
+{
+"id": "zn[5].s[7].v[0]",
+"n": "야사카 신사 남쪽 문",
+"s": "맞음",
+"src": "https://www.yasaka-jinja.or.jp/access/",
+"note": "24시간. 부적 파는 곳은 9:00~17:00"
+},
+{
+"id": "zn[5].s[7].v[2]",
+"n": "야사카 신사 본전",
+"s": "맞음",
+"src": "https://www.yasaka-jinja.or.jp/sanpai/"
+},
+{
+"id": "zn[5].s[7].v[4]",
+"n": "야사카 신사 서쪽 문",
+"s": "맞음",
+"src": "https://www.yasaka-jinja.or.jp/access/"
+},
+{
+"id": "zn[5].s[8].v[1]",
+"n": "삼문 위층 불상",
+"s": "맞음",
+"src": "https://www.chion-in.or.jp/event/event/8362/",
+"note": "1/8~1/28만 열어요. 9:00~16:00, 15:30까지 들어가요. 중학생부터 어른 800엔. 지온인 영어 쪽 제목은 '방장 특별공개'로 잘못 적혀 있지만 장소는 삼문이에요. 한정 도장 500엔"
+},
+{
+"id": "zn[5].s[8].v[5]",
+"n": "지온인 본당",
+"s": "맞음",
+"src": "https://www.chion-in.or.jp/guide/",
+"note": "6:00~16:00, 안에서 접수는 9시부터. 무료 셔틀버스는 13~14시에 쉬어요. 안에서는 사진을 못 찍어요"
+},
+{
+"id": "zn[5].s[8].v[6]",
+"n": "쇼렌인",
+"s": "맞음",
+"src": "http://www.shorenin.com/haikan/",
+"note": "9:00~17:00(16:30까지), 어른 600엔. 문 앞 큰 녹나무는 공식 안내에도 있어요"
+},
+{
+"id": "zn[5].s[10].v[1]",
+"n": "폰토초",
+"s": "맞음",
+"src": "https://www.ponto-chou.com/"
+},
+{
+"id": "zn[5].s[10].v[5]",
+"n": "신쿄고쿠 · 데라마치",
+"s": "맞음",
+"src": "https://www.kyoto-teramachi.or.jp/"
+},
+{
+"id": "zn[5].s[12].v[0]",
+"n": "은각사 · 철학의 길",
+"s": "맞음",
+"src": "https://www.shokoku-ji.jp/ginkakuji/",
+"note": "겨울 9:00~16:30"
+},
+{
+"id": "zn[5].s[12].v[1]",
+"n": "니조성",
+"s": "맞음",
+"src": "https://nijo-jocastle.city.kyoto.lg.jp/",
+"note": "8:45~16:00(문 닫기 17:00)"
+},
+{
+"id": "zn[5].s[12].v[2]",
+"n": "헤이안 신궁",
+"s": "못 확인",
+"src": "https://www.heianjingu.or.jp/",
+"note": "누리집 인증서가 확인되지 않아 못 열었어요. 이번 길은 아니에요"
+},
+{
+"id": "zn[5].s[12].v[3]",
+"n": "산주산겐도",
+"s": "맞음",
+"src": "https://www.sanjusangendo.jp/",
+"note": "겨울 9:00~16:00"
+},
+{
+"id": "zn[5].s[12].v[4]",
+"n": "도지",
+"s": "맞음",
+"src": "https://ja.kyoto.travel/specialopening/winter/",
+"note": "1/8~3/18에 오층탑 안도 열어요. 8:30~17:00, 어른 1,200엔"
+},
+{
+"id": "zn[5].s[12].v[5]",
+"n": "교토 국립박물관",
+"s": "맞음",
+"src": "https://www.kyohaku.go.jp/jp/",
+"note": "1/2부터 열어요. 월요일은 쉬어요"
+},
+{
+"id": "zn[5].s[12].v[9]",
+"n": "교토 수족관",
+"s": "맞음",
+"src": "https://www.kyoto-aquarium.com/"
+}
+]

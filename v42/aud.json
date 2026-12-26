@@ -1,0 +1,1807 @@
+{
+"st": [
+{
+"n": "나카오 서점",
+"xz": [
+133.0,
+-497.0
+],
+"s": {
+"t": "10:00~18:30"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/165/ja"
+},
+{
+"n": "갭",
+"xz": [
+116.0,
+-497.0
+],
+"s": {
+"t": "10:00~22:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/363/ja"
+},
+{
+"n": "미키 악기",
+"xz": [
+111.0,
+-490.0
+],
+"s": {
+"t": "11:00~20:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/051/ja"
+},
+{
+"n": "안경시장 본점",
+"xz": [
+115.0,
+-450.0
+],
+"s": {
+"t": "11:00~20:30",
+"w": "왼쪽 · 2초메 1-20",
+"xz": [
+133,
+-160
+]
+},
+"u": "https://shop.meganeichiba.jp/meganeichiba/api/proxy2/shop/list?add=detail&limit=30&word=心斎橋"
+},
+{
+"n": "다이코쿠 드러그 1초메",
+"xz": [
+142.0,
+-427.0
+],
+"s": {
+"t": "9:05~23:50"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/c9_z9snnt1/ja"
+},
+{
+"n": "선드러그",
+"xz": [
+142.0,
+-440.0
+],
+"s": {
+"t": "9:00~24:00"
+},
+"u": "https://www.sundrug.co.jp/news/newyearhours2027-2"
+},
+{
+"n": "코쿠민",
+"xz": [
+142.0,
+-419.0
+],
+"s": {
+"t": "9:00~23:00"
+},
+"u": "https://store.welcia.co.jp/welcia/spot/detail?code=7737D"
+},
+{
+"n": "스케처스",
+"xz": [
+135.0,
+-413.0
+],
+"s": {
+"t": "9:00~23:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/232/ja"
+},
+{
+"n": "살로몬",
+"xz": [
+135.0,
+-400.0
+],
+"s": {
+"t": "11:00~20:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/y9-xrl2mw/ja"
+},
+{
+"n": "파리미키",
+"xz": [
+133.0,
+-386.0
+],
+"s": {
+"t": "10:30~20:30"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/196/ja"
+},
+{
+"n": "카스텔라 긴소",
+"xz": [
+134.0,
+-381.0
+],
+"s": {
+"t": "11:00~19:30"
+},
+"u": "https://ginso.co.jp/docosl_storelist/"
+},
+{
+"n": "카페 라 살",
+"xz": [
+144.0,
+-382.0
+],
+"s": {
+"t": "11:00~19:00 · 주문 18:30까지 · 1월 7일 휴무",
+"o": "긴소 2층 찻집이에요. 1월 7일에는 문을 닫으니 부모님은 코메다(2초메 2-23 2층)에서 쉬어요"
+},
+"u": "https://ginso.co.jp/docosl_storelist/"
+},
+{
+"n": "후쿠하라 구두점",
+"xz": [
+134.0,
+-362.0
+],
+"s": {
+"t": "11:30~19:30"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/180/ja"
+},
+{
+"n": "그라니프",
+"xz": [
+129.0,
+-355.0
+],
+"s": {
+"t": "11:00~21:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/353/ja"
+},
+{
+"n": "우지엔",
+"xz": [
+136.0,
+-343.0
+],
+"s": {
+"t": "10:30~21:00"
+},
+"u": "https://brand.uji-en.co.jp/shop-list/"
+},
+{
+"n": "스와치",
+"xz": [
+132.0,
+-311.0
+],
+"s": {
+"t": "월~토 11:00~20:00 · 일요일과 공휴일 11:00~19:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/145/ja"
+},
+{
+"n": "마쓰모토키요시 북점",
+"xz": [
+134.0,
+-290.0
+],
+"s": {
+"t": "10:00~23:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/rf64e8r6hhk8/ja"
+},
+{
+"n": "도키아 (시계 창고)",
+"xz": [
+134.0,
+-284.0
+],
+"s": {
+"w": "왼쪽 · 2초메 3-24 1층",
+"t": "12:00~21:00",
+"xz": [
+137.0,
+-1.0
+]
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/162/ja"
+},
+{
+"n": "뉴에라",
+"xz": [
+114.0,
+-282.0
+],
+"s": {
+"w": "왼쪽 · 1초메 4-20",
+"t": "10:00~22:00",
+"xz": [
+135.5,
+-338.0
+]
+},
+"u": "https://www.neweracap.jp/a/c/store_10/store/osaka_shinsaibashi/"
+},
+{
+"n": "161 빌딩 간식 네 집",
+"xz": [
+116.0,
+-290.0
+],
+"s": {
+"t": "고구마 과자 19:00 · 타코야키와 크레이프 20:30 · 사탕 21:00까지"
+},
+"u": "https://www.shinsaibashi.or.jp/map/"
+},
+{
+"n": "아녜스 베",
+"xz": [
+116.0,
+-265.0
+],
+"s": {
+"t": "11:00~20:30"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/062/ja"
+},
+{
+"n": "우지코엔",
+"xz": [
+132.0,
+-246.0
+],
+"s": {
+"t": "12:00~19:00 · 포장 음료는 18:30까지",
+"o": "1865년부터 한 차 가게. 안쪽 찻집은 금·토·일·공휴일 14:00~17:00에만 해서 목요일에는 찻잎과 포장 음료만 사요. 부모님"
+},
+"u": "https://ujikoen.co.jp/company/shinsaibashi/"
+},
+{
+"n": "코쿠민 상점가점",
+"xz": [
+132.0,
+-240.0
+],
+"s": {
+"t": "9:00~23:00"
+},
+"u": "https://store.welcia.co.jp/welcia/api/proxy2/shop/list?add=detail&limit=30&word=心斎橋"
+},
+{
+"n": "다루마 신사이바시점",
+"xz": [
+132.0,
+-229.0
+],
+"s": {
+"t": "평일 11:00~22:30 · 주말 10:30~22:30 · 주문은 30분 전까지"
+},
+"u": "https://www.kushikatu-daruma.com/"
+},
+{
+"n": "파블로",
+"xz": [
+114.0,
+-205.0
+],
+"s": {
+"t": "10:00~21:00"
+},
+"u": "https://www.pablo3.com/shop"
+},
+{
+"n": "다이코쿠 드러그 2초메",
+"xz": [
+134.0,
+-202.0
+],
+"s": {
+"t": "10:05~22:50"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/3fw_pquggwz/ja"
+},
+{
+"n": "라코스테",
+"xz": [
+132.0,
+-188.0
+],
+"s": {
+"t": "11:00~20:30"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/290/ja"
+},
+{
+"n": "란다",
+"xz": [
+132.0,
+-178.0
+],
+"s": {
+"t": "11:00~21:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/203/ja"
+},
+{
+"n": "챔피온",
+"xz": [
+114.0,
+-160.0
+],
+"s": {
+"w": "왼쪽 · 1초메 5-18",
+"t": "11:00~20:00",
+"xz": [
+132.5,
+-238
+]
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/360/ja"
+},
+{
+"n": "요시노야 · 하나마루",
+"xz": [
+113.0,
+-146.0
+],
+"s": {
+"t": "10:00~22:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/039/ja"
+},
+{
+"n": "온데이즈",
+"xz": [
+113.0,
+-117.0
+],
+"s": {
+"t": "11:00~21:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/307/ja"
+},
+{
+"n": "마스다 칠기점",
+"xz": [
+113.0,
+-110.0
+],
+"s": {
+"t": "10:30~18:30 · 수요일 휴무"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/189/ja"
+},
+{
+"n": "코메다 커피",
+"xz": [
+133.0,
+-113.0
+],
+"s": {
+"t": "7:00~23:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/c9_1uaq32f65/ja"
+},
+{
+"n": "데시구알",
+"xz": [
+133.0,
+-115.0
+],
+"s": {
+"t": "11:00~20:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/040/ja"
+},
+{
+"n": "아디다스",
+"xz": [
+136.0,
+-86.0
+],
+"s": {
+"t": "11:00~21:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/227/ja"
+},
+{
+"n": "벤스 쿠키",
+"xz": [
+132.0,
+-83.0
+],
+"s": {
+"t": "11:30~21:00"
+},
+"u": "https://www.benscookies-jp.com/ourstoreskansai"
+},
+{
+"n": "록피시 웨더웨어",
+"xz": [
+113.0,
+-76.0
+],
+"s": {
+"t": "11:00~21:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/evvuh1j3c9/ja"
+},
+{
+"n": "쓰루하 드러그",
+"xz": [
+138.0,
+-71.0
+],
+"s": {
+"t": "10:00~23:00",
+"o": "늦게까지 여는 약국이에요. 이 길에서 가장 늦게 닫는 곳은 선드러그(1초메 3-21, 24:00)예요"
+},
+"u": "https://www.sundrug.co.jp/news/newyearhours2027-2"
+},
+{
+"n": "아이러브한류",
+"xz": [
+116.0,
+-57.0
+],
+"s": {
+"w": "오른쪽 · 2초메 7-7 지하 1층",
+"t": "10:00~21:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/085/ja"
+},
+{
+"n": "펫 파라다이스",
+"xz": [
+127.0,
+-36.0
+],
+"s": {
+"t": "11:00~20:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/054/ja"
+},
+{
+"n": "시플라 남점 (뽑기)",
+"xz": [
+131.0,
+-27.0
+],
+"s": {
+"t": "오른쪽 1호관 10:00~23:00 · 왼쪽 2호관 10:00~22:00"
+},
+"u": "https://toshin.jpn.com/shop/%e5%a4%a7%e9%98%aa%e5%bf%83%e6%96%8e%e6%a9%8b%e7%ad%8b%e5%8d%97%e5%ba%972%e5%8f%b7%e9%a4%a8/"
+},
+{
+"n": "다이코쿠 드러그 남점",
+"xz": [
+107.0,
+-26.0
+],
+"s": {
+"t": "10:05~22:50"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/0mxo9eazja/ja"
+},
+{
+"n": "코스모스 드러그",
+"xz": [
+106.0,
+-22.0
+],
+"s": {
+"t": "10:00~23:30"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/g9lrckkwc3/ja"
+},
+{
+"n": "다이코쿠야",
+"xz": [
+112.0,
+-11.0
+],
+"s": {
+"t": "11:00~20:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/151/ja"
+},
+{
+"n": "호시노 커피",
+"xz": [
+136.0,
+-1.0
+],
+"s": {
+"t": "10:00~21:00 · 주문 20:30까지"
+},
+"u": "https://www.hoshinocoffee.com/shop.html"
+},
+{
+"n": "자라 맨",
+"xz": [
+131.0,
+8.0
+],
+"s": {
+"t": "10:30~22:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/842/ja"
+},
+{
+"n": "마쓰모토키요시 AG빌딩점",
+"xz": [
+110.0,
+14.0
+],
+"s": {
+"t": "10:00~23:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/3ohdfvxeg/ja"
+},
+{
+"n": "엑셀시오르 카페",
+"xz": [
+130.0,
+18.0
+],
+"s": {
+"t": "8:45~22:00"
+},
+"u": "https://shop.doutor.co.jp/doutor/api/proxy2/shop/list?add=detail&limit=50&word=心斎橋"
+},
+{
+"n": "러쉬",
+"xz": [
+129.0,
+41.0
+],
+"s": {
+"t": "11:00~21:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/202/ja"
+},
+{
+"n": "만카도",
+"xz": [
+129.0,
+45.0
+],
+"s": {
+"t": "11:00~20:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/194/ja"
+},
+{
+"n": "스티커 사진",
+"xz": [
+97.0,
+56.0
+],
+"s": {
+"t": "10:00~23:00"
+},
+"u": "https://www.puri.furyu.jp/mignon/gm/"
+},
+{
+"n": "선드러그 에비스바시",
+"xz": [
+135.0,
+75.0
+],
+"s": {
+"w": "왼쪽 · 다리 바로 앞 소에몬초 7-2",
+"t": "9:30~25:00 (새벽 1시까지)"
+},
+"u": "https://www.sundrug.co.jp/news/newyearhours2027-2"
+},
+{
+"n": "타코야키 굽는 것 보기",
+"xz": [
+199.0,
+133.0
+],
+"s": {
+"t": "평일 10:30~22:30 · 주말 9:00~22:30"
+},
+"u": "https://dotonbori-kukuru.com/"
+},
+{
+"n": "네 식구 스티커 사진",
+"xz": [
+97.0,
+56.0
+],
+"s": {
+"t": "10:00~23:00"
+},
+"u": "https://www.puri.furyu.jp/mignon/gm/"
+},
+{
+"n": "노래방",
+"xz": [
+255.0,
+150.0
+],
+"s": {
+"t": "24시간"
+},
+"u": "https://jankara.ne.jp/shop/109/"
+},
+{
+"n": "우키요에 박물관",
+"xz": [
+201.0,
+225.0
+],
+"s": {
+"t": "화~일 11:00~18:00 · 17:30까지 들어가요"
+},
+"u": "https://osaka-info.jp/spot/kamigata-ukiyoe-museum/"
+},
+{
+"n": "하리주 그릴",
+"xz": [
+45.0,
+165.0
+],
+"s": {
+"t": "목 17:00~20:30 · 주문 20:00까지"
+},
+"u": "https://www.harijyu.co.jp/shop-info/2177/"
+},
+{
+"n": "다이키스이산 회전초밥",
+"xz": [
+266.0,
+162.0
+],
+"s": {
+"t": "11:00~23:00 · 주문 22:30까지"
+},
+"u": "https://shop.daiki-suisan.co.jp/detail/sushi-12/"
+},
+{
+"n": "가니도라쿠 본점",
+"xz": [
+137.0,
+124.0
+],
+"s": {
+"t": "11:00~23:00 · 22:00까지 들어가요"
+},
+"u": "https://douraku.co.jp/lacne/api/shop/?area=3"
+},
+{
+"n": "겐로쿠 회전초밥",
+"xz": [
+233.0,
+133.0
+],
+"s": {
+"t": "평일 11:15~22:30 · 주말 10:45~22:45"
+},
+"u": "https://mawaru-genrokuzusi.co.jp/shop/dotonboriten/"
+},
+{
+"n": "간코 스시",
+"xz": [
+178.0,
+156.0
+],
+"s": {
+"t": "12:00~22:30 · 주문 22:00까지",
+"o": "3,000엔쯤. 151석에 다다미방도 있어요. 담배 피우는 자리가 있는지는 들어갈 때 물어봐요"
+},
+"u": "https://www.gankofood.co.jp/shop/detail/su-dotonbori"
+},
+{
+"n": "오니츠카 타이거 난바점",
+"xz": [
+126.0,
+197.0
+],
+"s": {
+"t": "11:00~20:00"
+},
+"u": "https://www.onitsukatiger.com/jp/magazine/shoplocation/namba-2/"
+},
+{
+"n": "이치비리안 도톤보리점",
+"xz": [
+236.0,
+156.0
+],
+"s": {
+"t": "10:00~22:00"
+},
+"u": "https://nakaza-cuidaore.com/shop/ichibirian/"
+},
+{
+"n": "GiGO 게임센터",
+"xz": [
+153.0,
+152.0
+],
+"s": {
+"t": "10:00~25:00 (새벽 1시까지)"
+},
+"u": "https://www.gigo.co.jp/shops/dotonbori"
+},
+{
+"n": "북오프",
+"xz": [
+142.0,
+251.0
+],
+"s": {
+"t": "10:00~22:00 · 3층 옷은 21:00까지"
+},
+"u": "https://www.bookoff.co.jp/shop/shop20457.html"
+},
+{
+"n": "준킷사 아메리칸",
+"xz": [
+280.0,
+177.0
+],
+"s": {
+"t": "10:00~22:00 · 한 달에 세 번쯤 목요일에 쉬어요",
+"o": "1,000엔 안팎. 1946년에 연 화려한 찻집 3.65. 핫케이크와 푸딩. 목요일에 쉬는 날이 많아서, 닫혀 있으면 마루후쿠 커피 본점으로 가요"
+},
+"u": "https://www.junkissa-american.com/access.html"
+},
+{
+"n": "마루후쿠 커피 본점",
+"xz": [
+380.0,
+264.0
+],
+"s": {
+"t": "8:00~23:00"
+},
+"u": "https://marufukucoffeeten.com/store/marufukucoffee-sennichimae/"
+},
+{
+"n": "패밀리마트 (다루마 옆)",
+"xz": [
+322.0,
+131.0
+],
+"s": {
+"t": "24시간"
+},
+"u": "https://pkg.navitime.co.jp/enet/spot/detail?code=EN-180992"
+},
+{
+"n": "쓰루하 드럭",
+"xz": [
+126.0,
+181.0
+],
+"s": {
+"t": "10:00~23:00"
+},
+"u": "https://shop.tsuruha-g.com/1285"
+},
+{
+"n": "타코야키 (튀김 부스러기를 얹은 것)",
+"xz": [
+201,
+149
+],
+"s": {
+"ja": "たこ焼十八番 SONS-DOHTONBORI"
+},
+"u": "https://d-sons18.co.jp/free/shop_sonsdohtonbori"
+},
+{
+"n": "믹스주스 · 사탕 과일",
+"xz": [
+238,
+150
+],
+"s": {
+"t": "오사카 사람들이 마시는 과일우유 맛 주스예요. 10:00~20:00"
+},
+"u": "https://nakaza-cuidaore.com/shop/taros-parlor/"
+},
+{
+"n": "도테야키 (된장에 조린 소힘줄)",
+"xz": [
+303.6,
+133
+],
+"s": {
+"t": "달콤한 흰 된장 맛. 꼬치튀김과 같이 오사카 술안주예요. 10:00~22:30 · 주문 22:00까지"
+},
+"u": "https://www.takohachi.jp/shop/doutonbori/"
+},
+{
+"n": "타코센 (새우과자 + 타코야키)",
+"xz": [
+235,
+128
+],
+"s": {
+"t": "한 손에 들고 먹어요. 10:30~21:00"
+},
+"u": "https://takoyaki-wanaka.com/tenpo-dotonbori.html"
+},
+{
+"n": "타코야키 작은 판",
+"xz": [
+303.6,
+131.4
+],
+"s": {
+"t": "오타코 줄이 길면 여기예요. 10:00~22:30 · 주문 22:00까지"
+},
+"u": "https://www.takohachi.jp/shop/doutonbori/"
+},
+{
+"n": "유니버설 스타일 스토어",
+"xz": [
+-5722,
+168
+],
+"s": {
+"o": "요즘 유행하는 물건만 골라 파는 작은 가게예요. 머리띠와 열쇠고리가 있고 아침 07:30부터 열어요"
+},
+"u": "https://ucw.jp/shop/detail/54/"
+},
+{
+"n": "551 돼지고기 만두",
+"xz": [
+-23404.6,
+26099.9
+],
+"s": {
+"t": "10시 전에는 차가운 만두만 팔아서 우리는 못 먹어요. 고기라서 한국에도 못 가져가요. 07:00~21:00(따뜻한 것은 10:00부터)"
+},
+"u": "https://www.551horai.co.jp/shop/search/?area%5B%5D=nanbu&type=param"
+},
+{
+"n": "세븐일레븐",
+"xz": [
+81.3,
+2199.8
+],
+"s": {
+"t": "6:00~23:00",
+"w": "난카이 신이마미야역 3층, 개찰구 안"
+},
+"u": "https://www.nanshoji.co.jp/station/shin-imamiya/"
+},
+{
+"n": "세븐일레븐 ATM",
+"xz": [
+81.3,
+2199.8
+],
+"s": {
+"t": "6:00~23:00"
+},
+"u": "https://location.sevenbank.co.jp/sevenbank/spot/detail?code=0000034622"
+},
+{
+"n": "다이소 (홈센터 코난 안)",
+"xz": [
+-694,
+1772
+],
+"s": {
+"t": "9:00~21:00"
+},
+"u": "https://www.daiso-sangyo.co.jp/shop/result?keyword=%E4%BB%8A%E5%AE%AE"
+},
+{
+"n": "메가 돈키호테 신세카이점",
+"xz": [
+415,
+2214
+],
+"s": {
+"t": "8:00~다음 날 5:00"
+},
+"u": "https://www.donki.com/store/shop_list.php?pref=28"
+},
+{
+"n": "로손 1터미널 2층점",
+"xz": [
+-23404.6,
+26099.9
+],
+"s": {
+"w": "2층 북쪽 끝, 맥도날드 안쪽 (보안 검사 앞)"
+},
+"u": "https://4travel.jp/dm_shisetsu/11375075"
+},
+{
+"n": "유니버설 스튜디오 스토어",
+"xz": [
+-5925,
+370
+],
+"s": {
+"o": "파크 한정. 가장 큰 가게. 피카츄 25주년 모자와 열쇠고리는 공식 안내에 스튜디오 스타일과 로데오 드라이브 수브니어로 나와요. 여기 없으면 그 두 곳으로 가요"
+},
+"u": "https://www.usj.co.jp/web/ja/jp/25th-anniversary-discover-u/goods"
+},
+{
+"n": "비벌리힐스 기프트",
+"xz": [
+-5960,
+342
+],
+"s": {
+"o": "하미쿠마 · 먀쿠먀쿠 협업 물건. 원피스와 코난 물건은 스튜디오 스타일에서 팔아요"
+},
+"u": "https://www.usj.co.jp/web/ja/jp/shopping"
+},
+{
+"n": "스튜디오 기프트 웨스트",
+"xz": [
+-5970,
+296
+],
+"s": {
+"t": "면세는 14:00부터 문 닫을 때까지"
+},
+"u": "https://www.usj.co.jp/web/ja/jp/shopping/studio-gifts-west"
+},
+{
+"n": "혼진",
+"xz": [
+2417.0,
+-1763.0
+],
+"s": {
+"t": "9:00~17:30"
+},
+"u": "https://miraiza.jp/news/"
+},
+{
+"n": "시노비야",
+"xz": [
+2435.3,
+-1766.3
+],
+"s": {
+"t": "9:00~17:30",
+"o": "독특해요. 닌자 · 사무라이 물건과 일본 소품"
+},
+"u": "https://miraiza.jp/shop"
+},
+{
+"n": "가이요도 뽑기",
+"xz": [
+2428.0,
+-1753.0
+],
+"s": {
+"t": "9:30~17:30"
+},
+"u": "https://miraiza.jp/news/"
+},
+{
+"n": "칠면조 다리",
+"xz": null,
+"s": {
+"w": "두 곳에서 팔아요. 쥬라기 파크 더 라이드 물 떨어지는 곳 앞(지도 52번)과 뉴욕 배터리 파크 북쪽(24번)"
+},
+"u": "https://www.usj.co.jp/web/ja/jp/restaurants/food-cart"
+},
+{
+"n": "훈제 치킨 · 추로스",
+"xz": [
+-5977,
+377
+],
+"s": {
+"n": "코난 찐빵(키마 카레) · 괴도 키드 추로스(청포도)"
+},
+"u": "https://www.usj.co.jp/web/ja/jp/restaurants/food-cart"
+},
+{
+"n": "따뜻한 버터비어 · 기숙사 추로스",
+"xz": [
+-6247.6,
+200.8
+],
+"s": {
+"o": "해리포터 마을 수레 · 900엔 · 900엔"
+},
+"u": "https://www.usj.co.jp/web/ja/jp/restaurants/magic-neep-cart"
+},
+{
+"n": "칠면조 찐빵",
+"xz": [
+-6096.5,
+440.5
+],
+"s": {
+"n": "홀리데이 추로스 (바닐라 캐러멜)"
+},
+"u": "https://www.usj.co.jp/web/ja/jp/restaurants/food-cart"
+},
+{
+"n": "유니버설 공식 매장",
+"xz": [
+-5705,
+179
+],
+"s": {
+"t": "07:30~22:00"
+},
+"u": "https://ucw.jp/shop/detail/45/"
+},
+{
+"n": "551 호라이",
+"xz": [
+-5730,
+178
+],
+"s": {
+"t": "10:00~22:00"
+},
+"u": "https://www.551horai.co.jp/shop/search/?area%5B%5D=usj&type=param"
+},
+{
+"n": "리틀 오사카",
+"xz": [
+-5752,
+191
+],
+"s": {
+"t": "10:00~22:00"
+},
+"u": "https://ucw.jp/shop/detail/36/"
+},
+{
+"n": "포르타 과자 가게들",
+"xz": [
+23690,
+-35110
+],
+"s": {
+"o": "선물. 교토 과자를 한 번에. 8:30~21:00"
+},
+"u": "https://www.porta.co.jp/access"
+},
+{
+"n": "도토리 공화국",
+"xz": [
+25705,
+-36474
+],
+"s": {
+"t": "10:30~18:30"
+},
+"u": "http://benelic.com/donguri/shop-list/"
+},
+{
+"n": "쇼고인 야쓰하시",
+"xz": [
+25709,
+-36180
+],
+"s": {
+"o": "계피 떡. 맛보기를 먼저 해요. 오래 못 둬요. 9:00~18:00",
+"ja": "聖護院八ッ橋 岩月堂清水店"
+},
+"u": "https://shogoin.co.jp/shop/"
+},
+{
+"n": "인연 부적",
+"xz": [
+25256.7,
+-36683.4
+],
+"s": {
+"t": "9:00~17:30"
+},
+"u": "http://www.yasui-konpiragu.or.jp/keidai/"
+},
+{
+"n": "복 대나무 가지",
+"xz": [
+24943.6,
+-36716.7
+],
+"s": {
+"t": "1/8 9:00~23:00"
+},
+"u": "http://www.kyoto-ebisu.jp/tooka.html"
+},
+{
+"n": "하라료카쿠",
+"xz": [
+25168,
+-37055
+],
+"s": {
+"o": "교토 한정. 검은 시치미로 유명한 양념집. 10:00~18:00이라 18시 전에 가요"
+},
+"u": "https://shop.hararyoukaku.co.jp/tenpoichiran"
+},
+{
+"n": "닌텐도 교토",
+"xz": [
+24545,
+-37010
+],
+"s": {
+"t": "10:30~20:00"
+},
+"u": "https://www.nintendo.com/jp/officialstore/index.html"
+},
+{
+"n": "야쓰하시 슈크림",
+"xz": [
+25868,
+-36128
+],
+"s": {
+"o": "교아미 · 400엔"
+},
+"u": "https://www.kiyomizukyoami.com/menu"
+},
+{
+"n": "세븐일레븐",
+"xz": [
+25380.3,
+-36605.4
+],
+"s": {
+"t": "24시간은 아니에요"
+},
+"u": "https://location.sevenbank.co.jp/sevenbank/spot/list?address=26105&search=address"
+},
+{
+"n": "세븐일레븐",
+"xz": [
+24873.8,
+-36844.4
+],
+"s": {
+"t": "24시간"
+},
+"u": "https://location.sevenbank.co.jp/sevenbank/spot/list?address=26105&search=address"
+},
+{
+"n": "안스리",
+"xz": [
+84.2,
+-2503.6
+],
+"s": {
+"n": "모요리이치 (편의점)",
+"ja": "もより市 淀屋橋駅",
+"t": "6:30~23:00"
+},
+"u": "https://www.keihan-the-store.jp/moyoriichi-eki/"
+},
+{
+"n": "쓰루하 드럭",
+"xz": [
+25356.1,
+-37004.5
+],
+"s": {
+"t": "9:00~22:00"
+},
+"u": "https://shop.tsuruha-g.com/3364"
+},
+{
+"n": "다이코쿠 드럭",
+"xz": [
+25075.0,
+-37054.4
+],
+"s": {
+"t": "10:05~22:50"
+},
+"u": "https://daikokudrug.com/store/tax-free/"
+},
+{
+"n": "다이코쿠 드럭",
+"xz": [
+23637.6,
+-34801.8
+],
+"s": {
+"t": "9:05~22:50"
+},
+"u": "https://daikokudrug.com/store/tax-free/"
+},
+{
+"n": "고쿠민",
+"xz": [
+227.1,
+-2491.1
+],
+"s": {
+"t": "9:00~20:30"
+},
+"u": "https://store.welcia.co.jp/welcia/spot/list?category=13&address=27128"
+},
+{
+"n": "세븐일레븐 ATM",
+"xz": [
+25351.6,
+-36369.9
+],
+"s": {
+"t": "24시간"
+},
+"u": "https://location.sevenbank.co.jp/sevenbank/spot/list?address=26105&search=address"
+},
+{
+"n": "세븐일레븐 ATM",
+"xz": [
+25380.3,
+-36605.4
+],
+"s": {
+"t": "24시간은 아니에요"
+},
+"u": "https://location.sevenbank.co.jp/sevenbank/spot/list?address=26105&search=address"
+},
+{
+"n": "세븐일레븐 ATM",
+"xz": [
+24873.8,
+-36844.4
+],
+"s": {
+"t": "24시간"
+},
+"u": "https://location.sevenbank.co.jp/sevenbank/spot/list?address=26105&search=address"
+},
+{
+"n": "세븐일레븐 ATM",
+"xz": [
+24988.9,
+-37250.4
+],
+"s": {
+"t": "24시간"
+},
+"u": "https://location.sevenbank.co.jp/sevenbank/spot/list?address=26105&search=address"
+},
+{
+"n": "세븐일레븐 ATM",
+"xz": [
+17.4,
+-2326.7
+],
+"s": {
+"t": "7:00~24:30"
+},
+"u": "https://location.sevenbank.co.jp/sevenbank/spot/list?address=27128&search=address"
+},
+{
+"n": "화장실",
+"xz": [
+26061.0,
+-36069.6
+],
+"s": {
+"t": "6:00~18:00"
+},
+"u": "https://www.city.kyoto.lg.jp/kankyo/page/0000329491.html"
+},
+{
+"n": "화장실",
+"xz": [
+25658.5,
+-36217.8
+],
+"s": {
+"t": "24시간"
+},
+"u": "https://www.city.kyoto.lg.jp/kankyo/page/0000330382.html"
+},
+{
+"n": "화장실",
+"xz": [
+25636.6,
+-36560.8
+],
+"s": {
+"t": "24시간"
+},
+"u": "https://www.city.kyoto.lg.jp/kankyo/page/0000330390.html"
+},
+{
+"n": "화장실",
+"xz": [
+25580.9,
+-37073.9
+],
+"s": {
+"t": "24시간"
+},
+"u": "https://www.city.kyoto.lg.jp/kankyo/page/0000330425.html"
+},
+{
+"n": "화장실",
+"xz": [
+24957.2,
+-36736.1
+],
+"s": {
+"t": "24시간"
+},
+"u": "https://www.city.kyoto.lg.jp/kankyo/page/0000330439.html"
+},
+{
+"n": "화장실",
+"xz": [
+24928.5,
+-37076.4
+],
+"s": {
+"t": "24시간"
+},
+"u": "https://www.city.kyoto.lg.jp/kankyo/page/0000330438.html"
+},
+{
+"n": "파출소",
+"xz": [
+25010.3,
+-37056.4
+],
+"s": {
+"ja": "大和大路警備派出所"
+},
+"u": "https://www.pref.kyoto.jp/fukei/site/policemap/higashiyama/index.html"
+},
+{
+"n": "파출소",
+"xz": [
+23795.0,
+-35082.3
+],
+"s": {
+"ja": "京都駅警備派出所"
+},
+"u": "https://www.pref.kyoto.jp/fukei/site/policemap/shimogyo/index.html"
+},
+{
+"n": "다이소 신사이바시",
+"xz": [
+150,
+-74
+],
+"s": {
+"o": "3층 한 층이에요. 10:00~22:00"
+},
+"u": "https://www.daiso-sangyo.co.jp/shop/result?keyword=心斎橋"
+},
+{
+"n": "미니스톱",
+"xz": [
+-31.9,
+-54.9
+],
+"s": {},
+"x": 1
+},
+{
+"n": "타코야키 (문어가 삐져나온 것)",
+"xz": [
+84,
+132
+],
+"s": {
+"t": "속이 아주 묽고 화이트와인 향이 나요. 저녁에는 30분 넘게 줄을 서요. 평일 10:30~21:30 (앉아 먹기는 11:00~20:30)"
+},
+"u": "https://dotonbori-kukuru.com/"
+},
+{
+"n": "세븐일레븐",
+"xz": [
+56.8,
+-23.1
+],
+"s": {
+"t": "24시간"
+}
+},
+{
+"n": "세븐일레븐",
+"xz": [
+381.3,
+698.4
+],
+"s": {
+"t": "24시간"
+}
+},
+{
+"n": "세븐일레븐 ATM",
+"xz": [
+295.2,
+347.0
+],
+"s": {
+"t": "06:00~23:00"
+}
+},
+{
+"n": "패밀리마트",
+"xz": [
+321.8,
+131.1
+],
+"s": {
+"t": "24시간"
+}
+},
+{
+"n": "마쓰모토키요시 신사이바시점",
+"xz": [
+106,
+54
+],
+"s": {
+"t": "10:00~23:00",
+"n": "마쓰모토키요시 AG빌딩점"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/3ohdfvxeg/ja"
+},
+{
+"n": "선드럭",
+"xz": [
+107.2,
+-165.7
+],
+"s": {
+"t": "09:00~23:00"
+}
+},
+{
+"n": "이치비리안 도톤보리점",
+"xz": [
+236,
+152
+],
+"s": {
+"t": "10:00~22:00"
+}
+},
+{
+"n": "핫케이크 · 커피",
+"xz": [
+280,
+178
+],
+"s": {
+"t": "백명점 3.65. 1946년에 연 화려한 찻집. 소파에 앉아 쉬어요. 10:00~22:00. 한 달에 세 번쯤 목요일에 쉬어서 1/7에는 닫혀 있을 수 있어요"
+},
+"u": "https://www.junkissa-american.com/access.html"
+},
+{
+"n": "커피와 병 푸딩",
+"xz": [
+380,
+264
+],
+"s": {
+"t": "1934년부터 한 진한 커피. 부모님. 08:00~23:00"
+},
+"u": "https://marufukucoffeeten.com/store/marufukucoffee-sennichimae/"
+},
+{
+"n": "오방떡 · 아이스캔디",
+"xz": [
+128.2,
+470.7
+],
+"s": {
+"t": "10:30~20:00"
+}
+},
+{
+"n": "다이코쿠 드럭",
+"xz": [
+108.2,
+172.8
+],
+"s": {
+"t": "10:05~22:50"
+}
+},
+{
+"n": "다이코쿠 드럭",
+"xz": [
+259.0,
+133.0
+],
+"s": {
+"t": "10:05~23:20"
+}
+},
+{
+"n": "다이코쿠 드럭",
+"xz": [
+260.0,
+504.8
+],
+"s": {
+"t": "10:05~22:50"
+}
+},
+{
+"n": "세리아 · 무인양품 (난바마루이)",
+"xz": [
+93,
+492
+],
+"s": {
+"o": "세리아는 4층이에요. 무인양품은 파르코 7층에 있어요",
+"n": "세리아 (난바마루이 4층)"
+},
+"u": "https://www.0101.co.jp/contents2/shopinfo/085/shop_introduce_list.json"
+},
+{
+"n": "파출소",
+"xz": [
+232.1,
+294.0
+],
+"s": {
+"ja": "南地下街警ら連絡所",
+"n": "경찰 연락소 (지하)"
+},
+"u": "https://www.police.pref.osaka.lg.jp/ochikakunokeisatsusho/keisatsushobetsujoho/8/2/1/index.html"
+},
+{
+"n": "패밀리마트",
+"xz": [
+474.9,
+516.4
+],
+"s": {
+"t": "24시간"
+}
+},
+{
+"n": "프리덤 프롬 코먼센스",
+"xz": [
+289,
+-780
+],
+"s": {},
+"x": 1
+},
+{
+"n": "3코인즈 플러스",
+"xz": [
+115,
+-173
+],
+"s": {},
+"x": 1
+},
+{
+"n": "케이크 (부모님 쉬는 곳) 3.09",
+"xz": [
+58,
+-429
+],
+"s": {
+"t": "부모님이 앉아서 쉬는 곳이에요. 전석 금연. 11:00~20:00"
+},
+"u": "https://www.harbs.co.jp/shop_kansai/"
+},
+{
+"n": "551 돼지고기 만두",
+"xz": [
+91.6,
+-338.8
+],
+"s": {
+"w": "다이마루 지하 1층"
+},
+"u": "https://www.daimaru.co.jp/shinsaibashi/floor/b1f.html"
+},
+{
+"n": "고쿠민",
+"xz": [
+142.3,
+-418.6
+],
+"s": {
+"t": "9:00~23:00"
+},
+"u": "https://www.shinsaibashi.or.jp/stores/show/ed4pzx0k9/ja"
+},
+{
+"n": "화장실",
+"xz": [
+231.7,
+-552.1
+],
+"s": {
+"w": "버스 정류장에서 1분 · 지하 1층 (크리스타 나가호리)"
+},
+"u": "https://www.crystaweb.jp/flguide/"
+},
+{
+"n": "화장실",
+"xz": [
+33.5,
+-548.3
+],
+"s": {
+"w": "꼼데가르송에서 1분 · 지하 1층 (크리스타 나가호리)"
+},
+"u": "https://www.crystaweb.jp/flguide/"
+},
+{
+"n": "코인로커",
+"xz": [
+127.5,
+-582.5
+],
+"s": {
+"w": "버스 정류장에서 2분 · 지하 1층 (크리스타 나가호리)"
+},
+"u": "https://www.crystaweb.jp/flguide/"
+},
+{
+"n": "코인로커",
+"xz": [
+40.6,
+-547.4
+],
+"s": {
+"w": "꼼데가르송에서 1분 · 지하 1층 (크리스타 나가호리)"
+},
+"u": "https://www.crystaweb.jp/flguide/"
+},
+{
+"n": "패밀리마트",
+"xz": [
+24967.5,
+-37023.5
+],
+"s": {},
+"x": 1
+},
+{
+"n": "잉그니",
+"xz": [
+117.0,
+-233.0
+],
+"s": {},
+"x": 1
+},
+{
+"n": "서울마트",
+"xz": [
+133.0,
+-156.0
+],
+"s": {},
+"x": 1
+},
+{
+"n": "고다이마루",
+"xz": [
+133.0,
+-100.0
+],
+"s": {},
+"x": 1
+},
+{
+"n": "나카누키야",
+"xz": [
+132.0,
+-22.0
+],
+"s": {},
+"x": 1
+},
+{
+"n": "아트모스 핑크",
+"xz": [
+113.0,
+-52.0
+],
+"s": {},
+"x": 1
+},
+{
+"n": "코코카라파인",
+"xz": [
+141.1,
+-537.0
+],
+"s": {},
+"x": 1
+},
+{
+"n": "아소코",
+"xz": [
+-575,
+-112
+],
+"s": {},
+"x": 1
+}
+],
+"zn": [
+{
+"z": "도톤보리",
+"n": "이치란 본관",
+"x": 0,
+"f": "hours",
+"new": "24시간",
+"now": null
+},
+{
+"z": "교토 히가시야마",
+"n": "한자 박물관",
+"x": 0,
+"f": "text",
+"new": "“올해의 한자” 큰 글씨를 걸어 두는 곳이에요. 우리가 가는 1월 8일(금)은 쉬는 날이라 못 들어가요",
+"now": "한문교육과라면 여기예요. \"올해의 한자\" 큰 글씨 원본을 1995년 것부터 걸어 두고(2월 14일까지), \"한자 폐지\"를 다룬 전시도 12월 22일에 시작했어요"
+},
+{
+"z": "난바",
+"n": "다이소 난바센니치마에",
+"x": 1,
+"f": null,
+"new": null,
+"now": null
+},
+{
+"z": "난바",
+"n": "남코",
+"x": 0,
+"f": "ja",
+"new": "namco大阪日本橋店",
+"now": "namco なんば店"
+},
+{
+"z": "난바",
+"n": "슈퍼 포테이토",
+"x": 0,
+"f": "ja",
+"new": "スーパーポテト オタロード店",
+"now": "スーパーポテト レトロ館"
+},
+{
+"z": "신사이바시",
+"n": "에르메스 · 해리 윈스턴",
+"x": 0,
+"f": "text",
+"new": "에르메스는 파르코 1층이에요(11:00~19:00). 해리 윈스턴은 큰길 북쪽에 있어요",
+"now": "큰길 북쪽에 나란히 있어요"
+},
+{
+"z": "신사이바시",
+"n": "수요일의 앨리스",
+"x": 1,
+"f": null,
+"new": null,
+"now": null
+},
+{
+"z": "신사이바시",
+"n": "하우스 오브 미나리마",
+"x": 0,
+"f": "where",
+"new": "난바 · 난바 파크스 5층",
+"now": "신사이바시 · 아메리카무라"
+}
+]
+}

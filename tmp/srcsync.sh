@@ -11,3 +11,5 @@ cp /home/claude/zn/chk.py $D/zn/;cp /tmp/prodt.py $D/tmp/
 mkdir -p $D/shop/out $D/shop/cvs;for f in cvt.py ov.py gpr.py ph.py sheet.py kku.py cvu.py shot.py phmap.txt ph_no.txt ph_drop.txt ja_new.json kku.json;do [ -f /tmp/e/$f ] && cp /tmp/e/$f $D/shop/;done
 cp /tmp/ag2/out/*.json $D/shop/out/;cp /tmp/cvs/crawl.py /tmp/cvs/crawl2.py /tmp/cvs/lawnew.py /tmp/cvs/match.py $D/shop/cvs/;cp /tmp/ag2/drug_work/kk.py $D/shop/;cp /tmp/ag2/RESUME.md $D/shop/
 mkdir -p $D/ph;for f in hm.py ml.py cat.py catq.py catq.txt sr.py pick.py lic.py mkp.py lay.py exs.py dl.py pick.json lic.json;do [ -f /tmp/ph/$f ] && cp /tmp/ph/$f $D/ph/;done;true
+# ag2x: 에이전트 일감 · 도우미 · 장소 확인 결과
+mkdir -p $D/ag2/aud;for f in PLAN.md BRIEF2.md yt.js ap.py fs.py rv.py au.py;do [ -f /tmp/ag2/$f ] && cp /tmp/ag2/$f $D/ag2/;done;cp /tmp/ag2/r2/aud/AUD.md /tmp/ag2/r2/aud/*.json $D/ag2/aud/;true

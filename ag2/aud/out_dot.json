@@ -1,0 +1,1442 @@
+[
+{
+"id": "st.p[221]",
+"n": "유니클로 신사이바시 (북쪽)",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/027/ja",
+"note": "1월 1일만 쉬어요"
+},
+{
+"id": "st.p[222]",
+"n": "도토루 커피",
+"s": "맞음",
+"src": "https://shop.doutor.co.jp/doutor/api/proxy2/shop/list?add=detail&limit=50&word=心斎橋",
+"note": "금요일과 토요일은 23:00까지"
+},
+{
+"id": "st.p[223]",
+"n": "OS 드러그",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/109/ja"
+},
+{
+"id": "st.p[224]",
+"n": "나카오 서점",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "10:00~18:30",
+"src": "https://www.shinsaibashi.or.jp/stores/show/165/ja",
+"note": "비어 있던 시각을 채웠어요. 둘째·넷째 수요일과 연말연시에 쉬어요(며칠까지인지는 안 적혀 있어요)"
+},
+{
+"id": "st.p[225]",
+"n": "갭",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "10:00~22:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/363/ja",
+"note": "비어 있던 시각을 채웠어요. 번지는 1초메 9-6, 지하 1층~2층"
+},
+{
+"id": "st.p[226]",
+"n": "미키 악기",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "11:00~20:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/051/ja",
+"note": "비어 있던 시각을 채웠어요"
+},
+{
+"id": "st.p[227]",
+"n": "바나나 리퍼블릭",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/z9-s52dig6/ja"
+},
+{
+"id": "st.p[228]",
+"n": "미즈노 오사카 신사이바시",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/e_rtyhi2ks0o/ja",
+"note": "1월 1~2일만 쉬어요"
+},
+{
+"id": "st.p[229]",
+"n": "아식스",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/279/ja"
+},
+{
+"id": "st.p[230]",
+"n": "안경시장 본점",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "11:00~20:30",
+"src": "https://shop.meganeichiba.jp/meganeichiba/api/proxy2/shop/list?add=detail&limit=30&word=心斎橋",
+"note": "비어 있던 시각을 채웠어요. 1월 1일만 쉬어요"
+},
+{
+"id": "st.p[230]",
+"n": "안경시장 본점",
+"s": "옮김",
+"field": "where",
+"now": "오른쪽 · 1초메 8-1",
+"new": "왼쪽 · 2초메 1-20",
+"src": "https://shop.meganeichiba.jp/meganeichiba/api/proxy2/shop/list?add=detail&limit=30&word=心斎橋",
+"note": "안경시장 누리집에 1초메 8-1 옛 본점은 閉店(폐점), 새 본점은 2초메 1-20으로 나와요. 지도 핀도 옮겨야 해요: 란다와 유니클로 사이, xz 약 [133,-160]"
+},
+{
+"id": "st.p[231]",
+"n": "다이코쿠 드러그 1초메",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "9:05~23:50",
+"src": "https://www.shinsaibashi.or.jp/stores/show/c9_z9snnt1/ja",
+"note": "비어 있던 시각을 채웠어요. 선드러그(24:00) 다음으로 늦게까지 열어요"
+},
+{
+"id": "st.p[232]",
+"n": "선드러그",
+"s": "고침",
+"field": "hours",
+"now": "10:00~23:00",
+"new": "9:00~24:00",
+"src": "https://www.sundrug.co.jp/news/newyearhours2027-2",
+"note": "1월 4일까지는 23:00에 닫고, 1월 5일부터 보통대로 24:00까지예요"
+},
+{
+"id": "st.p[233]",
+"n": "코쿠민",
+"s": "고침",
+"field": "hours",
+"now": "10:00~19:00",
+"new": "9:00~23:00",
+"src": "https://store.welcia.co.jp/welcia/spot/detail?code=7737D",
+"note": "앱의 19:00까지는 틀렸어요. 1월 3일까지도 23:00까지 열어요"
+},
+{
+"id": "st.p[234]",
+"n": "스케처스",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "9:00~23:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/232/ja",
+"note": "비어 있던 시각을 채웠어요. 상점가 누리집에 2024년 말에 적힌 시각이에요"
+},
+{
+"id": "st.p[235]",
+"n": "살로몬",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "11:00~20:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/y9-xrl2mw/ja",
+"note": "비어 있던 시각을 채웠어요"
+},
+{
+"id": "st.p[236]",
+"n": "파리미키",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "10:30~20:30",
+"src": "https://www.shinsaibashi.or.jp/stores/show/196/ja",
+"note": "비어 있던 시각을 채웠어요"
+},
+{
+"id": "st.p[237]",
+"n": "카스텔라 긴소",
+"s": "고침",
+"field": "hours",
+"now": "10:00~20:00",
+"new": "11:00~19:30",
+"src": "https://ginso.co.jp/docosl_storelist/",
+"note": "1월 1일만 쉬어요"
+},
+{
+"id": "st.p[238]",
+"n": "카페 라 살",
+"s": "고침",
+"field": "hours",
+"now": "11:00~19:30",
+"new": "11:00~19:00 · 주문 18:30까지 · 1월 7일 휴무",
+"src": "https://ginso.co.jp/docosl_storelist/",
+"note": "우리가 상점가를 걷는 1월 7일(목)에 쉰다고 공식 누리집에 적혀 있어요. 1월 1일도 쉬어요"
+},
+{
+"id": "st.p[238]",
+"n": "카페 라 살",
+"s": "고침",
+"field": "text",
+"now": "긴소 2층 찻집. 줄이 거의 없어요. 부모님",
+"new": "긴소 2층 찻집이에요. 1월 7일에는 문을 닫으니 부모님은 코메다(2초메 2-23 2층)에서 쉬어요",
+"src": "https://ginso.co.jp/docosl_storelist/"
+},
+{
+"id": "st.p[239]",
+"n": "오니츠카 타이거",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/233/ja"
+},
+{
+"id": "st.p[240]",
+"n": "후쿠하라 구두점",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "11:30~19:30",
+"src": "https://www.shinsaibashi.or.jp/stores/show/180/ja",
+"note": "비어 있던 시각을 채웠어요. 쉬는 날이 정해져 있지 않아요"
+},
+{
+"id": "st.p[241]",
+"n": "그라니프",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "11:00~21:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/353/ja",
+"note": "비어 있던 시각을 채웠어요. 상점가 누리집에 2024년 말에 적힌 시각이에요. 번지는 1초메 4-22"
+},
+{
+"id": "st.p[242]",
+"n": "우지엔",
+"s": "고침",
+"field": "hours",
+"now": "10:00~20:00",
+"new": "10:30~21:00",
+"src": "https://brand.uji-en.co.jp/shop-list/",
+"note": "2층 찻집 喫茶去 본점은 11:00~19:45, 주문 19:00까지"
+},
+{
+"id": "st.p[243]",
+"n": "나이키",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/347/ja"
+},
+{
+"id": "st.p[244]",
+"n": "뉴발란스",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/359/ja"
+},
+{
+"id": "st.p[245]",
+"n": "스와치",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "월~토 11:00~20:00 · 일요일과 공휴일 11:00~19:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/145/ja",
+"note": "비어 있던 시각을 채웠어요"
+},
+{
+"id": "st.p[246]",
+"n": "V.A. 오사카",
+"s": "맞음",
+"src": "https://vatokyo.com/pages/va-osaka",
+"note": "공식 누리집에 10:00~20:00, 쉬는 날은 정해져 있지 않음. 지하 1층 옷, 1~2층 카페도 맞아요. 카페 23:00은 못 확인했어요"
+},
+{
+"id": "st.p[247]",
+"n": "마쓰모토키요시 북점",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "10:00~23:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/rf64e8r6hhk8/ja",
+"note": "비어 있던 시각을 채웠어요"
+},
+{
+"id": "st.p[248]",
+"n": "도키아 (시계 창고)",
+"s": "고침",
+"field": "where",
+"now": "왼쪽 · 1초메 5-22",
+"new": "왼쪽 · 2초메 3-24 1층",
+"src": "https://www.shinsaibashi.or.jp/stores/show/162/ja",
+"note": "호시노 커피 아래층이에요. 1초메 5-22에는 지금 마쓰모토키요시 북점이 있어요"
+},
+{
+"id": "st.p[248]",
+"n": "도키아 (시계 창고)",
+"s": "고침",
+"field": "hours",
+"now": "11:00~20:00",
+"new": "12:00~21:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/162/ja",
+"note": "상점가 누리집이 9월 17일에 고친 시각"
+},
+{
+"id": "st.p[249]",
+"n": "뉴에라",
+"s": "고침",
+"field": "where",
+"now": "오른쪽 · 1초메 6",
+"new": "왼쪽 · 1초메 4-20",
+"src": "https://www.neweracap.jp/a/c/store_10/store/osaka_shinsaibashi/",
+"note": "우지엔과 나이키 사이예요. 오른쪽이 아니에요"
+},
+{
+"id": "st.p[249]",
+"n": "뉴에라",
+"s": "고침",
+"field": "hours",
+"now": "10:00~20:00",
+"new": "10:00~22:00",
+"src": "https://www.neweracap.jp/a/c/store_10/store/osaka_shinsaibashi/",
+"note": "브랜드 누리집은 22:00까지, 상점가 누리집은 20:00까지라고 적어요. 20시 전에 가면 안전해요"
+},
+{
+"id": "st.p[250]",
+"n": "161 빌딩 간식 네 집",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "고구마 과자 19:00 · 타코야키와 크레이프 20:30 · 사탕 21:00까지",
+"src": "https://www.shinsaibashi.or.jp/map/",
+"note": "비어 있던 시각을 채웠어요. 네 집 다 11:00부터. 타코야키는 https://dotonbori-kukuru.com/ 기준"
+},
+{
+"id": "st.p[251]",
+"n": "크로노스",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/elb2h5v0r8/ja"
+},
+{
+"id": "st.p[252]",
+"n": "시플라 1초메점 (뽑기)",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/365/ja"
+},
+{
+"id": "st.p[253]",
+"n": "아녜스 베",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "11:00~20:30",
+"src": "https://www.shinsaibashi.or.jp/stores/show/062/ja",
+"note": "비어 있던 시각을 채웠어요"
+},
+{
+"id": "st.p[254]",
+"n": "에비스",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/356/ja"
+},
+{
+"id": "st.p[255]",
+"n": "우지코엔",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "12:00~19:00 · 포장 음료는 18:30까지",
+"src": "https://ujikoen.co.jp/calendar/",
+"note": "비어 있던 시각을 채웠어요. 12월 31일~1월 1일만 쉬고 1월 3일부터 보통대로 열어요"
+},
+{
+"id": "st.p[255]",
+"n": "우지코엔",
+"s": "고침",
+"field": "text",
+"now": "1865년부터 한 차 가게. 옥로차를 마셔요. 부모님",
+"new": "1865년부터 한 차 가게. 안쪽 찻집은 금·토·일·공휴일 14:00~17:00에만 해서 목요일에는 찻잎과 포장 음료만 사요. 부모님",
+"src": "https://ujikoen.co.jp/company/shinsaibashi/"
+},
+{
+"id": "st.p[256]",
+"n": "신부라가이 밥 골목",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/map/",
+"note": "공식 지도에 여덟 집이 그대로 있어요. 집마다 11:00~18:30쯤(수요일 휴무) 또는 17:00~24:00쯤"
+},
+{
+"id": "st.p[257]",
+"n": "코쿠민 상점가점",
+"s": "고침",
+"field": "hours",
+"now": "10:00~19:00",
+"new": "9:00~23:00",
+"src": "https://store.welcia.co.jp/welcia/api/proxy2/shop/list?add=detail&limit=30&word=心斎橋",
+"note": "앱의 10:00~19:00은 틀려요. 코쿠민 가게 찾기 기준이고 연말연시에도 23:00까지예요"
+},
+{
+"id": "st.p[258]",
+"n": "다루마 신사이바시점",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "평일 11:00~22:30 · 주말 10:30~22:30 · 주문은 30분 전까지",
+"src": "https://www.kushikatu-daruma.com/",
+"note": "비어 있던 시각을 채웠어요"
+},
+{
+"id": "st.p[259]",
+"n": "잉그니",
+"s": "못 확인",
+"src": "https://www.shinsaibashi.or.jp/map/",
+"note": "닫았을 가능성이 커요. 공식 지도에 없고 1초메 6-7에는 에비스(1~2층)와 다른 가게(3층)가 있어요"
+},
+{
+"id": "st.p[260]",
+"n": "토미 힐피거",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/357/ja"
+},
+{
+"id": "st.p[261]",
+"n": "파블로",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "10:00~21:00",
+"src": "https://www.pablo3.com/shop",
+"note": "비어 있던 시각을 채웠어요. 상점가 누리집에는 23:00까지로 적혀 있지만 파블로 누리집을 따랐어요"
+},
+{
+"id": "st.p[262]",
+"n": "다이코쿠 드러그 2초메",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "10:05~22:50",
+"src": "https://www.shinsaibashi.or.jp/stores/show/3fw_pquggwz/ja",
+"note": "비어 있던 시각을 채웠어요"
+},
+{
+"id": "st.p[263]",
+"n": "오사카 하비센터",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/2ac3_iz9iyfp/ja",
+"note": "시각은 누리집에 안 나와요"
+},
+{
+"id": "st.p[264]",
+"n": "코메효",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/djfkim0-_hn2/ja",
+"note": "시각은 누리집에 안 나와요"
+},
+{
+"id": "st.p[265]",
+"n": "라코스테",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "11:00~20:30",
+"src": "https://www.shinsaibashi.or.jp/stores/show/290/ja",
+"note": "비어 있던 시각을 채웠어요. 상점가 누리집에 2024년 말에 적힌 시각이에요"
+},
+{
+"id": "st.p[266]",
+"n": "ABC마트 그랜드스테이지",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/047/ja"
+},
+{
+"id": "st.p[267]",
+"n": "란다",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "11:00~21:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/203/ja",
+"note": "비어 있던 시각을 채웠어요. 상점가 누리집에 2024년 말에 적힌 시각이에요"
+},
+{
+"id": "st.p[268]",
+"n": "3코인즈 플러스",
+"s": "못 확인",
+"src": "https://www.shinsaibashi.or.jp/map/",
+"note": "없어졌을 가능성이 커요. 공식 지도에 없고 2초메 8-4에는 HOMEGAME+ OSAKA와 에디온이 있어요. 3코인즈 가게 찾기는 안 열렸어요. 확실한 곳은 크리스타 나가호리 지하상가(https://www.crystaweb.jp/shop/3coins.html, 11:00~21:00)"
+},
+{
+"id": "st.p[269]",
+"n": "챔피온",
+"s": "고침",
+"field": "where",
+"now": "오른쪽 · 2초메 8",
+"new": "왼쪽 · 1초메 5-18",
+"src": "https://www.shinsaibashi.or.jp/stores/show/360/ja",
+"note": "다루마 신사이바시점과 코쿠민 상점가점 사이예요. 2초메 오른쪽이 아니에요"
+},
+{
+"id": "st.p[269]",
+"n": "챔피온",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "11:00~20:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/360/ja",
+"note": "비어 있던 시각을 채웠어요"
+},
+{
+"id": "st.p[270]",
+"n": "요시노야 · 하나마루",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "10:00~22:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/039/ja",
+"note": "비어 있던 시각을 채웠어요. 상점가 누리집에 2024년 말에 적힌 시각이에요"
+},
+{
+"id": "st.p[271]",
+"n": "서울마트",
+"s": "못 확인",
+"src": "https://www.shinsaibashi.or.jp/map/",
+"note": "닫았을 가능성이 커요. 공식 지도에 없고 2초메 1-19에는 ALLU와 에디온 동쪽점이 있어요"
+},
+{
+"id": "st.p[272]",
+"n": "유니클로 · GU",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/348/ja",
+"note": "GU도 같은 건물, 11:00~21:00. 층 나눔은 누리집에 안 나와서 못 확인했어요"
+},
+{
+"id": "st.p[273]",
+"n": "온데이즈",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "11:00~21:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/307/ja",
+"note": "비어 있던 시각을 채웠어요. 상점가 누리집에 2024년 말에 적힌 시각이에요. 번지는 2초메 7-1"
+},
+{
+"id": "st.p[274]",
+"n": "마스다 칠기점",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "10:30~18:30 · 수요일 휴무",
+"src": "https://www.shinsaibashi.or.jp/stores/show/189/ja",
+"note": "비어 있던 시각을 채웠어요. 1월 7일 목요일은 여는 날이지만 18시 30분에 닫아요"
+},
+{
+"id": "st.p[275]",
+"n": "코메다 커피",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "7:00~23:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/c9_1uaq32f65/ja",
+"note": "비어 있던 시각을 채웠어요"
+},
+{
+"id": "st.p[276]",
+"n": "데시구알",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "11:00~20:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/040/ja",
+"note": "비어 있던 시각을 채웠어요. 상점가 누리집에 2024년 말에 적힌 시각이에요"
+},
+{
+"id": "st.p[277]",
+"n": "고다이마루",
+"s": "못 확인",
+"src": "https://www.shinsaibashi.or.jp/map/",
+"note": "닫았을 가능성이 커요. 공식 지도에 없고 2초메 2-22쯤은 공사 중으로 나와요"
+},
+{
+"id": "st.p[278]",
+"n": "시플라플러스 (뽑기)",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/334/ja"
+},
+{
+"id": "st.p[279]",
+"n": "FR2",
+"s": "맞음",
+"src": "https://fr2.tokyo/pages/store"
+},
+{
+"id": "st.p[280]",
+"n": "아디다스",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "11:00~21:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/227/ja",
+"note": "비어 있던 시각을 채웠어요. 상점가 누리집에 2024년 말에 적힌 시각이에요"
+},
+{
+"id": "st.p[281]",
+"n": "벤스 쿠키",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "11:30~21:00",
+"src": "https://www.benscookies-jp.com/ourstoreskansai",
+"note": "비어 있던 시각을 채웠어요. 연말연시에만 쉬는 날이 있어요"
+},
+{
+"id": "st.p[282]",
+"n": "록피시 웨더웨어",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "11:00~21:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/evvuh1j3c9/ja",
+"note": "비어 있던 시각을 채웠어요. 1층과 2층"
+},
+{
+"id": "st.p[283]",
+"n": "쓰루하 드러그",
+"s": "고침",
+"field": "hours",
+"now": "09:00~23:00",
+"new": "10:00~23:00",
+"src": "https://shop.tsuruha-g.com/1548",
+"note": "쓰루하 누리집 기준. 앱의 9:00는 틀려요"
+},
+{
+"id": "st.p[283]",
+"n": "쓰루하 드러그",
+"s": "고침",
+"field": "text",
+"now": "이 길에서 가장 오래 여는 약국",
+"new": "늦게까지 여는 약국이에요. 이 길에서 가장 늦게 닫는 곳은 선드러그(1초메 3-21, 24:00)예요",
+"src": "https://www.sundrug.co.jp/news/newyearhours2027-2",
+"note": "선드러그 심사이바시점이 9:00~24:00이라 가장 오래 연다는 말이 틀려요"
+},
+{
+"id": "st.p[284]",
+"n": "다이소",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/301/ja"
+},
+{
+"id": "st.p[285]",
+"n": "아트모스",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/243/ja"
+},
+{
+"id": "st.p[286]",
+"n": "아이러브한류",
+"s": "고침",
+"field": "where",
+"now": "오른쪽 · 2초메 7-7",
+"new": "오른쪽 · 2초메 7-7 지하 1층",
+"src": "https://www.shinsaibashi.or.jp/stores/show/085/ja",
+"note": "덴구 빌딩 지하예요"
+},
+{
+"id": "st.p[286]",
+"n": "아이러브한류",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "10:00~21:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/085/ja",
+"note": "비어 있던 시각을 채웠어요. 상점가 누리집에 2024년 말에 적힌 시각이에요"
+},
+{
+"id": "st.p[287]",
+"n": "아트모스 핑크",
+"s": "못 확인",
+"src": "https://www.shinsaibashi.or.jp/stores/show/308/ja",
+"note": "가게 소개 글은 남아 있는데(10:30~20:00) 지금 지도에는 없어요. 브랜드 누리집은 막혀서 못 봤어요"
+},
+{
+"id": "st.p[288]",
+"n": "디스턴스",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/0uh2sbn3z/ja",
+"note": "시각은 누리집에 안 나와요"
+},
+{
+"id": "st.p[289]",
+"n": "펫 파라다이스",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "11:00~20:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/054/ja",
+"note": "비어 있던 시각을 채웠어요. 상점가 누리집에 2024년 말에 적힌 시각이에요. 1층과 2층"
+},
+{
+"id": "st.p[290]",
+"n": "시플라 남점 (뽑기)",
+"s": "고침",
+"field": "hours",
+"now": "10:00~22:00",
+"new": "오른쪽 1호관 10:00~23:00 · 왼쪽 2호관 10:00~22:00",
+"src": "https://toshin.jpn.com/shop/%e5%a4%a7%e9%98%aa%e5%bf%83%e6%96%8e%e6%a9%8b%e7%ad%8b%e5%8d%97%e5%ba%972%e5%8f%b7%e9%a4%a8/",
+"note": "2호관은 2초메 3-27 1층, 804종류. 1호관은 2초메 6-3 1~2층"
+},
+{
+"id": "st.p[291]",
+"n": "나카누키야",
+"s": "못 확인",
+"src": "https://www.shinsaibashi.or.jp/map/",
+"note": "공식 지도에 없어요. 2초메 3-27에는 세컨드 스트리트와 찻집 나카니와(仲庭)가 나와요"
+},
+{
+"id": "st.p[292]",
+"n": "세컨드 스트리트",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/314/ja"
+},
+{
+"id": "st.p[293]",
+"n": "다이코쿠 드러그 남점",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "10:05~22:50",
+"src": "https://www.shinsaibashi.or.jp/stores/show/0mxo9eazja/ja",
+"note": "비어 있던 시각을 채웠어요"
+},
+{
+"id": "st.p[294]",
+"n": "코스모스 드러그",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "10:00~23:30",
+"src": "https://www.shinsaibashi.or.jp/stores/show/g9lrckkwc3/ja",
+"note": "비어 있던 시각을 채웠어요"
+},
+{
+"id": "st.p[295]",
+"n": "다이코쿠야",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "11:00~20:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/151/ja",
+"note": "비어 있던 시각을 채웠어요. 상점가 누리집에 2024년 말에 적힌 시각이에요"
+},
+{
+"id": "st.p[296]",
+"n": "호시노 커피",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "10:00~21:00 · 주문 20:30까지",
+"src": "https://www.hoshinocoffee.com/shop.html",
+"note": "비어 있던 시각을 채웠어요. 전석 금연"
+},
+{
+"id": "st.p[297]",
+"n": "자라 맨",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "10:30~22:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/842/ja",
+"note": "비어 있던 시각을 채웠어요"
+},
+{
+"id": "st.p[298]",
+"n": "마쓰모토키요시 AG빌딩점",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "10:00~23:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/3ohdfvxeg/ja",
+"note": "비어 있던 시각을 채웠어요"
+},
+{
+"id": "st.p[299]",
+"n": "엑셀시오르 카페",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "8:45~22:00",
+"src": "https://shop.doutor.co.jp/doutor/api/proxy2/shop/list?add=detail&limit=50&word=心斎橋",
+"note": "비어 있던 시각을 채웠어요"
+},
+{
+"id": "st.p[300]",
+"n": "신사이바시 미쓰야",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/003/ja",
+"note": "1월 1일만 쉬어요"
+},
+{
+"id": "st.p[301]",
+"n": "맥도날드",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/188/ja"
+},
+{
+"id": "st.p[302]",
+"n": "러쉬",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "11:00~21:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/202/ja",
+"note": "비어 있던 시각을 채웠어요. 상점가 누리집에 2024년 말에 적힌 시각이에요"
+},
+{
+"id": "st.p[303]",
+"n": "만카도",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "11:00~20:00",
+"src": "https://www.shinsaibashi.or.jp/stores/show/194/ja",
+"note": "비어 있던 시각을 채웠어요. 상점가 누리집에 2024년 말에 적힌 시각이에요"
+},
+{
+"id": "st.p[304]",
+"n": "위고",
+"s": "맞음",
+"src": "https://www.shinsaibashi.or.jp/stores/show/001/ja"
+},
+{
+"id": "st.p[305]",
+"n": "스티커 사진",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "10:00~23:00",
+"src": "https://www.puri.furyu.jp/mignon/gm/",
+"note": "비어 있던 시각을 채웠어요. 공식 이름은 girls mignon 心斎橋GATE店, 7층 그대로예요"
+},
+{
+"id": "st.p[306]",
+"n": "마쓰모토키요시 에비스바시",
+"s": "못 확인",
+"src": "https://www.shinsaibashi.or.jp/map/",
+"note": "공식 지도의 2초메 5번지에는 AG빌딩점(2-5-1, 10:00~23:00) 한 곳만 있어요. 298번과 같은 가게일 수 있어요"
+},
+{
+"id": "st.p[307]",
+"n": "선드러그 에비스바시",
+"s": "고침",
+"field": "where",
+"now": "왼쪽 · 2초메 3",
+"new": "왼쪽 · 다리 바로 앞 소에몬초 7-2",
+"src": "https://www.sundrug.co.jp/news/newyearhours2027-2",
+"note": "공식 이름은 サンドラッグ 道頓堀店(도톤보리점)이에요. 주소는 상점가 누리집에 있어요: https://www.shinsaibashi.or.jp/stores/show/z76j_2mc5/ja"
+},
+{
+"id": "st.p[307]",
+"n": "선드러그 에비스바시",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "9:30~25:00 (새벽 1시까지)",
+"src": "https://www.sundrug.co.jp/news/newyearhours2027-2",
+"note": "비어 있던 시각을 채웠어요"
+},
+{
+"id": "st.p[448]",
+"n": "에비스바시 다리",
+"s": "맞음",
+"src": "https://www.ipponmatsu.co.jp/cruise/tombori.html"
+},
+{
+"id": "st.p[449]",
+"n": "글리코 간판",
+"s": "맞음",
+"src": "https://www.glico.com/jp/company/corporatebranding/heralbony/",
+"note": "SATO의 그림 <BIG STEP>, 2027년 봄에 7대째 간판을 켜요"
+},
+{
+"id": "st.p[450]",
+"n": "새해 등불",
+"s": "맞음",
+"src": "https://www.ittoko-minami.net/events/hatsuharu-mantosai",
+"note": "에비스바시~다자에몬바시 사이 강 양쪽, 등 360개"
+},
+{
+"id": "st.p[451]",
+"n": "유니버설 그림 맨홀",
+"s": "맞음",
+"src": "https://www.usj.co.jp/company/news/2026/0331/",
+"note": "그림 다섯 가지, 시내 25곳인 것은 USJ 누리집에 있어요. 도톤보리 그림의 정확한 자리는 공식 글로 못 확인했어요"
+},
+{
+"id": "st.p[452]",
+"n": "움직이는 게 간판",
+"s": "맞음",
+"src": "https://douraku.co.jp/lacne/api/shop/?area=3",
+"note": "도톤보리 1-6-18"
+},
+{
+"id": "st.p[453]",
+"n": "벽에 붙은 문어",
+"s": "맞음",
+"src": "https://dotonbori-kukuru.com/",
+"note": "도톤보리 1-6-12"
+},
+{
+"id": "st.p[454]",
+"n": "큰 초밥 간판",
+"s": "맞음",
+"src": "https://mawaru-genrokuzusi.co.jp/shop/dotonboriten/",
+"note": "도톤보리 1-6-9"
+},
+{
+"id": "st.p[455]",
+"n": "구이다오레 인형",
+"s": "맞음",
+"src": "https://nakaza-cuidaore.com/",
+"note": "中座くいだおれビル 앞"
+},
+{
+"id": "st.p[456]",
+"n": "용 간판",
+"s": "맞음",
+"src": "https://www.ittoko-minami.net/gourmet/kinryu-ramen-dotonbori"
+},
+{
+"id": "st.p[457]",
+"n": "돌아가는 다루마 대신",
+"s": "맞음",
+"src": "https://www.kushikatu-daruma.com/location/doutonbori"
+},
+{
+"id": "st.p[458]",
+"n": "노란 관람차",
+"s": "맞음",
+"src": "https://www.donki.com/store/shop_detail.php?shop_id=110",
+"note": "소에몬초 7-13. 24시간, 쉬는 날 없음"
+},
+{
+"id": "st.p[459]",
+"n": "우키요 골목",
+"s": "못 확인",
+"src": "",
+"note": "공식 글을 못 찾았어요"
+},
+{
+"id": "st.p[460]",
+"n": "호젠지 요코초 돌길",
+"s": "맞음",
+"src": "https://osaka-info.jp/spot/hozenji-yokocho/"
+},
+{
+"id": "st.p[461]",
+"n": "이끼 불상에 물 끼얹기",
+"s": "맞음",
+"src": "https://www.ittoko-minami.net/spots/hozenji-yokocho"
+},
+{
+"id": "st.p[462]",
+"n": "엄지동자 점괘",
+"s": "못 확인",
+"src": "",
+"note": "공식 글을 못 찾았어요"
+},
+{
+"id": "st.p[463]",
+"n": "타코야키 굽는 것 보기",
+"s": "고침",
+"field": "hours",
+"now": "11:00~22:00",
+"new": "평일 10:30~22:30 · 주말 9:00~22:30",
+"src": "https://dotonbori-kukuru.com/",
+"note": "1월 5일까지도 보통대로 열어요"
+},
+{
+"id": "st.p[464]",
+"n": "음식 모형 만들기",
+"s": "맞음",
+"src": "https://dotonbori-kukuru.com/dotonbori-konamon-museum/",
+"note": "3,520엔 그대로예요. 하는 시각 11:30~19:15는 누리집에 안 나와서 못 확인했어요"
+},
+{
+"id": "st.p[465]",
+"n": "네 식구 스티커 사진",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "10:00~23:00",
+"src": "https://www.puri.furyu.jp/mignon/gm/",
+"note": "비어 있던 시각을 채웠어요"
+},
+{
+"id": "st.p[466]",
+"n": "노래방",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "24시간",
+"src": "https://jankara.ne.jp/shop/109/",
+"note": "비어 있던 시각을 채웠어요. 주소 도톤보리 1-7-23, 지하 1층~5층. 1월 4일부터 보통 값"
+},
+{
+"id": "st.p[467]",
+"n": "우키요에 박물관",
+"s": "고침",
+"field": "hours",
+"now": "화~일 11:00~17:30",
+"new": "화~일 11:00~18:00 · 17:30까지 들어가요",
+"src": "https://osaka-info.jp/spot/kamigata-ukiyoe-museum/",
+"note": "어른 700엔. 새해에 언제부터 여는지는 못 확인했어요"
+},
+{
+"id": "st.p[468]",
+"n": "하리주 그릴",
+"s": "고침",
+"field": "hours",
+"now": "목 17:00~21:00 · 주문 20:00까지",
+"new": "목 17:00~20:30 · 주문 20:00까지",
+"src": "https://www.harijyu.co.jp/shop-info/2177/",
+"note": "화요일은 쉬어요. 1월 5일(화)에는 못 가요"
+},
+{
+"id": "st.p[469]",
+"n": "다이키스이산 회전초밥",
+"s": "고침",
+"field": "hours",
+"now": "16:00~21:30 · 주문 21:00까지 · 월요일 휴무",
+"new": "11:00~23:00 · 주문 22:30까지",
+"src": "https://shop.daiki-suisan.co.jp/detail/sushi-12/",
+"note": "쉬는 날이 없고 연말연시에도 열어요. 앱의 16:00 시작과 월요일 휴무는 틀려요"
+},
+{
+"id": "st.p[470]",
+"n": "가니도라쿠 본점",
+"s": "고침",
+"field": "hours",
+"now": "11:00~22:00 · 21:00까지 들어가요",
+"new": "11:00~23:00 · 22:00까지 들어가요",
+"src": "https://douraku.co.jp/lacne/api/shop/?area=3",
+"note": "12월 31일만 쉬고 1월 1~3일은 21:00까지예요. 300석, 전석 금연(흡연실 따로)"
+},
+{
+"id": "st.p[471]",
+"n": "호쿄쿠세이 본점",
+"s": "맞음",
+"src": "https://www.ittoko-minami.net/gourmet/hokkyokusei-shinsaibashi",
+"note": "12월 31일과 1월 1일만 쉬어요. 닭고기 오므라이스는 1,180엔이라 1,100엔부터라는 글은 조금 낮아요"
+},
+{
+"id": "st.p[472]",
+"n": "겐로쿠 회전초밥",
+"s": "고침",
+"field": "hours",
+"now": "11:00~22:30",
+"new": "평일 11:15~22:30 · 주말 10:45~22:45",
+"src": "https://mawaru-genrokuzusi.co.jp/shop/dotonboriten/",
+"note": "한 접시 165~385엔, 자리 35개(전부 카운터)"
+},
+{
+"id": "st.p[473]",
+"n": "간코 스시",
+"s": "고침",
+"field": "hours",
+"now": "11:30~22:00 · 주문 21:30까지",
+"new": "12:00~22:30 · 주문 22:00까지",
+"src": "https://www.gankofood.co.jp/shop/detail/su-dotonbori"
+},
+{
+"id": "st.p[473]",
+"n": "간코 스시",
+"s": "고침",
+"field": "text",
+"now": "3,000엔쯤. 349석에 다다미방도 있어요. 담배 피우는 자리가 있는지는 들어갈 때 물어봐요",
+"new": "3,000엔쯤. 151석에 다다미방도 있어요. 담배 피우는 자리가 있는지는 들어갈 때 물어봐요",
+"src": "https://www.gankofood.co.jp/shop/detail/su-dotonbori",
+"note": "앱의 349석은 틀려요. 주소는 도톤보리 1-8-24"
+},
+{
+"id": "st.p[474]",
+"n": "교토 가쓰규 난바역앞점",
+"s": "맞음",
+"src": "https://gyukatsu-kyotokatsugyu.com/store/nambaekimae",
+"note": "난바 1-4-6. 구이다오레 빌딩 안에도 같은 집이 있어요(50석, 11:00~22:00)"
+},
+{
+"id": "st.p[475]",
+"n": "야키니쿠 미쓰루 총본점",
+"s": "맞음",
+"src": "https://r.gnavi.co.jp/k260000/",
+"note": "가게가 올린 구루나비 글 기준: 11:00~25:00(주문 24:00), 쉬는 날 없음, 193석, 코스 4,400엔. 1월 5일까지만 새해 값 10%, 22시 뒤에는 봉사료 15%. 금연인지는 안 적혀 있어요"
+},
+{
+"id": "st.p[476]",
+"n": "오니츠카 타이거 난바점",
+"s": "고침",
+"field": "hours",
+"now": "21:00까지",
+"new": "11:00~20:00",
+"src": "https://www.onitsukatiger.com/jp/magazine/shoplocation/namba-2/",
+"note": "앱의 21:00까지는 틀려요. 우리는 저녁에 지나가니 20시 전에 들러야 해요. 도톤보리 1-8-14"
+},
+{
+"id": "st.p[477]",
+"n": "이치비리안 도톤보리점",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "10:00~22:00",
+"src": "https://nakaza-cuidaore.com/shop/ichibirian/",
+"note": "비어 있던 시각을 채웠어요"
+},
+{
+"id": "st.p[478]",
+"n": "오구라야 (다시마)",
+"s": "못 확인",
+"src": "",
+"note": "에비스바시스지 상점가 누리집이 안 열려요"
+},
+{
+"id": "st.p[479]",
+"n": "뽑기 골목",
+"s": "못 확인",
+"src": "",
+"note": "공식 누리집을 못 찾았어요"
+},
+{
+"id": "st.p[480]",
+"n": "GiGO 게임센터",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "10:00~25:00 (새벽 1시까지)",
+"src": "https://www.gigo.co.jp/shops/dotonbori",
+"note": "비어 있던 시각을 채웠어요. 공식 이름은 GiGO大阪道頓堀本店, 도톤보리 1-8-22"
+},
+{
+"id": "st.p[481]",
+"n": "팝마트 난바",
+"s": "못 확인",
+"src": "",
+"note": "팝마트 누리집에 가게 주소가 안 나와요"
+},
+{
+"id": "st.p[482]",
+"n": "가샤코코 난바",
+"s": "맞음",
+"src": "https://gashacoco.jp/shop-list/",
+"note": "난바 3-5-1 1층, 11:00~21:00"
+},
+{
+"id": "st.p[483]",
+"n": "북오프",
+"s": "고침",
+"field": "hours",
+"now": "10:00~23:00",
+"new": "10:00~22:00 · 3층 옷은 21:00까지",
+"src": "https://www.bookoff.co.jp/shop/shop20457.html",
+"note": "앱의 23:00까지는 틀려요. 공식 이름은 BOOKOFF PLUS なんば戎橋店, 난바 1-5-16 2~3층"
+},
+{
+"id": "st.p[484]",
+"n": "준킷사 아메리칸",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "10:00~22:00 · 한 달에 세 번쯤 목요일에 쉬어요",
+"src": "https://www.junkissa-american.com/access.html",
+"note": "우리가 가는 1월 7일이 목요일이에요. 어느 목요일에 쉬는지는 누리집에 안 나와서 닫혀 있을 수 있어요. 245석, 전석 금연, 비자·마스터 카드 돼요. 1월 5일까지는 새해 값"
+},
+{
+"id": "st.p[484]",
+"n": "준킷사 아메리칸",
+"s": "고침",
+"field": "text",
+"now": "1,000엔 안팎. 1946년에 연 화려한 찻집 3.65. 핫케이크와 푸딩. 부모님이 쉬기 가장 좋아요",
+"new": "1,000엔 안팎. 1946년에 연 화려한 찻집 3.65. 핫케이크와 푸딩. 목요일에 쉬는 날이 많아서, 닫혀 있으면 마루후쿠 커피 본점으로 가요",
+"src": "https://www.junkissa-american.com/access.html"
+},
+{
+"id": "st.p[485]",
+"n": "마루후쿠 커피 본점",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "8:00~23:00",
+"src": "https://marufukucoffeeten.com/store/marufukucoffee-sennichimae/",
+"note": "비어 있던 시각을 채웠어요. 전석 금연, 1층 95석"
+},
+{
+"id": "st.p[486]",
+"n": "메오토젠자이",
+"s": "맞음",
+"src": "https://store.srsholdings.com/detail/0662116455/",
+"note": "10:00~22:00. 1월 1일부터 보통대로 열어요"
+},
+{
+"id": "st.p[487]",
+"n": "코메다 커피",
+"s": "못 확인",
+"src": "",
+"note": "가게 찾기가 화면으로만 열려요. 상점가 안 코메다(2초메 2-23 2층, 7:00~23:00)는 확인했어요"
+},
+{
+"id": "st.p[488]",
+"n": "스타벅스",
+"s": "못 확인",
+"src": "",
+"note": "가게 찾기가 막혔어요"
+},
+{
+"id": "st.p[489]",
+"n": "패밀리마트 (다리 옆)",
+"s": "맞음",
+"src": "https://pkg.navitime.co.jp/enet/spot/detail?code=EN-182072",
+"note": "戎橋店, 도톤보리 1-9-1. 안에 있는 현금 기계가 24시간이에요"
+},
+{
+"id": "st.p[490]",
+"n": "패밀리마트 (다루마 옆)",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "24시간",
+"src": "https://pkg.navitime.co.jp/enet/spot/detail?code=EN-180992",
+"note": "비어 있던 시각을 채웠어요. 道頓堀店, 도톤보리 1-5-8. 안에 있는 현금 기계 시각으로 확인했어요. 미쓰루가 든 건물 1층이에요"
+},
+{
+"id": "st.p[491]",
+"n": "로손",
+"s": "못 확인",
+"src": "",
+"note": "가게 찾기가 안 열려요"
+},
+{
+"id": "st.p[492]",
+"n": "쓰루하 드럭",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "10:00~23:00",
+"src": "https://shop.tsuruha-g.com/1285",
+"note": "비어 있던 시각을 채웠어요. 戎橋店, 도톤보리 1-8-16. 더 늦게는 구이다오레 빌딩 1층 쓰루하가 새벽 4시까지예요(https://nakaza-cuidaore.com/shop/tsuruha/)"
+},
+{
+"id": "st.p[493]",
+"n": "마쓰모토키요시",
+"s": "못 확인",
+"src": "",
+"note": "가게 찾기가 막혔어요"
+},
+{
+"id": "st.p[494]",
+"n": "화장실",
+"s": "맞음",
+"src": "https://sennichimae.com/wp-content/uploads/toiletmap.pdf",
+"note": "다자에몬바시 남쪽 공중화장실이에요. 상점가 화장실 지도가 2016년 것이라 지금 쓸 수 있는지는 가서 봐야 해요"
+},
+{
+"id": "st.p[495]",
+"n": "파출소",
+"s": "맞음",
+"src": "https://www.police.pref.osaka.lg.jp/sogo/keisatsusho/kobanmap/6339.html",
+"note": "도톤보리 1-10-2, 글리코 간판 바로 옆이에요"
+},
+{
+"id": "st.p[496]",
+"n": "게 숯불구이",
+"s": "맞음",
+"src": "https://douraku.co.jp/lacne/api/shop/?area=3",
+"note": "본점은 11:00부터 열어요. 앞에서 파는 게구이 값은 누리집에 안 나와요"
+},
+{
+"id": "st.p[497]",
+"n": "게살 만두 (낮에만)",
+"s": "못 확인",
+"src": "",
+"note": "가니도라쿠 누리집에 만두 값과 시각이 안 나와요"
+},
+{
+"id": "st.p[498]",
+"n": "교자 한 접시",
+"s": "못 확인",
+"src": "",
+"note": "가게 찾기가 화면으로만 열려요"
+},
+{
+"id": "st.p[499]",
+"n": "타코야키 (문어가 삐져나온 것)",
+"s": "고침",
+"field": "hours",
+"now": "속이 아주 묽고 화이트와인 향이 나요. 저녁에는 30분 넘게 줄을 서요. 12:00~22:30",
+"new": "속이 아주 묽고 화이트와인 향이 나요. 저녁에는 30분 넘게 줄을 서요. 평일 10:30~22:30",
+"src": "https://dotonbori-kukuru.com/"
+},
+{
+"id": "st.p[500]",
+"n": "타코야키 (튀김 부스러기를 얹은 것)",
+"s": "고침",
+"field": "ja",
+"now": "たこ焼十八番 道頓堀店",
+"new": "たこ焼十八番 SONS-DOHTONBORI",
+"src": "https://d-sons18.co.jp/free/shop_sonsdohtonbori",
+"note": "예전 道頓堀店은 공식 누리집 가게 목록에서 빠졌고, 도톤보리 1-8-26의 이 가게가 남아 있어요. 11:00~22:00, 쉬는 날 없음. 시각은 앱과 같아요"
+},
+{
+"id": "st.p[501]",
+"n": "타코야키 (주꾸미가 통째로)",
+"s": "맞음",
+"src": "https://odoridako.com/",
+"note": "공식 가게 목록에 도톤보리점이 있어요. 11:00~21:00은 누리집에 안 나와서 못 확인했어요. 파르코에도 있어요"
+},
+{
+"id": "st.p[502]",
+"n": "타코야키 (강가)",
+"s": "맞음",
+"src": "https://soemon-cho.com/shop/%e3%81%82%e3%81%a3%e3%81%a1%e3%81%a1%e6%9c%ac%e8%88%97/",
+"note": "소에몬초 7-19, 다자에몬바시 북쪽 끝. 9:00~26:00(새벽 2시), 쉬는 날 없음"
+},
+{
+"id": "st.p[503]",
+"n": "믹스주스 · 사탕 과일",
+"s": "고침",
+"field": "hours",
+"now": "오사카 사람들이 마시는 과일우유 맛 주스예요. 10:00~22:00",
+"new": "오사카 사람들이 마시는 과일우유 맛 주스예요. 10:00~20:00",
+"src": "https://nakaza-cuidaore.com/shop/taros-parlor/",
+"note": "앱의 22:00까지는 틀려요"
+},
+{
+"id": "st.p[504]",
+"n": "도테야키 (된장에 조린 소힘줄)",
+"s": "고침",
+"field": "hours",
+"now": "달콤한 흰 된장 맛. 꼬치튀김과 같이 오사카 술안주예요. 10:00~22:00",
+"new": "달콤한 흰 된장 맛. 꼬치튀김과 같이 오사카 술안주예요. 10:00~22:30 · 주문 22:00까지",
+"src": "https://www.takohachi.jp/shop/doutonbori/"
+},
+{
+"id": "st.p[505]",
+"n": "크루아상 30가지",
+"s": "못 확인",
+"src": "",
+"note": "공식 누리집을 못 찾았어요"
+},
+{
+"id": "st.p[506]",
+"n": "용 간판 라멘",
+"s": "맞음",
+"src": "https://www.ittoko-minami.net/gourmet/kinryu-ramen-dotonbori",
+"note": "24시간, 라멘 800엔. 도톤보리 1-7-26"
+},
+{
+"id": "st.p[507]",
+"n": "치즈 10엔빵",
+"s": "못 확인",
+"src": "",
+"note": "공식 누리집을 못 찾았어요"
+},
+{
+"id": "st.p[508]",
+"n": "에그타르트",
+"s": "맞음",
+"src": "https://eggtart.jp/shop/",
+"note": "도톤보리 1-7-5. 7월 3일에 옮겨 연 것도 맞아요"
+},
+{
+"id": "st.p[509]",
+"n": "소고기 커틀릿 (한 입 크기)",
+"s": "맞음",
+"src": "https://www.harijyu.co.jp/shop-info/2179/",
+"note": "주문은 20:00까지, 화요일은 쉬어요. 비프 커틀릿 1,650엔, 한 입 커틀릿 1,760엔 그대로예요"
+},
+{
+"id": "st.p[510]",
+"n": "타코센 (새우과자 + 타코야키)",
+"s": "고침",
+"field": "hours",
+"now": "한 손에 들고 먹어요. 11:00~21:00",
+"new": "한 손에 들고 먹어요. 10:30~21:00",
+"src": "https://takoyaki-wanaka.com/tenpo-dotonbori.html",
+"note": "현금이나 페이페이만 돼요. 도톤보리 1-6-7"
+},
+{
+"id": "st.p[511]",
+"n": "꼬치튀김",
+"s": "맞음",
+"src": "https://www.kushikatu-daruma.com/news/detail/id=1069",
+"note": "1월 4일부터 모든 지점이 보통대로 열어요. 주문은 22:00까지"
+},
+{
+"id": "st.p[512]",
+"n": "타코야키 3.49",
+"s": "못 확인",
+"src": "",
+"note": "공식 누리집을 못 찾았어요"
+},
+{
+"id": "st.p[513]",
+"n": "타코야키 작은 판",
+"s": "고침",
+"field": "hours",
+"now": "오타코 줄이 길면 여기예요. 10:00~22:00",
+"new": "오타코 줄이 길면 여기예요. 10:00~22:30 · 주문 22:00까지",
+"src": "https://www.takohachi.jp/shop/doutonbori/"
+},
+{
+"id": "zn[0].s[0].v[3]",
+"n": "오사카 쇼치쿠자",
+"s": "맞음",
+"src": "https://www.shochiku.co.jp/play/theater/shochikuza/",
+"note": "공식 누리집에 閉場中(문 닫음)으로 나와요. 헐기 시작한 달은 못 확인했어요"
+},
+{
+"id": "zn[0].s[1].v[1]",
+"n": "다자에몬바시",
+"s": "맞음",
+"src": "https://www.ipponmatsu.co.jp/cruise/tombori.html",
+"note": "동쪽부터 닛폰바시, 아이아우바시, 다자에몬바시, 에비스바시 차례예요"
+},
+{
+"id": "zn[0].s[1].v[2]",
+"n": "아이아우바시",
+"s": "맞음",
+"src": "https://www.ipponmatsu.co.jp/cruise/tombori.html"
+},
+{
+"id": "zn[0].s[1].v[3]",
+"n": "도톤보리 유람선",
+"s": "맞음",
+"src": "https://www.ipponmatsu.co.jp/cruise/tombori.html",
+"note": "12월 29일~1월 3일만 쉬어요. 우리 날에는 떠요"
+},
+{
+"id": "zn[0].s[2].v[0]",
+"n": "소에몬초 거리",
+"s": "맞음",
+"src": "https://www.ittoko-minami.net/spots/dotonbori",
+"note": "거리는 그대로예요. 손님 끄는 사람 이야기는 공식 글로 못 확인했어요"
+},
+{
+"id": "zn[0].s[2].v[2]",
+"n": "에비스타워 관람차",
+"s": "맞음",
+"src": "https://www.donki.com/kanransha/",
+"note": "표는 돈키호테 1층 면세 계산대 옆 계단으로 올라가 자판기에서 사요"
+},
+{
+"id": "zn[0].s[2].v[4]",
+"n": "이치란 본관",
+"s": "고침",
+"field": "hours",
+"now": null,
+"new": "24시간",
+"src": "https://ichiran.com/shop/kinki/dotonbori/",
+"note": "비어 있던 시각을 채웠어요"
+},
+{
+"id": "zn[0].s[9].v[0]",
+"n": "닛폰바시 다리",
+"s": "맞음",
+"src": "https://www.ittoko-minami.net/spots/tonbori-river-walk",
+"note": "강가 산책로는 후카리바시에서 닛폰바시까지예요"
+},
+{
+"id": "zn[0].s[9].v[1]",
+"n": "국립 분라쿠 극장",
+"s": "맞음",
+"src": "https://www.ntj.jac.go.jp/schedule/bunraku/2026/2027bunraku01/"
+}
+]

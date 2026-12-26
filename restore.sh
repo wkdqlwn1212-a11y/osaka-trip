@@ -10,6 +10,7 @@ cp $D/zn/chk.py /home/claude/zn/
 cp $D/tmp/* /tmp/
 [ -d $D/ph ] && mkdir -p /tmp/ph/p /tmp/ph/ml /tmp/ph/cat && cp $D/ph/* /tmp/ph/
 mkdir -p /tmp/e /tmp/ag2/out /tmp/ag2/ph /tmp/ag2/drug_work/dl /tmp/cvs/p && cp $D/shop/*.* /tmp/e/ && cp $D/shop/out/*.json /tmp/ag2/out/ && cp $D/shop/cvs/*.py /tmp/cvs/ && cp $D/shop/kk.py /tmp/ag2/drug_work/ && cp $D/shop/RESUME.md /tmp/ag2/
+[ -d $D/ag2 ] && mkdir -p /tmp/ag2/r2/aud && cp $D/ag2/*.* /tmp/ag2/ && cp $D/ag2/aud/* /tmp/ag2/r2/aud/
 xz -dkc $D/big/g_os_.pkl.xz > /home/claude/v42/g_os_.pkl
 xz -dkc $D/big/g_ky_.pkl.xz > /home/claude/v42/g_ky_.pkl
 xz -dkc $D/big/poi44.pkl.xz > /tmp/poi44.pkl

@@ -48,6 +48,7 @@ def mm(x):
     return '. '.join(p.rstrip('.') for p in K)
 def gain(x):
     y,w=x.get('yen') or 0,x.get('krw') or 0
+    if isinstance(w,str):return None
     return (w-y*RT)/w if y and w else None
 def place(f,x):
     """칸, 묶음"""
