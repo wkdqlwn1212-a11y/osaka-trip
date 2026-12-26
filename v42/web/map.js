@@ -154,7 +154,8 @@ function lay(){/* 겹치지 않게 이름표 놓기 */
   /* 번호 옆 → 왼쪽 → 아래 → 위 순서로 빈자리에 이름 */
   const at=p.on?best(c,w):[[15,-9],[-15-w,-9],[-w/2,14],[-w/2,-32]].find(([a,b])=>{const L=x+a,R=L+w;if(x>W*.25&&x<W*1.25&&OB.some(r=>L-W*.25<r.right+2&&R-W*.25>r.left-2&&y+b-H*.25<r.bottom&&y+b+18-H*.25>r.top))return false;if(x>W*.25&&x<W*1.25&&(L<W*.25+2||R>W*1.25-(MOB2()&&!spO()?64:4)&&y<H*.25+340))return false;for(const k of cells(L,y+b,w,18))if(cell.has(k)&&!ig.has(k))return false;return true});
   if(at){force(x+at[0],y+at[1],w,18);out.push({x:p.x,z:p.z,s:S0,ox:at[0]+(c.sp?c.x-W*.25-c.sp[0]:0),oy:at[1]+9-S0.h/2+(c.sp?c.y-H*.25-c.sp[1]:0)})}}
- if(BASE){if(s<.09)for(const p of BASE.pl)if(p[3]===0||p[3]===1&&s>.03)txt(p[1],p[2],p[0],p[3]?12.5:15,p[3]?'#6a7480':'#3b4652',700);
+ if(BASE){for(const p of G&&G.rv||[])if(s>=p[3]&&s<=p[4])txt(p[1],p[2],p[0],s>.5?14:12.5,'#1f6f9f',700);
+  if(s<.09)for(const p of BASE.pl)if(p[3]===0||p[3]===1&&s>.03)txt(p[1],p[2],p[0],p[3]?12.5:15,p[3]?'#6a7480':'#3b4652',700);
   if(s>.14)for(const p of BASE.tn||[])txt(p[1],p[2],p[0],13,'#5b4a30',700,{ref:{n:p[0],ja:p[3],c:'t',x:p[1],z:p[2]}});
   if(s>.035)for(const p of BASE.st){if(!p[3]&&s<.16)continue;if(GM&&s>.26){const X0=X(p[1]),Y0=Y(p[2]);if(!IN(X0,Y0))continue;const S0=gmSt(p[0]+'역');for(const[a,b]of[[0,0],[0,-20],[0,20],[S0.w/2+10,0],[-S0.w/2-10,0],[0,-34],[0,34]]){const l=X0+a-S0.w/2,t=Y0+b-S0.h/2;if(hit(l,t+2,S0.w,S0.h-4,1))continue;out.push({x:p[1],z:p[2],s:S0,ox:l-X0,oy:t-Y0,ref:{n:p[0]+'역',ja:p[4]+'駅',c:'S',x:p[1],z:p[2]}});break}continue}txt(p[1],p[2],p[0]+(s>.3?'역':''),p[3]?13.5:12,'#23456b',700,{dy:p[3]&&s>.12?0:0,ref:{n:p[0]+'역',ja:p[4]+'駅',c:'S',x:p[1],z:p[2]}})}
   if(s>.1&&s<1.1&&!ZAR.length)for(const a of AREA)txt(a[1],a[2],a[0],s>.3?16:14,'#6d5a3c',800,{halo:'#fffaf0ee'})}

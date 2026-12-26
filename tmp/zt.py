@@ -10,6 +10,7 @@ for(const q of G.zn){rtGo('z/'+q.k);await idle();n++;ok(rtOf().startsWith('z/'+q
   for(const x of s.v){const o=znI(x);if(!o.n)B.push(q.k+i+' 이름 없음 '+JSON.stringify(x.r));if(o.w&&!isFinite(o.w[0]+o.w[1]))B.push(q.k+i+' 자리 깨짐 '+o.n)}
   const z=document.querySelectorAll('.zr'),k=Math.min(z.length-1,2);if(k>=0){z[k].click();await idle();await w(40);ok(document.querySelectorAll('.zx').length===1,q.k+i+' 자세히 안 열림');wide(q.k+i+'열림');const p=CUR.find(c=>c.on),O=znI(s.v[+zo.split('-')[1]]);if(O.w)ok(p&&Math.abs(p.x-O.w[0])<1,q.k+i+' 고른 곳 표시');document.querySelectorAll('.zr')[k].click();await w(30)}
   document.querySelector(`[data-zh="${i}"]`).click();await w(60)}
+ if(q.ov)continue;
  for(const f of['s','p','e','b']){const b=document.querySelector(`[data-zf="${f}"]`);if(!b||b.disabled)continue;b.click();await idle();const c=znN(q,f);ok(document.querySelectorAll('.zr').length===c,q.k+f+' 거른 줄 '+document.querySelectorAll('.zr').length+'/'+c);chk(q.k+f)}
  document.querySelector('[data-zf=""]').click();await w(60)}
 return[n,np,'이름 칸 '+cd+'/'+nd,'겹침 '+ov,B.slice(0,30),B.length]}'''

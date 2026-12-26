@@ -161,7 +161,7 @@ function sixB(){if(SIX&&SIX.ts===PS.ts)return SIX;const o=[],pu=(n,s,pa,at_,ex,k
  G.st.p.forEach((v,i)=>{if(v.c!=='wc')o.push({n:v.n,s:[v.w,v.o].filter(Boolean).join(' · '),pa:G.st.k.find(k=>k.k===v.c).n,at:`data-rp="${i}"`,a:nz_(v.n),b:nz_((v.ja||'')+(v.o||'')+(v.t||'')),k:6})});
  G.say.forEach(s=>s[1].forEach(x=>o.push({n:x[0],s:x[2],pa:'일본어 · '+s[0],at:`data-big="${E(x[1])}" data-bs="${E(x[0]+' · '+x[2])}"`,a:nz_(x[0]),b:'',k:7})));
  G.eat.forEach((a,ai)=>a.v.forEach((v,vi)=>o.push({n:v.n,s:[v.c,v.r?v.r.toFixed(2)+'점':''].filter(Boolean).join(' · '),pa:'식당 순위 · '+a.n,at:`data-re="${ai}-${vi}"`,a:nz_(v.n),b:nz_(v.c+(v.o||'')),k:4})));
- (G.zn||[]).forEach(q=>q.s.forEach((s,i)=>{o.push({n:znS(s.n),s:s.t,pa:'동네 안내 · '+(ZSH[q.k]||q.n),at:`data-rt="z/${q.k}/${i}"`,a:nz_(s.n),b:nz_(s.t),k:7.5});s.v.forEach((x,b)=>{if(!x.r)o.push({n:x.n,s:x.d,pa:'동네 안내 · '+(ZSH[q.k]||q.n)+' › '+znS(s.n),at:`data-rt="z/${q.k}/${i}/${b}"`,a:nz_(x.n),b:nz_((x.j||'')+x.k+x.d),k:8})})}));
+ const zD=new Set;(G.zn||[]).forEach(q=>q.s.forEach(s=>q.ov||s.v.forEach(x=>zD.add(nz_(znI(x).n)))));(G.zn||[]).forEach(q=>q.s.forEach((s,i)=>{o.push({n:znS(s.n),s:s.t,pa:'동네 안내 · '+(ZSH[q.k]||q.n),at:`data-rt="z/${q.k}/${i}"`,a:nz_(s.n),b:nz_(s.t),k:7.5});s.v.forEach((x,b)=>{if(!x.r&&!(q.ov&&zD.has(nz_(x.n))))o.push({n:x.n,s:x.d,pa:'동네 안내 · '+(ZSH[q.k]||q.n)+' › '+znS(s.n),at:`data-rt="z/${q.k}/${i}/${b}"`,a:nz_(x.n),b:nz_((x.j||'')+x.k+x.d),k:8})})}));
  o.ts=PS.ts;return SIX=o}
 function sqR(q){const s=nz_(q);if(!s)return'';const R=[];for(const x of sixB()){const i=x.a.indexOf(s),j=i<0?x.b.indexOf(s):-1;if(i<0&&j<0)continue;R.push([i===0?0:i>0?1:3,x])}
  const seen=new Set,by=(T,n)=>{const L=R.filter(r=>T.includes(r[1].k)).sort((a,b)=>a[0]-b[0]||a[1].k-b[1].k).filter(r=>{const k=r[1].a+r[1].pa;return seen.has(k)?0:seen.add(k)});return[L.slice(0,n),L.length]},row=r=>{const x=r[1];return`<button class="sr" ${x.at}><small>${E(x.pa)}</small><b>${E(x.n)}</b>${x.s?`<span>${E(x.s)}</span>`:''}</button>`};
@@ -169,7 +169,7 @@ function sqR(q){const s=nz_(q);if(!s)return'';const R=[];for(const x of sixB()){
 /* 찾기 첫 화면: 급할 때 한 줄, 그 아래 먹기 · 사기 · 동네를 색이 다른 판 셋으로 */
 const GPI={H:'shoe',W:'wear',O:'gift',M:'mom',P:'dad',T:'flag'},FZ=()=>{const c=k=>(G.st.k.find(q=>q.k===k)||{}).c||0;return[
  ['급할 때','--walk','#eaf1fd','',[['wc','wc','화장실'],['cv','store','편의점'],['at','yen','돈 찾기'],['lk','lock','짐 보관'],['hp','cross','병원'],['near','gps','내 둘레']],1],
- ['동네 안내','--see','#e9f4ee','map',(G.zn||[]).map(q=>['z/'+q.k,q.ic,ZSH[q.k]||q.n,znN(q)])],
+ ['동네 안내','--see','#e9f4ee','map',(G.zn||[]).slice().sort((a,b)=>(b.ov||0)-(a.ov||0)).map(q=>['z/'+q.k,q.ic,ZSH[q.k]||q.n,q.ov?'':znN(q)])],
  ['먹을 것','--eat','#fdf1e9','food',[['food','list','날짜별 전부',''],['eat','food','식당 순위',''],['sk','cup','길거리 간식',c('sk')]]],
  ['살 것','--shop','#f5effb','bag',[...G.pr.filter(s=>s.gp).map(s=>['prod/'+s.k,GPI[s.k]||'bag',s.n,s.c]),['prod/N','see','편의점 인기',(G.pr.find(s=>s.k==='N')||{}).c||''],['prod/L','store','편의점 · 돈키',prN()],['buy','list','날짜별 전부','']]],
  ['가게 찾기','--shop','#f5effb','pin',[['sh','bag','옷 · 신발',c('sh')],['so','gift','캐릭터 · 소품',c('so')],['gi','flag','기념품',c('gi')],['dk','pill','약 · 화장품',c('dk')],['v1','cube','100엔숍',c('v1')],['sm','bread','슈퍼 · 빵',c('sm')]]],

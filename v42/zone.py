@@ -138,7 +138,7 @@ def build(G,quiet=1):
       if b:e['b']=b
       Q['s'].append(e)
     zn.append(Q)
-  G['zn']=zn
+  import over_d as OV;G['zn']=OV.add(zn);G['rv']=[list(r) for r in OV.RV]
   if not quiet:
     n=0
     for q in Z:
