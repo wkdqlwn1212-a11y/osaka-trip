@@ -163,12 +163,12 @@ TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:osk8-1020@osaka-trip
+UID:osk8-1010@osaka-trip
 DTSTAMP:20261223T000000Z
-DTSTART:20270108T012000Z
-DTEND:20270108T013200Z
+DTSTART:20270108T011000Z
+DTEND:20270108T011900Z
 SUMMARY:숙소에서 나가기 (교토)
-DESCRIPTION:10시 32분 이마미야역 3번 승강장. 두꺼운 양말\
+DESCRIPTION:10시 19분 이마미야역 4번 승강장. 두꺼운 양말\
  , 현금 2만 엔.\nhttps://wkdqlwn1212-a11y.github.io/osaka-trip/plan/m
  ap2d.html#now
 URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
