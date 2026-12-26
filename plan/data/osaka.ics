@@ -5,14 +5,14 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:오사카 가족여행
 BEGIN:VEVENT
-UID:osk5-1205@osaka-trip
+UID:osk5-1035@osaka-trip
 DTSTAMP:20261223T000000Z
-DTSTART:20270105T030500Z
-DTEND:20270105T032000Z
+DTSTART:20270105T013500Z
+DTEND:20270105T015000Z
 SUMMARY:세종터미널에 도착하기
-DESCRIPTION:12시 20분에 청주공항 가는 버스(BRT B3)가 떠요. 
- 여권 4개\, 입국 QR 4장.\nhttps://wkdqlwn1212-a11y.github.io/osaka-
- trip/plan/map2d.html#now
+DESCRIPTION:10시 50분에 청주공항 가는 버스(BRT B3)가 떠요. 
+ 놓치면 11시 15분이에요. 여권 4개\, 입국 QR 4장.\nhttps://w
+ kdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
 URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
 BEGIN:VALARM
 ACTION:DISPLAY
