@@ -1359,6 +1359,71 @@
 "https://www.lawson.co.jp/area/kinki/eemonkansai/"
 ],
 "chk": "공식 12/26 (12월 15일 신상, 다 팔리면 끝)"
+},
+{
+"ja": "つぶグミ",
+"yen": 170,
+"krw": 2640,
+"krs": "울트라마켓",
+"v": "",
+"memo": "",
+"no": 0,
+"src": [
+"https://ultramarket.co.kr/"
+],
+"chk": "12/26"
+},
+{
+"ja": "果汁グミ",
+"yen": 200,
+"krw": 2640,
+"krs": "울트라마켓",
+"v": "",
+"memo": "",
+"no": 0,
+"src": [
+"https://ultramarket.co.kr/"
+],
+"chk": "12/26"
+},
+{
+"ja": "日清焼そばU.F.O.",
+"yen": 200,
+"krw": 3470,
+"krs": "울트라마켓",
+"v": "",
+"memo": "",
+"no": 0,
+"src": [
+"https://ultramarket.co.kr/"
+],
+"chk": "12/26"
+},
+{
+"ja": "日清 カップヌードル",
+"yen": 182,
+"krw": 3390,
+"krs": "울트라마켓 10개 33,900원",
+"v": "",
+"memo": "",
+"no": 0,
+"src": [
+"https://ultramarket.co.kr/"
+],
+"chk": "12/26"
+},
+{
+"ja": "一蘭 とんこつ カップ麺",
+"yen": 513,
+"krw": 9040,
+"krs": "울트라마켓",
+"v": "",
+"memo": "",
+"no": 0,
+"src": [
+"https://ultramarket.co.kr/"
+],
+"chk": "12/26"
 }
 ]
 }
