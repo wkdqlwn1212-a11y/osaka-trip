@@ -20,7 +20,8 @@ def rd():
     if not l.strip() or l[0]=='#':continue
     if l[:2]=='= ':k=l[2:].strip();continue
     if l[:2]=='- ':g,gh=([x.strip() for x in l[2:].split('|')]+[''])[:2];continue
-    v=[x.strip() for x in l.split('|')]+['']*9;assert v[1] and re.fullmatch(r'\d*',v[2]) and re.fullmatch(r'\d*|-',v[3]),(i,l)
+    v=[x.strip() for x in l.split('|')]+['']*9;v[7]=' '.join(k for k in re.split(r'[ ,]+',v[7]) if k!='chi');  # 지온인은 일정에서 뺐어요
+    assert v[1] and re.fullmatch(r'\d*',v[2]) and re.fullmatch(r'\d*|-',v[3]),(i,l)
     A.append(dict(k=k,g=g,gh=gh,n=v[0],ja=v[1],y=int(v[2] or 0),w=0 if v[3] in('','-') else int(v[3]),no=v[3]=='-',f=v[4],m=v[5],at=v[6],pl=v[7],u=v[8]))
   return A
 def build(o):
