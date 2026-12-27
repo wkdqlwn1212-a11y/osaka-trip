@@ -99,24 +99,33 @@ mv('d4_ish',['k8_kagi_ishibe'],'KAGI',8,d='등이 켜진 골목이에요. 주민
 mv('d4_ysk',['k8_ishibe_ysk'],'ISHIBE',15)
 mv('d4_han',['k8_ysk_hanami'],'YSK',5)
 mv('d4_gsj',q[ix('d4_gsj')]['legs'],q[ix('d4_gsj')].get('pa0'),5)
-# 12/27: 한 바퀴로 다시 짰어요. 지온인 · 교토 비스트로 · 가기젠은 빼고, 등불을 볼 야사카 신사와 시라카와를 맨 뒤로. 갈 때도 게이한
-q[ix('d4_go')].update(d='걸어서 4분이에요. 4번 승강장으로 올라가요.')
-q[ix('d4_t1')].update(ti='JR 환상선 → 교바시역',at='KYB',legs=['loop_ima_kyb'],legs0=['loop_ima_kyb'],pa0='IMA',dw=7,dw0=7)
-q[ix('d4_t2')].update(ti='게이한 특급 → 기온시조역',at='GSJ',legs=['keihan_kyb_gsj'],legs0=['keihan_kyb_gsj'],pa0='KYB',dw=6,dw0=6)
-q[ix('d4_tx')].update(d='역 위 큰길에서 4명 한 대. 오르막을 안 걸으려고 여기서만 타요.',legs=['vt_gsj_gojo'],legs0=['vt_gsj_gojo'],pa0='GSJ',tags=['택시 1대 약 ¥1,300'])
-i=ix('d4_lun');q[i]=fin([S('d4_lun','간식: 이토큐에몬 찻집 (말차 파르페)','산넨자카 청룡원 안이에요. 80석이라 넷이 앉기 좋아요. 여기서 푹 쉬어요.','ITO',['k8_kumo_ito'],45,['예약 없이','주문 17:30까지'],meal='1인 약 ¥1,000~2,000',rest='청룡원 화장실')],'KUMONOCHA')[0]
-mv('d4_kiyo',q[ix('d4_kiyo')]['legs'],'GOJO_TX',60)
-mv('d4_tow',['k8_ito_tower'],'ITO',10)
-mv('d4_nin',['k8_tower_ninen'],'YASAKA_T',20,d='돌계단 골목이에요. 계단 옆 가사기야(단팥죽 3.62)는 자리가 보일 때만 들어가요.')
-mv('d4_ish',['k8_ninen_ishibe'],'NINEN',10,d='검은 담장이 이어지는 돌길이에요. 주민이 사는 곳이라 조용히 지나가요.')
-mv('d4_yas',['k8_ishibe_yasui'],'ISHIBE',10)
-mv('d4_ken',['k8_yasui_kennin'],'YASUI',45)
-mv('d4_ebi',['k8_kennin_ebisu'],'KENNIN',20)
-mv('d4_han',['k8_ebisu_hanami'],'EBISU_K',10)
-mv('d4_ysk',['k8_hanami_ysk'],'HANAMI',20,d='해가 지고 등불이 켜질 때 가요. 오늘의 사진이에요.')
-mv('d4_shi',['k8_ysk_tatsumi'],'YSK',15);q[ix('d4_gsj')].update(dw=12,dw0=12)
-O4='d4_out d4_go d4_t1 d4_t2 d4_tx d4_kiyo d4_shop d4_lun d4_tow d4_nin d4_ish d4_yas d4_ken d4_ebi d4_han d4_ysk d4_shi d4_gsj d4_t3 d4_t4 d4_eat d4_home'.split()
-assert set(O4)|{'d4_nen','d4_chi','d4_kag'}=={s['gid'] for s in q};q[:]=[q[ix(g)] for g in O4]
+# 1/8 확정안(12/27, 사용자가 정함. 순서를 바꾸지 않아요): 겐닌지 → 점심 → 택시 → 청수사 → 내리막 → 야사카 신사 → 기온 → 가모강 → 교토 저녁 → 교바시 · 이마미야
+def tr(g,ti,at,legs,pa,dw,d,tags,m='train',**k):
+  q[ix(g)].update(ti=ti,at=at,legs=legs,legs0=list(legs),pa0=pa,dw=dw,dw0=dw,d=d,tags=tags,m=m,**k)
+tr('d4_go','숙소 → 지하철 다이코쿠초역','DAI',['hotel_dai'],'HOTEL',3,'걸어서 12분이에요. 미도스지선 4번 승강장으로 내려가요.',[],'walk')
+tr('d4_t1','미도스지선 → 요도야바시역','YDB',['mido_dai_ydb'],'DAI',6,'"梅田 · 新大阪" 방면. 네 정거장이에요. 게이한 표지를 따라가요.',['1인 약 ¥240'],lock=False)
+tr('d4_t2','게이한 특급 → 기온시조역','GSJ',['keihan_ydb_gsj'],'YDB',4,'"出町柳"행 특급(特急)이에요. 처음 떠나는 역이라 앉아서 가요. 12분마다 와요. 48분 가요.',['1인 ¥490'])
+i=ix('d4_lun');q[i]=fin([S('d4_lun','점심: 교료리 시구레 (정식)','11시부터 22시까지 쉬지 않고 열어요. 의자에 앉는 방이 있어요. 아직 예약 전이에요.','SHIGURE',['k9_kennin_shigure'],66,['예약하기','쉬는 시간 없음'],meal='1인 약 ¥3,000',rest='가게 화장실')],'KENNIN')[0]
+tr('d4_tx','택시 → 청수사 아래 (고조자카)','GOJO_TX',['k9_shigure_tx','vt_shi_gojo'],'SHIGURE',3,'큰길에서 4명 한 대. 오르막을 안 걸으려고 타요.',['택시 1대 약 ¥1,000'],'bus')
+mv('d4_ken',['k9_gsj_kennin'],'GSJ',52,rest='겐닌지 안 화장실')
+mv('d4_kiyo',q[ix('d4_kiyo')]['legs'],'GOJO_TX',70)
+mv('d4_shop',['k8_kiyo_kumonocha'],'KIYO',20)
+mv('d4_tow',['k8_kumo_tower'],'KUMONOCHA',8)
+mv('d4_nin',['k8_tower_ninen'],'YASAKA_T',12,d='돌계단 골목이에요. 계단을 천천히 내려가요.')
+mv('d4_ish',['k8_ninen_ishibe'],'NINEN',5,d='검은 담장이 이어지는 돌길이에요. 사진은 찍지 않고 조용히 걷기만 해요.',tags=['촬영 금지'])
+mv('d4_ysk',['k8_ishibe_ysk'],'ISHIBE',35,ti='야사카 신사 · 마루야마 공원 (등불)',d='뒤쪽 마루야마 공원을 한 바퀴 돌고, 해가 지면 등불 무대에서 찍어요.')
+mv('d4_han',['k8_ysk_hanami'],'YSK',4,d='큰길만 걸어요. 옆 골목은 사유지라 들어가지도 찍지도 않아요.')
+mv('d4_shi',['k9_tsu_tatsumi'],'TSUJIRI',8)
+q+=fin([S('d4_tsu','사료 쓰지리 1층 (말차 기념품)','2층 찻집은 줄이 길어서 안 가요. 1층에서 과자와 테이크아웃만 사요.','TSUJIRI',['k9_hanami_tsu'],8,['1층만']),
+S('d4_riv','가모강 강변 (시조오하시 야경)','다리 위에서 강가 불빛을 봐요. 오늘의 마지막 구경이에요.','KAMO',['k9_tatsumi_kamo'],8,['무료'])],'HANAMI')
+q[ix('d4_riv')]['pa0']='TATSUMI'
+q[ix('d4_eat')]=fin([S('d4_eat','저녁: 교노 가와바타 (와규 샤부샤부 · 솥밥)','기온시조역에서 2~3분, 가모강이 보이는 5층이에요. 22석이라 꼭 예약해요. 아직 예약 전이에요.','KAWA',['k9_kamo_kawa'],78,['예약하기','전석 금연'],meal='1인 약 ¥4,500~6,000',oh='Mo-Su 11:00-23:00',rest='가게 화장실')],'KAMO')[0]
+tr('d4_gsj','걸어서 → 기온시조역','GSJ',['k9_kawa_gsj'],'KAWA',5,'19시 38분 특급을 타요. 화장실을 다녀와요.',['19:38 특급'],'walk')
+tr('d4_t3','게이한 특급 → 교바시역','KYB',['keihan_gsj_kyb'],'GSJ',8,'"淀屋橋"행 특급이에요. 19시 38분, 놓치면 19시 50분이에요.',['1인 ¥480'],lock=True,lockT=1178,t0='19:38')
+tr('d4_t4','JR 환상선 → 이마미야역','IMA',['loop_kyb_ima'],'KYB',3,'쓰루하시 · 덴노지 방면. 아홉 정거장이에요. 보통 열차를 타요.',['1인 약 ¥200'])
+tr('d4_home','걸어서 → 숙소 · 짐 싸기','HOTEL',['ima_hotel'],'IMA',0,'걸어서 4분이에요. 내일 6시 55분 택시 2대 예약을 꼭 확인해요.',['내일 06:55 택시 2대'],'walk')
+O4='d4_out d4_go d4_t1 d4_t2 d4_ken d4_lun d4_tx d4_kiyo d4_shop d4_tow d4_nin d4_ish d4_ysk d4_han d4_tsu d4_shi d4_riv d4_eat d4_gsj d4_t3 d4_t4 d4_home'.split()
+assert set(O4)|{'d4_nen','d4_chi','d4_kag','d4_yas','d4_ebi'}=={s['gid'] for s in q},set(O4)^{s['gid'] for s in q};q[:]=[q[ix(g)] for g in O4]
 use={s['at'] for s in d3 if s.get('at')}
 for k in('HIDEZO','ABARA','DAI10','NEWB','MEGA_N','SEV_N','FAM_N','PARCO','DARUMA','ISHI','MIRAIZA','ARCN','LV','NORIN','CDG','FOOT'):N['A']['places'][k]=pl[k]
 for k in('LODGE','KOSHI','CRUISE','BIGSTEP','ORANGE','SANKAKU','USAMI','IMAI','MEIJI'):N['A']['places'].pop(k,None)
@@ -142,8 +151,8 @@ DEC=[{"id":"d3lun","day":"d3","q":"1/7 점심, 장어로 할까 돈까스로 할
  {"id":"d3din","day":"d3","q":"1/7 저녁, 어느 초밥집으로 갈까?","why":"두 집은 걸어서 2분 거리예요. 한 집이 꽉 찼으면 다른 집으로 가요.","opts":[
  {"k":"a","nm":"아바라야 (회 · 튀김 · 도미 조림)","rec":1,"fx":["1인 4~6천 엔","40석 · 방 있음","타베로그 3.58"],"sum":"회 모둠, 튀김, 도미 조림, 고등어 초밥을 시켜 나눠 먹어요. 전석 금연이고 카드가 돼요.","ops":[]},
  {"k":"b","nm":"스시 히데조 (초밥 · 회)","fx":["1인 3천 엔대","22석","타베로그 3.63"],"sum":"점수는 조금 더 높지만 한 줄로 앉는 22석이라 넷이 못 앉을 수 있어요. 모둠회와 참치부터 시켜요.","ops":[{"park":{"ti":P3}},{"ins":{"after":["호젠지 요코초"],"steps":alt3b}}]}]}]
-for k in('MITSURU','ITO'):N['A']['places'][k]=pl[k]
-for k in('AKOYA','TSUJIRI','KBIS','KAGI','CHION'):N['A']['places'].pop(k,None)
+for k in('SHIGURE','SHI_TX','TSUJIRI','KAMO','KAWA'):N['A']['places'][k]=pl[k]
+for k in('AKOYA','KBIS','KAGI','CHION','ITO','MITSURU','EBISU_K','YASUI'):N['A']['places'].pop(k,None)
 for q in N.values():
   q['places']={k:v for k,v in q['places'].items() if v};q['places']['NMB']=[28,335,'난바역 북쪽 개찰구']
 X['dec']={k:{a:b for a,b in (X['dec'].get(k) or {}).items() if a not in('d1din','d4din','d3lun')} for k in 'ABC'};X['dec']['A'].update(d3din='a',d3lun='a')
@@ -155,10 +164,8 @@ TT=dict(d1_term=dict(d='BRT B3를 타요. 1시간 30분 걸려서 12시 20분에
  d2_t1=dict(d='니시쿠조·오사카 방면 승강장. 4정거장이에요. 9시 32분 열차예요. 놓치면 9시 47분이에요.'),
  d3_go=dict(d='9시 25분 출발. 9시 37분 열차를 타요. 여권을 꼭 챙겨요(쇼핑 면세).',lockT=565),
  d3_t1=dict(d='덴노지·쓰루하시 방면. 갈아타지 않아요. 9시 37분 열차예요. 놓치면 9시 49분이에요.',lock=True,lockT=577),
- d4_out=dict(ti='아침 먹고 10:10 출발',lockT=610,t0='10:10'),
- d4_t1=dict(d='덴노지·쓰루하시 방면. 9정거장, 갈아타지 않아요. 10시 19분 열차예요. 놓치면 10시 34분이에요.',lock=True,lockT=619,t0='10:19'),
- d4_t2=dict(d='"出町柳"행 특급(特急)이에요. 10시 55분 열차예요. 12분마다 와요. 41분 가요.',lock=True,lockT=655,t0='10:55'),
- d4_t3=dict(d='종점까지 앉아서 가요. 18시 16분, 놓치면 18시 27분이에요.'))
+ d4_out=dict(ti='아침 먹고 10:00 출발',lockT=600,t0='10:00'),
+ d4_t2=dict(lock=True,lockT=636,t0='10:36'))
 for q in N.values():
   for d in q['days']:
     for s in d:
