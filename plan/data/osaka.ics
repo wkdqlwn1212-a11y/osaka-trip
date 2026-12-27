@@ -163,14 +163,14 @@ TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:osk8-1010@osaka-trip
+UID:osk8-1000@osaka-trip
 DTSTAMP:20261223T000000Z
-DTSTART:20270108T011000Z
-DTEND:20270108T011900Z
+DTSTART:20270108T010000Z
+DTEND:20270108T011500Z
 SUMMARY:숙소에서 나가기 (교토)
-DESCRIPTION:10시 19분 이마미야역 4번 승강장. 두꺼운 양말\
- , 현금 2만 엔.\nhttps://wkdqlwn1212-a11y.github.io/osaka-trip/plan/m
- ap2d.html#now
+DESCRIPTION:다이코쿠초역까지 걸어서 12분. 미도스지선 4
+ 번 승강장. 두꺼운 양말\, 현금 2만 엔.\nhttps://wkdqlwn1212-
+ a11y.github.io/osaka-trip/plan/map2d.html#now
 URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -184,19 +184,41 @@ TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:osk8-2150@osaka-trip
+UID:osk8-1925@osaka-trip
 DTSTAMP:20261223T000000Z
-DTSTART:20270108T125000Z
-DTEND:20270108T131000Z
-SUMMARY:내일 아침 택시 2대 확인하기
-DESCRIPTION:앱 GO에서 1월 9일 6시 55분\, 아들 둘이 한 대씩.
-  캐리어도 다 싸요.\nhttps://wkdqlwn1212-a11y.github.io/osaka-trip
- /plan/map2d.html#now
+DTSTART:20270108T102500Z
+DTEND:20270108T103800Z
+SUMMARY:저녁집에서 나가기
+DESCRIPTION:기온시조역에서 19시 38분 요도야바시행 특급. 
+ 교바시에서 내려요.\nhttps://wkdqlwn1212-a11y.github.io/osaka-tri
+ p/plan/map2d.html#now
 URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:내일 아침 택시 2대 확인하기
+DESCRIPTION:저녁집에서 나가기
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:osk8-2110@osaka-trip
+DTSTAMP:20261223T000000Z
+DTSTART:20270108T121000Z
+DTEND:20270108T123000Z
+SUMMARY:내일 새벽 택시 2대 예약 확인하기
+DESCRIPTION:앱 GO에서 1월 9일(토) 6시 55분\, 숙소에서 신이
+ 마미야역까지. 아들 둘이 한 대씩이에요. 예약이 안 보
+ 이면 바로 다시 잡아요.\nhttps://wkdqlwn1212-a11y.github.io/osak
+ a-trip/plan/map2d.html#now
+URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 새벽 택시 2대 예약 확인하기
 TRIGGER:-PT0M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 새벽 택시 2대 예약 확인하기
+TRIGGER:-PT20M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
