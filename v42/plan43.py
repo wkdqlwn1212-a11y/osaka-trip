@@ -105,7 +105,7 @@ def tr(g,ti,at,legs,pa,dw,d,tags,m='train',**k):
 tr('d4_go','숙소 → 지하철 다이코쿠초역','DAI',['hotel_dai'],'HOTEL',3,'걸어서 12분이에요. 미도스지선 4번 승강장으로 내려가요.',[],'walk')
 tr('d4_t1','미도스지선 → 요도야바시역','YDB',['mido_dai_ydb'],'DAI',6,'"梅田 · 新大阪" 방면. 네 정거장이에요. 게이한 표지를 따라가요.',['1인 약 ¥240'],lock=False)
 tr('d4_t2','게이한 특급 → 기온시조역','GSJ',['keihan_ydb_gsj'],'YDB',4,'"出町柳"행 특급(特急)이에요. 처음 떠나는 역이라 앉아서 가요. 12분마다 와요. 48분 가요.',['1인 ¥490'])
-i=ix('d4_lun');q[i]=fin([S('d4_lun','점심: 교료리 시구레 (정식)','11시부터 22시까지 쉬지 않고 열어요. 의자에 앉는 방이 있어요. 아직 예약 전이에요.','SHIGURE',['k9_kennin_shigure'],66,['예약하기','쉬는 시간 없음'],meal='1인 약 ¥3,000',rest='가게 화장실')],'KENNIN')[0]
+i=ix('d4_lun');q[i]=fin([S('d4_lun','점심: 교료리 시구레 (정식)','11시부터 22시까지 쉬지 않고 열어요. 84석이라 예약 없이 가요. 전석 금연이에요.','SHIGURE',['k9_kennin_shigure'],66,['예약 없이','쉬는 시간 없음'],meal='1인 약 ¥3,000',rest='가게 화장실')],'KENNIN')[0]
 tr('d4_tx','택시 → 청수사 아래 (고조자카)','GOJO_TX',['k9_shigure_tx','vt_shi_gojo'],'SHIGURE',3,'큰길에서 4명 한 대. 오르막을 안 걸으려고 타요.',['택시 1대 약 ¥1,000'],'bus')
 mv('d4_ken',['k9_gsj_kennin'],'GSJ',52,rest='겐닌지 안 화장실')
 mv('d4_kiyo',q[ix('d4_kiyo')]['legs'],'GOJO_TX',70)
@@ -119,8 +119,8 @@ mv('d4_shi',['k9_tsu_tatsumi'],'TSUJIRI',8)
 q+=fin([S('d4_tsu','사료 쓰지리 1층 (말차 기념품)','2층 찻집은 줄이 길어서 안 가요. 1층에서 과자와 테이크아웃만 사요.','TSUJIRI',['k9_hanami_tsu'],8,['1층만']),
 S('d4_riv','가모강 강변 (시조오하시 야경)','다리 위에서 강가 불빛을 봐요. 오늘의 마지막 구경이에요.','KAMO',['k9_tatsumi_kamo'],8,['무료'])],'HANAMI')
 q[ix('d4_riv')]['pa0']='TATSUMI'
-q[ix('d4_eat')]=fin([S('d4_eat','저녁: 교노 가와바타 (와규 샤부샤부 · 솥밥)','기온시조역에서 2~3분, 가모강이 보이는 5층이에요. 22석이라 꼭 예약해요. 아직 예약 전이에요.','KAWA',['k9_kamo_kawa'],78,['예약하기','전석 금연'],meal='1인 약 ¥4,500~6,000',oh='Mo-Su 11:00-23:00',rest='가게 화장실')],'KAMO')[0]
-tr('d4_gsj','걸어서 → 기온시조역','GSJ',['k9_kawa_gsj'],'KAWA',5,'19시 38분 특급을 타요. 화장실을 다녀와요.',['19:38 특급'],'walk')
+q[ix('d4_eat')]=fin([S('d4_eat','저녁: 가쓰쿠라 시조테라마치점 (돈까스)','교토에서 시작한 돈까스집이에요. 예약을 아예 안 받아요. 밥, 양배추, 된장국은 더 줘요. 한국어 메뉴가 있어요.','KATSU',['k9_kamo_katsu'],60,['예약 없이','한국어 메뉴'],meal='1인 약 ¥1,700~2,500',oh='Mo-Su 11:00-21:00',rest='가게 화장실')],'KAMO')[0]
+tr('d4_gsj','걸어서 → 기온시조역','GSJ',['k9_katsu_gsj'],'KATSU',5,'19시 38분 특급을 타요. 화장실을 다녀와요.',['19:38 특급'],'walk')
 tr('d4_t3','게이한 특급 → 교바시역','KYB',['keihan_gsj_kyb'],'GSJ',8,'"淀屋橋"행 특급이에요. 19시 38분, 놓치면 19시 50분이에요.',['1인 ¥480'],lock=True,lockT=1178,t0='19:38')
 tr('d4_t4','JR 환상선 → 이마미야역','IMA',['loop_kyb_ima'],'KYB',3,'쓰루하시 · 덴노지 방면. 아홉 정거장이에요. 보통 열차를 타요.',['1인 약 ¥200'])
 tr('d4_home','걸어서 → 숙소 · 짐 싸기','HOTEL',['ima_hotel'],'IMA',0,'걸어서 4분이에요. 내일 6시 55분 택시 2대 예약을 꼭 확인해요.',['내일 06:55 택시 2대'],'walk')
@@ -140,15 +140,15 @@ u3('d3_lv',['v_arcn_lv'],'ARCN',15,ti='루이비통 미도스지 (들어가서 �
 u3('d3_arc',dw=30,ti='상점가 아래쪽 (쇼핑 4)')
 u3('d3_kus',dw=20,d='넷이 한 가지씩 사서 나눠 먹어요. 저녁이 곧이라 조금만 먹어요.')
 E3=fin([S('d3_don','돈키호테 도톤보리 미도스지점','6층까지 있고 도톤보리 관람차 있는 가게보다 덜 붐벼요. 밤 7시부터 붐비니 저녁 먹기 전에 사요.','DONK',['v_arcade_donk'],40,['24시간','면세 ¥5,000부터']),
-S('d3_eat','저녁: 하리주 그릴 (소고기 커틀릿 · 스튜)','1919년에 문 연 소고기집의 옛날 양식당이에요. 주문이 밤 8시에 끝나요. 크게 쓰고 싶으면 같은 집 안쪽의 스키야키(1인 1만 엔쯤)로 바꿔도 돼요.','HARI',['v_hozenji_hari'],65,['예약 없이','타베로그 3.43'],meal='1인 약 ¥3,000~4,000',oh='We-Mo 11:30-20:30',rest='가게 화장실'),
-S('d3_fam','패밀리마트 도톤보리 (내일 아침 · 푸딩 · 양말)','저녁집에서 1분이에요. 내일 아침거리와 오사카에서만 파는 양말을 사요.','FAM_E',['v_hari_fame'],10,['24시간','양말 600엔'])],'ARCADE')
+S('d3_eat','저녁: 우오신 (큰 초밥 · 참치)','생선이 밥을 다 덮는 큰 초밥집이에요. 돌아가는 초밥이 아니라 시키면 쥐어 줘요. QR로 주문하고 한국어가 나와요.','UOSHIN',['v_hozenji_uoshin'],65,['예약 없이','한국어 주문'],meal='1인 약 ¥2,200~4,000',oh='Mo-Su 11:30-23:00',rest='가게 화장실'),
+S('d3_fam','패밀리마트 도톤보리 (내일 아침 · 푸딩 · 양말)','저녁집에서 2~3분, 다루마 옆이에요. 내일 아침거리와 오사카에서만 파는 양말을 사요.','FAM_D',['v_uoshin_famd'],10,['24시간','양말 600엔'])],'ARCADE')
 D3.update({x['gid']:x for x in E3})
 u3('d3_gli',['v_donk_dot'],'DONK',15)
-u3('d3_home',['v_fame_tx','vt_dot_tx_hotel'],'FAM_E',0,d='큰길 쪽으로 1분 걸으면 다리 옆에 택시 타는 곳이 있어요. 13분이면 도착해요.')
+u3('d3_home',['v_famd_tx','vt_dot_tx_hotel'],'FAM_D',0,d='도톤보리 길을 서쪽으로 4분 걸으면 다리 옆에 택시 타는 곳이 있어요. 13분이면 도착해요.')
 d3[:]=[D3[g] for g in 'd3_go d3_t1 d3_cas d3_ish d3_mir d3_tx d3_poke d3_lun d3_par d3_ar1 d3_lv d3_arc d3_don d3_gli d3_kus d3_hoz d3_eat d3_fam d3_home'.split()]
 N['A']['days'][2]=d3
 use={s['at'] for s in d3 if s.get('at')}
-for k in('ABARA','DAI10','PARCO','DARUMA','ISHI','MIRAIZA','ARCN','LV','DONK','HARI','FAM_E'):N['A']['places'][k]=pl[k]
+for k in('ABARA','DAI10','PARCO','DARUMA','ISHI','MIRAIZA','ARCN','LV','DONK','UOSHIN','FAM_D'):N['A']['places'][k]=pl[k]
 for k in('HIDEZO','NEWB','MEGA_N','SEV_N','FAM_N','NORIN','CDG','FOOT'):N['A']['places'].pop(k,None)
 for k in('LODGE','KOSHI','CRUISE','BIGSTEP','ORANGE','SANKAKU','USAMI','IMAI','MEIJI'):N['A']['places'].pop(k,None)
 for k in('MEGA_D',):
@@ -174,7 +174,7 @@ _OLD=[{"id":"d3lun","day":"d3","q":"1/7 점심, 장어로 할까 돈까스로 �
  {"id":"d3din","day":"d3","q":"1/7 저녁, 어느 초밥집으로 갈까?","why":"두 집은 걸어서 2분 거리예요. 한 집이 꽉 찼으면 다른 집으로 가요.","opts":[
  {"k":"a","nm":"아바라야 (회 · 튀김 · 도미 조림)","rec":1,"fx":["1인 4~6천 엔","40석 · 방 있음","타베로그 3.58"],"sum":"회 모둠, 튀김, 도미 조림, 고등어 초밥을 시켜 나눠 먹어요. 전석 금연이고 카드가 돼요.","ops":[]},
  {"k":"b","nm":"스시 히데조 (초밥 · 회)","fx":["1인 3천 엔대","22석","타베로그 3.63"],"sum":"점수는 조금 더 높지만 한 줄로 앉는 22석이라 넷이 못 앉을 수 있어요. 모둠회와 참치부터 시켜요.","ops":[{"park":{"ti":P3}},{"ins":{"after":["호젠지 요코초"],"steps":alt3b}}]}]}]
-for k in('SHIGURE','SHI_TX','TSUJIRI','KAMO','KAWA'):N['A']['places'][k]=pl[k]
+for k in('SHIGURE','SHI_TX','TSUJIRI','KAMO','KATSU'):N['A']['places'][k]=pl[k]
 for k in('AKOYA','KBIS','KAGI','CHION','ITO','MITSURU','EBISU_K','YASUI'):N['A']['places'].pop(k,None)
 for q in N.values():
   q['places']={k:v for k,v in q['places'].items() if v};q['places']['NMB']=[28,335,'난바역 북쪽 개찰구']
