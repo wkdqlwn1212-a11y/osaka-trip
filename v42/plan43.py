@@ -126,8 +126,30 @@ tr('d4_t4','JR 환상선 → 이마미야역','IMA',['loop_kyb_ima'],'KYB',3,'�
 tr('d4_home','걸어서 → 숙소 · 짐 싸기','HOTEL',['ima_hotel'],'IMA',0,'걸어서 4분이에요. 내일 6시 55분 택시 2대 예약을 꼭 확인해요.',['내일 06:55 택시 2대'],'walk')
 O4='d4_out d4_go d4_t1 d4_t2 d4_ken d4_lun d4_tx d4_kiyo d4_shop d4_tow d4_nin d4_ish d4_ysk d4_han d4_tsu d4_shi d4_riv d4_eat d4_gsj d4_t3 d4_t4 d4_home'.split()
 assert set(O4)|{'d4_nen','d4_chi','d4_kag','d4_yas','d4_ebi'}=={s['gid'] for s in q},set(O4)^{s['gid'] for s in q};q[:]=[q[ix(g)] for g in O4]
+# 1/7 확정안(12/28, 사용자가 정함): 농림회관 · 꼼데 · 베이프 · 빅스텝을 빼고, 돈키는 도톤보리 미도스지점, 저녁은 도톤보리 안
+D3={x['gid']:x for x in d3}
+def u3(g,legs=None,pa=None,dw=None,**k):
+  x=D3[g]
+  if legs is not None:x.update(legs=legs,legs0=list(legs),pa0=pa)
+  if dw is not None:x.update(dw=dw,dw0=dw)
+  x.update(k);return x
+u3('d3_tx',['n_mira_ote','vt_ote_dai'],'MIRAIZA',0,ti='택시 → 다이마루 신사이바시',at='POKE_DX',d='정문(오테몬)으로 나가며 큰 돌과 망루를 봐요. 큰길에 택시 타는 곳이 있어요.',tags=['택시 1대 약 ¥1,300'])
+u3('d3_poke',[],'POKE_DX',45)
+u3('d3_ar1',dw=50,ti='상점가 위쪽 (쇼핑 3 · 신발)')
+u3('d3_lv',['v_arcn_lv'],'ARCN',15,ti='루이비통 미도스지 (들어가서 구경)',d='흰 돛 모양 건물이에요. 줄이 있으면 사진만 찍고 지나가요.',tags=['구경만 해도 돼요'])
+u3('d3_arc',dw=30,ti='상점가 아래쪽 (쇼핑 4)')
+u3('d3_kus',dw=20,d='넷이 한 가지씩 사서 나눠 먹어요. 저녁이 곧이라 조금만 먹어요.')
+E3=fin([S('d3_don','돈키호테 도톤보리 미도스지점','6층까지 있고 도톤보리 관람차 있는 가게보다 덜 붐벼요. 밤 7시부터 붐비니 저녁 먹기 전에 사요.','DONK',['v_arcade_donk'],40,['24시간','면세 ¥5,000부터']),
+S('d3_eat','저녁: 하리주 그릴 (소고기 커틀릿 · 스튜)','1919년에 문 연 소고기집의 옛날 양식당이에요. 주문이 밤 8시에 끝나요. 크게 쓰고 싶으면 같은 집 안쪽의 스키야키(1인 1만 엔쯤)로 바꿔도 돼요.','HARI',['v_hozenji_hari'],65,['예약 없이','타베로그 3.43'],meal='1인 약 ¥3,000~4,000',oh='We-Mo 11:30-20:30',rest='가게 화장실'),
+S('d3_fam','패밀리마트 도톤보리 (내일 아침 · 푸딩 · 양말)','저녁집에서 1분이에요. 내일 아침거리와 오사카에서만 파는 양말을 사요.','FAM_E',['v_hari_fame'],10,['24시간','양말 600엔'])],'ARCADE')
+D3.update({x['gid']:x for x in E3})
+u3('d3_gli',['v_donk_dot'],'DONK',15)
+u3('d3_home',['v_fame_tx','vt_dot_tx_hotel'],'FAM_E',0,d='큰길 쪽으로 1분 걸으면 다리 옆에 택시 타는 곳이 있어요. 13분이면 도착해요.')
+d3[:]=[D3[g] for g in 'd3_go d3_t1 d3_cas d3_ish d3_mir d3_tx d3_poke d3_lun d3_par d3_ar1 d3_lv d3_arc d3_don d3_gli d3_kus d3_hoz d3_eat d3_fam d3_home'.split()]
+N['A']['days'][2]=d3
 use={s['at'] for s in d3 if s.get('at')}
-for k in('HIDEZO','ABARA','DAI10','NEWB','MEGA_N','SEV_N','FAM_N','PARCO','DARUMA','ISHI','MIRAIZA','ARCN','LV','NORIN','CDG','FOOT'):N['A']['places'][k]=pl[k]
+for k in('ABARA','DAI10','PARCO','DARUMA','ISHI','MIRAIZA','ARCN','LV','DONK','HARI','FAM_E'):N['A']['places'][k]=pl[k]
+for k in('HIDEZO','NEWB','MEGA_N','SEV_N','FAM_N','NORIN','CDG','FOOT'):N['A']['places'].pop(k,None)
 for k in('LODGE','KOSHI','CRUISE','BIGSTEP','ORANGE','SANKAKU','USAMI','IMAI','MEIJI'):N['A']['places'].pop(k,None)
 for k in('MEGA_D',):
   if not any(s.get('at')==k for d in N['A']['days'] for s in d):N['A']['places'].pop(k,None)
@@ -145,7 +167,8 @@ S('d3b_lun','점심: 뉴베이브 (돈까스)','농림회관에서 3분이에요
 S('d3_cdg','꼼데가르송 · 베이프','한 매장 안에 둘이 같이 있어요. 여기서만 파는 협업 옷을 봐요.','CDG',['v_newb_cdg'],12,['11:00~20:00']),
 S('d3_poke',PKM['ti'],'한정품은 오후에 다 팔리니 여기부터 가요. 부모님은 7층 카페나 9층 의자에서 쉬어요.','POKE_DX',['v_cdg_dai10'],45,PKM['tags'],rest='다이마루 7층 카페'),
 S('d3_par',PAR['ti'],PAR['d'],'PARCO',['v_dai10_parco'],70,PAR['tags'],rest='파르코 층마다')],'NORIN')
-DEC=[{"id":"d3lun","day":"d3","q":"1/7 점심, 장어로 할까 돈까스로 할까?","why":"둘 다 걷는 길에 있고 예약 없이 가요. 누르면 뒤 시간까지 다시 계산해요.","opts":[
+DEC=[]
+_OLD=[{"id":"d3lun","day":"d3","q":"1/7 점심, 장어로 할까 돈까스로 할까?","why":"둘 다 걷는 길에 있고 예약 없이 가요. 누르면 뒤 시간까지 다시 계산해요.","opts":[
  {"k":"a","nm":"후키누키 (장어덮밥)","rec":1,"fx":["1인 2,600엔부터","50석","타베로그 3.47"],"sum":"포켓몬센터에서 엘리베이터로 한 층 위예요. 밥 위에 구운 장어를 올린 덮밥이에요.","ops":[]},
  {"k":"b","nm":"뉴베이브 (돈까스)","fx":["1인 2천 엔대","19석","타베로그 3.60"],"sum":"농림회관에서 3분이에요. 점심은 예약으로 거의 차서 못 앉을 수 있어요. 안심 정식이 2,420엔이에요.","ops":[{"park":{"ti":["꼼데가르송","다이마루 9층 포켓몬센터","점심: 후키누키","신사이바시 파르코"]}},{"ins":{"after":["농림회관 (디자이너"],"steps":altT}}]}]},
  {"id":"d3din","day":"d3","q":"1/7 저녁, 어느 초밥집으로 갈까?","why":"두 집은 걸어서 2분 거리예요. 한 집이 꽉 찼으면 다른 집으로 가요.","opts":[
@@ -155,7 +178,7 @@ for k in('SHIGURE','SHI_TX','TSUJIRI','KAMO','KAWA'):N['A']['places'][k]=pl[k]
 for k in('AKOYA','KBIS','KAGI','CHION','ITO','MITSURU','EBISU_K','YASUI'):N['A']['places'].pop(k,None)
 for q in N.values():
   q['places']={k:v for k,v in q['places'].items() if v};q['places']['NMB']=[28,335,'난바역 북쪽 개찰구']
-X['dec']={k:{a:b for a,b in (X['dec'].get(k) or {}).items() if a not in('d1din','d4din','d3lun')} for k in 'ABC'};X['dec']['A'].update(d3din='a',d3lun='a')
+X['dec']={k:{a:b for a,b in (X['dec'].get(k) or {}).items() if a not in('d1din','d4din','d3lun')} for k in 'ABC'};[X['dec']['A'].pop(k,None) for k in('d3din','d3lun')]
 for k in 'ABC':X['park'].setdefault(k,{});X['park'][k]['d1']=[]
 X['park']['A']['d3']=[];X['park']['A']['d4']=[]
 json.dump(DEC,open('/home/claude/v42/dec43.json','w'),ensure_ascii=False)
