@@ -109,7 +109,7 @@ i=ix('d4_lun');q[i]=fin([S('d4_lun','점심: 교료리 시구레 (정식)','11�
 tr('d4_tx','택시 → 청수사 아래 (고조자카)','GOJO_TX',['k9_shigure_tx','vt_shi_gojo'],'SHIGURE',3,'큰길에서 4명 한 대. 오르막을 안 걸으려고 타요.',['택시 1대 약 ¥1,000'],'bus')
 mv('d4_ken',['k9_gsj_kennin'],'GSJ',52,rest='겐닌지 안 화장실')
 mv('d4_kiyo',q[ix('d4_kiyo')]['legs'],'GOJO_TX',70)
-mv('d4_shop',['k8_kiyo_kumonocha'],'KIYO',40,ti='산넨자카 기념품 · 찻집에서 쉬기',d='15분 구경하고, 청룡원 안 이토큐에몬 찻집에 25분 앉아요.')
+mv('d4_shop',['k8_kiyo_kumonocha'],'KIYO',40,ti='산넨자카 기념품 · 당고 먹으며 쉬기',d='15분 구경하고, 후지나미에서 간장 당고를 먹으며 25분 쉬어요.')
 mv('d4_tow',['k8_kumo_tower'],'KUMONOCHA',8)
 mv('d4_nin',['k8_tower_ninen'],'YASAKA_T',12,d='돌계단 골목이에요. 계단을 천천히 내려가요.')
 mv('d4_ish',['k8_ninen_ishibe'],'NINEN',5,d='검은 담장이 이어지는 돌길이에요. 사진은 찍지 않고 조용히 걷기만 해요.',tags=['촬영 금지'])

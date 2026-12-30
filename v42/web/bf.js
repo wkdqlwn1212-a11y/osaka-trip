@@ -12,7 +12,7 @@ const bfV=d=>G.vr&&G.vr[d]?G.vr[d].s.flatMap(g=>g.v).filter(x=>x.x&&x.b!=='').ma
 const bfT=(d,s)=>(s.v||[]).map(([t,l,x])=>[bfM(s.d??d,t),l,x]).filter(r=>r[0]!=null);
 const bfX=(t,d)=>t.replace(/\{km\}/g,()=>bfKm(d)).replace(/\{([a-z0-9_]+(?:[+-]\d+)?)\}/g,(m,g)=>{const v=bfM(d,g);return v==null?'':hmK(v)});
 const hmK=m=>{m=Math.round(m);return`${Math.floor(m/60)%24}시${m%60?` ${m%60}분`:''}`};
-const bfI=(p,c='')=>{const[k,y]=p.split('@');return`<div class="im${c}" style="background-image:url(img/${k}.jpg)${y?`;background-position:50% ${y}%`:''}"><i>${E(pcT(k))}</i></div>`};
+const bfI=(p,c='')=>{if(p[0]==='!')return`<div class="im${c} icn">${I(p.slice(1))}</div>`;const[k,y]=p.split('@');return`<div class="im${c}" style="background-image:url(img/${k}.jpg)${y?`;background-position:50% ${y}%`:''}"><i>${E(pcT(k))}</i></div>`};
 function bfH(d,s){const X=t=>E(bfX(t,d)),h=`<h2>${X(s.t||'')}</h2>`;
  if(s.k==='c')return`<div class="bc">${bfI(s.p)}<div class="tx"><small>${d<0?'1월 5일 화요일 ~ 9일 토요일':`1월 ${DN[d][0].split('/')[1]}일 ${DN[d][1]}요일`}</small><h1>${X(s.t)}</h1><p>${X(s.x||'')}</p></div></div>`;
  if(s.k==='m')return`<div class="bl">${h}${s.x?`<p class="su">${X(s.x)}</p>`:''}${d>=0&&wxT(d)?`<p class="wt">${I('rain')}${E(wxT(d))}</p>`:''}<div class="tm">${bfT(d,s).map(r=>`<div${r[2]?' class="r"':''}><time>${hm(r[0])}</time><b>${E(r[1])}</b></div>`).join('')}</div></div>`;
@@ -50,10 +50,10 @@ const bfSh=t=>{if(navigator.share)navigator.share({text:t}).catch(()=>{});else i
 /* ---- 화면 ---- */
 function bfR(dir){const b=$('#big');if(!BF)return;const S=bfS(BF.d),s=S[BF.i],n=S.length,sp='speechSynthesis'in window;
  b.className='bf';b.style.setProperty('--dc',BF.d<0?'var(--ink)':DC[BF.d]);
- b.innerHTML=`<div class="bh"><div class="pg" aria-hidden="true">${S.map((_,i)=>`<i class="${i<BF.i?'d':i===BF.i?'o':''}"></i>`).join('')}</div><span>${bfN(BF.d)}${BF.d<0?'':` ${E(DY[BF.d].w)}`} 브리핑</span><button data-bigx="1" aria-label="닫기">${I('x')}</button></div><div class="bs${dir?dir>0?' n':' p':''}" aria-live="polite">${bfH(BF.d,s)}</div><div class="bb"><button data-bf="p" aria-label="앞 장" ${BF.i?'':'disabled'}>${I('cl')}</button>${sp?`<button data-bf="s" aria-label="소리로 듣기" aria-pressed="${!!BF.au}">${I(BF.au?'pause':'vol')}<b>${BF.au?'멈추기':'소리로 듣기'}</b></button>`:''}<button class="go" data-bf="n">${BF.i<n-1?`<b>다음</b>${I('cr')}`:BF.d<4&&BF.d>=0?`<b>${DN[BF.d+1][0]} ${E(DY[BF.d+1].w)}</b>${I('cr')}`:'<b>끝내기</b>'}</button></div>`;
+ b.innerHTML=`<div class="bh"><div class="pg" aria-hidden="true">${S.map((_,i)=>`<i class="${i<BF.i?'d':i===BF.i?'o':''}"></i>`).join('')}</div><span>${bfN(BF.d)}${BF.d<0?'':` ${E(dT(BF.d)[0])}`}</span><button data-bigx="1" aria-label="닫기">${I('x')}</button></div><div class="bs${dir?dir>0?' n':' p':''}" aria-live="polite">${bfH(BF.d,s)}</div><div class="bb"><button data-bf="p" aria-label="앞 장" ${BF.i?'':'disabled'}>${I('cl')}</button>${sp?`<button data-bf="s" aria-label="소리로 듣기" aria-pressed="${!!BF.au}">${I(BF.au?'pause':'vol')}<b>${BF.au?'멈추기':'소리로 듣기'}</b></button>`:''}<button class="go" data-bf="n">${BF.i<n-1?`<b>다음</b>${I('cr')}`:BF.d<4&&BF.d>=0?`<b>${DN[BF.d+1][0]} ${E(DY[BF.d+1].w)}</b>${I('cr')}`:'<b>끝내기</b>'}</button></div>`;
  /* 화면이 작아서 넘치면 조금 줄여서 한 장에 다 보이게 */
  const z=b.querySelector('.bs>*'),w=b.querySelector('.bs');b.hidden=false;if(z)for(let k=0,q=1;k<4&&w.scrollHeight>w.clientHeight+1&&q>.78;k++){q=Math.max(.78,q*Math.min(.97,w.clientHeight/w.scrollHeight));z.style.zoom=q}
- const nx=S[BF.i+1],pr=nx&&(nx.p||nx.v&&nx.k==='e'&&nx.v[0][0]);if(pr)new Image().src=`img/${String(pr).split('@')[0]}.jpg`}
+ const nx=S[BF.i+1],pr=nx&&(nx.p||nx.v&&nx.k==='e'&&nx.v[0][0]);if(pr&&String(pr)[0]!=='!')new Image().src=`img/${String(pr).split('@')[0]}.jpg`}
 function bfOpen(d,i=0){if(!G.br)return;BF={d,i:Math.min(i,bfS(d).length-1),au:0,k:0};bfR(0);bgO();}
 function bfGo(k){if(!BF)return;const n=bfS(BF.d).length;let i=BF.i+k,d=BF.d;if(i<0)return;if(i>=n){if(d<0||d>3){bgX();return}d++;i=0}BF.d=d;BF.i=i;bfR(k);if(BF.au)bfPl()}
 /* 한 장을 다 읽으면 다음 장으로 */
