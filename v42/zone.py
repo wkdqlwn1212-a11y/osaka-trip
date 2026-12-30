@@ -102,7 +102,7 @@ def build(G,quiet=1):
         if a['r'][0]=='p' and a['r'][1] in s.get('pl',()) or a['r'][0]=='p' and a['r'][1] in s.get('pb',()) and 40<a['w'][0]<140 or a['w'] and s.get('p') and any(pin(p,*a['w'][:2]) for p in s['p']):hit=s;break
       if hit:break
     if not hit and a['r'][0]=='g':
-      T={'우메다 공중정원':('ume',1),'한신백화점 이카야키':('ume',0),'해유관 수족관 · 덴포잔 관람차':None,'나라 사슴공원':('far',3),'후시미 이나리 (붉은 문 길)':('kyo',12),'금각사':('kyo',12),'아라시야마 대나무 숲':('kyo',12)}.get(a['n'],0)
+      T={'후시미 이나리 (붉은 문 길)':('kyo',12),'금각사':('kyo',12),'아라시야마 대나무 숲':('kyo',12)}.get(a['n'],0)
       if T:hit=next(q for q in Z if q['k']==T[0])['s'][T[1]]
     if hit and not any(re.search(x,a['n']) for x in hit.get('no',())):hit['v'].append(a)
     elif not hit:left.append(a)

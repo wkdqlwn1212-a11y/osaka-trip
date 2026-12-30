@@ -125,8 +125,80 @@ def zones(q,R):
     k=tidy(u,4,3,500)
     if k:o[i]=k
   return o
+PAR=None
+def par():
+  """작은 구역들이 빈틈없이 채울 큰 틀: 권역 지도의 구역 모양"""
+  global PAR
+  if PAR:return PAR
+  G,_,_=pickle.load(open('adm/geo.pkl','rb'));_,_,C=pickle.load(open('adm/adm.pkl','rb'))
+  U=lambda *k:unary_union([g for a,g in G.items() if a.split('|')[0] in k]).buffer(0)
+  T=lambda w,f:unary_union([g.buffer(0) for a,n,t,g in C if a==w and n and f(n)])
+  kc=T('中央区',lambda n:n=='大阪城');ho=T('浪速区',lambda n:n[:2] in('大国','戎本') or n in('浪速東三丁目','浪速東二丁目','浪速西四丁目','敷津東三丁目','敷津東二丁目')).union(T('西成区',lambda n:n[:3] in('花園北','出城一','出城二','長橋一','中開一','南開一')))
+  PAR=dict(dot=U('3-3'),sns=U('3-1','3-2'),nmb=U('3-4','3-5'),cas=kc,usj=U('5-1'),ten=U('4-2').union(ho).buffer(4).buffer(-4))
+  return PAR
+def tile(q,seed,force=()):
+  """길 덩어리마다 가장 많이 겹치거나 가장 가까운 작은 구역에 넣어요. 틀 안에 빈 곳을 남기지 않아요"""
+  import shapely
+  A=par()[q['k']];bb=A.bounds;bb=(bb[0]-60,bb[1]-60,bb[2]+60,bb[3]+60);L,WA=lines(bb,1)
+  X=A.buffer(1);cut=[l.intersection(X) for l in L if l.intersects(X)]+[A.boundary]+([WA.boundary.intersection(X)] if not WA.is_empty else [])
+  cut+=[Polygon(p).exterior.intersection(X) for i in force for p in q['s'][i]['p']]   # 길 덩어리보다 좁은 구역(상점가)은 네모 선으로 잘라요
+  E=unary_union(shapely.set_precision(unary_union(cut),.5));P=[p for p in polygonize(E) if A.contains(p.representative_point())]
+  R={i:unary_union([Polygon(p) for p in s['p']]) for i,s in enumerate(q['s']) if s.get('p')};own=[]
+  for p in P:
+    c=p.representative_point();b=None
+    for i,r in R.items():
+      if r.intersects(p):
+        v=r.intersection(p).area/p.area
+        if v>.34 and (b is None or v>b[0]):b=(v,i)
+    if b:own.append(b[1]);continue
+    d=[]
+    for i,s in enumerate(q['s']):
+      m=min([r.distance(c) for r in ([R[i]] if i in R else [])]+[math.hypot(c.x-x,c.y-z)*(1 if i not in R else 1.6) for x,z in seed.get(i,[])] or [1e9]);d.append((m,i))
+    own.append(min(d)[1])
+  if not force:
+    lo=[i for i,g in R.items() if sum(P[k].intersection(g).area for k,o in enumerate(own) if o==i)<.45*g.intersection(A).area]
+    if lo:return tile(q,seed,tuple(lo))
+  T=STRtree(P)
+  for _ in range(6):# 떨어진 작은 조각은 이웃에 붙여요
+    ch=0
+    for i in set(own):
+      I=[k for k,o in enumerate(own) if o==i];g=unary_union([P[k] for k in I]).buffer(.01);cs=list(g.geoms) if hasattr(g,'geoms') else [g];mx=max(c.area for c in cs)
+      for c in cs:
+        if c.area<mx and c.area<max(4000,.2*mx):
+          J=[k for k in I if c.contains(P[k].representative_point())];N={}
+          for k in J:
+            for j in T.query(P[k]):
+              if own[j]!=i:
+                l=P[k].boundary.intersection(P[j].boundary).length
+                if l>0:N[own[j]]=N.get(own[j],0)+l
+          if N:
+            b=max(N,key=N.get)
+            for k in J:own[k]=b
+            ch+=1
+    if not ch:break
+  ks=sorted(set(own));F=[unary_union([P[k] for k,o in enumerate(own) if o==i]).buffer(0) for i in ks]
+  F=[shapely.set_precision(f,.5) for f in F];S=shapely.coverage_simplify(F,3.2);o={}
+  for i,g in zip(ks,S):
+    v=[]
+    for p in sorted((g.geoms if hasattr(g,'geoms') else [g]),key=lambda p:-p.area):
+      if p.area>60:v.append([round(c) for a in list(p.exterior.coords)[:-1] for c in a])
+    o[i]=v
+  miss=[(i,s['n']) for i,s in enumerate(q['s']) if i not in o]
+  if miss:print('빈 구역',q['k'],miss)
+  return o
 if __name__=='__main__':
   import over_d,zone_d;from over_d import XZ
+  GD=json.load(open('/home/claude/osaka-trip/plan/data/guide.json'));SD={}
+  PL={p['k']:p for p in GD['pl']}
+  for z in GD['zn']:# 네모가 없는 구역은 그 안의 장소 자리로
+    for i,s in enumerate(z['s']):
+      w=[]
+      for x in s['v']:
+        r=x.get('r');a=x.get('w')
+        if not a and r and r[0]=='p':
+          g,k=map(int,r[3].split('-'));a=(PL[r[1]]['T'][r[2]][g]['i'][k]).get('w')
+        if a:w.append(a[:2])
+      SD.setdefault(z['k'],{})[i]=w
   o={q['k']:over(q) for q in over_d.O}
-  for q in zone_d.Z:o[q['k']]=zones(q,0)
+  for q in zone_d.Z:o[q['k']]=tile(q,SD.get(q['k'],{})) if q['k'] in par() else zones(q,0)
   json.dump(o,open('shape.json','w'),separators=(',',':'));print({k:(len(v),sum(len(p)//2 for V in v.values() for p in V)) for k,v in o.items()},os.path.getsize('shape.json')//1024,'KB')

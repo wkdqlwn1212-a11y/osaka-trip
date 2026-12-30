@@ -39,7 +39,7 @@ const inPt=(h,p)=>p.x>h.b[0]-4&&p.x<h.b[2]+4&&p.z>h.b[1]-4&&p.z<h.b[3]+4;
 const gmO=()=>{const o=['#mini.on','#cl','#fab','#hd .phr>*','#cap>*','#top','#back','#ln','#b3'].flatMap(q=>[...document.querySelectorAll(q)]).filter(e=>!e.hidden&&e.offsetWidth&&getComputedStyle(e).visibility!=='hidden').map(e=>{const r=e.getBoundingClientRect();return{l:r.left,t:r.top,r:r.right,b:r.bottom}});if(MOB2())o.push({l:-99,r:W+99,t:H-shB(),b:H+99});else{const e=$('#sh'),r=e&&e.getBoundingClientRect();if(r&&r.width)o.push({l:-99,t:-99,r:r.right,b:H+99})}return o};
 /* 동네 이름: 멀리서 묶인 번호에 붙여요 */
 const gmA=(x,z)=>{let b=null,m=620;for(const a of AREA){const d=Math.hypot(a[1]-x,a[2]-z);if(d<m){m=d;b=a[0]}}return b};
-const gmZ=(x,z)=>{for(const q of G.zn||[])for(const s of q.s)for(const p of s.p||[])if(x>=p[0]&&x<=p[4]&&z>=p[1]&&z<=p[5])return ZSH[q.k];return gmA(x,z)};
+const gmZ=(x,z)=>{const f=atAt(x,z);if(f)return atNm(f);for(const q of (G.zn||[]).filter(q=>!q.at))for(const s of q.s)for(const p of s.p||[])if(x>=p[0]&&x<=p[4]&&z>=p[1]&&z<=p[5])return ZSH[q.k];return gmA(x,z)};
 function gmLay(){const T=gmT(),K0=[V.x,V.z,V.s];GL.cur=CUR;GL.n=CUR.length;if(!gmOn()){GL.N=[];GL.H=[];return}V.x=T.x;V.z=T.z;V.s=T.s;let N;try{gmB();N=gmPut()}finally{V.x=K0[0];V.z=K0[1];V.s=K0[2]}
  /* 앞에서 있던 자리에서 새 자리로 부드럽게 옮겨요 */
  const now=performance.now(),old=new Map(GL.N.map(n=>[n.k,n])),e=GL.t?out3(Math.max(0,Math.min(1,(now-GL.t)/GMD))):1;for(const n of N){const o=old.get(n.k);if(o){n.f=[o.f?o.f[0]+(o.dx-o.f[0])*e:o.dx,o.f?o.f[1]+(o.dy-o.f[1])*e:o.dy];if(o.C&&n.C){n.C.f=o.C.f?[o.C.f[0]+(o.C.x-o.C.f[0])*e,o.C.f[1]+(o.C.y-o.C.f[1])*e]:[o.C.x,o.C.y];n.C.b=o.C.b}else if(n.C)n.C.b=now}else if(n.C)n.C.b=now}
