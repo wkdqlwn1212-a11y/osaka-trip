@@ -544,3 +544,5 @@ button.ith::after{content:"";width:7px;height:7px;border:solid #b3ab9d;border-wi
 .pgn small.pw{display:flex;gap:3px;color:var(--walk);font-weight:600;font-size:13.5px}.pw .i{width:14px;height:14px;flex:none;margin-top:3px}.wn3{display:block;font-style:normal;font-size:12.5px;color:var(--sub);white-space:nowrap;letter-spacing:-.3px}
 @media(max-width:374px){.pgr.px{grid-template-columns:52px minmax(0,1fr) 74px;gap:9px}.pgt3{width:52px;height:52px}.wn3{font-size:12px}}
 #big.pz a.pzu{display:inline-flex;align-items:center;gap:7px;margin:12px 0 4px;padding:0 16px;height:44px;border-radius:12px;background:#fff;color:#16232e;font-size:15.5px;font-weight:700;text-decoration:none}#big.pz a.pzu .i{width:18px;height:18px}#big.pz a.pzu+*{display:block;margin-top:10px}
+
+.pgm{display:block;width:100%;margin:10px 0 4px;min-height:44px}
