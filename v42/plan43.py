@@ -109,11 +109,11 @@ i=ix('d4_lun');q[i]=fin([S('d4_lun','점심: 교료리 시구레 (정식)','11�
 tr('d4_tx','택시 → 청수사 아래 (고조자카)','GOJO_TX',['k9_shigure_tx','vt_shi_gojo'],'SHIGURE',3,'큰길에서 4명 한 대. 오르막을 안 걸으려고 타요.',['택시 1대 약 ¥1,000'],'bus')
 mv('d4_ken',['k9_gsj_kennin'],'GSJ',52,rest='겐닌지 안 화장실')
 mv('d4_kiyo',q[ix('d4_kiyo')]['legs'],'GOJO_TX',70)
-mv('d4_shop',['k8_kiyo_kumonocha'],'KIYO',20)
+mv('d4_shop',['k8_kiyo_kumonocha'],'KIYO',40,ti='산넨자카 기념품 · 찻집에서 쉬기',d='15분 구경하고, 청룡원 안 이토큐에몬 찻집에 25분 앉아요.')
 mv('d4_tow',['k8_kumo_tower'],'KUMONOCHA',8)
 mv('d4_nin',['k8_tower_ninen'],'YASAKA_T',12,d='돌계단 골목이에요. 계단을 천천히 내려가요.')
 mv('d4_ish',['k8_ninen_ishibe'],'NINEN',5,d='검은 담장이 이어지는 돌길이에요. 사진은 찍지 않고 조용히 걷기만 해요.',tags=['촬영 금지'])
-mv('d4_ysk',['k8_ishibe_ysk'],'ISHIBE',35,ti='야사카 신사 · 마루야마 공원 (등불)',d='뒤쪽 마루야마 공원을 한 바퀴 돌고, 해가 지면 등불 무대에서 찍어요.')
+mv('d4_ysk',['k8_ishibe_ysk'],'ISHIBE',20,ti='야사카 신사 (등불)',d='해가 막 지는 시각이라 등불 무대가 가장 예뻐요.')
 mv('d4_han',['k8_ysk_hanami'],'YSK',4,d='큰길만 걸어요. 옆 골목은 사유지라 들어가지도 찍지도 않아요.')
 mv('d4_shi',['k9_tsu_tatsumi'],'TSUJIRI',8)
 q+=fin([S('d4_tsu','사료 쓰지리 1층 (말차 기념품)','2층 찻집은 줄이 길어서 안 가요. 1층에서 과자와 테이크아웃만 사요.','TSUJIRI',['k9_hanami_tsu'],8,['1층만']),
