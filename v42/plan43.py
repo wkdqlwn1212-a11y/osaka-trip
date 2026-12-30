@@ -181,6 +181,9 @@ for q in N.values():
 X['dec']={k:{a:b for a,b in (X['dec'].get(k) or {}).items() if a not in('d1din','d4din','d3lun')} for k in 'ABC'};[X['dec']['A'].pop(k,None) for k in('d3din','d3lun')]
 for k in 'ABC':X['park'].setdefault(k,{});X['park'][k]['d1']=[]
 X['park']['A']['d3']=[];X['park']['A']['d4']=[]
+for k in N:
+  for x in N[k]['days'][4]:
+    if x.get('gid')=='d5_fly':x['dw']=x['dw0']=190 # 14:10 버스에 맞춤
 json.dump(DEC,open('/home/claude/v42/dec43.json','w'),ensure_ascii=False)
 # 전철 시각: 이마미야역은 낮에 15분마다 한 대뿐이라 열차에 맞춰 나가요 (평일 시각표, 2026-10-03 개정분을 12/23에 확인)
 TT=dict(d1_term=dict(d='BRT B3를 타요. 1시간 30분 걸려서 12시 20분에 닿아요. 놓치면 11시 15분 버스예요.',lock=True,lockT=650,t0='10:50',dw=230,dw0=230),
