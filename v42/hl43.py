@@ -36,7 +36,7 @@ def find(x,z,r=9):
       k=(d>0.01,d,s.area)
       if b is None or k<b[0]:b=(k,s,n)
   return b and (b[1],b[2],b[0][1])
-SK={'U_HD','U_HP','U_DK','U_GRA','DAI','DONKI_M','KYB','SNS_ST','TN4','HOTEL','IMA','OKJ','UCI','NKJ','SNS','OSAKA_JR','KYO_JR','GSJ','YDB','NMB','KIX','KIXT','UKBT','UKB_BUS','GOJO_TX','NK_SIM_TX','DOT_TX','ORANGE','SANKAKU','ARCADE','DOT','HANAMI','ISHIBE','NINEN','KUMONOCHA','KODAI','CHION','TATSUMI','EBISU_K','YASUI','KIYO','GOZA','CRUISE','HOZENJI','YSK','U_GATE','U_NIN'}
+SK={'U_HD','U_HP','U_DK','U_GRA','U_DINO','U_VIL','U_FROG','DAI','DONKI_M','KYB','SNS_ST','TN4','HOTEL','IMA','OKJ','UCI','NKJ','SNS','OSAKA_JR','KYO_JR','GSJ','YDB','NMB','KIX','KIXT','UKBT','UKB_BUS','GOJO_TX','NK_SIM_TX','DOT_TX','ORANGE','SANKAKU','ARCADE','DOT','HANAMI','ISHIBE','NINEN','KUMONOCHA','KODAI','CHION','TATSUMI','EBISU_K','YASUI','KIYO','GOZA','CRUISE','HOZENJI','YSK','U_GATE','U_NIN'}
 O={};A=[];ix={}
 def put(x,z,r=9):
   f=find(x,z,r)

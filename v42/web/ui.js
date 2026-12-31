@@ -18,7 +18,7 @@ const yen=v=>Math.round(v/100)*100;
 const fare=(m,ky)=>{const[a,b,c]=ky?[900,500,255]:[1200,600,231];return b+Math.max(0,Math.ceil((m-a)/c))*100};
 const SKK='osk-2d-skip';let SKP=LS.g(SKK,{});const sk=(d,g)=>(SKP[d]||[]).includes(g);
 /* ---- 동네: 하루를 동네로 나눠 위쪽에 보여 줘요 ---- */
-const AK={U_GATE:'할리우드',U_4D:'할리우드',U_HD:'할리우드',U_PSG:'할리우드',U_VC:'미니언 쪽',U_FLY:'쥬라기',U_NIN:'닌텐도',U_MK:'닌텐도',U_DK:'닌텐도',U_HP:'해리포터',U_GRA:'야간 쇼',U_JAWS:'죠스',U_GIFT:'정문 가게',H551:'역 앞',LAW:'숙소'};
+const AK={U_GATE:'할리우드',U_4D:'할리우드',U_HD:'할리우드',U_PSG:'할리우드',U_VC:'미니언 쪽',U_FLY:'쥬라기',U_DINO:'쥬라기',U_WW:'워터월드',U_AMI:'워터월드',U_NIN:'닌텐도',U_MK:'닌텐도',U_DK:'닌텐도',U_HP:'해리포터',U_VIL:'해리포터',U_3B:'해리포터',U_FROG:'해리포터',U_GRA:'야간 쇼',U_JAWS:'죠스',U_GIFT:'정문 가게',H551:'역 앞',LAW:'숙소'};
 const AZ=[['숙소',-809,1816,520],['오사카성',2500,-1950,1200],['상점가',135,-110,120],['아메리카무라',-180,-235,150],['오렌지스트리트',-430,-120,230],['신사이바시',70,-450,330],['도톤보리',230,150,270],['도톤보리',560,100,160],['난바',330,600,360],['신세카이',560,1950,420],['우메다',-300,-3600,800],['유니버설',-6050,430,900],['청수사',26040,-36030,330],['산넨자카',25690,-36370,270],['겐닌지',25130,-36640,330],['야사카 신사',25480,-37010,310],['기온',25130,-37000,360],['교토역',23720,-34930,600],['이나리',24950,-33000,900],['간사이공항',-23500,26100,3000],['고베공항',-25300,3300,3000]];
 const areaOf=(at,w)=>{if(AK[at])return AK[at];if(!w)return'';for(const z of AZ)if(Math.hypot(z[1]-w[0],z[2]-w[1])<z[3])return z[0];let b=null;for(const a of AREA){const d=Math.hypot(a[1]-w[0],a[2]-w[1]);if(d<1600&&(!b||d<b[0]))b=[d,a[0]]}return b?b[1]:''};
 /* ---- 시간 계산: 3D 앱과 같은 방식 ---- */
@@ -74,7 +74,7 @@ function marks(){ROUTES=[];CUR=[];DOTS=[];HL=[];MN=null;ZAR=[];if(!DY)return;atO
   nav.T.forEach((t,i)=>{if(t[1]!=='k'||i===nav.k)DOTS.push({x:t[3],z:t[4],n:i+1,on:i===nav.k,r:nav.H[i]})})}
  const b=dayBox();if(b){const w=MOB2()?104:132,s=Math.min((w-18)/(b[2]-b[0]),(w-18)/(b[3]-b[1]));MN={k:day+'|'+PS.ts+'|'+w+'|'+b.map(Math.round).join(),x:(b[0]+b[2])/2,z:(b[1]+b[3])/2,s,s0:boxV(b,{max:1.7})[2],w,h:w,R,P:CUR.filter(c=>!c.sub&&!c.pl).map(c=>({x:c.x,z:c.z,i:c.i})),sel,show:()=>(tab==='day'&&!INS&&!ALL&&!pgP)&&snap!=='full'}}}
 /* 지도 번호 옆 이름. 목록 제목과 다른 것, 너무 긴 것만 여기서 맞춰요 */
-const MPN={d4_kiyo:'청수사',d4_shop:'산넨자카',d4_lun:'시구레',d4_han:'하나미코지',d4_tsu:'쓰지리',d4_riv:'시조오하시',d4_eat:'가쓰쿠라',d3_poke:'포켓몬센터 DX',d3_don:'돈키호테',d3_par:'파르코',d3_lv:'루이비통',d3_eat:'우오신',d2_lun:'점심 간식',d2_vc:'빌런콘 미니언',d1_cv:'로손',d2_law:'로손'};
+const MPN={d4_kiyo:'청수사',d4_shop:'산넨자카',d4_lun:'시구레',d4_han:'하나미코지',d4_tsu:'쓰지리',d4_riv:'시조오하시',d4_eat:'가쓰쿠라',d3_poke:'포켓몬센터 DX',d3_don:'돈키호테',d3_par:'파르코',d3_lv:'루이비통',d3_eat:'우오신',d2_lun:'애미티 랜딩',d2_vc:'빌런콘 미니언',d2_dino:'공룡 만나기',d2_ww:'워터월드',d2_hp:'금지된 여행',d2_cre:'마법 생물',d2_3b:'쓰리 브룸스틱스',d2_frog:'개구리 합창',d2_hd:'할리우드 드림',d1_cv:'로손',d2_law:'로손'};
 const rawT=a=>a.ti.replace(/^(점심|저녁|간식|단팥죽)\s*:\s*/,'').replace(/\s*\(.*?\)/g,'').split(' · ')[0].split(' → ').pop().slice(0,18),short=a=>MPN[a.gid]||rawT(a),mpN=a=>a.at==='HOTEL'?'숙소':short(a);
 const bbox=(L,p=0)=>L.reduce((b,q)=>[Math.min(b[0],q[0]-p),Math.min(b[1],q[1]-p),Math.max(b[2],q[0]+p),Math.max(b[3],q[1]+p)],[1e9,1e9,-1e9,-1e9]);
 const inB=(b,w,p=0)=>b&&w[0]>b[0]-p&&w[0]<b[2]+p&&w[1]>b[1]-p&&w[1]<b[3]+p;

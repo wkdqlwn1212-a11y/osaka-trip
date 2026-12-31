@@ -2,7 +2,7 @@
    글을 내리면 지도가 그 자리로 따라가고, 앞 자리에서 어떻게 가는지 점이 길을 따라 움직여 보여 줘요.
    snap: half = 위 지도 · 아래 글(기본) / full = 글만 / peek = 지도만 */
 let BMd='half',DRG=0,WR=null,FO={},FOS=0;
-const spP=()=>innerHeight>=480&&(tab==='day'?!vf&&(pgP?pgT!=='t'&&pgP!=='cjj':!ALL&&pgV!=='v'||!MOB2()):tab==='place'&&(!!INS||/^(eat|shop|near|fam|zone)$/.test(seg)));
+const spP=()=>innerHeight>=480&&(tab==='day'?!vf&&(pgP?pgT!=='t'&&pgP!=='cjj':!ALL&&pgV!=='v'&&pgV!=='s'||!MOB2()):tab==='place'&&(!!INS||/^(eat|shop|near|fam|zone)$/.test(seg)));
 const spO=()=>MOB2()&&snap==='half'&&!nav&&!on3()&&spP(),BS=()=>MOB2()?spP()?BMd:'full':snap;
 /* 글과 지도가 함께 보이는 화면: 휴대폰은 위아래로 나눴을 때, 큰 화면은 늘 */
 const foO=()=>spO()||!MOB2()&&!nav&&!on3()&&spP();
@@ -12,7 +12,7 @@ function spH(){return spO()&&!DRG?mapH()+8:innerHeight}
 function sizeH(){const h=spH();if(h===H)return;const q=(h-H)/2;H=h;cv.height=Math.round(H*D);cv.style.height=H+'px';V.z+=q/V.s;if(an&&an.f){const f=an.f;an.f=k=>{const p=f(k);return p&&[p[0],p[1]+q/p[2],p[2]]};if(an.z1!=null)an.z1+=q/an.s1}if(hop)hop.z+=q/hop.s;far.old=1;dirty()}
 function sizeQ(){clearTimeout(sizeQ.t);if(spH()>=H)sizeH();else sizeQ.t=setTimeout(sizeH,300)}
 /* ---- 글의 줄 ---- */
-const foRows=()=>{if(vf&&tab==='day')return[];const q=ALL&&tab==='day'?'.dyx':'.plc:not(.off),.it>[data-io],.sx:not(.skip),.st[data-fi]:not(.skip),.rw.kr,.rw[data-fr],.fmr,.zh,.zr,.ir,.sp[data-p],details[open] .rw[data-p]';return[...$('#ct').querySelectorAll(q)].filter(e=>e.offsetHeight>0)};
+const foRows=()=>{if(vf&&tab==='day')return[];const q=ALL&&tab==='day'?'.dyx':'.plc:not(.off),.dsx:not(.off),.it>[data-io],.sx:not(.skip),.st[data-fi]:not(.skip),.rw.kr,.rw[data-fr],.fmr,.zh,.zr,.ir,.sp[data-p],details[open] .rw[data-p]';return[...$('#ct').querySelectorAll(q)].filter(e=>e.offsetHeight>0)};
 const foK=e=>{const d=e.dataset;return e.classList.contains('dyx')?'d|'+(d.day??e.firstElementChild.dataset.day):d.io?'i|'+d.io:d.in!=null?'n|'+d.in:d.fr!=null?'f|'+d.fr:d.fm2?'g|'+d.fm2:d.zh!=null?'z|'+d.zh:d.zi?'y|'+d.zi:d.p?'k|'+d.p:e.classList.contains('sx')?'s|'+d.g:d.k?'t|'+d.k:d.gk?'t|'+d.gk+'-'+d.fi:d.rt?'p|'+d.rt.split('/')[1]:''};
 const foB=e=>e.matches('.ith')?e.parentNode:e;
 const foQ=k=>foRows().find(e=>foK(e)===k);

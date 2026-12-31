@@ -5,11 +5,12 @@ IMG='/home/claude/osaka-trip/plan/img/'
 IT=dict(
 kix={'2층 역':'w_kix_sta@70','4층 출발':'w_kix_dep@60','체크인':'w_kix_chk@60','2층 새 면세':'w_kix_duty@60','탑승구':'w_kix_gate@60|1터미널 2층 탑승구'},
 uso={'지구본':'w_usj_globe@76','시티워크':'r44_0'},
-uhw={'세일러문':'w_usj_4d|영화관 겉모습','할리우드 드림':'w_usj_hd','할리우드 거리':'w_usj_holly@70'},
-umi={'플라잉':'w_usj_fly3','쥬라기':'w_usj_jur@60','미니언 메이헴':'w_usj_mayhem|타기 전에 기다리는 방','미니언 광장':'w_usj_mpark'},
-uni={'마리오 카트':'w_mk_1@45|쿠파 성 안에서 타요','동키콩':'w_usj_dk@22|동키콩 구역으로 들어가는 문','요시':'w_usj_yoshi|요시를 타고 내려다본 모습','별 찾기':'w_usj_nin5|5주년 장식을 한 입구'},
+uhw={'세일러문':'w_usj_4d|영화관 겉모습','영화 자동차':'r43_1|백 투 더 퓨처의 드로리안','할리우드 거리':'w_usj_holly@70','싱 온 투어':'w_usj_illu|이 극장 안에서 해요'},
+umi={'샌프란시스코 부두':'w_usj_lake','플라잉':'w_usj_fly3','쥬라기':'w_usj_jur@60','미니언 메이헴':'w_usj_mayhem|타기 전에 기다리는 방','미니언 광장':'w_usj_mpark'},
+uww={'죠스':'w_usj_jaws1@40|죠스를 타는 애미티 마을'},
+uni={'마리오와 사진':'w_usj_peach@60|피치 공주는 이 성 안에서 만나요','마리오 카트':'w_mk_1@45|쿠파 성 안에서 타요','동키콩':'w_usj_dk@22|동키콩 구역으로 들어가는 문','요시':'w_usj_yoshi|요시를 타고 내려다본 모습','별 찾기':'w_usj_nin5|5주년 장식을 한 입구'},
 uhp={'금지된 여행':'r43_0|이 성 안에서 타요','성 걷기':'w_hp_2@45|성 안에 걸린 그림들','검은 호수':'w_hp_w10@52','올리밴더':'w_usj_oli','히포그리프 열차':'w_usj_hippo'},
-unt={'라이트 업':'w_usj_ny|쇼를 하는 뉴욕 구역','호그와트 빛':'w_hp_night@45|밤의 성','죠스':'w_usj_amity@60|죠스를 타는 애미티 마을'},
+unt={'라이트 업':'w_usj_ny|쇼를 하는 뉴욕 구역','할리우드 드림':'w_usj_hd|타는 곳 입구','호그와트 빛':'w_hp_night@45|밤의 성'},
 cas={'아오야몬':'w_cas_aoya','극락교':'w_cas_gb1','히데요리 모자':'w_cas_st2@20','글자 새긴':'w_cas_koku@70','천수각':'r28_0','대포와 우물':'w_cas_can','도요토미 석벽관':'w_cas_sekiheki@70|오른쪽 낮은 건물이에요','미라이자':'r31_0','사쿠라몬 큰 돌':'w_cas_tako','다몬':'w_cas_ote|왼쪽 끝이 센간 망루, 가운데가 다몬 망루','오테몬 기둥':'w_cas_ote3|기둥은 이 문 안쪽에 있어요','8층':'w_cas_v8s@60|8층에서 본 남쪽','7층':'w_cas_in24@70|작은 무대에 사람이 비쳐 움직여요','호코쿠':'w_cas_hoko@60','황금배':'w_cas_g2@66','금 창고':'w_cas_kin@60','니시노마루':'c03_0'},
 
 dai={'건물 겉모습':'w_dai_main@55'},
@@ -24,7 +25,7 @@ ysk={'남쪽 정문':'w_ysk_minami@55','등불 무대':'k06_0','본전':'w_ysk_h
 kam={'시라카와':'k08_0'},
 )
 # 표지를 바꾸거나 새로 넣을 곳
-CV={'cjj':'w_cjj_1@55','ukb':'w_ukb_t@45','rap':'w_rap_tr@45','kix':'w_kix_atr@55','uso':'w_usj_ent26','uhw':'w_usj_mel','umi':'w_usj_mpark','uni':'w_usj_nin2@30','unt':'w_usj_ny@40','dai':'w_dai_main@40','par':'w_parco@48','ken':'w_ken_san@40','chi':'w_chi_yoko'}
+CV={'cjj':'w_cjj_1@55','ukb':'w_ukb_t@45','rap':'w_rap_tr@45','kix':'w_kix_atr@55','uso':'w_usj_ent26','uhw':'w_usj_mel','umi':'w_usj_mpark','uww':'w_usj_amity@60','uni':'w_usj_nin2@30','unt':'w_usj_ny@40','dai':'w_dai_main@40','par':'w_parco@48','ken':'w_ken_san@40','chi':'w_chi_yoko'}
 FM={'도톤보리 유람선':'w_dot_dou@62','신세카이':'w_shin_n@22|2019년 사진','아베노 하루카스':'w_f_haru@22','우메다 공중정원':'w_f_ume@24','구로몬':'w_kuro1@45','금각사':'w_f_kin@55','아라시야마':'w_f_ara@50','덴덴타운':'d03_1','해유관':'b01_0','나라 사슴':'a05_1@68','니시키':'k10_1','후시미':'k19_1','지유켄':'n04_0','오므라이스':'s04_0'}
 def base(k):return k.split('|')[0].split('@')[0]
 def cred():
