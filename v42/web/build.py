@@ -1,6 +1,8 @@
 import re,glob,hashlib,json
 P='/home/claude/osaka-trip/plan/'
-TV=hashlib.md5(''.join(f.split('/')[-1]+hashlib.md5(open(f,'rb').read()).hexdigest() for f in sorted(glob.glob(P+'data/m2/*.json')) if not f.endswith('/base.json')).encode()).hexdigest()[:8]
+# 교토 쪽으로 넓힌 바탕(kbase.py)은 저장 판 번호에 안 넣어요: 이미 저장한 지도를 다시 받지 않게. 내용을 바꾸면 파일 이름(bk1 → bk2, n → n2)을 바꿔요
+_k=json.load(open(P+'data/m2/bk1.json'));NK={'base.json','bk1.json',*(f'm{k}.json' for k in _k['mid']),*(f'm{k}n.json' for k in _k['re'])}
+TV=hashlib.md5(''.join(f.split('/')[-1]+hashlib.md5(open(f,'rb').read()).hexdigest() for f in sorted(glob.glob(P+'data/m2/*.json')) if f.split('/')[-1] not in NK).encode()).hexdigest()[:8]
 R=lambda f:open('/home/claude/v42/web/'+f).read()
 h=f'''<!DOCTYPE html>
 <html lang="ko">
@@ -43,6 +45,7 @@ const TV='{TV}',AV='__AV__';
 {R('gm.js')}
 {R('ui.js')}
 {R('pg.js')}
+{R('bu.js')}
 {R('sp.js')}
 {R('zn.js')}
 {R('at.js')}
@@ -55,7 +58,7 @@ boot();
 </body>
 </html>
 '''
-V=hashlib.md5((h+''.join(hashlib.md5(open(P+'data/'+f,'rb').read()).hexdigest() for f in('hl.json','guide.json','turns.json','plans.json','routes.json','m2/base.json'))).encode()).hexdigest()[:8]
+V=hashlib.md5((h+''.join(hashlib.md5(open(P+'data/'+f,'rb').read()).hexdigest() for f in('hl.json','guide.json','turns.json','plans.json','routes.json','m2/base.json','ak.json'))).encode()).hexdigest()[:8]
 open(P+'map2d.html','w').write(h.replace('__AV__',V))
 open(P+'sw.js','w').write(R('sw.js').replace('__V__',V).replace('__TV__',TV))
 json.dump(dict(name='오사카 여행 지도',short_name='오사카 지도',start_url='map2d.html',scope='./',display='standalone',background_color='#f4f1ea',theme_color='#ffffff',icons=[dict(src=f'img/map-{n}.png',sizes=f'{n}x{n}',type='image/png',purpose='any') for n in(180,512)],shortcuts=[dict(name=n,url='map2d.html#'+u,icons=[dict(src='img/map-180.png',sizes='180x180',type='image/png')]) for n,u in(('지금 할 일','now'),('일본어로 말하기','help/say'),('화장실 찾기','wc'),('숙소 주소','help/home'))]),open(P+'map2d.webmanifest','w'),ensure_ascii=False)

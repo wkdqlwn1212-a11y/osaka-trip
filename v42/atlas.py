@@ -20,7 +20,7 @@ XZ=lambda la,lo:[round((lo-135.5)*91553),round(-(la-34.67)*110950)]
 DETAIL={'2-2':('cas','성 안 구역마다'),'3-1':('sns','거리마다 가게까지'),'3-2':('sns','거리마다 가게까지'),'3-3':('dot','골목마다 가게까지'),'3-4':('nmb','골목마다 가게까지'),'3-5':('nmb','골목마다 가게까지'),'4-2':('ten','거리마다 가게까지'),'5-1':('usj','구역마다 탈것과 먹을 것까지')}
 # 권역 이름표 자리 (바다나 강을 피해 손으로)
 LBL={'1':(900,-6300),'2':(4300,-1700),'3':(-900,420),'4':(2350,2700),'5':(-3300,1500),'6':(2700,5000),'7':(1500,-17500),'8':(11500,3500),'9':(-5200,20500)}
-def geo():
+def geo(D=D,NM={**MK,**WK}):
   G,arcs,F=pickle.load(open(D+'geo.pkl','rb'));sea,L0=pickle.load(open(D+'sea.pkl','rb'))
   ids=sorted(G,key=lambda k:(k[0],k));mask=sea.buffer(-25).union(L0.buffer(-3))
   # 1) 선을 바다 안 · 밖으로 자르고 2m 눈금으로
@@ -105,7 +105,7 @@ def geo():
     s,_,w=k.partition('|');g=G[k].difference(sea.buffer(0));g=max(g.geoms,key=lambda q:q.area) if hasattr(g,'geoms') else g
     c=shapely.maximum_inscribed_circle(g,tolerance=20);c=c.coords[0] if c.geom_type=='LineString' else c.centroid.coords[0]
     e=dict(k=s,r=enc(rs),l=[round(c[0]),round(c[1])],b=[round(v) for v in g.bounds],a=round(g.area/1e4))
-    if w:e['n']=WK.get(w) or MK.get(w)
+    if w:e['n']=NM.get(w)
     if s in shade:e['h']=shade[s]
     f.append(e)
   a=[]

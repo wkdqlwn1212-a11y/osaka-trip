@@ -10,11 +10,11 @@ function mkC(str,close,pre,cls,cw=250){const a=dc(str),M=new Map;let i=0;while(i
 const C={sea:'#a9d2ec',land:'#f4f1ea',mt:'#d5e3c6',g:{1:'#bcd9ab',2:'#d2e7c3',3:'#efe8dc',4:'#d9d5cf',5:'#ece2d0'},w:'#a9d2ec',b:['#eae7e0','#ece7dd','#ebe4df','#e6e8eb','#e7e5ea','#ece9e2'],bs:['#dbd6cc','#ddd6c9','#dcd3cc','#d3d8dd','#d7d4dd','#dcd7cd']};
 const cv=$('#cv'),g=cv.getContext('2d',{alpha:false});let W=1,H=1,D=1;
 const V={x:20,z:-100,s:.5},SMIN=.0026,SMAX=11;
-let BASE=null;const TL=new Map,MID=new Map;let have=new Set,haveM=new Set,q=[],busy=0;
+let BASE=null;const TL=new Map,MID=new Map;let have=new Set,haveM=new Set,MX=new Set,q=[],busy=0;
 const MOB=matchMedia('(max-width:819px)').matches;
 function want(kind,k){const M=kind==='t'?TL:MID;let t=M.get(k);if(t){t.u=performance.now();return t}
  if(!(kind==='t'?have:haveM).has(k))return null;t={k,st:0,u:performance.now()};M.set(k,t);q.push([kind,k,t]);pump();return t}
-function pump(){while(busy<6&&q.length){const[kind,k,t]=q.pop();busy++;fetch(`data/m2/${kind==='t'?'':'m'}${k}.json`).then(r=>r.json()).then(j=>{kind==='t'?parse(t,j):parseM(t,j);t.st=1;LAY=1;dirty();cmLate();if(window.N3up)N3up()}).catch(()=>{(kind==='t'?TL:MID).delete(k)}).finally(()=>{busy--;pump()})}
+function pump(){while(busy<6&&q.length){const[kind,k,t]=q.pop();busy++;fetch(`data/m2/${kind==='t'?'':'m'}${k}${kind!=='t'&&MX.has(k)?'n':''}.json`).then(r=>r.json()).then(j=>{kind==='t'?parse(t,j):parseM(t,j);t.st=1;LAY=1;dirty();cmLate();if(window.N3up)N3up()}).catch(()=>{(kind==='t'?TL:MID).delete(k)}).finally(()=>{busy--;pump()})}
  if(TL.size>(MOB?90:200)){const L=[...TL.values()].sort((a,b)=>a.u-b.u);for(const t of L.slice(0,20))if(t.st)TL.delete(t.k)}}
 function parse(t,j){const[a,b]=t.k.split('_').map(Number);t.ox=a*1000;t.oz=b*1000;
  if(j.g)t.g=mkC(j.g,1,1,c=>c,500);if(j.w)t.w=mkC(j.w,1,0,0,500);if(j.b){t.rb=j.b;t.b=mkC(j.b,1,1,v=>v&7);const O=[1,3,4,2,5,0];t.b.sort((a,b)=>O[a.k]-O[b.k])}t.r={};for(const c in j.r||{})t.r[c]=mkC(j.r[c],0,0,0,500);
@@ -33,7 +33,7 @@ function* paint(B,vx,vz,s,w,h,lite){const c=B.g,S=s*D;B.c.width=Math.round(w*D);
  const st=(L,col,m,px,cap)=>{if(!L)return;c.strokeStyle=col;c.lineWidth=Math.max(m,px/s)/uu;c.lineCap=cap||'round';c.lineJoin='round';for(const q of L)if(vis(q.b))c.stroke(q.P)};
  const fi=(L,col,r)=>{if(!L)return;c.fillStyle=col;for(const q of L)if(vis(q.b))c.fill(q.P,r||'nonzero')};
  c.setTransform(1,0,0,1,0,0);c.fillStyle=C.land;c.fillRect(0,0,B.c.width,B.c.height);if(!BASE)return;
- {const x=BASE.ex;if(x&&(X0<x[0]||Z0<x[1]||X1>x[2]||Z1>x[3])){/* 자료 바깥도 땅과 바다로 채워요 */c.fillStyle=C.sea;c.fillRect(0,0,B.c.width,B.c.height);T(2);fi(BASE.ol,C.mt);T(1);c.fillStyle=C.land;c.fillRect(x[0],x[1],x[2]-x[0],x[3]-x[1])}}
+ {const x=BASE.ex;if(x&&(X0<x[0]||Z0<x[1]||X1>x[2]||Z1>x[3])){/* 자료 바깥도 땅과 바다로 채워요 */c.fillStyle=C.sea;c.fillRect(0,0,B.c.width,B.c.height);T(2);fi(BASE.ol,C.mt);T(1);c.fillStyle=C.land;for(const q of[x,...BASE.xs||[]])c.fillRect(q[0],q[1],q[2]-q[0],q[3]-q[1])}}
  T(2);fi(BASE.mt,C.mt,'evenodd');if(ATP){T(1);/* 가까이 볼수록 색을 엷게 */const af=s<.1?1:s>.55?.2:1-(s-.1)/.45*.8;for(const q of ATP){c.globalAlpha=q.a*af;c.fillStyle=q.c;c.fill(q.P,'evenodd')}c.globalAlpha=1;T(2)}fi(BASE.sea,C.sea,'evenodd');fi(BASE.pk,C.g[2]);fi(BASE.w,C.w,'evenodd');yield;
  const det=!lite&&s>=.17,ms=[],ts=[];
  if(s>=.045){for(let a=Math.floor(X0/8000);a<=Math.floor(X1/8000);a++)for(let b=Math.floor(Z0/8000);b<=Math.floor(Z1/8000);b++){const t=want('m',a+'_'+b);if(t&&t.st)ms.push(t)}}

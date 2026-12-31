@@ -52,7 +52,7 @@ function foD(k){const[t,id]=k.split('|');
  if(t==='k'){const v=/^t-/.test(id)?G.st.p[+id.slice(2)]:/^s-/.test(id)?G.shop.find(s=>s.k===id.slice(2)):(([a,b])=>G.eat[a].v[b])(id.split('-'));if(!v)return null;v.id=id;return{v,L:[],w:v.xz,r:95,m:1}}
  if(t==='g'){const[a,b]=id.split('-').map(Number),x=G.fam[a].v[b];return{g:id,L:[],w:x[3]||null,r:420,m:.28}}
  if(t==='z'){const q=znQ(zk),s=q&&q.s[+id];return s?{zs:+id,L:[],w:null,bx:znB(s),key:k}:null}
- if(t==='y'){const[a,b]=id.split('-').map(Number),q=znQ(zk),x=q&&q.s[a]&&q.s[a].v[b];return x?{zs:a,zi:b,L:[],w:znI(x).w||null,bx:znI(x).w?null:znB(q.s[a]),r:62,m:1.1,key:k}:null}
+ if(t==='y'){const[a,b]=id.split('-').map(Number),q=znQ(zk),x=q&&q.s[a]&&q.s[a].v[b];if(!x)return null;const w=znI(x).w||null,/* 건물까지 그린 칸이 아니면 둘레 길과 역이 보이게 조금 멀리서 */nd=w&&q.at&&have.size&&!have.has(Math.floor(w[0]/1000)+'_'+Math.floor(w[1]/1000));return{zs:a,zi:b,L:[],w,bx:w?null:znB(q.s[a]),r:nd?1000:62,m:nd?/^k[89]/.test(q.k)?.11:.19:1.1,key:k}}
  if(t==='d')return{d:+id,L:foDL(+id),w:null,day:1};return null}
 const foHas=e=>{const o=foD(foK(e));return!!(o&&(o.w||o.bx&&o.zi==null||o.L.length||o.F&&o.F.length))};
 const foFO=o=>{FO.L=o.L;FO.I=o.I||null;FO.grp=o.grp||0;FO.fr=o.fr||null;FO.nx=o.nx||null;FO.w=o.w;FO.q=o.q||null;FO.s=o.s||'';FO.i=o.i||'';FO.d=o.d??null;FO.g=o.g||'';FO.zs=o.zs??null;FO.zi=o.zi??null};
