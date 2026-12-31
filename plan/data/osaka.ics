@@ -79,10 +79,10 @@ TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:osk6-1215@osaka-trip
+UID:osk6-1118@osaka-trip
 DTSTAMP:20261223T000000Z
-DTSTART:20270106T031500Z
-DTEND:20270106T032500Z
+DTSTART:20270106T021800Z
+DTEND:20270106T024500Z
 SUMMARY:플라잉 다이너소어 타러 가기
 DESCRIPTION:계획한 시각이에요. 패스에 적힌 시각이 다르
  면 그 시각에 맞춰요.\nhttps://wkdqlwn1212-a11y.github.io/osaka-t
@@ -91,7 +91,22 @@ URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:플라잉 다이너소어 타러 가기
-TRIGGER:-PT10M
+TRIGGER:-PT8M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:osk6-1207@osaka-trip
+DTSTAMP:20261223T000000Z
+DTSTART:20270106T030700Z
+DTEND:20270106T033000Z
+SUMMARY:워터월드 줄 서기
+DESCRIPTION:12시 30분에 시작해요. 12시 10분까지 줄을 서요.
+ \nhttps://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:워터월드 줄 서기
+TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -126,20 +141,36 @@ TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:osk6-1520@osaka-trip
+UID:osk6-1504@osaka-trip
 DTSTAMP:20261223T000000Z
-DTSTART:20270106T062000Z
-DTEND:20270106T065000Z
-SUMMARY:해리포터로 가기
-DESCRIPTION:계획한 시각이에요. 패스에 적힌 시각이 다르
- 면 그 시각에 맞춰요. 끝나면 쓰리 브룸스틱스에서 늦
- 은 점심.\nhttps://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.ht
- ml#now
+DTSTART:20270106T060400Z
+DTEND:20270106T062000Z
+SUMMARY:닌텐도에서 나와 해리포터로 가기
+DESCRIPTION:걸어서 12분이에요. 패스에 적힌 시각이 다르
+ 면 그 시각에 맞춰요. 15시 45분에 마을에서 마법 생물
+ 이 나와요.\nhttps://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d
+ .html#now
 URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:해리포터로 가기
-TRIGGER:-PT10M
+DESCRIPTION:닌텐도에서 나와 해리포터로 가기
+TRIGGER:-PT5M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:osk6-1646@osaka-trip
+DTSTAMP:20261223T000000Z
+DTSTART:20270106T074600Z
+DTEND:20270106T083000Z
+SUMMARY:밤 쇼 자리 잡으러 가기
+DESCRIPTION:걸어서 8분이에요. 17시까지 그래머시 파크 앞
+ 자리에 서요. 쇼는 17시 30분이에요.\nhttps://wkdqlwn1212-a11y
+ .github.io/osaka-trip/plan/map2d.html#now
+URL:https://wkdqlwn1212-a11y.github.io/osaka-trip/plan/map2d.html#now
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:밤 쇼 자리 잡으러 가기
+TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT

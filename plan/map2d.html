@@ -596,6 +596,20 @@ button.ith::after{content:"";width:7px;height:7px;border:solid #b3ab9d;border-wi
 .zps button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:46px;padding:3px 2px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px #ddd6c9;color:var(--c);white-space:nowrap}.zps button b{font-size:15px;line-height:1.25;font-weight:700}.zps button small{font-size:13px;line-height:1.2;font-weight:600;opacity:.8}.zps button[aria-pressed=true]{background:var(--c);color:#fff;box-shadow:none}.zps button[aria-pressed=true] small{opacity:.9}
 .zb a{display:flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;border-radius:12px;background:var(--soft);font-size:14.5px;font-weight:700;color:var(--ink);text-decoration:none}
 .atb{display:grid;grid-template-columns:64px minmax(0,1fr) 18px;gap:0 13px;align-items:center;width:100%;margin:0 0 10px;padding:10px 12px 10px 10px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1.5px #ddd6c9;text-align:left;word-break:keep-all}.atb img{width:64px;height:64px;border-radius:11px;display:block}.atb b{display:block;font-size:17.5px;line-height:1.3}.atb small{display:block;margin-top:1px;font-size:14.5px;line-height:1.4;color:var(--sub)}.atb>.i{width:18px;height:18px;color:#a59c8b}
+
+/* ---- 유니버설 하루: 구역 이름 아래에 할 일을 하나씩 ---- */
+.dsq{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}.dsq button{display:flex;align-items:center;gap:9px;min-height:56px;padding:8px 10px;border-radius:14px;background:var(--soft);text-align:left;word-break:keep-all}.dsq .i{flex:none;width:23px;height:23px;color:var(--walk)}.dsq b{display:block;font-size:16px;line-height:1.3}.dsq small{display:block;font-size:13.5px;line-height:1.35;color:var(--sub)}
+.dsg{margin:0 -14px;padding:0 14px 6px;border-top:8px solid var(--soft)}.dsg>.go{display:flex;flex-wrap:wrap;gap:0 12px;padding:9px 0 0;font-size:14.5px;font-weight:700}
+.dsh{display:flex;align-items:center;gap:9px;width:100%;min-height:46px;padding:7px 0 2px;text-align:left}.dsh b{font-size:19px;line-height:1.3;letter-spacing:-.3px}.dsh span{flex:1;font-size:14.5px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}.dsh .i{width:18px;height:18px;color:#a59c8b}
+.dsx+.dsx{border-top:1px solid var(--line)}.dsx>.go+time{padding-top:0}.dsx.now{background:#fdf6ee;margin:0 -8px;padding-left:8px;padding-right:8px;width:calc(100% + 16px);border-radius:14px}.dsx.past{opacity:.55}.dsx.off{opacity:.45}
+.r1 .mom{margin-top:3px;color:var(--ink);text-wrap:wrap}.r1 .mom u{display:inline-block;margin-right:6px;padding:0 6px;border-radius:6px;background:#efe9fa;color:#6a35a0;font-size:13px;line-height:20px;font-weight:700;vertical-align:1px}
+.dsm{display:grid;grid-template-columns:22px minmax(0,1fr) 16px;gap:0 9px;align-items:start;width:100%;min-height:44px;padding:9px 0;border-top:1px solid var(--line);text-align:left;font-size:15px;line-height:1.45;color:var(--sub);word-break:keep-all}.dsm>.i:first-child{width:21px;height:21px;color:var(--c)}.dsm b{color:var(--c);margin-right:3px}.dsm>.i:last-child{width:16px;height:16px;margin-top:3px;color:#a59c8b}
+.dsg+.plc,.dsg+.edge{border-top:8px solid var(--soft);margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px;width:calc(100% + 28px)}
+/* 쇼 시간표 */
+.swr{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:0 10px;align-items:center;width:100%;padding:11px 0;border-top:1px solid var(--line);text-align:left;word-break:keep-all}.gh+.swr{border-top:0;padding-top:4px}.swr b{display:block;font-size:17.5px;line-height:1.32}.swr small{display:block;font-size:15px;line-height:1.42;color:var(--sub)}.swr .swh{font-size:14px}.swr>.i{width:18px;height:18px;color:#a59c8b}
+.swr i{display:flex;flex-wrap:wrap;gap:5px 6px;margin-top:6px;font-style:normal}.swr u{text-decoration:none;padding:0 8px;border-radius:8px;background:var(--soft);font-size:15px;line-height:27px;font-weight:600;font-variant-numeric:tabular-nums}.swr u.us{background:var(--hot);color:#fff;font-weight:800}.swr u.ps{opacity:.4;text-decoration:line-through}
+@media(min-width:820px){.dsg,.dsg+.plc,.dsg+.edge{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}.dsg+.plc,.dsg+.edge{width:calc(100% + 36px)}}
+@media(max-width:374px){.dsq button{padding:8px;gap:7px}.dsq b{font-size:15px}}
 </style>
 </head>
 <body>
@@ -639,6 +653,10 @@ button.ith::after{content:"";width:7px;height:7px;border:solid #b3ab9d;border-wi
 <symbol id="i-right" viewBox="0 0 24 24"><path d="M6 20v-7a3 3 0 013-3h10M14.500 5.500L19 10l-4.500 4.500"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M17 20V9a4.500 4.500 0 00-9 0v7M4 12.500L8 16.500l4-4"/></symbol>
 <symbol id="i-stairs" viewBox="0 0 24 24"><path d="M3 20h4.500v-4H12v-4h4.500V8H21M14 4h5v5"/></symbol>
+<symbol id="i-foot" viewBox="0 0 24 24"><path d="M12 21.500c-2.600 0-4.200-1.700-4.200-3.900 0-1.700 1-2.700 1.500-4.100C10 11.700 10.200 9 10.800 5.500c.2-1.300.5-3 1.200-3s1 1.700 1.200 3c.6 3.500.8 6.200 1.500 8 .5 1.400 1.500 2.400 1.500 4.100 0 2.200-1.600 3.900-4.200 3.900zM8.600 14.500C6.800 13 5.200 10.300 3.600 7c-.5-1-.9-2-.4-2.300.6-.3 1.400.6 2.100 1.500 2 2.600 3.700 4.900 4.500 6.500M15.400 14.500c1.800-1.500 3.400-4.200 5-7.500.5-1 .9-2 .4-2.300-.6-.3-1.400.6-2.100 1.500-2 2.600-3.700 4.900-4.500 6.500"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2.500 16.500c1.600 0 1.600 1.300 3.200 1.300s1.600-1.300 3.200-1.300 1.600 1.300 3.100 1.300 1.600-1.300 3.200-1.300 1.600 1.300 3.200 1.300 1.500-1.300 3.100-1.300M2.500 20.500c1.600 0 1.600 1 3.200 1s1.600-1 3.200-1 1.600 1 3.100 1 1.600-1 3.200-1 1.600 1 3.200 1 1.500-1 3.100-1M12 13.500c-2.700 0-4.500-1.800-4.500-4.200C7.500 6.500 10 5.600 11 2.500c2.800 1.600 5.500 4 5.500 7 0 2.300-1.800 4-4.500 4zM12 13.500c-1.100 0-1.900-.8-1.900-1.900 0-1.200 1-1.700 1.500-3 1.200.8 2.300 1.700 2.300 3 0 1.100-.8 1.900-1.900 1.900"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M11 3.500l2.200 5.300 5.300 2.200-5.300 2.200L11 18.500l-2.200-5.300L3.500 11l5.300-2.200zM18.500 15.500l.9 2.100 2.100.9-2.100.9-.9 2.100-.9-2.100-2.100-.9 2.100-.9z"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5.500l11-2.500v12.500M9 9.500L20 7"/><circle cx="6.300" cy="18" r="2.700"/><circle cx="17.300" cy="15.500" r="2.700"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5h12l-3 4 3 4H6"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12.500-7.500z" fill="currentColor"/></symbol>
 <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
@@ -663,7 +681,7 @@ button.ith::after{content:"";width:7px;height:7px;border:solid #b3ab9d;border-wi
 <nav id="tb"><button data-tab="now" aria-pressed="false"><svg class="i"><use href="#i-now"/></svg>지금</button><button data-tab="day" aria-pressed="false"><svg class="i"><use href="#i-list"/></svg>일정</button><button data-tab="place" aria-pressed="false"><svg class="i"><use href="#i-find"/></svg>찾기</button><button data-tab="help" aria-pressed="false"><svg class="i"><use href="#i-help"/></svg>도움</button></nav>
 <div id="big" hidden></div>
 <script>
-const TV='43b6875e',AV='1fbfec1c';
+const TV='43b6875e',AV='afc4eafc';
 /* ===== 지도 엔진: 1km 타일(건물·길·가게)을 이어 그리고, 손가락으로 자유롭게 움직여요 ===== */
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const A64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',DV=new Uint8Array(128);for(let i=0;i<64;i++)DV[A64.charCodeAt(i)]=i;
@@ -1042,7 +1060,7 @@ const yen=v=>Math.round(v/100)*100;
 const fare=(m,ky)=>{const[a,b,c]=ky?[900,500,255]:[1200,600,231];return b+Math.max(0,Math.ceil((m-a)/c))*100};
 const SKK='osk-2d-skip';let SKP=LS.g(SKK,{});const sk=(d,g)=>(SKP[d]||[]).includes(g);
 /* ---- 동네: 하루를 동네로 나눠 위쪽에 보여 줘요 ---- */
-const AK={U_GATE:'할리우드',U_4D:'할리우드',U_HD:'할리우드',U_PSG:'할리우드',U_VC:'미니언 쪽',U_FLY:'쥬라기',U_NIN:'닌텐도',U_MK:'닌텐도',U_DK:'닌텐도',U_HP:'해리포터',U_GRA:'야간 쇼',U_JAWS:'죠스',U_GIFT:'정문 가게',H551:'역 앞',LAW:'숙소'};
+const AK={U_GATE:'할리우드',U_4D:'할리우드',U_HD:'할리우드',U_PSG:'할리우드',U_VC:'미니언 쪽',U_FLY:'쥬라기',U_DINO:'쥬라기',U_WW:'워터월드',U_AMI:'워터월드',U_NIN:'닌텐도',U_MK:'닌텐도',U_DK:'닌텐도',U_HP:'해리포터',U_VIL:'해리포터',U_3B:'해리포터',U_FROG:'해리포터',U_GRA:'야간 쇼',U_JAWS:'죠스',U_GIFT:'정문 가게',H551:'역 앞',LAW:'숙소'};
 const AZ=[['숙소',-809,1816,520],['오사카성',2500,-1950,1200],['상점가',135,-110,120],['아메리카무라',-180,-235,150],['오렌지스트리트',-430,-120,230],['신사이바시',70,-450,330],['도톤보리',230,150,270],['도톤보리',560,100,160],['난바',330,600,360],['신세카이',560,1950,420],['우메다',-300,-3600,800],['유니버설',-6050,430,900],['청수사',26040,-36030,330],['산넨자카',25690,-36370,270],['겐닌지',25130,-36640,330],['야사카 신사',25480,-37010,310],['기온',25130,-37000,360],['교토역',23720,-34930,600],['이나리',24950,-33000,900],['간사이공항',-23500,26100,3000],['고베공항',-25300,3300,3000]];
 const areaOf=(at,w)=>{if(AK[at])return AK[at];if(!w)return'';for(const z of AZ)if(Math.hypot(z[1]-w[0],z[2]-w[1])<z[3])return z[0];let b=null;for(const a of AREA){const d=Math.hypot(a[1]-w[0],a[2]-w[1]);if(d<1600&&(!b||d<b[0]))b=[d,a[0]]}return b?b[1]:''};
 /* ---- 시간 계산: 3D 앱과 같은 방식 ---- */
@@ -1098,7 +1116,7 @@ function marks(){ROUTES=[];CUR=[];DOTS=[];HL=[];MN=null;ZAR=[];if(!DY)return;atO
   nav.T.forEach((t,i)=>{if(t[1]!=='k'||i===nav.k)DOTS.push({x:t[3],z:t[4],n:i+1,on:i===nav.k,r:nav.H[i]})})}
  const b=dayBox();if(b){const w=MOB2()?104:132,s=Math.min((w-18)/(b[2]-b[0]),(w-18)/(b[3]-b[1]));MN={k:day+'|'+PS.ts+'|'+w+'|'+b.map(Math.round).join(),x:(b[0]+b[2])/2,z:(b[1]+b[3])/2,s,s0:boxV(b,{max:1.7})[2],w,h:w,R,P:CUR.filter(c=>!c.sub&&!c.pl).map(c=>({x:c.x,z:c.z,i:c.i})),sel,show:()=>(tab==='day'&&!INS&&!ALL&&!pgP)&&snap!=='full'}}}
 /* 지도 번호 옆 이름. 목록 제목과 다른 것, 너무 긴 것만 여기서 맞춰요 */
-const MPN={d4_kiyo:'청수사',d4_shop:'산넨자카',d4_lun:'시구레',d4_han:'하나미코지',d4_tsu:'쓰지리',d4_riv:'시조오하시',d4_eat:'가쓰쿠라',d3_poke:'포켓몬센터 DX',d3_don:'돈키호테',d3_par:'파르코',d3_lv:'루이비통',d3_eat:'우오신',d2_lun:'점심 간식',d2_vc:'빌런콘 미니언',d1_cv:'로손',d2_law:'로손'};
+const MPN={d4_kiyo:'청수사',d4_shop:'산넨자카',d4_lun:'시구레',d4_han:'하나미코지',d4_tsu:'쓰지리',d4_riv:'시조오하시',d4_eat:'가쓰쿠라',d3_poke:'포켓몬센터 DX',d3_don:'돈키호테',d3_par:'파르코',d3_lv:'루이비통',d3_eat:'우오신',d2_lun:'애미티 랜딩',d2_vc:'빌런콘 미니언',d2_dino:'공룡 만나기',d2_ww:'워터월드',d2_hp:'금지된 여행',d2_cre:'마법 생물',d2_3b:'쓰리 브룸스틱스',d2_frog:'개구리 합창',d2_hd:'할리우드 드림',d1_cv:'로손',d2_law:'로손'};
 const rawT=a=>a.ti.replace(/^(점심|저녁|간식|단팥죽)\s*:\s*/,'').replace(/\s*\(.*?\)/g,'').split(' · ')[0].split(' → ').pop().slice(0,18),short=a=>MPN[a.gid]||rawT(a),mpN=a=>a.at==='HOTEL'?'숙소':short(a);
 const bbox=(L,p=0)=>L.reduce((b,q)=>[Math.min(b[0],q[0]-p),Math.min(b[1],q[1]-p),Math.max(b[2],q[0]+p),Math.max(b[3],q[1]+p)],[1e9,1e9,-1e9,-1e9]);
 const inB=(b,w,p=0)=>b&&w[0]>b[0]-p&&w[0]<b[2]+p&&w[1]>b[1]-p&&w[1]<b[3]+p;
@@ -1537,7 +1555,7 @@ function hdI(){if(tab==='help'){const h=hpG&&HPL.find(x=>x[0]===hpG);return h?{t
  if(tab==='place'){if(INS)return{t:INS.n,s:INS.m,m:1};const k=seg==='shop'&&kat!=='plan'&&G.st.k.find(q=>q.k===kat);return k?{t:k.n,s:`${G.st.p.filter(v=>v.c===kat).length}곳`,m:1}:{eat:{t:'식당 순위',s:'평점이 높은 순서',m:1},shop:{t:'걷는 순서로 가게 보기',s:'날짜를 골라요',m:1},prod:pgL?{t:(plG(pgL)||{p:{n:''}}).p.n,s:'사진과 한국 값으로 고르기'}:gpO()?{t:'옷 · 신발 · 선물',s:'사진과 값을 보고 골라요'}:pgS==='C'?{t:'꼭 살 것',s:'이것만 사도 충분해요'}:{t:'편의점 · 돈키 물건',s:'살 것을 미리 담아 둬요'},in:{t:'건물 안과 층별 순서',s:'지도에 순서가 나와요'},near:{t:'가까운 곳',s:'내 위치에서 가까운 순서',m:1},fam:{t:'유명한 것 점검표',s:'가는지, 왜 안 가는지',m:1},zone:seg==='zone'&&znQ(zk)?{t:znQ(zk).n,s:znQ(zk).at===2?'큰 권역 9개, 작은 구역 35개':znQ(zk).at?`구역 ${znQ(zk).s.filter(s=>!s.xr).length}개, 명소 ${znN(znQ(zk))}곳`:`구역 ${znQ(zk).s.length}개 · ${znN(znQ(zk))}곳`,m:1}:0}[seg]||{t:'찾기',s:'이름이나 종류로 찾아요',root:1}}
  if(pgP){const q=plG(pgP);return pgT==='o'?{t:q.p.n,s:`${DN[q.d][0]} ${DN[q.d][1]} ${hm(q.t0)}~${hm(q.t1)}`,m:1}:{t:tbO(pgT)[1],s:q.p.n,m:pgT!=='t'}}
  if(vf)return{t:vf==='e'?'먹을 것 전부':'살 것 전부',s:'날짜 순서로',m:1};if(ALL)return{t:'오사카 가족여행',s:'1월 5일부터 4박 5일',m:1,root:1};
- if(pgV!=='p')return{t:pgV==='t'?'분 단위 시간표':'비가 오거나 늦으면',s:`${DN[day][0]} ${DN[day][1]} ${dT(day)[0]}`,m:pgV==='t'};
+ if(pgV==='s')return{t:'쇼 시간표',s:`${DN[day][0]} ${DN[day][1]} 유니버설 공식 시간표`};if(pgV!=='p')return{t:pgV==='t'?'분 단위 시간표':'비가 오거나 늦으면',s:`${DN[day][0]} ${DN[day][1]} ${dT(day)[0]}`,m:pgV==='t'};
  return{t:`${DN[day][0]} ${DN[day][1]} ${dT(day)[0]}`,s:dyT(day),m:1}}
 const hdH=()=>MOB2()&&(tab==='now'||!!nav||snap==='peek'&&tab==='day'&&!pgP||hdS());
 /* 첫 화면(닷새)은 제목이 글 안에 있어요 */
@@ -1585,7 +1603,7 @@ function rtGo(r,o={}){const m=r.endsWith('~'),q=m?r.slice(0,-1):r;let[a,b,c,c4]=
  const go=f=>{hsH=1;const N0=tab==='now';try{f();if(MOB2()){const S0=m?spP()||tab==='day'?'peek':'half':BS();if(N0||snap!==S0)setSnap(S0,1)}}finally{hsH=0}render();chips();if(m&&MOB2()){if(tab==='day'&&!pgP){follow=true;goStep();const f=!ALL&&(DY[day].L.find(a=>a.no)||DY[day].L[0]);if(f)cardTo(f.i)}else setTimeout(mpFly,0)}hsB=0;return true};
  if(a==='p'&&plG(b))return go(()=>opP(b,c,o));
  if(a==='all'||a==='food'||a==='buy')return go(()=>{vf=a==='all'?'':a==='buy'?'s':'e';if(vf&&!o.back)vfD=nowJ().d;toAll({snap:m?'peek':0})});
- const D0=/^day([1-5])(?:-(\d+))?$/.exec(a);if(D0){if(D0[2]!=null){const x=DY[+D0[1]-1].L[+D0[2]];if(x)return rtGo(plR(x),{...o,g:x.gid})}return go(()=>{pgV=b==='t'||b==='v'&&G.vr?b:'p';vf='';toDay(+D0[1]-1)})}
+ const D0=/^day([1-5])(?:-(\d+))?$/.exec(a);if(D0){if(D0[2]!=null){const x=DY[+D0[1]-1].L[+D0[2]];if(x)return rtGo(plR(x),{...o,g:x.gid})}return go(()=>{pgV=b==='t'||b==='v'&&G.vr||b==='s'&&G.sw&&G.sw.d===+D0[1]-1?b:'p';vf='';toDay(+D0[1]-1)})}
  if(a==='help')return go(()=>{setTab('help');hpG=HPL.some(x=>x[0]===b)?b:'';if(o.tx!=null)txi=o.tx});
  if((a==='prod'||a==='prod+')&&(b||'')[0]==='@')return go(()=>goProd('H','','',b.slice(1)));
  if(a==='prod'||a==='prod+')return go(()=>goProd(b&&G.pr.some(s=>s.k===b)?b:pgS,o.f||'',o.q));
@@ -1663,7 +1681,7 @@ const LGD=[['--hot','꼭 지켜요'],['--alt','안 될 때'],['--walk','비 올 
 const nbR=q=>{const W=['wc','cv','at','dk','lk','hp'],NM={wc:'화장실',cv:'편의점',at:'돈 찾기',dk:'약국',lk:'짐 보관',hp:'파출소'},a=q.L.find(a=>!a.skip&&G.st.nb[a.gid]&&a.no)||q.L.find(a=>G.st.nb[a.gid]);if(!a)return'';const nb=G.st.nb[a.gid];return`<div class="nb"><b>${E(short(a))}에서 가까운 곳</b>${W.map(w=>nb.find(r=>r[0]===w)).filter(Boolean).map(r=>`<button data-nb="${r[2]}">${I(G.st.k.find(k=>k.k===r[0]).i)}${NM[r[0]]} ${r[1]}분</button>`).join('')}</div>`};
 /* 여행 날에는 지금 있는 장소를 표시해요. 안내를 쓰고 있으면 안내가 아는 자리, 아니면 시각으로 */
 const nwP=d=>{const n=nowJ();if(n.d!==d)return null;if(LI&&!SIM&&LI.d===d&&LI.ph!=='pre'&&!LI.end){const a=lvA();if(a&&a.P)return a.P}return DY[d].P.find(q=>q.L.some(a=>a.i===curI(n.d,n.m)))||null};
-function nwSc(){const c=$('#ct'),e=c.querySelector('.plc.now');if(!e)return;const s=null,r=e.getBoundingClientRect(),b=c.getBoundingClientRect();if(r.bottom>b.bottom-70)c.scrollTop+=s?s.getBoundingClientRect().top-b.top:r.top-b.top-96}
+function nwSc(){const c=$('#ct'),e=c.querySelector('.dsx.now,.plc.now');if(!e)return;const s=null,r=e.getBoundingClientRect(),b=c.getBoundingClientRect();if(r.bottom>b.bottom-70)c.scrollTop+=s?s.getBoundingClientRect().top-b.top:r.top-b.top-96}
 /* ---- 하루: 장소 카드 ---- */
 const thR=q=>{if(q.p.ph)return tP(q.p.ph);const V=q.L.filter(a=>!a.skip);if(V.length&&V.every(isGo)){const z=mvK(V.flatMap(a=>a.lg)).sort((x,y)=>y[2]-x[2])[0];if(z)return tI(z[0],z[3],du(z[2]))}return tI(TYC[q.m.y][0],TYC[q.m.y][1])};
 const mvS=q=>{let w=0,m=0;const K=[];for(const b of q.rg?DY[q.d].L.slice(q.rg[0],q.rg[1]+1):q.L){if(b.skip)continue;for(const id of b.lg){const k=lt(id),x=mn(RT.legs[id]);if(k==='walk')w+=x;else{m+=x;if(!K.includes(LC[k][1]))K.push(LC[k][1])}}if(!isGo(b))break}return[m?`${K.filter((k,i)=>!(k==='지하철'&&K.includes('전철'))).join(' · ')} ${du(m)}`:'',w>=(m?3:1.5)?`걸어 ${du(w)}`:''].filter(Boolean).join(', ')};
@@ -1673,13 +1691,22 @@ const plC=q=>{const N0=nwP(q.d),nw=N0===q,go=q.L.filter(a=>!a.skip).every(isGo);
 const vrL=x=>`<div class="ln vl${x.x?' ht':''}"><b>${E(x.w)}</b><span>${E(x.d)}${x.s?`<small>${E(x.s)}</small>`:''}${x.r?`<button data-rt="${x.r[0]}">${E(x.r[1])}${I('cr')}</button>`:''}</span></div>`;
 const rVr=d=>{const v=G.vr&&G.vr[d];return v?`<p class="lead vh">${E(v.h)}</p>${wxC(d)}${v.s.map(g=>`<h3 class="gh vg">${I(g.i)}${E(g.h)}</h3>${g.v.map(vrL).join('')}`).join('')}`:''};
 const dyF=()=>`<nav class="nxb">${day?`<button class="pv_" data-day="${day-1}" aria-label="${DN[day-1][0]}">${I('cl')}</button>`:'<span></span>'}${day<4?`<button class="nx_" data-day="${day+1}" style="--c:${DC[day+1]}"><small>다음 날</small><b>${DN[day+1][0]} ${DN[day+1][1]} ${E(dT(day+1)[0])}</b></button>`:'<span class="nx_ en"><b>마지막 날이에요</b></span>'}</nav>`;
+/* ---- 유니버설처럼 하루가 한 곳인 날: 구역 이름 아래에 할 일을 하나씩 다 보여 줘요. 부모님이 따로 하는 것도 같은 줄에 ---- */
+const rwQ=q=>!!G.rw&&q.L.some(a=>G.rw[a.gid]),
+ rwR=(a,g)=>{const r=G.rw[a.gid];if(!r)return'';const n=nowJ(),nw=n.d===a.di&&curI(n.d,n.m)===a.i,ps=n.d===a.di&&curI(n.d,n.m)>a.i;return`<button class="dsx r1${a.skip?' off':''}${nw?' now':ps?' past':''}" data-rt="p/${a.P.k}/o" data-g="${a.gid}" data-k="${a.di}-${a.i}">${a.skip||g?'':mvH(mvK(a.lg))}<time>${hm(a.ar)}</time><span><b>${E(r[0])}${nw?'<i class="nwc">지금</i>':''}</b><small>${E(a.skip?'오늘은 뺐어요':nbT(r[1]))}</small>${r[2]&&!a.skip?`<small class="mom"><u>부모님</u>${E(nbT(r[2]))}</small>`:''}</span>${sxP(a)}</button>`},
+ rmR=(q,t)=>{const x=((G.rm||{})[q.k]||{})[t];return x&&tbH(q.p,t)?`<button class="dsm" data-rt="p/${q.k}/${t}" style="--c:${tbO(t)[2]}">${I(OSC[t][1])}<span><b>${tbO(t)[1]}</b> ${E(x)}</span>${I('cr')}</button>`:''},
+ rwG=q=>{const V=q.L.filter(a=>G.rw[a.gid]),f=V.find(a=>!a.skip);return`<section class="dsg">${f?mvH(mvK(f.lg)):''}<button class="dsh" data-rt="p/${q.k}/o"><b>${E(q.p.n)}</b><span>${f?`${hm(f.ar)}~${hm(V.filter(a=>!a.skip).slice(-1)[0].en)}`:'오늘은 뺐어요'}</span>${I('cr')}</button>${V.map(a=>rwR(a,a===f)).join('')}${rmR(q,'e')}${rmR(q,'b')}</section>`};
+/* 그날 하는 쇼 전부: 공식 시간표 그대로. 우리가 보는 시각은 진하게, 지난 시각은 흐리게 */
+const swN=()=>znQ('usj')?znN(znQ('usj')):0,swT=(x,n)=>x.t.map(t=>`<u class="${t===x.u?'us':''}${n>=0&&t<n?' ps':''}">${hm(t)}</u>`).join(''),
+ swR=(x,n)=>{const nx=n>=0?x.t.find(t=>t>=n):null,B=`<span><b>${E(x.n)}</b><small>${E(x.d)}</small><small class="swh">${E(x.w)}${x.m?` · ${x.m}분`:''}</small><i>${swT(x,n)}</i></span>`,R=x.u&&x.g&&DY.flatMap(D0=>D0.L).find(a=>a.gid===x.g);return R?`<button class="swr" data-rt="p/${R.P.k}/o" data-g="${x.g}">${B}${I('cr')}</button>`:x.r?`<button class="swr" data-rt="p/${x.r[0]}/s" data-ri="${x.r[1]}">${B}${I('cr')}</button>`:`<div class="swr">${B}</div>`},
+ rSw=()=>{const w=G.sw,n=nowJ().d===w.d?nowJ().m:-1,A=w.v.filter(x=>x.u),B=w.v.filter(x=>!x.u);return`<p class="lead vh">진한 시각이 우리가 보는 것이에요. 비나 바람으로 바뀔 수 있으니 그날 아침 앱에서 한 번 봐요.</p><h3 class="gh">우리가 보는 것</h3>${A.map(x=>swR(x,n)).join('')}<h3 class="gh">지나가다 맞으면 보는 것</h3>${B.map(x=>swR(x,n)).join('')}<h3 class="gh">시각을 안 알려 주는 것</h3>${w.n.map(x=>`<div class="ln"><b>${E(x[0])}</b><span>${E(x[1])}</span></div>`).join('')}<a class="lkb" target="_blank" rel="noopener" href="${E(w.l)}"><span><b>공식 시간표 보기</b><small>${w.u}에 올라온 것을 옮겼어요. 일본어예요</small></span>${I('out')}</a>`};
 /* 아래에 붙는 줄: 그림 · 이름 · 한 줄 */
 const lkR=(r,ic,t,x)=>`<button class="lkb" data-rt="${r}">${I(ic)}<span><b>${t}</b>${x?`<small>${x}</small>`:''}</span>${I('cr')}</button>`;
 /* 하루: 위에서 아래로 시간 순서 하나뿐이에요 */
 function rDay(){if(ALL)return vf?rAllF():rAll();const D0=DY[day],S=(SKP[DD[day]]||[]).length?`<div class="bt"><button data-unskipall="1">뺀 일정 모두 되돌리기</button></div>`:'';
- if(pgV==='v')return rVr(day);if(pgV==='t')return D0.C.map(c=>`<h3 class="gh tt_">${E(c.lb)}<small>${E(c.tx)}</small></h3>${stRs(c.L)}`).join('')+S;
+ if(pgV==='v')return rVr(day);if(pgV==='s')return rSw();if(pgV==='t')return D0.C.map(c=>`<h3 class="gh tt_">${E(c.lb)}<small>${E(c.tx)}</small></h3>${stRs(c.L)}`).join('')+S;
  const f=D0.L.find(a=>!a.skip),p0=D0.P.find(q=>!q.off),e=hmE(D0);
- return`${MOB2()?`<header class="ttl"><h1>${E(dT(day)[0])}</h1><p>${dyT(day)}</p></header>`:''}${f&&p0&&p0.t0-f.st>=5?`<p class="edge"><time>${hm(f.st)}</time><span>숙소에서 나가요</span></p>`:''}${D0.P.map(plC).join('')}${e!=null&&day<4?`<p class="edge"><time>${hm(e)}</time><span>숙소에 들어와요</span></p>`:''}${S}<div class="lks">${lkR(`day${day+1}/v`,'rain','비가 오거나 늦으면','그때 할 일을 적어 뒀어요')}${lkR(`day${day+1}/t`,'clock','분 단위 시간표','전철 시각까지 다 나와요')}${G.br?lkR(`brief/${day+1}`,'say','가족에게 설명하기','큰 글씨로 한 장씩 넘겨요'):''}</div>`+dyF()}
+ return`${MOB2()?`<header class="ttl"><h1>${E(dT(day)[0])}</h1><p>${dyT(day)}</p></header>`:''}${f&&p0&&p0.t0-f.st>=5?`<p class="edge"><time>${hm(f.st)}</time><span>숙소에서 나가요</span></p>`:''}${G.sw&&G.sw.d===day?`<div class="dsq"><button data-rt="day${day+1}/s">${I('clock')}<span><b>쇼 시간표</b><small>${G.sw.v.length}가지, 공식 시각</small></span></button><button data-rt="z/usj">${I('list')}<span><b>있는 것 전부</b><small>구역마다 ${swN()}가지</small></span></button></div>`:''}${D0.P.map(q=>rwQ(q)&&!q.off?rwG(q):plC(q)).join('')}${e!=null&&day<4?`<p class="edge"><time>${hm(e)}</time><span>숙소에 들어와요</span></p>`:''}${S}<div class="lks">${lkR(`day${day+1}/v`,'rain','비가 오거나 늦으면','그때 할 일을 적어 뒀어요')}${lkR(`day${day+1}/t`,'clock','분 단위 시간표','전철 시각까지 다 나와요')}${G.br?lkR(`brief/${day+1}`,'say','가족에게 설명하기','큰 글씨로 한 장씩 넘겨요'):''}</div>`+dyF()}
 /* ---- 첫 화면: 닷새가 한눈에 ---- */
 function rAll(){const n=nowJ(),dd=Math.ceil((Date.parse(DD[0]+'T00:00:00+09:00')-Date.now())/864e5),left=G.todo.filter(t=>!CK()[t.id]).length;
  return`${MOB2()?`<header class="ttl st"><h1>오사카 가족여행</h1><p>1월 5일 화요일부터 4박 5일${dd>0?`, ${dd}일 남았어요`:''}</p></header>`:''}${DN.map((x,d)=>{const t=dT(d);return`<button class="dyx r1${n.d===d?' now':n.d>d?' past':''}" data-day="${d}" style="--c:${DC[d]}"><time><b>${x[0].split('/')[1]}</b>${x[1]}</time><span><b>${E(t[0])}${n.d===d?'<i class="nwc">오늘</i>':''}</b><small>${E(t[1])}</small></span>${t[2]?tP(t[2]):''}</button>`}).join('')}<div class="lks">${G.br?lkR('brief/0','say','가족에게 설명하기','큰 글씨로 한 장씩 넘겨요'):''}${n.d<0||left?lkR('help/todo','ok','준비할 것',left?`${left}가지 남았어요`:'다 끝났어요'):''}${MOB2()?`<button class="lkb" data-mp="1">${I('map')}<span><b>지도로 보기</b><small>닷새 동안 가는 곳</small></span>${I('cr')}</button>`:''}</div>`}
@@ -1761,7 +1788,7 @@ const mpFly=(o={})=>{follow=true;$('#back').hidden=true;if(pgP)pgFly(o);else if(
    글을 내리면 지도가 그 자리로 따라가고, 앞 자리에서 어떻게 가는지 점이 길을 따라 움직여 보여 줘요.
    snap: half = 위 지도 · 아래 글(기본) / full = 글만 / peek = 지도만 */
 let BMd='half',DRG=0,WR=null,FO={},FOS=0;
-const spP=()=>innerHeight>=480&&(tab==='day'?!vf&&(pgP?pgT!=='t'&&pgP!=='cjj':!ALL&&pgV!=='v'||!MOB2()):tab==='place'&&(!!INS||/^(eat|shop|near|fam|zone)$/.test(seg)));
+const spP=()=>innerHeight>=480&&(tab==='day'?!vf&&(pgP?pgT!=='t'&&pgP!=='cjj':!ALL&&pgV!=='v'&&pgV!=='s'||!MOB2()):tab==='place'&&(!!INS||/^(eat|shop|near|fam|zone)$/.test(seg)));
 const spO=()=>MOB2()&&snap==='half'&&!nav&&!on3()&&spP(),BS=()=>MOB2()?spP()?BMd:'full':snap;
 /* 글과 지도가 함께 보이는 화면: 휴대폰은 위아래로 나눴을 때, 큰 화면은 늘 */
 const foO=()=>spO()||!MOB2()&&!nav&&!on3()&&spP();
@@ -1771,7 +1798,7 @@ function spH(){return spO()&&!DRG?mapH()+8:innerHeight}
 function sizeH(){const h=spH();if(h===H)return;const q=(h-H)/2;H=h;cv.height=Math.round(H*D);cv.style.height=H+'px';V.z+=q/V.s;if(an&&an.f){const f=an.f;an.f=k=>{const p=f(k);return p&&[p[0],p[1]+q/p[2],p[2]]};if(an.z1!=null)an.z1+=q/an.s1}if(hop)hop.z+=q/hop.s;far.old=1;dirty()}
 function sizeQ(){clearTimeout(sizeQ.t);if(spH()>=H)sizeH();else sizeQ.t=setTimeout(sizeH,300)}
 /* ---- 글의 줄 ---- */
-const foRows=()=>{if(vf&&tab==='day')return[];const q=ALL&&tab==='day'?'.dyx':'.plc:not(.off),.it>[data-io],.sx:not(.skip),.st[data-fi]:not(.skip),.rw.kr,.rw[data-fr],.fmr,.zh,.zr,.ir,.sp[data-p],details[open] .rw[data-p]';return[...$('#ct').querySelectorAll(q)].filter(e=>e.offsetHeight>0)};
+const foRows=()=>{if(vf&&tab==='day')return[];const q=ALL&&tab==='day'?'.dyx':'.plc:not(.off),.dsx:not(.off),.it>[data-io],.sx:not(.skip),.st[data-fi]:not(.skip),.rw.kr,.rw[data-fr],.fmr,.zh,.zr,.ir,.sp[data-p],details[open] .rw[data-p]';return[...$('#ct').querySelectorAll(q)].filter(e=>e.offsetHeight>0)};
 const foK=e=>{const d=e.dataset;return e.classList.contains('dyx')?'d|'+(d.day??e.firstElementChild.dataset.day):d.io?'i|'+d.io:d.in!=null?'n|'+d.in:d.fr!=null?'f|'+d.fr:d.fm2?'g|'+d.fm2:d.zh!=null?'z|'+d.zh:d.zi?'y|'+d.zi:d.p?'k|'+d.p:e.classList.contains('sx')?'s|'+d.g:d.k?'t|'+d.k:d.gk?'t|'+d.gk+'-'+d.fi:d.rt?'p|'+d.rt.split('/')[1]:''};
 const foB=e=>e.matches('.ith')?e.parentNode:e;
 const foQ=k=>foRows().find(e=>foK(e)===k);
@@ -2294,7 +2321,7 @@ function lvAl(){if(LI.end||LI.tg)return'';const a=lvA(),o=[];if(LI.ph!=='pre'){c
 const byC=()=>{const b=LI.by;if(!b||LI.tg)return'';const f=DY[LI.d].F.find(f=>f.key===b.key);if(!f)return'';const me=lvMe();return`<div class="byc"><b>바로 옆에 ${E(nmS(f.v.n))}</b><p>${E(f.v.s)} · ${E(f.v.y)}${me?` · ${mt(Math.max(10,hyp(f.v.xz,me)))}`:''}</p><div class="bt"><button class="p" data-lv="byo">들러 볼게요</button><button data-lv="byx">지나갈래요</button></div></div>`};
 /* 지금 상황에 맞는 도움 단추 */
 function qsL(){const a=lvA(),s=LI.ph==='go'&&sgs(a)[LI.j],R=['화장실','배고파요','힘들어요','늦었어요','비 와요','말이 안 통해요','흩어졌어요','아파요','주변에 뭐 있어요','순서 바꾸기','남은 일정'];let F=[];
- if(LI.ph==='pre')F=['늦었어요','비 와요','남은 일정','순서 바꾸기'];else if(s&&s.k==='walk')F=/^d2_(4d|hd|lun|vc|fly|mk|dk|hp|lit|jaws|hog|gift)$/.test(a.gid)?['길 잃었어요','화장실','줄이 길어요','힘들어요']:['길 잃었어요','화장실','힘들어요','택시 탈래요'];else if(s)F=LI.b?['잘못 탔어요','말이 안 통해요','남은 일정']:['화장실','말이 안 통해요','늦었어요'];
+ if(LI.ph==='pre')F=['늦었어요','비 와요','남은 일정','순서 바꾸기'];else if(s&&s.k==='walk')F=/^d2_(4d|hd|lun|vc|fly|dino|ww|mk|dk|hp|cre|3b|frog|lit|hog|gift)$/.test(a.gid)?['길 잃었어요','화장실','줄이 길어요','힘들어요']:['길 잃었어요','화장실','힘들어요','택시 탈래요'];else if(s)F=LI.b?['잘못 탔어요','말이 안 통해요','남은 일정']:['화장실','말이 안 통해요','늦었어요'];
  else if(a.y==='eat')F=['자리가 없어요','메뉴를 모르겠어요','말이 안 통해요','계산할게요','화장실'];else if(a.y==='shop'||bkOf(a).length)F=['한국 돈으로','면세','말이 안 통해요','계산할게요','화장실','힘들어요'];else if(isGo(a)||a.y==='bed')F=['남은 일정','배고파요','화장실'];else F=['줄이 길어요','화장실','힘들어요','비 와요'];return[...new Set([...F,...R])]}
 function lvHead(){const a=lvA(),m=lvNow();if(LI.ph==='pre'||LI.end)return hm(m);const g=Math.round((LI.ph==='at'?LI.ar-a.ar+(lvN(a)&&a.dw>3?Math.max(0,m-lvLv()):0):m-a.st-sgs(a).slice(0,LI.j).reduce((t,s)=>t+s.min,0)-(LI.pr?sgs(a)[LI.j].min*LI.pr/sgs(a)[LI.j].n:0)));return`${hm(m)}<small class="${g>9?'lt9':''}">${Math.abs(g)<6?'예정대로':g>0?`${du(g)} 늦음`:`${du(-g)} 빠름`}</small>`}
 const lvR=()=>{if(tab==='now')render()};
