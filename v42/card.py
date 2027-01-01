@@ -8,7 +8,7 @@ BLUE,RED,NAVY,GREEN='#1752b8','#b9141f','#23384f','#14663d'
 E=lambda s:html.escape(s,quote=False)
 CARDS=[
  dict(c=BLUE,t='떠나기 전에 할 일',x='1월 4일 월요일까지 하나씩 해 주세요',k='d',v=[
-  ('먼저','여권 찍어 보내기','얼굴과 만료일이 나온 쪽이에요. 아들이 일본 입국 QR을 만들어요.'),
+  ('먼저','비짓 재팬 웹 하기','그림을 보고 그대로 따라 해요. 어려우면 여권을 아들에게 주세요.'),
   ('2일 토','먹는 약 찍어 보내기','약 봉투나 상자를 찍어 주세요. 일본에 못 가져가는 약이 있어요.'),
   ('3일 일','카드 한 장 고르기','해외에서 되는 카드예요. 비밀번호 네 자리를 기억해 주세요.'),
   ('4일 월','짐 싸기','2번, 3번 그림을 보고 넣어요. 4번 그림에 있는 것은 빼요.'),
@@ -114,7 +114,7 @@ async def main():
       e=pg.locator(f'#c{i+1}');q=await e.evaluate("e=>{const m=e.querySelector('main'),R=[...m.querySelectorAll('*')].map(x=>x.getBoundingClientRect()),b=m.getBoundingClientRect(),k=[...m.children],g=k.slice(1).map((x,j)=>x.getBoundingClientRect().top-k[j].getBoundingClientRect().bottom);return[Math.round(m.scrollHeight-m.clientHeight),Math.round(Math.max(...R.map(r=>r.right))-b.right),Math.round(Math.min(...g))]}")
       d=await e.screenshot(type='png');f=f'{i+1}_{hashlib.md5(d).hexdigest()[:6]}.png';open(OUT+f,'wb').write(d);M.append(dict(f=f,t=s['t'],a=alt(s)));print(i+1,s['t'],len(d)//1024,'KB','넘침',q[0],'오른쪽',q[1],'사이',q[2]);bad|=q[0]>0 or q[1]>0 or q[2]<4
     await b.close()
-  for f in glob.glob(OUT+'*.png'):
+  for f in glob.glob(OUT+'[0-9]_*.png'):
     if os.path.basename(f) not in {m['f'] for m in M}:os.remove(f)
   json.dump(M,open(META,'w'),ensure_ascii=False,indent=0);print('그림',n,'장','글이 넘쳐요' if bad else '딱 맞아요')
 if __name__=='__main__':asyncio.run(main())
