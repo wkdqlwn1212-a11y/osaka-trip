@@ -819,6 +819,7 @@ import pics as PIC;PIC.out(o)
 import goods as GDS;GDS.build(o)
 import pick as PCK;PCK.build(o)
 _p2={m['k']:m for m in json.load(open('/home/claude/v42/card2.json',encoding='utf-8'))};o['pk']=[_p2[k] for k in 'vpmujd']   # 엄마 아빠께 보낼 그림 묶음 (card.py, cards2.py)
+import eatl as ETL;ETL.build(o)   # 먹을 가게: 이름 · 간판 · 사진
 import zone as ZON;ZON.build(o)
 import atlas as ATL;ATL.add(o)
 import var as VAR;VAR.build(o)
