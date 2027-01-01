@@ -19,3 +19,5 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-pks],[data
 {const b=$('#big');let x0=0,y0=0,on=0;b.addEventListener('touchstart',e=>{on=b.classList.contains('cpv')&&e.touches.length===1;if(on){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});
  b.addEventListener('touchend',e=>{if(!on)return;on=0;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dx)>50&&Math.abs(dy)<Math.abs(dx)*.7&&x0>24&&x0<innerWidth-24)pkV(PKI+(dx<0?1:-1))},{passive:true});
  addEventListener('keydown',e=>{if(b.hidden||!b.classList.contains('cpv'))return;if(e.key==='ArrowRight')pkV(PKI+1);else if(e.key==='ArrowLeft')pkV(PKI-1)})}
+/* 그림이 한 번 안 받아지면 조금 뒤에 다시 받아요 */
+document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&i.closest('.cpg,.cpv')&&!(i.dataset.re>2)){const n=i.dataset.re=(+i.dataset.re||0)+1,u=i.src.split('?')[0];setTimeout(()=>{i.src=u+'?r='+n},900*n)}},true);
