@@ -46,6 +46,7 @@ const TV='{TV}',AV='__AV__';
 {R('ui.js')}
 {R('pg.js')}
 {R('bu.js')}
+{R('pk.js')}
 {R('sp.js')}
 {R('zn.js')}
 {R('at.js')}
