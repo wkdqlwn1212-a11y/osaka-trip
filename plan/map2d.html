@@ -622,13 +622,13 @@ button.ith::after{content:"";width:7px;height:7px;border:solid #b3ab9d;border-wi
 @media(max-width:374px){.bur{grid-template-columns:48px minmax(0,1fr) 36px;gap:0 8px}.bur .jb{width:36px}.bur .pgt3{width:48px;height:48px}.bum b{font-size:16px}}
 
 /* 엄마 아빠께 보내기 */
-.pkb{display:flex;align-items:center;gap:13px;width:100%;min-height:68px;padding:11px 16px;border-radius:16px;background:var(--walk);color:#fff}.pkb .i{width:26px;height:26px}.pkb b{display:block;font-size:18.5px;line-height:1.3}.pkb small{display:block;font-size:15px;line-height:1.35;opacity:.95}.pkn{margin:10px 0 12px;text-wrap:balance}
-.pkg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.pkg button{display:block;min-width:0}.pkg img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px #d9d3c7,0 2px 8px #0001}.pkg b{display:block;margin-top:7px;font-size:15.5px;line-height:1.3;word-break:keep-all}
-#big.pk{padding:0;gap:0;background:#fff;display:block}#big.pk img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-.pkc{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:30px;background:#16202ae6;color:#fff;opacity:0;pointer-events:none;transition:opacity .25s}.pk.on .pkc{opacity:1;pointer-events:auto}.pkc button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:48px;height:48px;border-radius:24px;font-size:16px;font-weight:700;white-space:nowrap}.pkc button:disabled{opacity:.35}.pkc .s{padding:0 17px 0 14px;background:#fff;color:#16202a}.pkc .i{width:22px;height:22px}
-.pkc:has(button:focus-visible){opacity:1;pointer-events:auto}
-@media(min-width:820px){.pkg{gap:18px 16px}}
-@media(prefers-reduced-motion:reduce){.pkc{transition:none}}
+.cpb{display:flex;align-items:center;gap:13px;width:100%;min-height:68px;padding:11px 16px;border-radius:16px;background:var(--walk);color:#fff}.cpb .i{width:26px;height:26px}.cpb b{display:block;font-size:18.5px;line-height:1.3}.cpb small{display:block;font-size:15px;line-height:1.35;opacity:.95}.cpn{margin:10px 0 12px;text-wrap:balance}
+.cpg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.cpg button{display:block;min-width:0}.cpg img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px #d9d3c7,0 2px 8px #0001}.cpg b{display:block;margin-top:7px;font-size:15.5px;line-height:1.3;word-break:keep-all}
+#big.cpv{padding:0;gap:0;background:#fff;display:block}#big.cpv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.cpc{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:30px;background:#16202ae6;color:#fff;opacity:0;pointer-events:none;transition:opacity .25s}.cpv.on .cpc{opacity:1;pointer-events:auto}.cpc button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:48px;height:48px;border-radius:24px;font-size:16px;font-weight:700;white-space:nowrap}.cpc button:disabled{opacity:.35}.cpc .s{padding:0 17px 0 14px;background:#fff;color:#16202a}.cpc .i{width:22px;height:22px}
+.cpc:has(button:focus-visible){opacity:1;pointer-events:auto}
+@media(min-width:820px){.cpg{gap:18px 16px}}
+@media(prefers-reduced-motion:reduce){.cpc{transition:none}}
 </style>
 </head>
 <body>
@@ -700,7 +700,7 @@ button.ith::after{content:"";width:7px;height:7px;border:solid #b3ab9d;border-wi
 <nav id="tb"><button data-tab="now" aria-pressed="false"><svg class="i"><use href="#i-now"/></svg>지금</button><button data-tab="day" aria-pressed="false"><svg class="i"><use href="#i-list"/></svg>일정</button><button data-tab="place" aria-pressed="false"><svg class="i"><use href="#i-find"/></svg>찾기</button><button data-tab="help" aria-pressed="false"><svg class="i"><use href="#i-help"/></svg>도움</button></nav>
 <div id="big" hidden></div>
 <script>
-const TV='43b6875e',AV='d9aed8b6';
+const TV='43b6875e',AV='dec32039';
 /* ===== 지도 엔진: 1km 타일(건물·길·가게)을 이어 그리고, 손가락으로 자유롭게 움직여요 ===== */
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const A64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',DV=new Uint8Array(128);for(let i=0;i<64;i++)DV[A64.charCodeAt(i)]=i;
@@ -1840,13 +1840,13 @@ async function pkS(L){try{if(!navigator.share||!navigator.canShare){say('이 브
   await navigator.share({files:F})}
  catch(e){if(e&&e.name==='AbortError')return;say(e&&e.name==='NotAllowedError'?'한 번 더 눌러 주세요.':'그림을 못 받았어요. 인터넷을 보고 다시 눌러 주세요.')}}
 function rPk(){G.pk.forEach((_,i)=>pkG(i).catch(()=>{}));
- return`<button class="pkb" data-pks="all">${I('out')}<span><b>${G.pk.length}장 한꺼번에 보내기</b><small>카카오톡을 누르고 받을 사람을 골라요</small></span></button><p class="nt pkn">그림을 누르면 화면에 꽉 차게 떠요. 그대로 캡처해도 돼요.</p><div class="pkg">${G.pk.map((p,i)=>`<button data-pkv="${i}"><img src="${pkU(i)}" alt="" width="360" height="640" loading="lazy"><b>${i+1}. ${E(p.t)}</b></button>`).join('')}</div>`}
+ return`<button class="cpb" data-pks="all">${I('out')}<span><b>${G.pk.length}장 한꺼번에 보내기</b><small>카카오톡을 누르고 받을 사람을 골라요</small></span></button><p class="nt cpn">그림을 누르면 크게 떠요. 그대로 캡처해도 돼요.</p><div class="cpg">${G.pk.map((p,i)=>`<button data-pkv="${i}"><img src="${pkU(i)}" alt="" width="360" height="640" loading="lazy"><b>${i+1}. ${E(p.t)}</b></button>`).join('')}</div>`}
 const pkOn=()=>{const b=$('#big');b.classList.add('on');clearTimeout(PKT);PKT=setTimeout(()=>b.classList.remove('on'),2400)};
-function pkV(i){const b=$('#big'),n=G.pk.length;PKI=i=Math.max(0,Math.min(n-1,i));b.className='pk';b.innerHTML=`<img src="${pkU(i)}" alt="${E(G.pk[i].a)}"><div class="pkc"><button data-bigx="1" aria-label="닫기">${I('x')}</button><button data-pkm="-1" aria-label="앞 그림" ${i?'':'disabled'}>${I('cl')}</button><button data-pkm="1" aria-label="다음 그림" ${i<n-1?'':'disabled'}>${I('cr')}</button><button class="s" data-pks="${i}">${I('out')}보내기</button></div>`;if(b.hidden){b.hidden=false;bgO()}pkOn();if(i<n-1)new Image().src=pkU(i+1)}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-pks],[data-pkv],[data-pkm]'),b=$('#big');if(!t){if(!b.hidden&&b.classList.contains('pk')&&!e.target.closest('[data-bigx]')){if(b.classList.contains('on'))b.classList.remove('on');else pkOn()}return}const d=t.dataset;if(d.pkv!=null)pkV(+d.pkv);else if(d.pkm)pkV(PKI+ +d.pkm);else pkS(d.pks==='all'?G.pk.map((_,i)=>i):[+d.pks])});
-{const b=$('#big');let x0=0,y0=0,on=0;b.addEventListener('touchstart',e=>{on=b.classList.contains('pk')&&e.touches.length===1;if(on){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});
+function pkV(i){const b=$('#big'),n=G.pk.length;PKI=i=Math.max(0,Math.min(n-1,i));b.className='cpv';b.innerHTML=`<img src="${pkU(i)}" alt="${E(G.pk[i].a)}"><div class="cpc"><button data-bigx="1" aria-label="닫기">${I('x')}</button><button data-pkm="-1" aria-label="앞 그림" ${i?'':'disabled'}>${I('cl')}</button><button data-pkm="1" aria-label="다음 그림" ${i<n-1?'':'disabled'}>${I('cr')}</button><button class="s" data-pks="${i}">${I('out')}보내기</button></div>`;if(b.hidden){b.hidden=false;bgO()}pkOn();if(i<n-1)new Image().src=pkU(i+1)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-pks],[data-pkv],[data-pkm]'),b=$('#big');if(!t){if(!b.hidden&&b.classList.contains('cpv')&&!e.target.closest('[data-bigx]')){if(b.classList.contains('on'))b.classList.remove('on');else pkOn()}return}const d=t.dataset;if(d.pkv!=null)pkV(+d.pkv);else if(d.pkm)pkV(PKI+ +d.pkm);else pkS(d.pks==='all'?G.pk.map((_,i)=>i):[+d.pks])});
+{const b=$('#big');let x0=0,y0=0,on=0;b.addEventListener('touchstart',e=>{on=b.classList.contains('cpv')&&e.touches.length===1;if(on){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});
  b.addEventListener('touchend',e=>{if(!on)return;on=0;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dx)>50&&Math.abs(dy)<Math.abs(dx)*.7&&x0>24&&x0<innerWidth-24)pkV(PKI+(dx<0?1:-1))},{passive:true});
- addEventListener('keydown',e=>{if(b.hidden||!b.classList.contains('pk'))return;if(e.key==='ArrowRight')pkV(PKI+1);else if(e.key==='ArrowLeft')pkV(PKI-1)})}
+ addEventListener('keydown',e=>{if(b.hidden||!b.classList.contains('cpv'))return;if(e.key==='ArrowRight')pkV(PKI+1);else if(e.key==='ArrowLeft')pkV(PKI-1)})}
 
 /* ===== 위는 지도, 아래는 글 (휴대폰) =====
    글을 내리면 지도가 그 자리로 따라가고, 앞 자리에서 어떻게 가는지 점이 길을 따라 움직여 보여 줘요.
